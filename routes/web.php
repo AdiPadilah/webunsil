@@ -193,17 +193,15 @@ Route::post('/layanan/login', function (\Illuminate\Http\Request $request) {
         return back()->withInput()->with('login_error', 'Akun admin tidak dapat mengakses portal layanan mahasiswa.');
     }
 
-    \Illuminate\Support\Facades\Auth::login($user, (bool) $request->boolean('remember'));
+    \Illuminate\Support\Facades\Auth::guard('layanan')->login($user, (bool) $request->boolean('remember'));
     $request->session()->regenerate();
 
     // Langsung redirect ke tautan Tugas Akhir
     return redirect()->away('https://s.id/Tugas-akhir-TSipil');
 })->name('layanan.login')->middleware('throttle:10,1');
 
-Route::post('/layanan/logout', function (\Illuminate\Http\Request $request) {
-    \Illuminate\Support\Facades\Auth::logout();
-    $request->session()->invalidate();
-    $request->session()->regenerateToken();
+Route::post('/layanan/logout', function () {
+    \Illuminate\Support\Facades\Auth::guard('layanan')->logout();
 
     return redirect()->route('layanan')->with('info', 'Anda telah keluar dari sesi Layanan Terpadu.');
 })->name('layanan.logout');

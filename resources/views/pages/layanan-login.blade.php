@@ -69,7 +69,8 @@
             </div>
         </div>
 
-        @auth
+        @auth('layanan')
+            @php($layananUser = Auth::guard('layanan')->user())
             <!-- STATE: SUDAH LOGIN -->
             <div class="text-center">
                 <h1 class="text-2xl font-bold text-slate-900 tracking-tight mb-2">
@@ -82,17 +83,17 @@
                 <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 mb-6 text-left">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center font-bold text-sm shrink-0">
-                            {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+                            {{ strtoupper(substr($layananUser->name, 0, 1)) }}
                         </div>
                         <div class="overflow-hidden">
                             <div class="text-sm font-bold text-slate-800 truncate">
-                                {{ Auth::user()->name }}
+                                {{ $layananUser->name }}
                             </div>
                             <div class="text-xs text-slate-500 flex items-center gap-1.5 flex-wrap">
-                                <span class="font-semibold text-slate-700">{{ Auth::user()->role_label }}</span>
-                                @if (Auth::user()->npm)
+                                <span class="font-semibold text-slate-700">{{ $layananUser->role_label }}</span>
+                                @if ($layananUser->npm)
                                     <span>&bull;</span>
-                                    <span class="font-mono text-slate-600">NPM: {{ Auth::user()->npm }}</span>
+                                    <span class="font-mono text-slate-600">NPM: {{ $layananUser->npm }}</span>
                                 @endif
                             </div>
                         </div>
@@ -122,6 +123,12 @@
             <h1 class="text-2xl font-bold text-slate-900 text-center tracking-tight mb-7">
                 Masuk ke akun Anda
             </h1>
+
+            @if (session('info'))
+                <div class="mb-5 p-3 rounded-lg bg-sky-50 border border-sky-200 text-sky-800 text-xs font-semibold flex items-start gap-2">
+                    <span>{{ session('info') }}</span>
+                </div>
+            @endif
 
             @if (session('login_error'))
                 <div class="mb-5 p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2">

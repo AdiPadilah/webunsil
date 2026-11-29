@@ -62,7 +62,8 @@
                         </div>
                     @endif
 
-                    @auth
+                    @auth('layanan')
+                        @php($layananUser = Auth::guard('layanan')->user())
                         <!-- STATE: SUDAH LOGIN (ROLE MAHASISWA / ADMIN / SUPER ADMIN) -->
                         <div class="bg-emerald-50/70 border border-emerald-200 rounded-3xl p-6 sm:p-8">
                             <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -72,21 +73,21 @@
                                     </div>
                                     <div>
                                         <div class="flex items-center gap-2 flex-wrap">
-                                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold tracking-wide uppercase {{ Auth::user()->isSuperAdmin() ? 'bg-rose-100 text-rose-700' : (Auth::user()->isAdmin() ? 'bg-blue-100 text-blue-700' : 'bg-emerald-100 text-emerald-800') }}">
-                                                {{ Auth::user()->role_label }}
+                                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold tracking-wide uppercase {{ $layananUser->isSuperAdmin() ? 'bg-rose-100 text-rose-700' : ($layananUser->isAdmin() ? 'bg-blue-100 text-blue-700' : 'bg-emerald-100 text-emerald-800') }}">
+                                                {{ $layananUser->role_label }}
                                             </span>
                                             <span class="inline-flex items-center gap-1 text-xs text-emerald-700 font-bold">
                                                 <i class="fa-solid fa-circle-check text-emerald-600"></i> Terverifikasi Aktif
                                             </span>
                                         </div>
                                         <h3 class="text-xl sm:text-2xl font-black text-slate-900 mt-1">
-                                            Halo, {{ Auth::user()->name }}
+                                            Halo, {{ $layananUser->name }}
                                         </h3>
                                         <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
-                                            @if (Auth::user()->npm)
-                                                <span class="font-mono font-bold text-slate-800">NPM: {{ Auth::user()->npm }}</span> &bull;
+                                            @if ($layananUser->npm)
+                                                <span class="font-mono font-bold text-slate-800">NPM: {{ $layananUser->npm }}</span> &bull;
                                             @endif
-                                            <span>{{ Auth::user()->email }}</span>
+                                            <span>{{ $layananUser->email }}</span>
                                         </p>
                                     </div>
                                 </div>

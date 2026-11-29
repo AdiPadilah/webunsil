@@ -7,6 +7,7 @@ use App\Filament\Widgets\KomposisiKontenWidget;
 use App\Filament\Widgets\PanduanCepatWidget;
 use App\Filament\Widgets\ProdiStatsWidget;
 use App\Filament\Widgets\WelcomeHeroWidget;
+use App\Http\Middleware\EnsureAdminSessionOnly;
 use App\Http\Middleware\SetAdminLocale;
 use Filament\Enums\ThemeMode;
 use Filament\Http\Middleware\Authenticate;
@@ -36,6 +37,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->authGuard('web')
             ->spa()
             ->brandName('Portal Admin Teknik Sipil UNSIL')
             ->brandLogo(fn () => view('filament.brand-logo'))
@@ -82,6 +84,7 @@ class AdminPanelProvider extends PanelProvider
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
                 StartSession::class,
+                EnsureAdminSessionOnly::class,
                 AuthenticateSession::class,
                 ShareErrorsFromSession::class,
                 VerifyCsrfToken::class,
