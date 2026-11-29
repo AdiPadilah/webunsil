@@ -37,7 +37,7 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                @for($i = 1; $i <= 10; $i++)
+                @foreach([1, 3, 4, 7, 8, 9] as $i)
                     <div class="group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition duration-300">
                         <div class="aspect-[4/3] overflow-hidden bg-slate-100">
                             <img src="{{ asset("images/kantin-{$i}.jpg") }}" alt="Kantin FT UNSIL {{ $i }}"
@@ -45,7 +45,7 @@
                                  loading="lazy">
                         </div>
                     </div>
-                @endfor
+                @endforeach
             </div>
         </div>
     </section>
