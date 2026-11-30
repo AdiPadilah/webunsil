@@ -177,11 +177,12 @@ class DynamicContentCmsTest extends TestCase
                 'No',
                 'Nama Mahasiswa',
                 'NPM',
-                'Asal Kota',
+                'Angkatan',
                 'Nama Perusahaan',
                 'Dosen Wali',
                 'Dosen Pembimbing',
                 'Waktu Pelaksanaan',
+                'Status',
             ]);
         $this->get('/alur-pengurusan-kerja-praktik')->assertOk();
         $this->get('/daftar-kerja-praktik')
@@ -191,11 +192,12 @@ class DynamicContentCmsTest extends TestCase
                 'No',
                 'Nama Mahasiswa',
                 'NPM',
-                'Asal Kota',
+                'Angkatan',
                 'Nama Perusahaan',
                 'Dosen Wali',
                 'Dosen Pembimbing',
                 'Waktu Pelaksanaan',
+                'Status',
             ]);
         $this->get('/alur-pengurusan-skripsi')->assertOk()->assertSee('Alur Pengurusan Skripsi');
         $this->get('/fasilitas')
@@ -1069,11 +1071,12 @@ class DynamicContentCmsTest extends TestCase
         PesertaKerjaPraktik::create([
             'nama_mahasiswa' => 'Mahasiswa Draft KP',
             'npm' => '227011000',
-            'asal_kota' => 'Kota Bandung',
+            'angkatan' => '2022',
             'nama_perusahaan' => 'PT Draft Konstruksi',
             'dosen_wali' => 'Sri Wanto, S.T., M.T.',
             'dosen_pembimbing' => 'Ir. M. Ridha Al Mustafa, S.T., M.T.',
             'waktu_pelaksanaan' => 'Juli – Agustus 2026',
+            'status' => 'Terjadwal',
             'is_published' => false,
         ]);
 
@@ -1081,11 +1084,12 @@ class DynamicContentCmsTest extends TestCase
             ->fillForm([
                 'nama_mahasiswa' => 'Rizky Pratama Putra',
                 'npm' => '227011042',
-                'asal_kota' => 'Kota Tasikmalaya',
+                'angkatan' => '2022',
                 'nama_perusahaan' => 'PT Wijaya Karya (Persero) Tbk',
                 'dosen_wali' => 'Sri Wanto, S.T., M.T.',
                 'dosen_pembimbing' => 'Shanti Astri Noviani, S.Pd., M.T.',
                 'waktu_pelaksanaan' => '1 Juli – 31 Agustus 2026',
+                'status' => 'Berlangsung',
                 'urutan' => 1,
                 'is_published' => true,
             ])
@@ -1099,25 +1103,34 @@ class DynamicContentCmsTest extends TestCase
             ->assertOk()
             ->assertSee('Rizky Pratama Putra')
             ->assertSee('227011042')
-            ->assertSee('Kota Tasikmalaya')
+            ->assertSee('2022')
             ->assertSee('PT Wijaya Karya (Persero) Tbk')
             ->assertSee('Sri Wanto, S.T., M.T.')
             ->assertSee('Shanti Astri Noviani, S.Pd., M.T.')
             ->assertSee('1 Juli – 31 Agustus 2026')
+            ->assertSee('Berlangsung')
             ->assertDontSee('Mahasiswa Draft KP');
 
         $this->get('/daftar-kerja-praktik')
             ->assertOk()
             ->assertSee('Rizky Pratama Putra')
+            ->assertSee('2022')
+            ->assertSee('Berlangsung')
             ->assertDontSee('Mahasiswa Draft KP');
 
         Livewire::test(EditPesertaKerjaPraktik::class, ['record' => $pesertaKp->getKey()])
-            ->fillForm(['nama_perusahaan' => 'PT Adhi Karya (Persero) Tbk'])
+            ->fillForm([
+                'nama_perusahaan' => 'PT Adhi Karya (Persero) Tbk',
+                'status' => 'Selesai',
+            ])
             ->call('save')
             ->assertHasNoFormErrors()
             ->assertRedirect(PesertaKerjaPraktikResource::getUrl('index'));
 
-        $this->get('/kerja-praktik')->assertOk()->assertSee('PT Adhi Karya (Persero) Tbk');
+        $this->get('/daftar-kerja-praktik')
+            ->assertOk()
+            ->assertSee('PT Adhi Karya (Persero) Tbk')
+            ->assertSee('Selesai');
 
         Livewire::test(ListPesertaKerjaPraktiks::class)
             ->assertCanSeeTableRecords([$pesertaKp])

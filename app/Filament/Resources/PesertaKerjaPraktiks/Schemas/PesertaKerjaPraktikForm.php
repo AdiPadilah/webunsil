@@ -3,6 +3,8 @@
 namespace App\Filament\Resources\PesertaKerjaPraktiks\Schemas;
 
 use App\Models\Dosen;
+use App\Models\PesertaKerjaPraktik;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
@@ -29,11 +31,11 @@ class PesertaKerjaPraktikForm
                         ->label('NPM')
                         ->required()
                         ->maxLength(50),
-                    TextInput::make('asal_kota')
-                        ->label('Asal Kota')
-                        ->placeholder('Contoh: Kota Tasikmalaya')
+                    TextInput::make('angkatan')
+                        ->label('Angkatan')
+                        ->placeholder('Contoh: 2022')
                         ->required()
-                        ->maxLength(255),
+                        ->maxLength(20),
                     TextInput::make('nama_perusahaan')
                         ->label('Nama Perusahaan')
                         ->placeholder('Contoh: PT Wijaya Karya (Persero) Tbk')
@@ -59,11 +61,17 @@ class PesertaKerjaPraktikForm
                         ->placeholder('Contoh: 1 Juli – 31 Agustus 2026')
                         ->required()
                         ->maxLength(255),
+                    Select::make('status')
+                        ->label('Status')
+                        ->options(PesertaKerjaPraktik::statusOptions())
+                        ->default('Terjadwal')
+                        ->required(),
                     TextInput::make('urutan')
                         ->label('Urutan Tampil')
                         ->numeric()
                         ->default(0)
-                        ->dehydrateStateUsing(fn (mixed $state): int => (int) ($state ?? 0)),
+                        ->dehydrateStateUsing(fn (mixed $state): int => (int) ($state ?? 0))
+                        ->columnSpanFull(),
                     Toggle::make('is_published')
                         ->label('Tampilkan di Halaman Kerja Praktik?')
                         ->default(true)

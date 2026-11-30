@@ -9,6 +9,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
 class PesertaKerjaPraktikTable
@@ -23,9 +24,11 @@ class PesertaKerjaPraktikTable
                     ->weight('bold')
                     ->searchable(['nama_mahasiswa', 'npm'])
                     ->sortable(),
-                TextColumn::make('asal_kota')
-                    ->label('Asal Kota')
+                TextColumn::make('angkatan')
+                    ->label('Angkatan')
                     ->searchable()
+                    ->sortable()
+                    ->alignCenter()
                     ->toggleable(),
                 TextColumn::make('nama_perusahaan')
                     ->label('Nama Perusahaan')
@@ -41,6 +44,15 @@ class PesertaKerjaPraktikTable
                 TextColumn::make('waktu_pelaksanaan')
                     ->label('Waktu Pelaksanaan')
                     ->searchable(),
+                TextColumn::make('status')
+                    ->label('Status')
+                    ->badge()
+                    ->colors([
+                        'info' => 'Terjadwal',
+                        'warning' => 'Berlangsung',
+                        'success' => 'Selesai',
+                        'danger' => 'Ditunda',
+                    ]),
                 TextColumn::make('urutan')
                     ->label('Urutan')
                     ->sortable()
@@ -49,6 +61,11 @@ class PesertaKerjaPraktikTable
                 IconColumn::make('is_published')
                     ->label('Tayang')
                     ->boolean(),
+            ])
+            ->filters([
+                SelectFilter::make('status')
+                    ->label('Status')
+                    ->options(PesertaKerjaPraktik::statusOptions()),
             ])
             ->defaultSort('urutan')
             ->recordActions([

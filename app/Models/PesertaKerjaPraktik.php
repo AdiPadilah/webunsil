@@ -10,14 +10,39 @@ class PesertaKerjaPraktik extends Model
     protected $fillable = [
         'nama_mahasiswa',
         'npm',
-        'asal_kota',
+        'angkatan',
         'nama_perusahaan',
         'dosen_wali',
         'dosen_pembimbing',
         'waktu_pelaksanaan',
+        'status',
         'urutan',
         'is_published',
     ];
+
+    /**
+     * @return array<string, string>
+     */
+    public static function statusOptions(): array
+    {
+        return [
+            'Terjadwal' => 'Terjadwal',
+            'Berlangsung' => 'Berlangsung',
+            'Selesai' => 'Selesai',
+            'Ditunda' => 'Ditunda',
+        ];
+    }
+
+    public function getStatusBadgeClassAttribute(): string
+    {
+        return match ($this->status) {
+            'Terjadwal' => 'bg-blue-50 text-blue-700 border border-blue-200',
+            'Berlangsung' => 'bg-amber-50 text-amber-700 border border-amber-200',
+            'Selesai' => 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+            'Ditunda' => 'bg-rose-50 text-rose-700 border border-rose-200',
+            default => 'bg-slate-100 text-slate-600 border border-slate-200',
+        };
+    }
 
     /**
      * @return array<string, string>

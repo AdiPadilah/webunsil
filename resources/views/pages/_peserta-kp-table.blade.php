@@ -34,7 +34,7 @@
                                id="kpSearchInput"
                                oninput="filterKpRows()"
                                aria-label="Cari peserta Kerja Praktik"
-                               placeholder="Cari nama mahasiswa, NPM, asal kota, perusahaan, atau dosen..."
+                               placeholder="Cari nama mahasiswa, NPM, angkatan, perusahaan, dosen, atau status..."
                                class="w-full pl-9 pr-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-white focus:border-[#0070BA] focus:ring-2 focus:ring-blue-100 outline-none transition">
                     </div>
                     <p class="text-xs text-slate-500">
@@ -50,11 +50,12 @@
                             <th scope="col" class="p-4 text-center w-14">No</th>
                             <th scope="col" class="p-4">Nama Mahasiswa</th>
                             <th scope="col" class="p-4 whitespace-nowrap">NPM</th>
-                            <th scope="col" class="p-4 whitespace-nowrap">Asal Kota</th>
+                            <th scope="col" class="p-4 text-center whitespace-nowrap">Angkatan</th>
                             <th scope="col" class="p-4">Nama Perusahaan</th>
                             <th scope="col" class="p-4">Dosen Wali</th>
                             <th scope="col" class="p-4">Dosen Pembimbing</th>
                             <th scope="col" class="p-4 whitespace-nowrap">Waktu Pelaksanaan</th>
+                            <th scope="col" class="p-4 text-center whitespace-nowrap">Status</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
@@ -63,16 +64,17 @@
                                 data-search="{{ mb_strtolower(implode(' ', [
                                     $peserta->nama_mahasiswa,
                                     $peserta->npm,
-                                    $peserta->asal_kota,
+                                    $peserta->angkatan,
                                     $peserta->nama_perusahaan,
                                     $peserta->dosen_wali,
                                     $peserta->dosen_pembimbing,
                                     $peserta->waktu_pelaksanaan,
+                                    $peserta->status,
                                 ])) }}">
                                 <td class="p-4 text-center font-semibold text-slate-600 tabular-nums kp-row-number">{{ $loop->iteration }}</td>
                                 <td class="p-4 font-bold text-slate-900">{{ $peserta->nama_mahasiswa }}</td>
                                 <td class="p-4 font-mono text-xs text-slate-700 whitespace-nowrap">{{ $peserta->npm }}</td>
-                                <td class="p-4 text-slate-700 whitespace-nowrap">{{ $peserta->asal_kota }}</td>
+                                <td class="p-4 text-center font-medium text-slate-700 whitespace-nowrap tabular-nums">{{ $peserta->angkatan }}</td>
                                 <td class="p-4 font-medium text-slate-800">{{ $peserta->nama_perusahaan }}</td>
                                 <td class="p-4 text-slate-700">{{ $peserta->dosen_wali }}</td>
                                 <td class="p-4 text-slate-700">{{ $peserta->dosen_pembimbing }}</td>
@@ -81,10 +83,15 @@
                                         {{ $peserta->waktu_pelaksanaan }}
                                     </span>
                                 </td>
+                                <td class="p-4 text-center whitespace-nowrap">
+                                    <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold {{ $peserta->status_badge_class }}">
+                                        {{ $peserta->status ?? 'Terjadwal' }}
+                                    </span>
+                                </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="8" class="p-10 text-center text-slate-500">
+                                <td colspan="9" class="p-10 text-center text-slate-500">
                                     <i class="fa-solid fa-clipboard-list text-2xl text-slate-300 mb-2 block" aria-hidden="true"></i>
                                     Belum ada data peserta Kerja Praktik yang ditampilkan saat ini.
                                 </td>
@@ -92,7 +99,7 @@
                         @endforelse
                         @if ($totalPeserta > 0)
                             <tr id="kpNoMatchRow" class="hidden">
-                                <td colspan="8" class="p-8 text-center text-slate-500">
+                                <td colspan="9" class="p-8 text-center text-slate-500">
                                     <p class="text-sm font-medium text-slate-600">Tidak ada data peserta yang cocok dengan kata kunci tersebut.</p>
                                     <button type="button"
                                             onclick="document.getElementById('kpSearchInput').value=''; filterKpRows();"
