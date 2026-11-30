@@ -85,6 +85,11 @@
                         </div>
                     @endforeach
                 </div>
+            @else
+                <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500 text-sm">
+                    <i class="fa-solid fa-user-tie text-2xl text-slate-300 mb-2 block" aria-hidden="true"></i>
+                    Belum ada data tenaga kependidikan yang ditampilkan saat ini.
+                </div>
             @endif
         </div>
     </section>

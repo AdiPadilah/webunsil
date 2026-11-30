@@ -246,7 +246,7 @@
                                 </h2>
                             </div>
                             <a href="{{ route('fasilitas') }}" class="text-xs font-semibold text-[#0070BA] hover:underline self-start sm:self-auto">
-                                Lihat 6 Laboratorium →
+                                Lihat 5 Laboratorium →
                             </a>
                         </div>
 

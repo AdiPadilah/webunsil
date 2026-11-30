@@ -4,6 +4,9 @@
 @section('meta_description', 'Himpunan Mahasiswa Sipil (HMS), Ikatan Alumni, dan Galeri Dokumentasi @sipilunsil Fakultas Teknik Universitas Siliwangi.')
 
 @section('content')
+@php
+    $setting = $siteSetting ?? \App\Models\SiteSetting::current();
+@endphp
     
     <section class="bg-[#0B2A4A] text-white py-12 md:py-16 border-b border-blue-950">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -69,8 +72,8 @@
                                 <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider block">Jejaring Lulusan</span>
                                 <h3 class="text-xl font-bold text-slate-900 mt-0.5">Ikatan Alumni Teknik Sipil</h3>
                             </div>
-                            <span class="text-xs text-slate-500">
-                                - Alumni
+                            <span class="text-xs font-semibold text-[#0B2A4A] bg-blue-50 px-2.5 py-1 rounded-full">
+                                {{ number_format($setting->total_lulusan, 0, ',', '.') }} Alumni
                             </span>
                         </div>
                         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">

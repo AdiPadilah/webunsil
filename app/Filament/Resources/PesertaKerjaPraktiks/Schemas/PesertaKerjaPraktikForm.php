@@ -21,7 +21,7 @@ class PesertaKerjaPraktikForm
 
         return $schema->components([
             Section::make('Data Mahasiswa & Perusahaan')
-                ->description('Data peserta langsung tersinkron ke tabel halaman Kerja Praktik.')
+                ->description('Data peserta langsung tersinkron ke tabel halaman Daftar Kerja Praktik.')
                 ->schema([
                     TextInput::make('nama_mahasiswa')
                         ->label('Nama Mahasiswa')
@@ -73,7 +73,7 @@ class PesertaKerjaPraktikForm
                         ->dehydrateStateUsing(fn (mixed $state): int => (int) ($state ?? 0))
                         ->columnSpanFull(),
                     Toggle::make('is_published')
-                        ->label('Tampilkan di Halaman Kerja Praktik?')
+                        ->label('Tampilkan di Halaman Daftar Kerja Praktik?')
                         ->default(true)
                         ->columnSpanFull(),
                 ])

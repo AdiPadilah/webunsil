@@ -26,7 +26,7 @@ class KerjaPraktikForm
                     Select::make('halaman')
                         ->label('Halaman Tujuan')
                         ->options(KerjaPraktik::halamanOptions())
-                        ->default('kerja-praktik')
+                        ->default('alur-kerja-praktik')
                         ->required(),
                     Select::make('kategori')
                         ->label('Kategori')
@@ -64,7 +64,7 @@ class KerjaPraktikForm
                         ->label('Tautan Eksternal (Opsional)')
                         ->url(),
                     Toggle::make('is_published')
-                        ->label('Tampilkan di Halaman Kerja Praktik?')
+                        ->label('Tampilkan di Website?')
                         ->default(true),
                 ])
                 ->columns(2),

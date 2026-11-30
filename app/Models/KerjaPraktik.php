@@ -28,10 +28,10 @@ class KerjaPraktik extends Model
     public static function halamanOptions(): array
     {
         return [
-            'kerja-praktik' => 'Kerja Praktik (/kerja-praktik)',
-            'alur-kerja-praktik' => 'Alur Pengurusan Kerja Praktik',
-            'alur-skripsi' => 'Alur Pengurusan Skripsi',
-            'alur-kp-skripsi' => 'Alur Pengurusan KP & Skripsi',
+            'alur-kerja-praktik' => 'Alur Pengurusan Kerja Praktik (/alur-pengurusan-kerja-praktik)',
+            'alur-skripsi' => 'Alur Pengurusan Skripsi (/alur-pengurusan-skripsi)',
+            'kerja-praktik' => 'Kerja Praktik (Halaman Arsip /kerja-praktik)',
+            'alur-kp-skripsi' => 'Alur KP & Skripsi (Halaman Arsip)',
         ];
     }
 

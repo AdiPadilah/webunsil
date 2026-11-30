@@ -1026,8 +1026,17 @@ class DynamicContentCmsTest extends TestCase
 
         $this->assertDatabaseMissing('tenaga_kependidikans', ['id' => $tendik->getKey()]);
 
-        // 9. Kerja Praktik - Create, Read, Hide Unpublished, Update, Delete
+        $this->get('/mahasiswa-alumni')
+            ->assertOk()
+            ->assertSee('1.186 Alumni');
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Lihat 5 Laboratorium');
+
+        // 9. Panduan KP & Skripsi - Create (default ke Alur Pengurusan Kerja Praktik), Read, Hide Unpublished, Update, Delete
         KerjaPraktik::create([
+            'halaman' => 'alur-kerja-praktik',
             'judul' => 'Draft Panduan KP Rahasia',
             'kategori' => 'informasi',
             'is_published' => false,
@@ -1048,8 +1057,9 @@ class DynamicContentCmsTest extends TestCase
             ->assertRedirect(KerjaPraktikResource::getUrl('index'));
 
         $kp = KerjaPraktik::where('judul', 'Syarat Pengajuan Surat Pengantar Kerja Praktik')->firstOrFail();
+        $this->assertSame('alur-kerja-praktik', $kp->halaman);
 
-        $this->get('/kerja-praktik')
+        $this->get('/alur-pengurusan-kerja-praktik')
             ->assertOk()
             ->assertSee('Syarat Pengajuan Surat Pengantar Kerja Praktik')
             ->assertSee('Mahasiswa minimal telah menempuh 90 SKS aktif.')
@@ -1061,9 +1071,11 @@ class DynamicContentCmsTest extends TestCase
             ->assertHasNoFormErrors()
             ->assertRedirect(KerjaPraktikResource::getUrl('index'));
 
-        $this->get('/kerja-praktik')->assertOk()->assertSee('Syarat &amp; Alur Surat Pengantar Kerja Praktik', false);
+        $this->get('/alur-pengurusan-kerja-praktik')->assertOk()->assertSee('Syarat &amp; Alur Surat Pengantar Kerja Praktik', false);
 
         Livewire::test(ListKerjaPraktiks::class)
+            ->assertSee('Lihat Alur KP')
+            ->assertSee('Lihat Alur Skripsi')
             ->assertCanSeeTableRecords([$kp])
             ->callTableAction('delete', $kp);
 
