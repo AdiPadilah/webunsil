@@ -110,8 +110,12 @@
             'penerbit' => 'CV. HEI Publishing • Juli 2025',
             'tim_penulis' => 'Andi Ibrahim Yunus, Norca Praditya, Isra Junna, Suyuti, Munadrah, Ahmad Tamsil Yunus, Efrilia Rahmadona, Yanny Febry Fitriani Sofyan, Intan Nuriskha Rachma, Shanti Astri Noviani, Novita Pradani',
         ],
+        '978-634-7660-00-8' => [
+            'penerbit' => 'Menara Press Indonesia • 2026',
+            'tim_penulis' => 'Ir. Muhammad Nadir, M.Si.; Paharuddin, S.T., M.Si.; Ir. Syatir Suaib, M.Si.; Nur Aulia, S.ST., M.T.; Hamriani Ryka, S.T., M.T.; Irwan, S.T., M.T.; Ir. Beny Harjadi, M.Sc.; Shanti Astri Noviani, S.Pd., M.T.; Ir. Hadi Surya Wibawanto Sunarwadi, S.T., M.T.',
+        ],
         'Transportasi Perkerasan Jalan' => ['penerbit' => 'CV. HEI Publishing • Juli 2025'],
-        'Timbunan dan Konstruksi Penahan Tanah' => ['penerbit' => 'CV. HEI Publishing • Maret 2026'],
+        'Timbunan dan Konstruksi Penahan Tanah' => ['penerbit' => 'Menara Press Indonesia • 2026'],
         'Manajemen Konstruksi' => ['penerbit' => 'Menara Press Indonesia • 2026'],
     ];
 
