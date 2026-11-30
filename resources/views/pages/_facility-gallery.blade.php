@@ -7,7 +7,7 @@
     $gridClass = $columns === 3
         ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'
         : 'grid-cols-1 sm:grid-cols-2 gap-6';
-    $shouldCenterLast = $centerLastOnOdd && $columns === 2 && ($photos->count() % 2 === 1) && $photos->count() > 1;
+    $shouldCenterLast = $centerLastOnOdd && $columns === 2 && ($photos->count() % 2 === 1);
 @endphp
 
 @if (! $inline || $photos->isNotEmpty())

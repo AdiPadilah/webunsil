@@ -97,8 +97,7 @@ class FacilityPhoto extends Model
             ],
             'kelas' => [
                 ['title' => 'Ruang Kelas 1', 'image' => 'images/kelas-1.jpg'],
-                ['title' => 'Ruang Kelas 2', 'image' => 'images/kelas-2.jpg'],
-                ['title' => 'Ruang Kelas 3', 'image' => 'images/kelas-3.jpg'],
+                ['title' => 'Ruang Kelas 2', 'image' => 'images/kelas-3.jpg'],
             ],
             'ruang-sidang' => [
                 ['title' => 'Ruang Sidang 1', 'image' => 'images/ruang-sidang-1.jpg'],
@@ -110,6 +109,9 @@ class FacilityPhoto extends Model
                 ['title' => 'Ruang Rapat 2', 'image' => 'images/ruang-rapat-2.jpg'],
                 ['title' => 'Ruang Rapat 3', 'image' => 'images/ruang-rapat-3.jpg'],
                 ['title' => 'Ruang Rapat 4', 'image' => 'images/ruang-rapat-4.jpg'],
+            ],
+            'aula' => [
+                ['title' => 'Ruang Aula 1', 'image' => 'images/aula-1.jpg'],
             ],
             'auditorium' => [
                 ['title' => 'Auditorium FT UNSIL 1', 'image' => 'images/auditorium-1.jpg'],
