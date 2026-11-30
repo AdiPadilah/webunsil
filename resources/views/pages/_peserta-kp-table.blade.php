@@ -53,7 +53,7 @@
                             <th scope="col" class="p-4 text-center whitespace-nowrap">Angkatan</th>
                             <th scope="col" class="p-4">Nama Perusahaan</th>
                             <th scope="col" class="p-4">Dosen Wali</th>
-                            <th scope="col" class="p-4">Dosen Pembimbing</th>
+                            <th scope="col" class="p-4">Dosen Pembimbing Lapangan</th>
                             <th scope="col" class="p-4 whitespace-nowrap">Waktu Pelaksanaan</th>
                             <th scope="col" class="p-4 text-center whitespace-nowrap">Status</th>
                         </tr>

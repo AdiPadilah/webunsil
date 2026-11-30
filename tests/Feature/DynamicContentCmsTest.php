@@ -180,7 +180,7 @@ class DynamicContentCmsTest extends TestCase
                 'Angkatan',
                 'Nama Perusahaan',
                 'Dosen Wali',
-                'Dosen Pembimbing',
+                'Dosen Pembimbing Lapangan',
                 'Waktu Pelaksanaan',
                 'Status',
             ]);
@@ -195,7 +195,7 @@ class DynamicContentCmsTest extends TestCase
                 'Angkatan',
                 'Nama Perusahaan',
                 'Dosen Wali',
-                'Dosen Pembimbing',
+                'Dosen Pembimbing Lapangan',
                 'Waktu Pelaksanaan',
                 'Status',
             ]);

@@ -39,7 +39,7 @@ class PesertaKerjaPraktikTable
                     ->searchable()
                     ->toggleable(),
                 TextColumn::make('dosen_pembimbing')
-                    ->label('Dosen Pembimbing')
+                    ->label('Dosen Pembimbing Lapangan')
                     ->searchable(),
                 TextColumn::make('waktu_pelaksanaan')
                     ->label('Waktu Pelaksanaan')
