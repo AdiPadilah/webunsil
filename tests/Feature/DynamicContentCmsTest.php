@@ -138,11 +138,11 @@ class DynamicContentCmsTest extends TestCase
             ->assertOk()
             ->assertSee('Program Studi Teknik Sipil')
             ->assertSee('Workshop Penguatan Kurikulum')
-            ->assertSee(route('kerja-praktik'), false)
+            ->assertDontSee(route('kerja-praktik'), false)
             ->assertSee(route('ruang-komunal-mahasiswa'), false)
             ->assertSee('Ruang Komunal Mahasiswa')
             ->assertSeeInOrder([
-                route('kerja-praktik'),
+                '<span>Kerja Praktik</span>',
                 route('alur-pengurusan-kerja-praktik'),
                 route('daftar-kerja-praktik'),
             ], false)
