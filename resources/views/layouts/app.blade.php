@@ -74,10 +74,11 @@
             transform: translateY(0) scale(1);
             pointer-events: auto;
         }
-        .dropdown > a i.fa-chevron-down {
+        .dropdown > .nav-link i.fa-chevron-down {
             transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .dropdown:hover > a i.fa-chevron-down {
+        .dropdown:hover > .nav-link i.fa-chevron-down,
+        .dropdown:focus-within > .nav-link i.fa-chevron-down {
             transform: rotate(180deg);
         }
         .sub-dropdown-menu {
@@ -459,10 +460,10 @@
 
                     {{-- Karya Dosen (Dropdown: Buku, Publikasi) --}}
                     <div class="relative dropdown">
-                        <a href="{{ route('karya-dosen') }}" id="nav-karya-dosen" class="nav-link px-2 py-1.5 hover:text-amber-400 hover:bg-unsil-navhover rounded-lg flex items-center space-x-1 transition whitespace-nowrap {{ request()->routeIs('karya-dosen', 'buku', 'publikasi') ? 'active-nav text-amber-400' : '' }}">
+                        <span id="nav-karya-dosen" class="nav-link px-2 py-1.5 hover:text-amber-400 hover:bg-unsil-navhover rounded-lg flex items-center space-x-1 transition whitespace-nowrap cursor-default select-none {{ request()->routeIs('buku', 'publikasi') ? 'active-nav text-amber-400' : '' }}" aria-haspopup="true" tabindex="0">
                             <span>Karya Dosen</span>
                             <i class="fa-solid fa-chevron-down text-[8px] text-slate-400 ml-0.5"></i>
-                        </a>
+                        </span>
                         <div class="dropdown-menu hidden absolute top-full left-0 w-44 bg-white border border-slate-200 shadow-2xl rounded-xl py-2 z-50 text-slate-800">
                             <a href="{{ route('buku') }}" class="nav-link block px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('buku') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">
                                 Buku
@@ -543,7 +544,7 @@
             <a href="{{ route('penelitian') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('penelitian') ? 'text-amber-400 font-bold' : '' }}">&mdash; Penelitian</a>
             <a href="{{ route('pengabdian') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('pengabdian') ? 'text-amber-400 font-bold' : '' }}">&mdash; Pengabdian</a>
             <a href="{{ route('kolaborasi') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('kolaborasi') ? 'text-amber-400 font-bold' : '' }}">&mdash; Kolaborasi</a>
-            <a href="{{ route('karya-dosen') }}" class="nav-link block py-2 hover:text-amber-400 border-b border-slate-800 {{ request()->routeIs('karya-dosen', 'buku', 'publikasi') ? 'text-amber-400 font-bold' : '' }}">Karya Dosen</a>
+            <span class="block py-2 border-b border-slate-800 cursor-default select-none {{ request()->routeIs('buku', 'publikasi') ? 'text-amber-400 font-bold' : '' }}">Karya Dosen</span>
             <a href="{{ route('buku') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('buku') ? 'text-amber-400 font-bold' : '' }}">&mdash; Buku</a>
             <a href="{{ route('publikasi') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('publikasi') ? 'text-amber-400 font-bold' : '' }}">&mdash; Publikasi</a>
             <a href="{{ route('mahasiswa-alumni') }}" class="nav-link block py-2 hover:text-amber-400 border-b border-slate-800 {{ request()->routeIs('mahasiswa-alumni', 'prestasi-mahasiswa', 'himpunan-mahasiswa', 'ikatan-alumni') ? 'text-amber-400 font-bold' : '' }}">Mahasiswa dan Alumni</a>
@@ -625,7 +626,7 @@
                         <a href="{{ route('layanan') }}" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[8px] text-amber-400"></i> Layanan</a>
                         <a href="{{ route('fasilitas') }}" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[8px] text-amber-400"></i> Fasilitas</a>
                         <a href="{{ route('riset') }}" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[8px] text-amber-400"></i> Riset</a>
-                        <a href="{{ route('karya-dosen') }}" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[8px] text-amber-400"></i> Karya</a>
+                        <a href="{{ route('publikasi') }}" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[8px] text-amber-400"></i> Publikasi</a>
                         <a href="{{ route('mahasiswa-alumni') }}" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[8px] text-amber-400"></i> Mahasiswa</a>
                         <a href="{{ route('berita.index') }}" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[8px] text-amber-400"></i> Berita &amp; Informasi</a>
                     </div>
@@ -862,14 +863,14 @@
                     <i class="fa-solid fa-arrow-right text-[10px] text-slate-400 group-hover:text-blue-700 transition"></i>
                 </a>
 
-                <a href="{{ route('karya-dosen') }}" class="search-item flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 transition group" data-keywords="karya dosen publikasi jurnal scopus sinta prosiding buku ajar paten hki">
+                <a href="{{ route('publikasi') }}" class="search-item flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 transition group" data-keywords="karya dosen publikasi jurnal scopus sinta prosiding buku ajar paten hki">
                     <div class="flex items-center gap-3">
                         <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center flex-shrink-0 group-hover:bg-[#0B2A4A] group-hover:text-white transition">
                             <i class="fa-solid fa-newspaper text-sm"></i>
                         </div>
                         <div>
-                            <p class="text-xs font-bold text-slate-900 group-hover:text-blue-700">Karya Dosen &amp; Publikasi</p>
-                            <p class="text-[11px] text-slate-500">Karya ilmiah terindeks Sinta, Scopus, buku ajar, dan HKI</p>
+                            <p class="text-xs font-bold text-slate-900 group-hover:text-blue-700">Publikasi &amp; Karya Dosen</p>
+                            <p class="text-[11px] text-slate-500">Karya ilmiah terindeks Sinta, Scopus, jurnal Akselerasi, dan publikasi</p>
                         </div>
                     </div>
                     <i class="fa-solid fa-arrow-right text-[10px] text-slate-400 group-hover:text-blue-700 transition"></i>

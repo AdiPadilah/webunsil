@@ -333,14 +333,6 @@ Route::get('/publikasi', function () {
     return view('pages.publikasi', compact('penelitians', 'pengabdians', 'books'));
 })->name('publikasi');
 
-// 10. Karya Dosen
-Route::get('/karya-dosen', function () {
-    $featuredBooks = \App\Models\Buku::published()->orderByDesc('tahun')->orderByDesc('id')->take(2)->get();
-    $featuredPapers = \App\Models\Penelitian::published()->orderByDesc('tahun')->orderByDesc('id')->take(3)->get();
-
-    return view('pages.karya-dosen', compact('featuredBooks', 'featuredPapers'));
-})->name('karya-dosen');
-
 // 11. Mahasiswa dan Alumni
 Route::get('/mahasiswa-alumni', function () {
     return view('pages.mahasiswa-alumni');

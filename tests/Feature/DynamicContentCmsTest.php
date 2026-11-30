@@ -158,7 +158,15 @@ class DynamicContentCmsTest extends TestCase
                 route('penelitian'),
                 route('pengabdian'),
                 route('kolaborasi'),
+            ], false)
+            ->assertDontSee('/karya-dosen', false)
+            ->assertSeeInOrder([
+                '<span>Karya Dosen</span>',
+                route('buku'),
+                route('publikasi'),
             ], false);
+
+        $this->get('/karya-dosen')->assertNotFound();
 
         $beritaPage1 = $this->get('/berita')->assertOk();
         $beritaPage1->assertDontSee('Berita Sebelumnya');
