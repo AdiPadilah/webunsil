@@ -84,8 +84,6 @@ class FacilityPhoto extends Model
             'ruang-kbk' => [
                 ['title' => 'Ruang KBK 1', 'image' => 'images/ruang-kbk-1.jpg'],
                 ['title' => 'Ruang KBK 2', 'image' => 'images/ruang-kbk-2.jpg'],
-                ['title' => 'Ruang KBK 3', 'image' => 'images/ruang-kbk-3.jpg'],
-                ['title' => 'Ruang KBK 4', 'image' => 'images/ruang-kbk-4.jpg'],
             ],
             'ruang-komunal' => [
                 ['title' => 'Ruang Komunal Mahasiswa 1', 'image' => 'images/ruang-komunal-1.jpg'],
