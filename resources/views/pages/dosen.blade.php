@@ -33,13 +33,13 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
             <!-- Tab Filter 5 Bidang Keahlian - Satu Baris Scrollable -->
-            <div class="mb-12">
-                <div class="flex flex-wrap items-center gap-1.5 p-1.5 bg-slate-100/90 rounded-xl border shadow-inner mx-auto w-fit">
-                    <button type="button" onclick="filterKbk('all', this)" class="kbk-tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg font-bold text-xs uppercase tracking-wide transition-all duration-200 shadow-md bg-[#0B2A4A] text-amber-400 border border-amber-400/40">
+            <div class="mb-12 overflow-x-auto scrollbar-hide">
+                <div class="flex items-center gap-1 p-1.5 bg-slate-100/90 rounded-xl border shadow-inner min-w-max mx-auto w-fit">
+                    <button type="button" onclick="filterKbk('all', this)" class="kbk-tab-btn whitespace-nowrap px-2.5 py-1 rounded-lg font-bold text-[11px] uppercase tracking-wide transition-all duration-200 shadow-md bg-[#0B2A4A] text-amber-400 border border-amber-400/40">
                         Semua Dosen
                     </button>
                     @foreach(\App\Models\Dosen::kbkOptions() as $kbkKey => $kbkName)
-                        <button type="button" onclick="filterKbk('{{ $kbkKey }}', this)" class="kbk-tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg font-bold text-xs uppercase tracking-wide transition-all duration-200 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0B2A4A] border">
+                        <button type="button" onclick="filterKbk('{{ $kbkKey }}', this)" class="kbk-tab-btn whitespace-nowrap px-2.5 py-1 rounded-lg font-bold text-[11px] uppercase tracking-wide transition-all duration-200 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0B2A4A] border">
                             {{ $kbkName }} ({{ $kbkCounts->get($kbkKey, 0) }})
                         </button>
                     @endforeach
