@@ -318,6 +318,7 @@ Route::get('/pengabdian', function () {
 // 9d. Turunan Penelitian / Riset: Buku
 Route::get('/buku', function () {
     $books = \App\Models\Buku::published()
+        ->with('dosens')
         ->orderByDesc('id')
         ->get();
     return view('pages.buku', compact('books'));

@@ -86,12 +86,42 @@ class SiteSetting extends Model
         return $formatted !== '' ? $formatted : $url;
     }
 
+    private static ?int $cachedRequestId = null;
+
+    private static ?self $cachedCurrent = null;
+
+    protected static function booted(): void
+    {
+        $flush = static function (): void {
+            static::$cachedRequestId = null;
+            static::$cachedCurrent = null;
+        };
+
+        static::saved($flush);
+        static::deleted($flush);
+    }
+
+    public static function clearCache(): void
+    {
+        static::$cachedRequestId = null;
+        static::$cachedCurrent = null;
+    }
+
     public static function current(): self
     {
+        $requestId = app()->bound('request') ? spl_object_id(request()) : 0;
+
+        if (static::$cachedCurrent !== null && static::$cachedRequestId === $requestId) {
+            return static::$cachedCurrent;
+        }
+
         try {
             if (Schema::hasTable('site_settings')) {
                 $existing = static::query()->latest('id')->first();
                 if ($existing) {
+                    static::$cachedRequestId = $requestId;
+                    static::$cachedCurrent = $existing;
+
                     return $existing;
                 }
             }

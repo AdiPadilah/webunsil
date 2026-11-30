@@ -117,6 +117,30 @@ class FacilityPhoto extends Model
         ];
     }
 
+    /** @var array<string, Collection<int, static>> */
+    private static array $cachedGrouped = [];
+
+    private static bool $hasLoadedGrouped = false;
+
+    private static ?int $cachedRequestId = null;
+
+    protected static function booted(): void
+    {
+        $flush = static function (): void {
+            static::clearCache();
+        };
+
+        static::saved($flush);
+        static::deleted($flush);
+    }
+
+    public static function clearCache(): void
+    {
+        static::$cachedRequestId = null;
+        static::$hasLoadedGrouped = false;
+        static::$cachedGrouped = [];
+    }
+
     /**
      * Resolve gallery items for a facility page, falling back cleanly when unseeded.
      *
@@ -124,14 +148,27 @@ class FacilityPhoto extends Model
      */
     public static function galleryFor(string $facilityKey): Collection
     {
+        $requestId = app()->bound('request') ? spl_object_id(request()) : 0;
+
+        if (static::$hasLoadedGrouped && static::$cachedRequestId === $requestId) {
+            return static::$cachedGrouped[$facilityKey] ?? collect();
+        }
+
         try {
-            if (Schema::hasTable('facility_photos') && static::query()->exists()) {
-                return static::query()
-                    ->where('facility_key', $facilityKey)
+            if (Schema::hasTable('facility_photos')) {
+                $all = static::query()
                     ->published()
                     ->orderBy('urutan')
                     ->orderBy('id')
                     ->get();
+
+                if ($all->isNotEmpty() || static::query()->exists()) {
+                    static::$cachedRequestId = $requestId;
+                    static::$hasLoadedGrouped = true;
+                    static::$cachedGrouped = $all->groupBy('facility_key')->all();
+
+                    return static::$cachedGrouped[$facilityKey] ?? collect();
+                }
             }
         } catch (\Throwable) {
             // Fall back cleanly if the migration has not executed yet.

@@ -21,7 +21,17 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        View::composer(['layouts.app', 'pages.*', 'berita.*'], function ($view): void {
+        View::composer([
+            'layouts.app',
+            'pages.home',
+            'pages.tentang-kami',
+            'pages.layanan',
+            'pages.layanan-login',
+            'pages.himpunan-mahasiswa',
+            'pages.ikatan-alumni',
+            'pages.mahasiswa-alumni',
+            'berita.*',
+        ], function ($view): void {
             $view->with('siteSetting', SiteSetting::current());
         });
     }

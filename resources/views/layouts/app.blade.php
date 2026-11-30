@@ -10,36 +10,47 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Montserrat"', 'sans-serif'],
+
+    @php
+        $siteCssPath = public_path('css/site.css');
+        $siteCssVer = file_exists($siteCssPath) ? filemtime($siteCssPath) : '1';
+    @endphp
+    <link rel="stylesheet" href="{{ asset('css/site.css') }}?v={{ $siteCssVer }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    @stack('head')
+
+    <script type="speculationrules">
+        {
+            "prerender": [
+                {
+                    "where": {
+                        "and": [
+                            { "href_matches": "/*" },
+                            { "not": { "href_matches": "/admin*" } },
+                            { "not": { "href_matches": "/layanan/logout*" } },
+                            { "not": { "href_matches": "/storage/*" } }
+                        ]
                     },
-                    colors: {
-                        unsil: {
-                            topbar: '#0070BA',
-                            nav: '#0B2A4A',
-                            navhover: '#133E6C',
-                            primary: '#0B2A4A',
-                            accent: '#F39C12',
-                            gold: '#E5A823',
-                            light: '#F4F7FB'
-                        }
-                    }
+                    "eagerness": "moderate"
                 }
-            }
+            ],
+            "prefetch": [
+                {
+                    "where": {
+                        "and": [
+                            { "href_matches": "/*" },
+                            { "not": { "href_matches": "/admin*" } },
+                            { "not": { "href_matches": "/layanan/logout*" } },
+                            { "not": { "href_matches": "/storage/*" } }
+                        ]
+                    },
+                    "eagerness": "conservative"
+                }
+            ]
         }
     </script>
-    
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <style>
         /* Smooth Dropdown & Nav Link Animations */
@@ -49,9 +60,9 @@
         .dropdown-menu {
             opacity: 0;
             visibility: hidden;
-            transform: translateY(10px) scale(0.97);
+            transform: translateY(6px) scale(0.985);
             transform-origin: top center;
-            transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s;
+            transition: opacity 0.13s cubic-bezier(0.16, 1, 0.3, 1), transform 0.13s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.13s;
             pointer-events: none;
             display: block !important;
             box-shadow: 0 16px 36px -8px rgba(11, 42, 74, 0.22), 0 4px 12px rgba(0, 0, 0, 0.05);
@@ -64,7 +75,7 @@
             pointer-events: auto;
         }
         .dropdown > a i.fa-chevron-down {
-            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .dropdown:hover > a i.fa-chevron-down {
             transform: rotate(180deg);
@@ -72,9 +83,9 @@
         .sub-dropdown-menu {
             opacity: 0;
             visibility: hidden;
-            transform: translateX(-8px) scale(0.97);
+            transform: translateX(-5px) scale(0.985);
             transform-origin: top left;
-            transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.2s;
+            transition: opacity 0.11s cubic-bezier(0.16, 1, 0.3, 1), transform 0.11s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.11s;
             pointer-events: none;
             display: block !important;
             box-shadow: 0 16px 36px -8px rgba(11, 42, 74, 0.22), 0 4px 12px rgba(0, 0, 0, 0.05);
@@ -90,7 +101,7 @@
         /* Modern Animated Underline for Navbar */
         nav .nav-link {
             position: relative;
-            transition: color 0.25s ease, background-color 0.25s ease;
+            transition: color 0.15s ease, background-color 0.15s ease;
         }
         nav > .dropdown > .nav-link::after,
         nav > a.nav-link::after {
@@ -102,7 +113,7 @@
             height: 2px;
             background: linear-gradient(90deg, #F59E0B, #FBBF24);
             border-radius: 9999px;
-            transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1), left 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: width 0.18s cubic-bezier(0.16, 1, 0.3, 1), left 0.18s cubic-bezier(0.16, 1, 0.3, 1);
             pointer-events: none;
         }
         nav > .dropdown:hover > .nav-link::after,
@@ -116,10 +127,10 @@
 
         /* Dropdown Item Micro-Interactions */
         .dropdown-menu a {
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), padding-left 0.12s cubic-bezier(0.16, 1, 0.3, 1), color 0.12s ease, background-color 0.12s ease;
         }
         .dropdown-menu a:hover {
-            transform: translateX(5px);
+            transform: translateX(4px);
             padding-left: 1.15rem;
         }
         .sub-dropdown > a:hover {
@@ -134,15 +145,15 @@
             background-size: cover;
             background-position: center right;
         }
-        .counter-num { transition: all 0.3s ease; }
+        .counter-num { transition: color 0.2s ease; }
         .ig-card:hover .ig-overlay { opacity: 1; }
-        .ig-overlay { opacity: 0; transition: opacity 0.3s ease; }
+        .ig-overlay { opacity: 0; transition: opacity 0.2s ease; }
         
-        /* Smooth Modern Reveal Animations */
+        /* Snappy Reveal Animations */
         .reveal {
             opacity: 0;
-            transform: translateY(26px);
-            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(10px);
+            transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
             will-change: opacity, transform;
         }
         .reveal.visible {
@@ -151,8 +162,8 @@
         }
         .reveal-left {
             opacity: 0;
-            transform: translateX(-32px);
-            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateX(-14px);
+            transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
             will-change: opacity, transform;
         }
         .reveal-left.visible {
@@ -161,8 +172,8 @@
         }
         .reveal-right {
             opacity: 0;
-            transform: translateX(32px);
-            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateX(14px);
+            transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
             will-change: opacity, transform;
         }
         .reveal-right.visible {
@@ -171,29 +182,29 @@
         }
         .reveal-scale {
             opacity: 0;
-            transform: scale(0.94);
-            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: scale(0.98);
+            transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
             will-change: opacity, transform;
         }
         .reveal-scale.visible {
             opacity: 1;
             transform: scale(1);
         }
-        .reveal-delay-1 { transition-delay: 100ms; }
-        .reveal-delay-2 { transition-delay: 200ms; }
-        .reveal-delay-3 { transition-delay: 300ms; }
-        .reveal-delay-4 { transition-delay: 400ms; }
+        .reveal-delay-1 { transition-delay: 35ms; }
+        .reveal-delay-2 { transition-delay: 70ms; }
+        .reveal-delay-3 { transition-delay: 105ms; }
+        .reveal-delay-4 { transition-delay: 140ms; }
 
         /* Card Hover Lift & Scale Utilities */
         .hover-lift {
-            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .hover-lift:hover {
-            transform: translateY(-4px);
+            transform: translateY(-3px);
             box-shadow: 0 14px 28px -10px rgba(11, 42, 74, 0.16);
         }
         .hover-scale {
-            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .hover-scale:hover {
             transform: scale(1.02);
@@ -1072,75 +1083,129 @@
             if (toast) toast.classList.add('hidden');
         }
 
-        // 5. Counter Animation
+        // 5. Fast Counter Animation (requestAnimationFrame)
         function animateCounter(el) {
+            if (el.dataset.counted) return;
             const target = +el.dataset.target;
             if (!target) return;
-            const duration = 1600;
-            const step = target / (duration / 16);
-            let current = 0;
-            const timer = setInterval(() => {
-                current += step;
-                if (current >= target) {
-                    current = target;
-                    clearInterval(timer);
+            el.dataset.counted = '1';
+            const duration = 650;
+            const start = performance.now();
+            function tick(now) {
+                const progress = Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = Math.floor(target * eased).toLocaleString('id-ID');
+                if (progress < 1) {
+                    requestAnimationFrame(tick);
+                } else {
+                    el.textContent = target.toLocaleString('id-ID');
                 }
-                el.textContent = Math.floor(current).toLocaleString('id-ID');
-            }, 16);
+            }
+            requestAnimationFrame(tick);
         }
 
-        // 6. Scroll Reveal Observer
+        // 6. Snappy Scroll Reveal Observer + Above-the-Fold Immediate Trigger
         const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
         const counterEls = document.querySelectorAll('.counter-num');
+
+        function revealElement(el) {
+            el.classList.add('visible');
+            if (el.classList.contains('counter-num')) {
+                animateCounter(el);
+            }
+            el.querySelectorAll('.counter-num').forEach(animateCounter);
+        }
+
+        const vpHeight = window.innerHeight || document.documentElement.clientHeight;
+        revealEls.forEach(el => {
+            if (el.getBoundingClientRect().top < vpHeight + 60) {
+                revealElement(el);
+            }
+        });
 
         if (window.IntersectionObserver) {
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(e => {
                     if (e.isIntersecting) {
-                        e.target.classList.add('visible');
-                        if (e.target.classList.contains('counter-num')) {
-                            animateCounter(e.target);
-                        }
-                        const innerCounters = e.target.querySelectorAll('.counter-num');
-                        innerCounters.forEach(animateCounter);
+                        revealElement(e.target);
                         observer.unobserve(e.target);
                     }
                 });
-            }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+            }, { threshold: 0.01, rootMargin: '100px 0px 100px 0px' });
 
-            revealEls.forEach(el => observer.observe(el));
-            counterEls.forEach(el => observer.observe(el));
+            revealEls.forEach(el => {
+                if (!el.classList.contains('visible')) observer.observe(el);
+            });
+            counterEls.forEach(el => {
+                if (!el.dataset.counted) observer.observe(el);
+            });
         } else {
-            revealEls.forEach(el => el.classList.add('visible'));
-            counterEls.forEach(el => animateCounter(el));
+            revealEls.forEach(revealElement);
+            counterEls.forEach(animateCounter);
         }
+
+        // 7. Keyboard Shortcut (Ctrl+K / Cmd+K or '/') to open Quick Search
+        document.addEventListener('keydown', function(e) {
+            const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+            const isInput = tag === 'input' || tag === 'textarea' || tag === 'select' || document.activeElement?.isContentEditable;
+            if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !isInput)) {
+                e.preventDefault();
+                openModal('modal-search-global');
+            }
+        });
     </script>
     @stack('scripts')
 
-    <!-- Instant Page Hover Prefetcher for Lightning-Fast Navigation -->
+    <!-- Instant Page Prefetcher & Idle Menu Warmer for Smooth SPA-like Navigation -->
     <script>
         (function() {
             const prefetched = new Set();
+            const supportsSpeculation = HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules');
+
             function prefetchLink(url) {
-                if (!url || prefetched.has(url) || url.startsWith('#') || url.startsWith('javascript:')) return;
+                if (!url || url.startsWith('#') || url.startsWith('javascript:') || url.startsWith('mailto:')) return;
                 try {
                     const u = new URL(url, window.location.origin);
-                    if (u.origin !== window.location.origin || u.pathname.startsWith('/admin')) return;
+                    if (u.origin !== window.location.origin || u.href === window.location.href) return;
+                    if (u.pathname.startsWith('/admin') || u.pathname.startsWith('/layanan/logout') || prefetched.has(u.href)) return;
                     prefetched.add(u.href);
+
+                    if (supportsSpeculation) {
+                        return;
+                    }
                     const link = document.createElement('link');
                     link.rel = 'prefetch';
                     link.href = u.href;
                     document.head.appendChild(link);
                 } catch (e) {}
             }
-            document.addEventListener('mouseover', function(e) {
-                const a = e.target.closest('a');
-                if (a && a.href) prefetchLink(a.href);
-            }, { passive: true });
+
+            document.addEventListener('pointerenter', function(e) {
+                const a = e.target.closest && e.target.closest('a[href]');
+                if (a) prefetchLink(a.href);
+            }, { capture: true, passive: true });
             document.addEventListener('touchstart', function(e) {
-                const a = e.target.closest('a');
-                if (a && a.href) prefetchLink(a.href);
+                const a = e.target.closest && e.target.closest('a[href]');
+                if (a) prefetchLink(a.href);
             }, { passive: true });
+            document.addEventListener('focusin', function(e) {
+                const a = e.target.closest && e.target.closest('a[href]');
+                if (a) prefetchLink(a.href);
+            }, { passive: true });
+
+            // Pre-warm primary nav pages after browser finishes initial paint
+            if (!supportsSpeculation) {
+                const warmNav = () => {
+                    document.querySelectorAll('header nav > a[href], header nav > .dropdown > a[href]').forEach((a) => {
+                        prefetchLink(a.href);
+                    });
+                };
+                if ('requestIdleCallback' in window) {
+                    requestIdleCallback(warmNav, { timeout: 1500 });
+                } else {
+                    setTimeout(warmNav, 800);
+                }
+            }
         })();
     </script>
 
@@ -1155,11 +1220,20 @@
             }, 'google_translate_element');
         };
         window.addEventListener('load', function() {
-            const gtScript = document.createElement('script');
-            gtScript.type = 'text/javascript';
-            gtScript.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-            gtScript.defer = true;
-            document.body.appendChild(gtScript);
+            const loadGt = function() {
+                const gtScript = document.createElement('script');
+                gtScript.type = 'text/javascript';
+                gtScript.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+                gtScript.defer = true;
+                document.body.appendChild(gtScript);
+            };
+            if (document.cookie.indexOf('googtrans=/id/en') !== -1 || localStorage.getItem('app_lang') === 'EN') {
+                loadGt();
+            } else if ('requestIdleCallback' in window) {
+                requestIdleCallback(loadGt, { timeout: 2500 });
+            } else {
+                setTimeout(loadGt, 1500);
+            }
         });
     </script>
 </body>

@@ -66,7 +66,7 @@
                             </div>
                             <div class="p-4 flex-1 flex flex-col items-center text-center justify-between">
                                 <div>
-                                    <span class="inline-block text-[10px] font-medium px-2 py-0.5 rounded-sm bg-opacity-60 mb-2 {{ $dosen->badge_class }} border-0 tracking-wide uppercase opacity-75">
+                                    <span class="inline-block text-[10px] font-medium px-2 py-0.5 rounded-sm mb-2 {{ $dosen->badge_class }} border-0 tracking-wide uppercase opacity-90">
                                         {{ $dosen->kbk_label }}
                                     </span>
                                     <h3 class="font-semibold text-slate-800 text-sm leading-snug group-hover:text-[#0070BA] transition line-clamp-2">
@@ -89,7 +89,7 @@
                             </div>
                             <div class="p-4 flex-1 flex flex-col items-center text-center">
                                 <div>
-                                    <span class="inline-block text-[10px] font-medium px-2 py-0.5 rounded-sm bg-opacity-60 mb-2 {{ $dosen->badge_class }} border-0 tracking-wide uppercase opacity-75">
+                                    <span class="inline-block text-[10px] font-medium px-2 py-0.5 rounded-sm mb-2 {{ $dosen->badge_class }} border-0 tracking-wide uppercase opacity-90">
                                         {{ $dosen->kbk_label }}
                                     </span>
                                     <h3 class="font-semibold text-slate-800 text-sm leading-snug group-hover:text-[#0070BA] transition line-clamp-2">

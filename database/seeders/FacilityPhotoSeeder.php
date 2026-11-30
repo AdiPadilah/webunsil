@@ -79,5 +79,7 @@ class FacilityPhotoSeeder extends Seeder
                 );
             }
         }
+
+        FacilityPhoto::clearCache();
     }
 }

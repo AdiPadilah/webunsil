@@ -3,6 +3,10 @@
 @section('title', 'Beranda | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
 @section('meta_description', 'Website Resmi Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi (UNSIL) Tasikmalaya. Akreditasi BAIK LAM Teknik.')
 
+@push('head')
+    <link rel="preload" as="image" href="{{ asset('images/gedung-rektorat-unsil.jpg') }}">
+@endpush
+
 @section('content')
     @php
         $setting = $siteSetting ?? \App\Models\SiteSetting::current();
@@ -38,6 +42,7 @@
                         <div class="aspect-[4/5] overflow-hidden bg-slate-100">
                             <img src="{{ $setting->kaprodi_foto_url }}" 
                                  alt="{{ $setting->kaprodi_nama }} - {{ $setting->kaprodi_jabatan }}" 
+                                 decoding="async"
                                  class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
                                  onerror="this.src='{{ asset('images/tugu-fakultas-teknik-unsil.jpg') }}'">
                         </div>
@@ -113,7 +118,7 @@
                             
                             <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-200 bg-white group reveal reveal-delay-1 hover-lift">
                                 <div class="h-44 overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/unsil-campus-hd.jpg') }}" alt="Capaian Pembelajaran Lulusan" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1541888946425-d0fbb18615f8?q=80&w=600'">
+                                    <img src="{{ asset('images/unsil-campus-hd.jpg') }}" alt="Capaian Pembelajaran Lulusan" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1541888946425-d0fbb18615f8?q=80&w=600'">
                                 </div>
                                 <div class="p-4">
                                     <h3 class="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0070BA] transition-colors">
@@ -131,7 +136,7 @@
                             
                             <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-200 bg-white group reveal reveal-delay-2 hover-lift">
                                 <div class="h-44 overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/wisuda-unsil.jpg') }}" alt="Profil Profesional Mandiri" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=600'">
+                                    <img src="{{ asset('images/wisuda-unsil.jpg') }}" alt="Profil Profesional Mandiri" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=600'">
                                 </div>
                                 <div class="p-4">
                                     <h3 class="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0070BA] transition-colors">
@@ -149,7 +154,7 @@
                             
                             <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-200 bg-white group reveal reveal-delay-3 hover-lift">
                                 <div class="h-44 overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/hms-unsil.jpg') }}" alt="Prestasi Mahasiswa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ asset('images/event-2.jpg') }}'">
+                                    <img src="{{ asset('images/hms-unsil.jpg') }}" alt="Prestasi Mahasiswa" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ asset('images/event-2.jpg') }}'">
                                 </div>
                                 <div class="p-4">
                                     <h3 class="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0070BA] transition-colors">
@@ -183,7 +188,7 @@
                             
                             <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-200 bg-white group reveal reveal-delay-1 hover-lift">
                                 <div class="h-44 overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/event-1.jpg') }}" alt="Kompetisi Jembatan Nasional SCIENCE" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?q=80&w=600'">
+                                    <img src="{{ asset('images/event-1.jpg') }}" alt="Kompetisi Jembatan Nasional SCIENCE" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?q=80&w=600'">
                                 </div>
                                 <div class="p-4">
                                     <h3 class="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0070BA] transition-colors">
@@ -201,7 +206,7 @@
                             
                             <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-200 bg-white group reveal reveal-delay-2 hover-lift">
                                 <div class="h-44 overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/hms-unsil.jpg') }}" alt="Himpunan Mahasiswa Sipil FT UNSIL" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=600'">
+                                    <img src="{{ asset('images/hms-unsil.jpg') }}" alt="Himpunan Mahasiswa Sipil FT UNSIL" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=600'">
                                 </div>
                                 <div class="p-4">
                                     <h3 class="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0070BA] transition-colors">
@@ -219,7 +224,7 @@
                             
                             <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-200 bg-white group reveal reveal-delay-3 hover-lift">
                                 <div class="h-44 overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/seminar-taiwan-ncku.jpg') }}" alt="Seminar Internasional Indonesia-Taiwan NCKU" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                    <img src="{{ asset('images/seminar-taiwan-ncku.jpg') }}" alt="Seminar Internasional Indonesia-Taiwan NCKU" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 </div>
                                 <div class="p-4">
                                     <span class="text-[11px] font-semibold text-slate-400">12 Oktober 2026</span>
@@ -254,7 +259,7 @@
                             
                             <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-slate-200 bg-white group reveal reveal-delay-1">
                                 <div class="h-44 overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/lab-civil.jpg') }}" alt="Laboratorium Bahan Konstruksi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ asset('images/event-1.jpg') }}'">
+                                    <img src="{{ asset('images/lab-civil.jpg') }}" alt="Laboratorium Bahan Konstruksi" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ asset('images/event-1.jpg') }}'">
                                 </div>
                                 <div class="p-4">
                                     <h3 class="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0070BA] transition-colors">
@@ -272,7 +277,7 @@
                             
                             <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-slate-200 bg-white group reveal reveal-delay-2">
                                 <div class="h-44 overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/unsil-kunjungan-leuwikeris.jpeg') }}" alt="Laboratorium Mekanika Tanah" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ asset('images/unsil-campus-hd.jpg') }}'">
+                                    <img src="{{ asset('images/unsil-kunjungan-leuwikeris.jpeg') }}" alt="Laboratorium Mekanika Tanah" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ asset('images/unsil-campus-hd.jpg') }}'">
                                 </div>
                                 <div class="p-4">
                                     <h3 class="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0070BA] transition-colors">
@@ -290,7 +295,7 @@
                             
                             <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-slate-200 bg-white group reveal reveal-delay-3">
                                 <div class="h-44 overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/gedung-unsil.jpg') }}" alt="Studio Komputasi dan BIM" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ asset('images/event-3.jpg') }}'">
+                                    <img src="{{ asset('images/gedung-unsil.jpg') }}" alt="Studio Komputasi dan BIM" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ asset('images/event-3.jpg') }}'">
                                 </div>
                                 <div class="p-4">
                                     <h3 class="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0070BA] transition-colors">
@@ -328,7 +333,7 @@
                         @endphp
                         <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-slate-200 group">
                             <div class="overflow-hidden bg-slate-100">
-                                <img src="{{ $agThumb }}" alt="{{ $agendaTerdekat->title }}" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
+                                <img src="{{ $agThumb }}" alt="{{ $agendaTerdekat->title }}" loading="lazy" decoding="async" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
                             </div>
                             <div class="p-4 space-y-3">
                                 <div>
@@ -391,7 +396,7 @@
                             @endphp
                             <article class="flex items-start gap-3 group">
                                 <a href="{{ $artUrl }}" class="w-24 flex-shrink-0 rounded-lg overflow-hidden bg-slate-200 aspect-video block">
-                                    <img src="{{ $artThumb }}" alt="{{ $art->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                    <img src="{{ $artThumb }}" alt="{{ $art->title }}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                                 </a>
                                 <div class="flex-1 min-w-0">
                                     <span class="text-[11px] text-slate-400 block mb-0.5">

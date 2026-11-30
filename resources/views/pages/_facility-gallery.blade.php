@@ -31,7 +31,8 @@
                                 <img src="{{ $photo->image_url }}"
                                      alt="{{ $photo->title ?: ($heading . ' ' . $loop->iteration) }}"
                                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                     loading="lazy">
+                                     loading="lazy"
+                                     decoding="async">
                             </div>
                             @if (filled($photo->caption))
                                 <div class="px-4 py-3 border-t border-slate-100 text-xs text-slate-600">
