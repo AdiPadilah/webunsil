@@ -28,7 +28,10 @@
             @php
                 $books = $books ?? \App\Models\Buku::published()->orderByDesc('id')->get();
                 $totalBooks = $books->count();
-                $authorCounts = $books->countBy('penulis');
+                $profileOptions = \App\Models\Dosen::profileRouteOptions();
+                $authorCounts = $books->countBy(
+                    fn ($b): string => $profileOptions[$b->penulis_route ?? ''] ?? $b->penulis
+                );
                 $nonFiksiCount = $books->where('kategori', 'non-fiksi')->count();
                 $fiksiCount = $books->where('kategori', 'fiksi')->count();
             @endphp
