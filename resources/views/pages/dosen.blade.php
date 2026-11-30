@@ -56,7 +56,7 @@
                     @if($profileUrl)
                         <a href="{{ $profileUrl }}" class="dosen-item bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col group cursor-pointer border border-transparent hover:border-[#0070BA]/40 relative" data-kbk="{{ $dosen->kbk }}">
                             <div class="aspect-square overflow-hidden bg-slate-100 relative">
-                                <img src="{{ $fotoUrl }}"
+                                <img loading="lazy" src="{{ $fotoUrl }}"
                                      alt="{{ $dosen->nama }}"
                                      class="w-full h-full object-cover object-top pointer-events-none group-hover:scale-105 transition-transform duration-300"
                                      loading="lazy">
@@ -82,7 +82,7 @@
                     @else
                         <div class="dosen-item bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-200 flex flex-col group" data-kbk="{{ $dosen->kbk }}">
                             <div class="aspect-square overflow-hidden bg-slate-100">
-                                <img src="{{ $fotoUrl }}"
+                                <img loading="lazy" src="{{ $fotoUrl }}"
                                      alt="{{ $dosen->nama }}"
                                      class="w-full h-full object-cover object-top pointer-events-none"
                                      loading="lazy">

@@ -38,7 +38,7 @@
                         <div class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col">
                             <div class="aspect-square overflow-hidden bg-slate-100 flex items-center justify-center">
                                 @if ($tendik->foto_url)
-                                    <img src="{{ $tendik->foto_url }}"
+                                    <img loading="lazy" src="{{ $tendik->foto_url }}"
                                          alt="{{ $tendik->nama }}"
                                          class="w-full h-full object-cover object-top"
                                          loading="lazy">

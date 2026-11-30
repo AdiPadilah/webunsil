@@ -42,7 +42,7 @@
                 {{-- 1. Laboratorium --}}
                 <div id="laboratorium" class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm group hover:shadow-md transition-shadow hover-lift">
                     <a href="{{ route('laboratorium') }}" class="block h-48 overflow-hidden bg-slate-100">
-                        <img src="{{ $facilityCover('laboratorium', 'images/lab-civil.jpg') }}" alt="Laboratorium Teknik Sipil"
+                        <img loading="lazy" src="{{ $facilityCover('laboratorium', 'images/lab-civil.jpg') }}" alt="Laboratorium Teknik Sipil"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </a>
 
@@ -63,7 +63,7 @@
                 {{-- 2. Ruang Kelas --}}
                 <div id="kelas" class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm group hover:shadow-md transition-shadow hover-lift">
                     <a href="{{ route('kelas') }}" class="block h-48 overflow-hidden bg-slate-100">
-                        <img src="{{ $facilityCover('kelas', 'images/kelas-1.jpg') }}" alt="Ruang Kelas & Perkuliahan"
+                        <img loading="lazy" src="{{ $facilityCover('kelas', 'images/kelas-1.jpg') }}" alt="Ruang Kelas & Perkuliahan"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </a>
 
@@ -84,7 +84,7 @@
                 {{-- 3. Ruang Aula --}}
                 <div id="aula" class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm group hover:shadow-md transition-shadow hover-lift">
                     <a href="{{ route('aula') }}" class="block h-48 overflow-hidden bg-slate-100">
-                        <img src="{{ $facilityCover('aula', 'images/event-1.jpg') }}" alt="Aula Fakultas Teknik"
+                        <img loading="lazy" src="{{ $facilityCover('aula', 'images/event-1.jpg') }}" alt="Aula Fakultas Teknik"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </a>
 
@@ -105,7 +105,7 @@
                 {{-- 4. Ruang Auditorium --}}
                 <div id="auditorium" class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm group hover:shadow-md transition-shadow hover-lift">
                     <a href="{{ route('auditorium') }}" class="block h-48 overflow-hidden bg-slate-100">
-                        <img src="{{ $facilityCover('auditorium', 'images/event-2.jpg') }}" alt="Auditorium &amp; Ruang Sidang Teknik Sipil"
+                        <img loading="lazy" src="{{ $facilityCover('auditorium', 'images/event-2.jpg') }}" alt="Auditorium &amp; Ruang Sidang Teknik Sipil"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </a>
 
@@ -126,7 +126,7 @@
                 {{-- 5. Ruang Sidang --}}
                 <div id="ruang-sidang" class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm group hover:shadow-md transition-shadow hover-lift">
                     <a href="{{ route('ruang-sidang') }}" class="block h-48 overflow-hidden bg-slate-100">
-                        <img src="{{ $facilityCover('ruang-sidang', 'images/ruang-sidang-1.jpg') }}" alt="Ruang Sidang &amp; Ujian Teknik Sipil"
+                        <img loading="lazy" src="{{ $facilityCover('ruang-sidang', 'images/ruang-sidang-1.jpg') }}" alt="Ruang Sidang &amp; Ujian Teknik Sipil"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </a>
 
@@ -147,7 +147,7 @@
                 {{-- 6. Ruang Rapat --}}
                 <div id="ruang-rapat" class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm group hover:shadow-md transition-shadow hover-lift">
                     <a href="{{ route('ruang-rapat') }}" class="block h-48 overflow-hidden bg-slate-100">
-                        <img src="{{ $facilityCover('ruang-rapat', 'images/ruang-rapat-1.jpg') }}" alt="Ruang Rapat &amp; Diskusi Teknik Sipil"
+                        <img loading="lazy" src="{{ $facilityCover('ruang-rapat', 'images/ruang-rapat-1.jpg') }}" alt="Ruang Rapat &amp; Diskusi Teknik Sipil"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </a>
 
@@ -168,7 +168,7 @@
                 {{-- 7. Ruang Konsentrasi Keahlian (KBK) --}}
                 <div id="ruang-konsentrasi-keahlian" class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm group hover:shadow-md transition-shadow hover-lift">
                     <a href="{{ route('ruang-konsentrasi-keahlian') }}" class="block h-48 overflow-hidden bg-slate-100">
-                        <img src="{{ $facilityCover('ruang-kbk', 'images/ruang-kbk-1.jpg') }}" alt="Ruang Konsentrasi Keahlian (KBK)"
+                        <img loading="lazy" src="{{ $facilityCover('ruang-kbk', 'images/ruang-kbk-1.jpg') }}" alt="Ruang Konsentrasi Keahlian (KBK)"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </a>
 
@@ -189,7 +189,7 @@
                 {{-- 8. Ruang Komunal Mahasiswa --}}
                 <div id="ruang-komunal-mahasiswa" class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm group hover:shadow-md transition-shadow hover-lift">
                     <a href="{{ route('ruang-komunal-mahasiswa') }}" class="block h-48 overflow-hidden bg-slate-100">
-                        <img src="{{ $facilityCover('ruang-komunal', 'images/ruang-komunal-2.jpg') }}" alt="Ruang Komunal Mahasiswa Teknik Sipil"
+                        <img loading="lazy" src="{{ $facilityCover('ruang-komunal', 'images/ruang-komunal-2.jpg') }}" alt="Ruang Komunal Mahasiswa Teknik Sipil"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </a>
 
@@ -210,7 +210,7 @@
                 {{-- 9. Kantin --}}
                 <div id="kantin" class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm group hover:shadow-md transition-shadow hover-lift">
                     <a href="{{ route('kantin') }}" class="block h-48 overflow-hidden bg-slate-100">
-                        <img src="{{ $facilityCover('kantin', 'images/kantin-1.jpg') }}" alt="Kantin Kampus FT UNSIL"
+                        <img loading="lazy" src="{{ $facilityCover('kantin', 'images/kantin-1.jpg') }}" alt="Kantin Kampus FT UNSIL"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </a>
 

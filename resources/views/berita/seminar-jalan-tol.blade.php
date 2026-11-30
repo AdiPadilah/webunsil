@@ -37,7 +37,7 @@
                     </div>
 
                     <figure class="mb-8 rounded-2xl overflow-hidden shadow-lg border border-slate-200">
-                        <img src="{{ asset('images/unsil-seminar-jalan-tol.jpeg') }}" alt="Seminar Nasional SCIENCE 2026 HMS UNSIL Jalan Tol" class="w-full object-cover">
+                        <img loading="lazy" src="{{ asset('images/unsil-seminar-jalan-tol.jpeg') }}" alt="Seminar Nasional SCIENCE 2026 HMS UNSIL Jalan Tol" class="w-full object-cover">
                         <figcaption class="bg-slate-100 text-slate-600 text-xs px-4 py-2.5 leading-relaxed">
                             Foto bersama pimpinan Fakultas Teknik, pimpinan Program Studi Teknik Sipil, narasumber PT Adhi Karya (Persero) Tbk., serta pengurus HMS UNSIL dan peserta Seminar Nasional SCIENCE 2026 di Auditorium Rektorat UNSIL.
                         </figcaption>

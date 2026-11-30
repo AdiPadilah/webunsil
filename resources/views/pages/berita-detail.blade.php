@@ -52,7 +52,7 @@
                             : asset('storage/' . $article->thumbnail);
                     @endphp
                     <figure class="mb-8 rounded-2xl overflow-hidden shadow-lg border border-slate-200">
-                        <img src="{{ $thumb }}" alt="{{ $article->title }}" class="w-full object-cover">
+                        <img loading="lazy" src="{{ $thumb }}" alt="{{ $article->title }}" class="w-full object-cover">
                         @if($article->excerpt)
                         <figcaption class="bg-slate-100 text-slate-600 text-xs px-4 py-2.5 leading-relaxed">
                             {{ $article->excerpt }}
@@ -136,7 +136,7 @@
                             <a href="{{ $relUrl }}" class="flex items-start gap-3 group">
                                 <div class="w-14 h-12 rounded-lg overflow-hidden bg-slate-100 flex-shrink-0">
                                     @if($relThumb)
-                                        <img src="{{ $relThumb }}" alt="{{ $rel->title }}"
+                                        <img loading="lazy" src="{{ $relThumb }}" alt="{{ $rel->title }}"
                                              class="w-full h-full object-cover group-hover:scale-105 transition">
                                     @else
                                         <div class="w-full h-full bg-gradient-to-br from-[#0B2A4A] to-[#0070BA] flex items-center justify-center">

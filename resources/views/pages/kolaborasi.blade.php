@@ -35,7 +35,7 @@
                                 <div class="flex items-start justify-between gap-4 mb-4">
                                     @if ($mitra->logo_url)
                                         <div class="w-14 h-14 rounded-xl bg-slate-50 border border-slate-200 p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
-                                            <img src="{{ $mitra->logo_url }}" alt="{{ $mitra->nama }}" class="max-w-full max-h-full object-contain">
+                                            <img loading="lazy" src="{{ $mitra->logo_url }}" alt="{{ $mitra->nama }}" class="max-w-full max-h-full object-contain">
                                         </div>
                                     @else
                                         <div class="w-12 h-12 rounded-xl bg-blue-50 text-[#0070BA] flex items-center justify-center text-lg shrink-0">

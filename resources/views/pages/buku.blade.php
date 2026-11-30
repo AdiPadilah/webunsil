@@ -127,7 +127,7 @@
                              class="book-card bg-white rounded-2xl border border-slate-200/90 {{ $hoverBorder }} p-4 sm:p-5 shadow-xs hover:shadow-md transition-all duration-200 flex items-start gap-4 group">
                         @if($coverUrl)
                             <div class="shrink-0 w-20 sm:w-24 aspect-[3/4] rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shadow-xs">
-                                <img src="{{ $coverUrl }}"
+                                <img loading="lazy" src="{{ $coverUrl }}"
                                      alt="{{ $book->judul }}"
                                      loading="lazy"
                                      decoding="async"

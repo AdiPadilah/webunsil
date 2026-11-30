@@ -41,7 +41,7 @@
                 <div class="lg:col-span-4 flex justify-center reveal">
                     <div class="rounded-2xl overflow-hidden shadow-sm border border-slate-200 bg-white w-full max-w-[250px] sm:max-w-[270px] hover:shadow-md transition-shadow">
                         <div class="aspect-[4/5] overflow-hidden bg-slate-100">
-                            <img src="{{ $setting->kaprodi_foto_url }}" 
+                            <img loading="lazy" src="{{ $setting->kaprodi_foto_url }}" 
                                  alt="{{ $setting->kaprodi_nama }} - {{ $setting->kaprodi_jabatan }}" 
                                  decoding="async"
                                  class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
@@ -334,7 +334,7 @@
                         @endphp
                         <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-slate-200 group">
                             <div class="overflow-hidden bg-slate-100">
-                                <img src="{{ $agThumb }}" alt="{{ $agendaTerdekat->title }}" loading="lazy" decoding="async" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
+                                <img loading="lazy" src="{{ $agThumb }}" alt="{{ $agendaTerdekat->title }}" loading="lazy" decoding="async" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
                             </div>
                             <div class="p-4 space-y-3">
                                 <div>
@@ -356,7 +356,7 @@
                         @else
                         <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-slate-200 group">
                             <div class="overflow-hidden bg-slate-100">
-                                <img src="{{ asset('images/workshop-obe.jpg') }}" alt="Workshop OBE" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
+                                <img loading="lazy" src="{{ asset('images/workshop-obe.jpg') }}" alt="Workshop OBE" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
                             </div>
                             <div class="p-4 space-y-3">
                                 <div>
@@ -397,7 +397,7 @@
                             @endphp
                             <article class="flex items-start gap-3 group">
                                 <a href="{{ $artUrl }}" class="w-24 flex-shrink-0 rounded-lg overflow-hidden bg-slate-200 aspect-video block">
-                                    <img src="{{ $artThumb }}" alt="{{ $art->title }}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                    <img loading="lazy" src="{{ $artThumb }}" alt="{{ $art->title }}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                                 </a>
                                 <div class="flex-1 min-w-0">
                                     <span class="text-[11px] text-slate-400 block mb-0.5">

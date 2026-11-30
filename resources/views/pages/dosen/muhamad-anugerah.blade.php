@@ -62,7 +62,7 @@
                     {{-- Kartu Foto & Info Pokok --}}
                     <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm p-6 text-center">
                         <div class="relative w-48 sm:w-56 mx-auto aspect-square rounded-2xl overflow-hidden shadow-md border-2 border-slate-100 bg-[#CDCFDA] mb-5">
-                            <img src="{{ $fotoUrl }}" 
+                            <img loading="lazy" src="{{ $fotoUrl }}" 
                                  alt="{{ $namaDosen }}" 
                                  class="w-full h-full object-cover object-center">
                         </div>

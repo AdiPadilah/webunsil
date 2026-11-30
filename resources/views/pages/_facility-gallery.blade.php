@@ -28,7 +28,7 @@
                     @foreach ($photos as $photo)
                         <div class="group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition duration-300 {{ ($shouldCenterLast && $loop->last) ? 'sm:col-span-2 sm:w-[calc(50%-0.75rem)] sm:mx-auto' : '' }}">
                             <div class="aspect-[4/3] overflow-hidden bg-slate-100">
-                                <img src="{{ $photo->image_url }}"
+                                <img loading="lazy" src="{{ $photo->image_url }}"
                                      alt="{{ $photo->title ?: ($heading . ' ' . $loop->iteration) }}"
                                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                      loading="lazy"

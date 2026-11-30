@@ -37,7 +37,7 @@
 
                 {{-- Foto kiri --}}
                 <div class="relative rounded-xl overflow-hidden min-h-[320px] bg-slate-100 border border-slate-200">
-                    <img src="{{ asset('images/unsil-kunjungan-leuwikeris.jpeg') }}" alt="Kerja Sama Industri"
+                    <img loading="lazy" src="{{ asset('images/unsil-kunjungan-leuwikeris.jpeg') }}" alt="Kerja Sama Industri"
                          class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-t from-[#0B2A4A]/90 via-[#0B2A4A]/30 to-transparent"></div>
                     <div class="absolute bottom-6 left-6 right-6 text-white">
@@ -96,7 +96,7 @@
                 <div id="penelitian" class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm flex flex-col justify-between hover-lift">
                     <div>
                         <div class="h-48 overflow-hidden bg-slate-100">
-                            <img src="{{ asset('images/unsil-seminar-hathi-air.jpg') }}" alt="Fokus Penelitian Dosen"
+                            <img loading="lazy" src="{{ asset('images/unsil-seminar-hathi-air.jpg') }}" alt="Fokus Penelitian Dosen"
                                  class="w-full h-full object-cover">
                         </div>
                         <div class="p-6">
@@ -133,7 +133,7 @@
                 <div id="pengabdian" class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm flex flex-col justify-between hover-lift">
                     <div>
                         <div class="h-48 overflow-hidden bg-slate-100">
-                            <img src="{{ asset('images/event-1.jpg') }}" alt="Pengabdian Kepada Masyarakat"
+                            <img loading="lazy" src="{{ asset('images/event-1.jpg') }}" alt="Pengabdian Kepada Masyarakat"
                                  class="w-full h-full object-cover">
                         </div>
                         <div class="p-6">

@@ -37,7 +37,7 @@
                     </div>
 
                     <figure class="mb-8 rounded-2xl overflow-hidden shadow-lg border border-slate-200">
-                        <img src="{{ asset('images/unsil-fahmi-rahmat.jpeg') }}" alt="Fahmi Rahmat Amanulloh Mahasiswa Teknik Sipil UNSIL" class="w-full object-cover">
+                        <img loading="lazy" src="{{ asset('images/unsil-fahmi-rahmat.jpeg') }}" alt="Fahmi Rahmat Amanulloh Mahasiswa Teknik Sipil UNSIL" class="w-full object-cover">
                         <figcaption class="bg-slate-100 text-slate-600 text-xs px-4 py-2.5 leading-relaxed">
                             Fahmi Rahmat Amanulloh, mahasiswa semester 7 Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi peraih rekor publikasi jurnal internasional bereputasi Scopus Q1.
                         </figcaption>

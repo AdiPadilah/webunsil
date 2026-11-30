@@ -37,7 +37,7 @@
                     </div>
 
                     <figure class="mb-8 rounded-2xl overflow-hidden shadow-lg border border-slate-200">
-                        <img src="{{ asset('images/unsil-seminar-hathi-air.jpg') }}" alt="Seminar Nasional Perdana HATHI Sumber Daya Air Berkelanjutan 2024 Teknik Sipil UNSIL" class="w-full object-cover">
+                        <img loading="lazy" src="{{ asset('images/unsil-seminar-hathi-air.jpg') }}" alt="Seminar Nasional Perdana HATHI Sumber Daya Air Berkelanjutan 2024 Teknik Sipil UNSIL" class="w-full object-cover">
                         <figcaption class="bg-slate-100 text-slate-600 text-xs px-4 py-2.5 leading-relaxed">
                             Seminar Nasional Perdana HATHI Cabang Banjar bersama Jurusan Teknik Sipil Universitas Siliwangi, 3 Juni 2024, membahas teknologi modern untuk pengelolaan sumber daya air berkelanjutan.
                         </figcaption>

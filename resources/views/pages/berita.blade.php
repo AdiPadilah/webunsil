@@ -50,7 +50,7 @@
                             <div>
                                 <div class="relative h-48 overflow-hidden bg-slate-100">
                                     @if($artThumb)
-                                        <img src="{{ $artThumb }}" alt="{{ $art->title }}" class="w-full h-full object-cover">
+                                        <img loading="lazy" src="{{ $artThumb }}" alt="{{ $art->title }}" class="w-full h-full object-cover">
                                     @else
                                         <div class="w-full h-full bg-gradient-to-br from-[#0B2A4A] to-[#0070BA] flex items-center justify-center">
                                             <i class="fa-solid fa-newspaper text-white/30 text-4xl"></i>

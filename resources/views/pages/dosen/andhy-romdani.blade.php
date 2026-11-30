@@ -63,7 +63,7 @@
                     {{-- Kartu Foto & Info Pokok --}}
                     <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm p-6 text-center">
                         <div class="relative w-48 sm:w-56 mx-auto aspect-square rounded-2xl overflow-hidden shadow-md border-2 border-slate-100 bg-[#CDCFDA] mb-5">
-                            <img src="{{ $fotoUrl }}" 
+                            <img loading="lazy" src="{{ $fotoUrl }}" 
                                  alt="{{ $namaDosen }}" 
                                  class="w-full h-full object-cover object-center">
                         </div>
@@ -390,7 +390,7 @@
                                     {{-- Cover Thumbnail --}}
                                     <div class="shrink-0 w-10 h-14 sm:w-12 sm:h-16 rounded-md overflow-hidden border border-slate-200/70 shadow-sm bg-slate-100 group-hover:shadow-md transition-shadow">
                                         @if($buku->cover_url)
-                                            <img src="{{ $buku->cover_url }}"
+                                            <img loading="lazy" src="{{ $buku->cover_url }}"
                                                  alt="{{ $buku->judul }}"
                                                  class="w-full h-full object-cover"
                                                  onerror="this.style.display='none'">
@@ -438,7 +438,7 @@
                                     {{-- Cover Thumbnail --}}
                                     <div class="shrink-0 w-10 h-14 sm:w-12 sm:h-16 rounded-md overflow-hidden border border-amber-200/70 shadow-sm bg-amber-50 group-hover:shadow-md transition-shadow">
                                         @if($novel->cover_url)
-                                            <img src="{{ $novel->cover_url }}"
+                                            <img loading="lazy" src="{{ $novel->cover_url }}"
                                                  alt="{{ $novel->judul }}"
                                                  class="w-full h-full object-cover"
                                                  onerror="this.style.display='none'">
@@ -789,7 +789,7 @@
                 </button>
             </div>
             <div class="bg-slate-900/95 p-3 sm:p-5 flex items-center justify-center">
-                <img id="piagam-modal-img" src="" alt="Piagam Penghargaan" class="max-h-[75vh] w-auto max-w-full object-contain rounded-lg shadow-lg">
+                <img loading="lazy" id="piagam-modal-img" src="" alt="Piagam Penghargaan" class="max-h-[75vh] w-auto max-w-full object-contain rounded-lg shadow-lg">
             </div>
         </div>
     </div>

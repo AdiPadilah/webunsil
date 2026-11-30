@@ -211,7 +211,7 @@
 
                     <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm p-6 text-center">
                         <div class="relative w-48 sm:w-56 mx-auto aspect-square rounded-2xl overflow-hidden shadow-md border-2 border-slate-100 bg-[#CDCFDA] mb-5">
-                            <img src="{{ $fotoUrl }}"
+                            <img loading="lazy" src="{{ $fotoUrl }}"
                                  alt="{{ $namaDosen }}"
                                  class="w-full h-full object-cover object-top">
                         </div>
@@ -810,7 +810,7 @@
                                                 <div class="p-3 rounded-xl bg-slate-50/80 border border-slate-200/80 hover:border-cyan-400 hover:bg-white hover:shadow-sm transition-all duration-200 flex items-center gap-3 group">
                                                     <div class="shrink-0 w-10 h-14 sm:w-12 sm:h-16 rounded-md overflow-hidden border border-slate-200/70 shadow-sm bg-slate-100">
                                                         @if($buku->cover_url)
-                                                            <img src="{{ $buku->cover_url }}" alt="{{ $buku->judul }}" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                                                            <img loading="lazy" src="{{ $buku->cover_url }}" alt="{{ $buku->judul }}" class="w-full h-full object-cover" onerror="this.style.display='none'">
                                                         @else
                                                             <div class="w-full h-full bg-gradient-to-br from-[#0B2A4A] to-[#133E6C] flex items-center justify-center text-white/40"><i class="fa-solid fa-book text-xs"></i></div>
                                                         @endif
@@ -845,7 +845,7 @@
                                                 <div class="p-3 rounded-xl bg-amber-50/30 border border-amber-200/70 hover:border-amber-400 hover:bg-white hover:shadow-sm transition-all duration-200 flex items-center gap-3 group">
                                                     <div class="shrink-0 w-10 h-14 sm:w-12 sm:h-16 rounded-md overflow-hidden border border-amber-200/70 shadow-sm bg-amber-50">
                                                         @if($novel->cover_url)
-                                                            <img src="{{ $novel->cover_url }}" alt="{{ $novel->judul }}" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                                                            <img loading="lazy" src="{{ $novel->cover_url }}" alt="{{ $novel->judul }}" class="w-full h-full object-cover" onerror="this.style.display='none'">
                                                         @else
                                                             <div class="w-full h-full bg-gradient-to-br from-amber-600 to-amber-800 flex items-center justify-center text-white/60"><i class="fa-solid fa-book text-xs"></i></div>
                                                         @endif
@@ -877,7 +877,7 @@
                                             <div class="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:border-cyan-400 hover:bg-white hover:shadow-sm transition-all duration-200 flex items-start gap-4 group">
                                                 @if($coverUrl)
                                                     <div class="shrink-0 w-16 sm:w-20 aspect-[3/4] rounded-lg overflow-hidden border border-slate-200 bg-slate-100 shadow-xs">
-                                                        <img src="{{ $coverUrl }}" alt="Sampul {{ $book->judul }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                                        <img loading="lazy" src="{{ $coverUrl }}" alt="Sampul {{ $book->judul }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                                                     </div>
                                                 @else
                                                     <div class="shrink-0 w-16 sm:w-20 aspect-[3/4] rounded-lg overflow-hidden border border-blue-950/20 bg-gradient-to-br from-[#0B2A4A] to-[#133E6C] text-white p-2 flex flex-col justify-between shadow-xs">
@@ -1284,7 +1284,7 @@
                     </button>
                 </div>
                 <div class="bg-slate-900/95 p-3 sm:p-5 flex items-center justify-center">
-                    <img id="piagam-modal-img" src="" alt="Piagam Penghargaan" class="max-h-[75vh] w-auto max-w-full object-contain rounded-lg shadow-lg">
+                    <img loading="lazy" id="piagam-modal-img" src="" alt="Piagam Penghargaan" class="max-h-[75vh] w-auto max-w-full object-contain rounded-lg shadow-lg">
                 </div>
             </div>
         </div>

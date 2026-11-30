@@ -38,7 +38,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm reveal">
                 <div class="lg:col-span-5">
                     <div class="rounded-xl overflow-hidden bg-slate-100 border border-slate-200 aspect-[4/3]">
-                        <img src="{{ asset('images/wisuda-unsil.jpg') }}"
+                        <img loading="lazy" src="{{ asset('images/wisuda-unsil.jpg') }}"
                              alt="Ikatan Alumni Teknik Sipil (IKATSI) Universitas Siliwangi"
                              class="w-full h-full object-cover"
                              onerror="this.src='{{ asset('images/gedung-rektorat-unsil.jpg') }}'">

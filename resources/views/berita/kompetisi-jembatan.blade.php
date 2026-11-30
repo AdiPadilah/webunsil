@@ -37,7 +37,7 @@
                     </div>
 
                     <figure class="mb-8 rounded-2xl overflow-hidden shadow-lg border border-slate-200">
-                        <img src="{{ asset('images/unsil-final-bridge-competition.jpeg') }}" alt="Babak Final National Bridge Design Competition SCIENCE 2026 FT UNSIL" class="w-full object-cover">
+                        <img loading="lazy" src="{{ asset('images/unsil-final-bridge-competition.jpeg') }}" alt="Babak Final National Bridge Design Competition SCIENCE 2026 FT UNSIL" class="w-full object-cover">
                         <figcaption class="bg-slate-100 text-slate-600 text-xs px-4 py-2.5 leading-relaxed">
                             Ketua Program Studi Teknik Sipil Unsil Andhy Romdani, Ph.D., dewan juri, panitia HMS FT-Unsil, serta perwakilan finalis dari Universitas Diponegoro dan Universitas Tidar pada pembukaan babak final National Bridge Design Competition SCIENCE 2026.
                         </figcaption>

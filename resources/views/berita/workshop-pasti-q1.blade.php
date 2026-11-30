@@ -40,7 +40,7 @@
 
                     {{-- Foto Utama / Cover --}}
                     <figure class="mb-8 rounded-2xl overflow-hidden shadow-lg border border-slate-200">
-                        <img src="{{ asset('images/workshop-jurnal-q1/foto-2.jpg') }}"
+                        <img loading="lazy" src="{{ asset('images/workshop-jurnal-q1/foto-2.jpg') }}"
                              alt="Sesi foto bersama peserta Workshop Penulisan Artikel Submit to Journal International Q1 2026"
                              class="w-full object-cover">
                         <figcaption class="bg-slate-100 text-slate-600 text-xs px-4 py-2.5 leading-relaxed">
@@ -87,7 +87,7 @@
                             {{-- Foto 1 --}}
                             <div class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition">
                                 <div class="aspect-[4/3] overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/workshop-jurnal-q1/foto-1.jpg') }}"
+                                    <img loading="lazy" src="{{ asset('images/workshop-jurnal-q1/foto-1.jpg') }}"
                                          alt="Andhy Romdani, S.T., M.Eng., Ph.D. di depan banner Workshop PASTI-Q1"
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                                 </div>
@@ -99,7 +99,7 @@
                             {{-- Foto 2 --}}
                             <div class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition">
                                 <div class="aspect-[4/3] overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/workshop-jurnal-q1/foto-2.jpg') }}"
+                                    <img loading="lazy" src="{{ asset('images/workshop-jurnal-q1/foto-2.jpg') }}"
                                          alt="Foto bersama peserta dan narasumber Workshop PASTI-Q1 di depan panggung utama"
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                                 </div>
@@ -165,7 +165,7 @@
                         <div class="space-y-3">
                             <a href="{{ route('publikasi') }}" class="flex items-start gap-3 group">
                                 <div class="w-14 h-12 rounded-lg overflow-hidden bg-slate-100 flex-shrink-0">
-                                    <img src="{{ asset('images/event-3.jpg') }}" alt="Karya Dosen" class="w-full h-full object-cover group-hover:scale-105 transition">
+                                    <img loading="lazy" src="{{ asset('images/event-3.jpg') }}" alt="Karya Dosen" class="w-full h-full object-cover group-hover:scale-105 transition">
                                 </div>
                                 <p class="text-xs font-semibold text-slate-700 group-hover:text-blue-700 leading-snug transition line-clamp-3">
                                     Karya Ilmiah &amp; Publikasi Dosen Teknik Sipil UNSIL
@@ -173,7 +173,7 @@
                             </a>
                             <a href="{{ route('berita.seminar-hasil-uns') }}" class="flex items-start gap-3 group">
                                 <div class="w-14 h-12 rounded-lg overflow-hidden bg-slate-100 flex-shrink-0">
-                                    <img src="{{ asset('images/seminar-hasil-uns/foto-2.jpg') }}" alt="Seminar UNS" class="w-full h-full object-cover group-hover:scale-105 transition">
+                                    <img loading="lazy" src="{{ asset('images/seminar-hasil-uns/foto-2.jpg') }}" alt="Seminar UNS" class="w-full h-full object-cover group-hover:scale-105 transition">
                                 </div>
                                 <p class="text-xs font-semibold text-slate-700 group-hover:text-blue-700 leading-snug transition line-clamp-3">
                                     Dosen Teknik Sipil UNSIL Penguji Eksternal Seminar Hasil Disertasi di FT UNS

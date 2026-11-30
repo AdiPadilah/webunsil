@@ -51,7 +51,7 @@
                 <article id="lab-struktur" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     <div class="lg:col-span-6">
                         <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 aspect-[16/10] bg-slate-900 group">
-                            <img src="{{ asset('images/unsil-final-bridge-competition.jpeg') }}"
+                            <img loading="lazy" src="{{ asset('images/unsil-final-bridge-competition.jpeg') }}"
                                  alt="Laboratorium Rekayasa Struktur dan Bahan FT UNSIL"
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                                  onerror="this.src='{{ asset('images/lab-civil.jpg') }}'">
@@ -71,7 +71,7 @@
                 <article id="lab-sda" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     <div class="lg:col-span-6 lg:order-2">
                         <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 aspect-[16/10] bg-slate-900 group">
-                            <img src="{{ asset('images/unsil-kunjungan-leuwikeris.jpeg') }}"
+                            <img loading="lazy" src="{{ asset('images/unsil-kunjungan-leuwikeris.jpeg') }}"
                                  alt="Laboratorium Rekayasa Sumber Daya Air FT UNSIL"
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                                  onerror="this.src='{{ asset('images/unsil-seminar-hathi-air.jpg') }}'">
@@ -91,7 +91,7 @@
                 <article id="lab-geoteknik" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     <div class="lg:col-span-6">
                         <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 aspect-[16/10] bg-slate-900 group">
-                            <img src="{{ asset('images/tugu-fakultas-teknik-unsil.jpg') }}"
+                            <img loading="lazy" src="{{ asset('images/tugu-fakultas-teknik-unsil.jpg') }}"
                                  alt="Laboratorium Rekayasa Geoteknik FT UNSIL"
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                         </div>
@@ -110,7 +110,7 @@
                 <article id="lab-transportasi" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     <div class="lg:col-span-6 lg:order-2">
                         <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 aspect-[16/10] bg-slate-900 group">
-                            <img src="{{ asset('images/unsil-seminar-jalan-tol.jpeg') }}"
+                            <img loading="lazy" src="{{ asset('images/unsil-seminar-jalan-tol.jpeg') }}"
                                  alt="Laboratorium Rekayasa Transportasi dan Jalan Raya FT UNSIL"
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                                  onerror="this.src='{{ asset('images/gedung-unsil.jpg') }}'">
@@ -130,7 +130,7 @@
                 <article id="lab-mrk" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     <div class="lg:col-span-6">
                         <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 aspect-[16/10] bg-slate-900 group">
-                            <img src="{{ asset('images/workshop-obe.jpg') }}"
+                            <img loading="lazy" src="{{ asset('images/workshop-obe.jpg') }}"
                                  alt="Laboratorium Manajemen Rekayasa Konstruksi FT UNSIL"
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                                  onerror="this.src='{{ asset('images/gedung-rektorat-unsil.jpg') }}'">

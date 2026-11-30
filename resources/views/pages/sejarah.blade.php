@@ -106,7 +106,7 @@
                     <!-- Foto Tugu & Gedung Kebanggaan -->
                     <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-slate-200 group">
                         <div class="relative h-80 sm:h-96 overflow-hidden">
-                            <img src="{{ asset('images/arsip-unsil-1984.jpg') }}"
+                            <img loading="lazy" src="{{ asset('images/arsip-unsil-1984.jpg') }}"
                                  alt="Arsip Historis Persiapan Universitas Siliwangi 1984 — UPT Kearsipan UNSIL"
                                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-[#0B2A4A]/80 via-transparent to-transparent"></div>

@@ -56,7 +56,7 @@
         
         <!-- Brand Logo Header -->
         <div class="flex items-center justify-center gap-2.5 mb-6">
-            <img src="{{ asset('images/logo-unsil.png') }}"
+            <img loading="lazy" src="{{ asset('images/logo-unsil.png') }}"
                  alt="Logo Universitas Siliwangi"
                  class="h-9 w-9 object-contain shrink-0">
             <div class="leading-tight text-left">

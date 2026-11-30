@@ -42,7 +42,7 @@
                     <div class="lg:col-span-4 flex justify-center">
                         <div class="rounded-2xl overflow-hidden shadow-sm border border-slate-200 bg-white w-full max-w-[250px] sm:max-w-[270px] hover:shadow-md transition-shadow">
                             <div class="aspect-[4/5] overflow-hidden bg-slate-100">
-                                <img src="{{ $setting->kaprodi_foto_url }}" 
+                                <img loading="lazy" src="{{ $setting->kaprodi_foto_url }}" 
                                      alt="{{ $setting->kaprodi_nama }} - {{ $setting->kaprodi_jabatan }}" 
                                      class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
                                      onerror="this.src='{{ asset('images/tugu-fakultas-teknik-unsil.jpg') }}'">
@@ -94,7 +94,7 @@
 
                 {{-- Card 1: Sejarah Program Studi --}}
                 <a href="{{ route('sejarah') }}" class="group relative rounded-2xl overflow-hidden block h-64 sm:h-72 lg:h-[280px] shadow-sm hover:shadow-xl transition-all duration-300 bg-slate-900 hover-lift">
-                    <img src="{{ asset('images/gedung-rektorat-unsil.jpg') }}" alt="Sejarah Program Studi" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                    <img loading="lazy" src="{{ asset('images/gedung-rektorat-unsil.jpg') }}" alt="Sejarah Program Studi" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
                     <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
                         <h3 class="text-lg sm:text-xl font-bold font-heading leading-tight drop-shadow-md text-white group-hover:text-amber-300 transition-colors">
@@ -105,7 +105,7 @@
 
                 {{-- Card 2: Dosen & Tenaga Pengajar --}}
                 <a href="{{ route('dosen') }}" class="group relative rounded-2xl overflow-hidden block h-64 sm:h-72 lg:h-[280px] shadow-sm hover:shadow-xl transition-all duration-300 bg-slate-900 hover-lift">
-                    <img src="{{ asset('images/workshop-obe.jpg') }}" alt="Dosen & Tenaga Pengajar" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                    <img loading="lazy" src="{{ asset('images/workshop-obe.jpg') }}" alt="Dosen & Tenaga Pengajar" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
                     <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
                         <h3 class="text-lg sm:text-xl font-bold font-heading leading-tight drop-shadow-md text-white group-hover:text-amber-300 transition-colors">
@@ -139,7 +139,7 @@
                     @endphp
                     <article class="bg-white rounded-lg overflow-hidden border border-slate-200 flex flex-col group">
                         <div class="h-48 overflow-hidden bg-slate-100">
-                            <img src="{{ $artThumb }}" alt="{{ $art->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <img loading="lazy" src="{{ $artThumb }}" alt="{{ $art->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         </div>
                         <div class="p-5 flex-1 flex flex-col justify-between">
                             <div>

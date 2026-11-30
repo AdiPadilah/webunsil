@@ -37,7 +37,7 @@
                     </div>
 
                     <figure class="mb-8 rounded-2xl overflow-hidden shadow-lg border border-slate-200">
-                        <img src="{{ asset('images/unsil-hathi-segara-anakan.png') }}" alt="FGD HATHI Sedimentasi Segara Anakan Teknik Sipil UNSIL 2024" class="w-full object-cover">
+                        <img loading="lazy" src="{{ asset('images/unsil-hathi-segara-anakan.png') }}" alt="FGD HATHI Sedimentasi Segara Anakan Teknik Sipil UNSIL 2024" class="w-full object-cover">
                         <figcaption class="bg-slate-100 text-slate-600 text-xs px-4 py-2.5 leading-relaxed">
                             Kegiatan Pelantikan Pengurus HATHI Cabang Banjar dan FGD Penanganan Sedimentasi Segara Anakan di Auditorium Gedung Data Center Fakultas Teknik Universitas Siliwangi, 22 Maret 2024.
                         </figcaption>

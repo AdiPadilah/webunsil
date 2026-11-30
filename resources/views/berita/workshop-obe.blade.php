@@ -38,7 +38,7 @@
 
                     
                     <figure class="mb-8 rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-white">
-                        <img src="{{ asset('images/workshop-obe.jpg') }}" alt="Poster Workshop Penguatan Kurikulum OBE Teknik Sipil UNSIL" class="w-full max-h-[600px] object-contain mx-auto bg-slate-100">
+                        <img loading="lazy" src="{{ asset('images/workshop-obe.jpg') }}" alt="Poster Workshop Penguatan Kurikulum OBE Teknik Sipil UNSIL" class="w-full max-h-[600px] object-contain mx-auto bg-slate-100">
                         <figcaption class="bg-slate-100 text-slate-600 text-xs px-4 py-2.5 leading-relaxed text-center">
                             Poster Resmi: Workshop Penguatan Kurikulum Teknik Sipil Berbasis Outcome-Based Education (OBE) bersama Dr. Eng. Ir. Halwan Alfisa Saifullah, ST., MT., IPU.
                         </figcaption>

@@ -40,7 +40,7 @@
 
                     {{-- Foto Utama / Cover --}}
                     <figure class="mb-8 rounded-2xl overflow-hidden shadow-lg border border-slate-200">
-                        <img src="{{ asset('images/seminar-taiwan-cover.jpg') }}"
+                        <img loading="lazy" src="{{ asset('images/seminar-taiwan-cover.jpg') }}"
                              alt="Seminar Internasional Bridging Futures di Auditorium Fakultas Teknik UNSIL"
                              class="w-full object-cover">
                         <figcaption class="bg-slate-100 text-slate-600 text-xs px-4 py-2.5 leading-relaxed">
@@ -121,7 +121,7 @@
                             {{-- Foto 1: Suasana Auditorium Penuh --}}
                             <div class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition">
                                 <div class="aspect-[4/3] overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/seminar-taiwan/seminar-taiwan-auditorium.jpg') }}"
+                                    <img loading="lazy" src="{{ asset('images/seminar-taiwan/seminar-taiwan-auditorium.jpg') }}"
                                          alt="Suasana Auditorium FT UNSIL Seminar Internasional"
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                                 </div>
@@ -133,7 +133,7 @@
                             {{-- Foto 2: Pemaparan Materi di Panggung --}}
                             <div class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition">
                                 <div class="aspect-[4/3] overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/seminar-taiwan/seminar-taiwan-presentasi.jpg') }}"
+                                    <img loading="lazy" src="{{ asset('images/seminar-taiwan/seminar-taiwan-presentasi.jpg') }}"
                                          alt="Pemaparan Materi Seminar Internasional oleh Narasumber"
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                                 </div>
@@ -145,7 +145,7 @@
                             {{-- Foto 3: Sesi Tanya Jawab 1 --}}
                             <div class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition">
                                 <div class="aspect-[4/3] overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/seminar-taiwan/seminar-taiwan-tanya-jawab-1.jpg') }}"
+                                    <img loading="lazy" src="{{ asset('images/seminar-taiwan/seminar-taiwan-tanya-jawab-1.jpg') }}"
                                          alt="Sesi Tanya Jawab Mahasiswa Teknik Sipil UNSIL"
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                                 </div>
@@ -157,7 +157,7 @@
                             {{-- Foto 4: Sesi Tanya Jawab 2 --}}
                             <div class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition">
                                 <div class="aspect-[4/3] overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/seminar-taiwan/seminar-taiwan-tanya-jawab-2.jpg') }}"
+                                    <img loading="lazy" src="{{ asset('images/seminar-taiwan/seminar-taiwan-tanya-jawab-2.jpg') }}"
                                          alt="Peserta Mahasiswa dalam Sesi Diskusi"
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                                 </div>
@@ -169,7 +169,7 @@
                             {{-- Foto 5: Sesi Daring --}}
                             <div class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition sm:col-span-2">
                                 <div class="aspect-[16/9] overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/seminar-taiwan/seminar-taiwan-sesi-daring.jpg') }}"
+                                    <img loading="lazy" src="{{ asset('images/seminar-taiwan/seminar-taiwan-sesi-daring.jpg') }}"
                                          alt="Sesi Telekonferensi Daring Interaktif"
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                                 </div>
@@ -181,7 +181,7 @@
                             {{-- Foto 6: Banner Layar Seminar --}}
                             <div class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition sm:col-span-2">
                                 <div class="aspect-[16/9] overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/seminar-taiwan/seminar-taiwan-banner-layar.jpg') }}"
+                                    <img loading="lazy" src="{{ asset('images/seminar-taiwan/seminar-taiwan-banner-layar.jpg') }}"
                                          alt="Banner layar Seminar Internasional Bridging Futures UNSIL"
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                                 </div>
@@ -269,7 +269,7 @@
                         <div class="space-y-3">
                             <a href="{{ route('himpunan-mahasiswa') }}" class="flex items-start gap-3 group">
                                 <div class="w-14 h-12 rounded-lg overflow-hidden bg-slate-100 flex-shrink-0">
-                                    <img src="{{ asset('images/event-3.jpg') }}" alt="SCIENCE Bridge" class="w-full h-full object-cover group-hover:scale-105 transition">
+                                    <img loading="lazy" src="{{ asset('images/event-3.jpg') }}" alt="SCIENCE Bridge" class="w-full h-full object-cover group-hover:scale-105 transition">
                                 </div>
                                 <p class="text-xs font-semibold text-slate-700 group-hover:text-blue-700 leading-snug transition line-clamp-3">
                                     SCIENCE: National Bridge Design &amp; Concrete Competition HMS FT UNSIL
@@ -277,7 +277,7 @@
                             </a>
                             <a href="{{ route('riset') }}" class="flex items-start gap-3 group">
                                 <div class="w-14 h-12 rounded-lg overflow-hidden bg-slate-100 flex-shrink-0">
-                                    <img src="{{ asset('images/event-1.jpg') }}" alt="Leuwikeris" class="w-full h-full object-cover group-hover:scale-105 transition">
+                                    <img loading="lazy" src="{{ asset('images/event-1.jpg') }}" alt="Leuwikeris" class="w-full h-full object-cover group-hover:scale-105 transition">
                                 </div>
                                 <p class="text-xs font-semibold text-slate-700 group-hover:text-blue-700 leading-snug transition line-clamp-3">
                                     Kunjungan Ilmiah ke Proyek Strategis Bendungan Leuwikeris bersama BBWS Citanduy

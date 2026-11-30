@@ -37,7 +37,7 @@
                     </div>
 
                     <figure class="mb-8 rounded-2xl overflow-hidden shadow-lg border border-slate-200">
-                        <img src="{{ asset('images/unsil-kunjungan-leuwikeris.jpeg') }}" alt="Kunjungan Ilmiah Mahasiswa Teknik Sipil ke Bendungan Leuwikeris" class="w-full object-cover">
+                        <img loading="lazy" src="{{ asset('images/unsil-kunjungan-leuwikeris.jpeg') }}" alt="Kunjungan Ilmiah Mahasiswa Teknik Sipil ke Bendungan Leuwikeris" class="w-full object-cover">
                         <figcaption class="bg-slate-100 text-slate-600 text-xs px-4 py-2.5 leading-relaxed">
                             Rombongan Himpunan Mahasiswa Sipil (HMS) dan dosen Teknik Sipil Universitas Siliwangi berfoto bersama di area puncak Bendungan Leuwikeris didampingi tim Unit Pengelola Bendungan (UPB) Leuwikeris.
                         </figcaption>
