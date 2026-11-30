@@ -99,8 +99,7 @@ class FacilityPhoto extends Model
             ],
             'ruang-sidang' => [
                 ['title' => 'Ruang Sidang 1', 'image' => 'images/ruang-sidang-1.jpg'],
-                ['title' => 'Ruang Sidang 2', 'image' => 'images/ruang-sidang-4.jpg'],
-                ['title' => 'Ruang Sidang 3', 'image' => 'images/ruang-sidang-2.jpg'],
+                ['title' => 'Ruang Sidang 2', 'image' => 'images/ruang-sidang-2.jpg'],
             ],
             'ruang-rapat' => [
                 ['title' => 'Ruang Rapat 1', 'image' => 'images/ruang-rapat-1.jpg'],
