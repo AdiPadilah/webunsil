@@ -122,7 +122,7 @@ class DynamicContentCmsTest extends TestCase
         $this->assertSame(1, SiteSetting::count());
         $this->assertSame(24, Penelitian::count());
         $this->assertSame(9, Pengabdian::count());
-        $this->assertSame(25, Buku::count());
+        $this->assertSame(24, Buku::count());
         $this->assertSame(6, Prestasi::count());
         $this->assertSame(24, Dosen::count());
         $this->assertSame(31, FacilityPhoto::count());
@@ -324,7 +324,8 @@ class DynamicContentCmsTest extends TestCase
             ->assertOk()
             ->assertSee('Ir. M. Ridha Al Mustafa, S.T., M.T.')
             ->assertSee('Institut Teknologi Sepuluh Nopember (ITS)')
-            ->assertSee('MANAJEMEN KONSTRUKSI (GREEN KONSTRUKSI)');
+            ->assertSee('Manajemen Konstruksi')
+            ->assertSee('9786347310439');
 
         $this->get('/dosen/raden-roro-dita')
             ->assertOk()
