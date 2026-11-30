@@ -142,7 +142,7 @@
                 </div>
             @endif
 
-            <form action="{{ route('layanan.login') }}" method="POST" class="space-y-4">
+            <form action="{{ route('layanan.login') }}" method="POST" class="space-y-4" autocomplete="off">
                 @csrf
                 
                 <!-- Email / Username Input -->
@@ -156,7 +156,7 @@
                            value="{{ old('login') }}"
                            required
                            autofocus
-                           autocomplete="username"
+                           autocomplete="off"
                            class="filament-input w-full px-3.5 py-2.5 text-sm rounded-lg border text-slate-900"
                            placeholder="Username atau nama@email.com">
                 </div>
@@ -171,7 +171,7 @@
                                name="password"
                                id="password"
                                required
-                               autocomplete="current-password"
+                               autocomplete="new-password"
                                class="filament-input w-full pl-3.5 pr-10 py-2.5 text-sm rounded-lg border text-slate-900">
                         <button type="button"
                                 onclick="togglePasswordVisibility()"
