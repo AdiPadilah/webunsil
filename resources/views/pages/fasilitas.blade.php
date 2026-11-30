@@ -189,7 +189,7 @@
                 {{-- 8. Ruang Komunal Mahasiswa --}}
                 <div id="ruang-komunal-mahasiswa" class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm group hover:shadow-md transition-shadow hover-lift">
                     <a href="{{ route('ruang-komunal-mahasiswa') }}" class="block h-48 overflow-hidden bg-slate-100">
-                        <img src="{{ $facilityCover('ruang-komunal', 'images/ruang-komunal-1.jpg') }}" alt="Ruang Komunal Mahasiswa Teknik Sipil"
+                        <img src="{{ $facilityCover('ruang-komunal', 'images/ruang-komunal-2.jpg') }}" alt="Ruang Komunal Mahasiswa Teknik Sipil"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </a>
 

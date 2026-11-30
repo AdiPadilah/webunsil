@@ -130,7 +130,7 @@ class DynamicContentCmsTest extends TestCase
         $this->assertSame(24, Buku::count());
         $this->assertSame(6, Prestasi::count());
         $this->assertSame(24, Dosen::count());
-        $this->assertSame(28, FacilityPhoto::count());
+        $this->assertSame(25, FacilityPhoto::count());
         $this->assertSame(5, Agenda::count());
         $this->assertSame(5, KemahasiswaanItem::count());
 
@@ -196,7 +196,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('images/aula-1.jpg', false)
             ->assertSee('images/auditorium-1.jpg', false)
             ->assertSee('images/ruang-sidang-1.jpg', false)
-            ->assertSee('images/ruang-komunal-1.jpg', false)
+            ->assertSee('images/ruang-komunal-2.jpg', false)
             ->assertSee('Ruang Komunal Mahasiswa');
         $this->get('/kelas')
             ->assertOk()
@@ -230,9 +230,12 @@ class DynamicContentCmsTest extends TestCase
         $this->get('/ruang-komunal-mahasiswa')
             ->assertOk()
             ->assertSee('Galeri Ruang Komunal Mahasiswa')
+            ->assertSee('sm:col-span-2 sm:w-[calc(50%-0.75rem)] sm:mx-auto', false)
+            ->assertDontSee('images/ruang-komunal-1.jpg', false)
             ->assertDontSee('images/ruang-komunal-3.jpg', false)
+            ->assertDontSee('images/ruang-komunal-6.jpg', false)
+            ->assertDontSee('images/ruang-komunal-7.jpg', false)
             ->assertSeeInOrder([
-                'images/ruang-komunal-1.jpg',
                 'images/ruang-komunal-2.jpg',
                 'images/ruang-komunal-4.jpg',
                 'images/ruang-komunal-5.jpg',

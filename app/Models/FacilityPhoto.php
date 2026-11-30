@@ -86,12 +86,9 @@ class FacilityPhoto extends Model
                 ['title' => 'Ruang KBK 2', 'image' => 'images/ruang-kbk-2.jpg'],
             ],
             'ruang-komunal' => [
-                ['title' => 'Ruang Komunal Mahasiswa 1', 'image' => 'images/ruang-komunal-1.jpg'],
-                ['title' => 'Ruang Komunal Mahasiswa 2', 'image' => 'images/ruang-komunal-2.jpg'],
-                ['title' => 'Ruang Komunal Mahasiswa 3', 'image' => 'images/ruang-komunal-4.jpg'],
-                ['title' => 'Ruang Komunal Mahasiswa 4', 'image' => 'images/ruang-komunal-5.jpg'],
-                ['title' => 'Ruang Komunal Mahasiswa 5', 'image' => 'images/ruang-komunal-6.jpg'],
-                ['title' => 'Ruang Komunal Mahasiswa 6', 'image' => 'images/ruang-komunal-7.jpg'],
+                ['title' => 'Ruang Komunal Mahasiswa 1', 'image' => 'images/ruang-komunal-2.jpg'],
+                ['title' => 'Ruang Komunal Mahasiswa 2', 'image' => 'images/ruang-komunal-4.jpg'],
+                ['title' => 'Ruang Komunal Mahasiswa 3', 'image' => 'images/ruang-komunal-5.jpg'],
             ],
             'kelas' => [
                 ['title' => 'Ruang Kelas 1', 'image' => 'images/kelas-1.jpg'],

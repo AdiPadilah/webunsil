@@ -33,6 +33,7 @@
         'eyebrow' => 'Dokumentasi Ruangan',
         'heading' => 'Galeri Ruang Komunal Mahasiswa',
         'columns' => 2,
+        'centerLastOnOdd' => true,
     ])
 
 @endsection
