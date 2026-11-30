@@ -117,6 +117,10 @@
             'penerbit' => 'Menara Press Indonesia • 2026',
             'tim_penulis' => 'Ir. Muhammad Nadir, M.Si.; Paharuddin, S.T., M.Si.; Ir. Syatir Suaib, M.Si.; Nur Aulia, S.ST., M.T.; Hamriani Ryka, S.T., M.T.; Irwan, S.T., M.T.; Ir. Beny Harjadi, M.Sc.; Shanti Astri Noviani, S.Pd., M.T.; Ir. Hadi Surya Wibawanto Sunarwadi, S.T., M.T.',
         ],
+        'Inovasi Keinsinyuran untuk Reindustrialisasi: Mewujudkan Kemandirian Teknologi dan Ekonomi' => [
+            'penerbit' => 'Eureka Media Aksara • September 2025',
+            'tim_penulis' => 'Dr. Ir. Mukhlisin, M.Pd., IPM., APEC Eng.; Ir. M. Ridha Al Mustafa, S.T., M.T.; Ir. Andi Sahputra Depari, S.T., M.Arch.; Ir. Muhammad Idris Juradi, S.T., M.T., IPP.; Dr. Ratnah, S.Pd., M.Pd.',
+        ],
         'Transportasi Perkerasan Jalan' => ['penerbit' => 'CV. HEI Publishing • Juli 2025'],
         'Timbunan dan Konstruksi Penahan Tanah' => ['penerbit' => 'Menara Press Indonesia • 2026'],
         'Manajemen Konstruksi' => ['penerbit' => 'Menara Press Indonesia • 2026'],
