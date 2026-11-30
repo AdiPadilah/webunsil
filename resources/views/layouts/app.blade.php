@@ -219,25 +219,6 @@
             animation: subtle-float 3.5s ease-in-out infinite;
         }
 
-        /* ── Scroll Progress Bar ── */
-        #scroll-progress {
-            position: fixed;
-            top: 0; left: 0;
-            height: 3px;
-            width: 0%;
-            z-index: 9999;
-            background: linear-gradient(90deg, #0070BA 0%, #38bdf8 50%, #F59E0B 100%);
-            background-size: 200% 100%;
-            animation: progress-shimmer 2s linear infinite;
-            border-radius: 0 2px 2px 0;
-            transition: width 0.08s linear;
-            pointer-events: none;
-        }
-        @keyframes progress-shimmer {
-            0%   { background-position: 100% 0; }
-            100% { background-position: -100% 0; }
-        }
-
         /* ── Magnetic Card Tilt ── */
         .mag-card {
             transform-style: preserve-3d;
@@ -351,9 +332,6 @@
     @stack('styles')
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-amber-500 selection:text-white flex flex-col min-h-screen">
-
-    <!-- Scroll Progress Bar -->
-    <div id="scroll-progress" aria-hidden="true"></div>
 
     <!-- Ambient Blob Background -->
     <div class="ambient-blobs" aria-hidden="true">
@@ -1257,20 +1235,6 @@
                 openModal('modal-search-global');
             }
         });
-
-        // 8. Scroll Progress Bar
-        (function() {
-            const bar = document.getElementById('scroll-progress');
-            if (!bar) return;
-            function updateBar() {
-                const doc = document.documentElement;
-                const scrolled = doc.scrollTop || document.body.scrollTop;
-                const max = (doc.scrollHeight || document.body.scrollHeight) - window.innerHeight;
-                bar.style.width = max > 0 ? (scrolled / max * 100).toFixed(1) + '%' : '0%';
-            }
-            window.addEventListener('scroll', updateBar, { passive: true });
-            updateBar();
-        })();
 
         // 9. Magnetic Tilt on hover-lift cards
         (function() {
