@@ -49,6 +49,12 @@
             "@php artisan config:clear --ansi @no_additional_args",
             "@php artisan test"
         ],
+        "sync": [
+            "@php artisan migrate --force",
+            "@php artisan db:seed --force",
+            "@php artisan filament:upgrade",
+            "@php artisan optimize:clear"
+        ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi",

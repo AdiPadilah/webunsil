@@ -4,6 +4,7 @@
     use App\Filament\Resources\KemahasiswaanItems\KemahasiswaanResource;
     use App\Filament\Resources\KerjaPraktiks\KerjaPraktikResource;
     use App\Filament\Resources\Mitras\MitraResource;
+    use App\Filament\Resources\PesertaKerjaPraktiks\PesertaKerjaPraktikResource;
     use App\Filament\Resources\SiteSettings\SiteSettingResource;
     use App\Filament\Resources\TenagaKependidikans\TenagaKependidikanResource;
     use Filament\Support\Icons\Heroicon;
@@ -83,11 +84,19 @@
         ],
         [
             'label' => 'Panduan KP & Skripsi',
-            'sub' => 'Kerja Praktik & Alur',
+            'sub' => 'Alur & Ketentuan Akademik',
             'href' => KerjaPraktikResource::getUrl(),
             'icon' => Heroicon::OutlinedBriefcase,
             'bg' => 'linear-gradient(145deg, #fef9c3 0%, #fef08a 100%)',
             'color' => '#a16207',
+        ],
+        [
+            'label' => 'Peserta Kerja Praktik',
+            'sub' => 'Daftar Mahasiswa & DPL',
+            'href' => PesertaKerjaPraktikResource::getUrl(),
+            'icon' => Heroicon::OutlinedClipboardDocumentList,
+            'bg' => 'linear-gradient(145deg, #e0f2fe 0%, #bae6fd 100%)',
+            'color' => '#0369a1',
         ],
         [
             'label' => 'Agenda Kegiatan',

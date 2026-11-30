@@ -473,7 +473,9 @@ class DynamicContentCmsTest extends TestCase
             ->assertOk()
             ->assertSee('Pintasan & Panduan Singkat')
             ->assertSee('Tambah Jadwal Sidang')
-            ->assertSee(route('filament.admin.resources.defense-schedules.create'), false);
+            ->assertSee(route('filament.admin.resources.defense-schedules.create'), false)
+            ->assertSee('Peserta Kerja Praktik')
+            ->assertSee(route('filament.admin.resources.peserta-kerja-praktiks.index'), false);
 
         Livewire::test(ProdiStatsWidget::class)
             ->assertOk()
