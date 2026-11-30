@@ -197,6 +197,24 @@ class CvAutoFiller
         }
 
         $model = (string) (config('services.gemini.model') ?: 'gemini-4-hydrogen');
+        $isTextBased = str_contains($mimeType, 'wordprocessingml') || $mimeType === 'text/plain';
+        $primaryInput = null;
+
+        if ($isTextBased) {
+            $extractedText = trim($this->extractRawText($path, $mimeType));
+            if ($extractedText !== '') {
+                $primaryInput = [
+                    'type' => 'text',
+                    'text' => "Isi dokumen CV:\n".$extractedText,
+                ];
+            }
+        }
+
+        $primaryInput ??= [
+            'type' => 'document',
+            'data' => base64_encode($raw),
+            'mime_type' => $mimeType,
+        ];
 
         try {
             $response = Http::timeout(45)
@@ -204,13 +222,9 @@ class CvAutoFiller
                 ->post('https://generativelanguage.googleapis.com/v1/interactions', [
                     'model' => $model,
                     'store' => false,
-                    'system_instruction' => 'Ekstrak biodata dosen dari dokumen CV ini sesuai fakta pada CV tanpa mengarang data. Gunakan bahasa Indonesia formal untuk biografi jika CV berbahasa Indonesia.',
+                    'system_instruction' => 'Ekstrak biodata dosen dari dokumen CV ini sesuai fakta pada CV tanpa mengarang data. Jika CV dwibahasa (Indonesia dan Inggris), ekstrak versi bahasa Indonesia saja tanpa menduplikasi item versi Inggris.',
                     'input' => [
-                        [
-                            'type' => 'document',
-                            'data' => base64_encode($raw),
-                            'mime_type' => $mimeType,
-                        ],
+                        $primaryInput,
                         [
                             'type' => 'text',
                             'text' => 'Ekstrak seluruh informasi CV dosen ke JSON terstruktur sesuai schema.',
@@ -1238,6 +1252,18 @@ class CvAutoFiller
 
             $parsed = $this->parseCitationLine($line);
             if ($parsed !== null) {
+                if (preg_match('/^(?:prosiding|konferensi|international conference)/iu', (string) ($parsed['jenis'] ?? ''))) {
+                    $konferensi[] = [
+                        'acara' => $parsed['jurnal'] ?: ($parsed['jenis'] ?? 'Prosiding Konferensi'),
+                        'tahun' => $parsed['tahun'],
+                        'judul' => $parsed['judul'],
+                        'penulis' => $parsed['penulis'],
+                        'lokasi' => null,
+                    ];
+
+                    continue;
+                }
+
                 $publikasi[] = $parsed;
             }
         }
@@ -1257,7 +1283,7 @@ class CvAutoFiller
 
         foreach ($pkmLines as $line) {
             $clean = $this->stripBullet($line);
-            if ($clean === '' || preg_match('/^(?:email\s*:|orcid\s*:|sinta(?:\s*id)?\s*:|lecturer\b|dosen(?:\s+tetap)?\s+program studi|galih rahmat jatnika)/i', $clean)) {
+            if ($clean === '' || preg_match('/^(?:email\s*:|orcid\s*:|sinta(?:\s*id)?\s*:|lecturer\b|dosen(?:\s+tetap)?\s+program studi)/i', $clean)) {
                 continue;
             }
 
