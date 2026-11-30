@@ -106,6 +106,10 @@
             'penerbit' => 'CV Hei Publishing Indonesia • 2025',
             'tim_penulis' => 'Israjunna, Effy Hidayaty, M. Ridha Al Mustafa, Syahidus Syuhada, Sri Wanto, Indrajathie Aziz, Miskar Maini, Galih Rio Prayogi, Kartika Seinari Manggala, Junita Eka Susanti, Putri Ayu Dwiyana',
         ],
+        '978-634-7310-03-3' => [
+            'penerbit' => 'CV. HEI Publishing • Juli 2025',
+            'tim_penulis' => 'Andi Ibrahim Yunus, Norca Praditya, Isra Junna, Suyuti, Munadrah, Ahmad Tamsil Yunus, Efrilia Rahmadona, Yanny Febry Fitriani Sofyan, Intan Nuriskha Rachma, Shanti Astri Noviani, Novita Pradani',
+        ],
         'Transportasi Perkerasan Jalan' => ['penerbit' => 'CV. HEI Publishing • Juli 2025'],
         'Timbunan dan Konstruksi Penahan Tanah' => ['penerbit' => 'CV. HEI Publishing • Maret 2026'],
         'Manajemen Konstruksi' => ['penerbit' => 'Menara Press Indonesia • 2026'],
