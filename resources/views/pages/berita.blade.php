@@ -128,6 +128,11 @@
 
                 
                 <aside class="lg:col-span-1 space-y-6">
+                    @php
+                        $agendaGroup = $agendas ?? \App\Models\Agenda::groupedForSidebar();
+                        $upcomingAgendas = $agendaGroup['upcoming'];
+                        $pastAgendas = $agendaGroup['past'];
+                    @endphp
 
                     <!-- Widget Agenda -->
                     <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 sticky top-24">
@@ -137,134 +142,75 @@
                                 <span>Agenda Kegiatan</span>
                             </h3>
                             <span class="text-[10px] font-semibold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">
-                                2026 &bull; 2027
+                                {{ date('Y') }}
                             </span>
                         </div>
 
-                        
                         <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl mb-4 text-xs">
                             <button type="button" onclick="switchAgendaTab('mendatang')" id="tab-btn-mendatang" class="flex-1 py-1.5 px-3 rounded-lg bg-white text-[#0070BA] shadow-sm font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
                                 <i class="fa-solid fa-clock text-[#0070BA]"></i>
                                 <span>Mendatang</span>
-                                <span class="bg-blue-100 text-[#0070BA] text-[10px] px-1.5 py-0.2 rounded-full font-extrabold">2</span>
+                                <span class="bg-blue-100 text-[#0070BA] text-[10px] px-1.5 py-0.2 rounded-full font-extrabold">{{ $upcomingAgendas->count() }}</span>
                             </button>
                             <button type="button" onclick="switchAgendaTab('selesai')" id="tab-btn-selesai" class="flex-1 py-1.5 px-3 rounded-lg text-slate-500 hover:text-slate-800 font-semibold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
                                 <i class="fa-solid fa-circle-check text-slate-400"></i>
                                 <span>Telah Selesai</span>
-                                <span class="bg-slate-200 text-slate-700 text-[10px] px-1.5 py-0.2 rounded-full font-extrabold">4</span>
+                                <span class="bg-slate-200 text-slate-700 text-[10px] px-1.5 py-0.2 rounded-full font-extrabold">{{ $pastAgendas->count() }}</span>
                             </button>
                         </div>
 
-                        
                         <div id="panel-agenda-mendatang" class="space-y-3.5">
-                            
-                            <div class="p-3.5 rounded-xl bg-blue-50/80 border border-blue-200 hover:shadow-sm transition">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-[10px] font-bold text-blue-700 block uppercase">27 November 2026</span>
-                                    <span class="text-[10px] font-bold text-amber-600">Segera Hadir</span>
-                                </div>
-                                <h4 class="text-xs font-bold text-slate-900 mt-1 leading-snug">
-                                    Workshop Kurikulum Berbasis Outcome-Based Education (OBE)
-                                </h4>
-                                <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">
-                                    Narasumber: Dr. Eng. Ir. Halwan Alfisa S., ST., MT., IPU. (UNS) &bull; Kampus 2 UNSIL
-                                </p>
-                                <a href="{{ route('berita.workshop-obe') }}" class="inline-flex items-center gap-1 text-[11px] font-bold text-blue-700 hover:text-blue-900 mt-2">
-                                    <span>Selengkapnya</span>
-                                    <i class="fa-solid fa-arrow-right text-[9px]"></i>
-                                </a>
-                            </div>
-
-                            
-                            {{-- Agenda Mendatang 2 (Belum Fix) --}}
-                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:shadow-sm transition flex items-start gap-4">
-                                <div class="flex-shrink-0 w-14 text-center rounded-lg overflow-hidden border border-slate-200">
-                                    <div class="bg-slate-700 text-slate-300 text-[10px] font-bold py-1 uppercase tracking-wider">
-                                        -
+                            @forelse ($upcomingAgendas as $agenda)
+                                <div class="p-3.5 rounded-xl bg-blue-50/80 border border-blue-200 hover:shadow-sm transition">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[10px] font-bold text-blue-700 block uppercase">{{ $agenda->tanggal_label }}</span>
+                                        <span class="text-[10px] font-bold text-amber-600">Segera Hadir</span>
                                     </div>
-                                    <div class="bg-white text-slate-700 text-xl font-bold py-1.5 font-heading">
-                                        -
-                                    </div>
-                                </div>
-                                <div class="flex-1 min-w-0">
-                                    <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
-                                        -
+                                    <h4 class="text-xs font-bold text-slate-900 mt-1 leading-snug">
+                                        {{ $agenda->judul }}
                                     </h4>
-                                    <div class="text-[11px] text-slate-500 space-y-0.5 mt-1.5">
-                                        <p class="flex items-center gap-1.5">
-                                            <i class="fa-regular fa-clock text-slate-400 text-[10px]"></i>
-                                            <span>-</span>
+                                    @if (filled($agenda->subjudul) || filled($agenda->lokasi))
+                                        <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">
+                                            {{ collect([$agenda->subjudul, $agenda->lokasi])->filter()->implode(' • ') }}
                                         </p>
-                                        <p class="flex items-center gap-1.5">
-                                            <i class="fa-solid fa-location-dot text-slate-400 text-[10px]"></i>
-                                            <span>-</span>
-                                        </p>
-                                    </div>
+                                    @endif
+                                    @if (filled($agenda->tautan_url))
+                                        <a href="{{ $agenda->tautan_url }}" class="inline-flex items-center gap-1 text-[11px] font-bold text-blue-700 hover:text-blue-900 mt-2">
+                                            <span>{{ $agenda->tautan_label ?: 'Selengkapnya' }}</span>
+                                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                                        </a>
+                                    @endif
                                 </div>
-                            </div>
+                            @empty
+                                <p class="text-xs text-slate-500 text-center py-4">Belum ada agenda mendatang.</p>
+                            @endforelse
                         </div>
 
-                        
                         <div id="panel-agenda-selesai" class="hidden space-y-3">
-                            
-                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 opacity-90 hover:opacity-100 transition">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-[10px] font-semibold text-slate-500 block uppercase">12 Oktober 2026</span>
-                                    <span class="text-[10px] font-medium text-slate-400">Selesai</span>
+                            @forelse ($pastAgendas as $agenda)
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 opacity-90 hover:opacity-100 transition">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[10px] font-semibold text-slate-500 block uppercase">{{ $agenda->tanggal_label }}</span>
+                                        <span class="text-[10px] font-medium text-slate-400">Selesai</span>
+                                    </div>
+                                    <h4 class="text-xs font-bold text-slate-800 mt-1 leading-snug">
+                                        {{ $agenda->judul }}
+                                    </h4>
+                                    @if (filled($agenda->subjudul) || filled($agenda->lokasi))
+                                        <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
+                                            {{ collect([$agenda->subjudul, $agenda->lokasi])->filter()->implode(' • ') }}
+                                        </p>
+                                    @endif
+                                    @if (filled($agenda->tautan_url))
+                                        <a href="{{ $agenda->tautan_url }}" class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 hover:text-blue-700 mt-1.5">
+                                            <span>{{ $agenda->tautan_label ?: 'Lihat Dokumentasi' }}</span>
+                                            <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                                        </a>
+                                    @endif
                                 </div>
-                                <h4 class="text-xs font-bold text-slate-800 mt-1 leading-snug">
-                                    Seminar Internasional Indonesia - Taiwan (NCKU)
-                                </h4>
-                                <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-                                    Kuliah pakar gempa dan info beasiswa S2/S3 bersama Yanuar Haryanto, Ph.D.
-                                </p>
-                                <a href="{{ route('berita.seminar-taiwan') }}" class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 hover:text-blue-700 mt-1.5">
-                                    <span>Lihat Dokumentasi</span>
-                                    <i class="fa-solid fa-arrow-right text-[9px]"></i>
-                                </a>
-                            </div>
-
-                            
-                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 opacity-80 hover:opacity-100 transition">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-[10px] font-semibold text-slate-500 block uppercase">Juni 2026</span>
-                                    <span class="text-[10px] font-medium text-slate-400">Selesai</span>
-                                </div>
-                                <h4 class="text-xs font-bold text-slate-800 mt-1 leading-snug">
-                                    Civil Expo &amp; Seminar Nasional 2026
-                                </h4>
-                                <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-                                    Pameran karya maket rekayasa mahasiswa dan seminar infrastruktur.
-                                </p>
-                            </div>
-
-                            
-                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 opacity-80 hover:opacity-100 transition">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-[10px] font-semibold text-slate-500 block uppercase">01 &ndash; 10 Mei 2026</span>
-                                    <span class="text-[10px] font-medium text-slate-400">Selesai</span>
-                                </div>
-                                <h4 class="text-xs font-bold text-slate-800 mt-1 leading-snug">
-                                    Pendaftaran Seminar Proposal &amp; Sidang TA
-                                </h4>
-                                <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-                                    Verifikasi berkas persyaratan sidang skripsi periode kedua.
-                                </p>
-                            </div>
-
-                            
-                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 opacity-80 hover:opacity-100 transition">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-[10px] font-semibold text-slate-500 block uppercase">12 &ndash; 15 April 2026</span>
-                                    <span class="text-[10px] font-medium text-slate-400">Selesai</span>
-                                </div>
-                                <h4 class="text-xs font-bold text-slate-800 mt-1 leading-snug">
-                                    Ujian Tengah Semester (UTS) Genap
-                                </h4>
-                                <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-                                    Pelaksanaan UTS Genap T.A. 2025/2026 seluruh angkatan.
-                                </p>
-                            </div>
+                            @empty
+                                <p class="text-xs text-slate-500 text-center py-4">Belum ada arsip agenda selesai.</p>
+                            @endforelse
                         </div>
                     </div>
 

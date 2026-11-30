@@ -4,6 +4,10 @@
 @section('meta_description', 'Jejaring Ikatan Alumni Teknik Sipil (IKATSI) Universitas Siliwangi, tracer study lulusan, mentoring karier, dan kontribusi alumni di industri konstruksi nasional.')
 
 @section('content')
+@php
+    $setting = $siteSetting ?? \App\Models\SiteSetting::current();
+    $items = $items ?? \App\Models\KemahasiswaanItem::itemsFor('alumni');
+@endphp
 
     {{-- Hero Banner --}}
     <section class="bg-[#0B2A4A] text-white py-12 md:py-16 border-b border-blue-950">
@@ -59,37 +63,50 @@
                             <i class="fa-solid fa-graduation-cap text-[11px] text-amber-300"></i>
                             <span>Berita Pelepasan Wisudawan</span>
                         </a>
-                        <a href="mailto:sipil@unsil.ac.id"
+                        <a href="mailto:{{ $setting->kontak_email }}"
                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition border border-slate-200">
                             <i class="fa-solid fa-envelope text-[#0070BA] text-xs"></i>
                             <span>Hubungi Sekretariat Prodi</span>
                         </a>
+                        @if (filled($setting->alumni_tracer_url))
+                            <a href="{{ $setting->alumni_tracer_url }}" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold transition border border-amber-200">
+                                <i class="fa-solid fa-clipboard-list text-amber-600 text-xs"></i>
+                                <span>Isi Tracer Study Alumni</span>
+                            </a>
+                        @endif
                     </div>
                 </div>
             </div>
 
             {{-- Program Jejaring Alumni --}}
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
-                <div class="bg-white rounded-xl p-6 sm:p-8 border border-slate-200 shadow-sm hover-lift">
-                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-[#0070BA] flex items-center justify-center text-lg mb-4">
-                        <i class="fa-solid fa-chart-line"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-slate-900 font-heading">Tracer Study &amp; Umpan Balik Pengguna</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-                        Pendataan masa tunggu kerja lulusan dan umpan balik pengguna alumni untuk mendukung evaluasi serta penyelarasan kurikulum Program Studi S-1 Teknik Sipil dengan kebutuhan industri konstruksi modern.
-                    </p>
+            @if ($items->isNotEmpty())
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+                    @foreach ($items as $item)
+                        <div class="bg-white rounded-xl p-6 sm:p-8 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
+                            <div>
+                                <div class="w-11 h-11 rounded-xl {{ $item->badgeClasses() }} flex items-center justify-center text-lg mb-4">
+                                    <i class="{{ $item->ikon ?: 'fa-solid fa-star' }}"></i>
+                                </div>
+                                <h3 class="text-lg font-bold text-slate-900 font-heading">{{ $item->judul }}</h3>
+                                @if (filled($item->deskripsi))
+                                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                                        {{ $item->deskripsi }}
+                                    </p>
+                                @endif
+                            </div>
+                            @if (filled($item->tautan_url))
+                                <div class="mt-5 pt-4 border-t border-slate-100">
+                                    <a href="{{ $item->tautan_url }}" class="text-xs font-semibold text-[#0070BA] hover:underline inline-flex items-center gap-1.5">
+                                        <span>{{ $item->tautan_label ?: 'Selengkapnya' }}</span>
+                                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                    </a>
+                                </div>
+                            @endif
+                        </div>
+                    @endforeach
                 </div>
-
-                <div class="bg-white rounded-xl p-6 sm:p-8 border border-slate-200 shadow-sm hover-lift">
-                    <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg mb-4">
-                        <i class="fa-solid fa-handshake-angle"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-slate-900 font-heading">Mentoring &amp; Transisi Dunia Kerja</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-                        Perwakilan IKATSI UNSIL turut menyambut calon wisudawan, memaparkan peluang jenjang karier, serta mendukung program mentoring alumni untuk mempercepat transisi lulusan ke dunia kerja industri.
-                    </p>
-                </div>
-            </div>
+            @endif
 
         </div>
     </section>

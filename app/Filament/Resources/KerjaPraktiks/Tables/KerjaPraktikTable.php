@@ -23,6 +23,10 @@ class KerjaPraktikTable
                     ->searchable()
                     ->weight('bold')
                     ->wrap(),
+                TextColumn::make('halaman')
+                    ->label('Halaman')
+                    ->badge()
+                    ->formatStateUsing(fn (string $state): string => KerjaPraktik::halamanOptions()[$state] ?? $state),
                 TextColumn::make('kategori')
                     ->label('Kategori')
                     ->badge()
@@ -37,6 +41,9 @@ class KerjaPraktikTable
             ])
             ->defaultSort('urutan')
             ->filters([
+                SelectFilter::make('halaman')
+                    ->label('Halaman')
+                    ->options(KerjaPraktik::halamanOptions()),
                 SelectFilter::make('kategori')
                     ->label('Kategori')
                     ->options(KerjaPraktik::kategoriOptions()),

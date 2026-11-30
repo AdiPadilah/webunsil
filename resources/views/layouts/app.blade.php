@@ -505,7 +505,7 @@
                         </li>
                         <li class="flex items-start gap-2">
                             <i class="fa-brands fa-instagram text-pink-400 mt-0.5 w-4"></i>
-                            <a href="https://instagram.com/sipilunsil" target="_blank" class="hover:text-white transition">@sipilunsil</a>
+                            <a href="{{ $settingLayout->instagramUrl() }}" target="_blank" class="hover:text-white transition">{{ $settingLayout->instagramHandle() }}</a>
                         </li>
                     </ul>
                 </div>

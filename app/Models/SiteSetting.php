@@ -46,7 +46,23 @@ class SiteSetting extends Model
             'kontak_email' => 'sipil@unsil.ac.id',
             'jam_layanan' => 'Senin s.d. Jumat, 07.30 - 16.00 WIB',
             'layanan_portal_url' => 'https://s.id/Tugas-akhir-TSipil',
+            'instagram_url' => 'https://instagram.com/sipilunsil',
+            'alumni_tracer_url' => null,
         ];
+    }
+
+    public function instagramUrl(): string
+    {
+        $url = trim((string) $this->instagram_url);
+
+        return $url !== '' ? $url : (string) static::defaults()['instagram_url'];
+    }
+
+    public function instagramHandle(): string
+    {
+        $path = trim((string) (parse_url($this->instagramUrl(), PHP_URL_PATH) ?? ''), '/');
+
+        return $path !== '' ? '@' . explode('/', $path)[0] : '@sipilunsil';
     }
 
     public function portalUrl(): string

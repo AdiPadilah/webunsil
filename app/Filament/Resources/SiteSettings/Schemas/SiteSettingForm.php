@@ -104,15 +104,25 @@ class SiteSettingForm
                 ])
                 ->columns(2),
 
-            Section::make('Portal Layanan Terpadu')
+            Section::make('Portal Layanan, Sosial & Alumni')
                 ->schema([
                     TextInput::make('layanan_portal_url')
                         ->label('Tautan Portal Tugas Akhir')
                         ->url()
                         ->default($defaults['layanan_portal_url'])
-                        ->required()
+                        ->required(),
+                    TextInput::make('instagram_url')
+                        ->label('Tautan Instagram Resmi Prodi')
+                        ->url()
+                        ->default($defaults['instagram_url'])
+                        ->required(),
+                    TextInput::make('alumni_tracer_url')
+                        ->label('Tautan Tracer Study Alumni (Opsional)')
+                        ->url()
+                        ->nullable()
                         ->columnSpanFull(),
-                ]),
+                ])
+                ->columns(2),
         ]);
     }
 }

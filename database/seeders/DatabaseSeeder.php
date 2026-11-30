@@ -33,6 +33,8 @@ class DatabaseSeeder extends Seeder
             PrestasiSeeder::class,
             DosenSeeder::class,
             FacilityPhotoSeeder::class,
+            AgendaSeeder::class,
+            KemahasiswaanItemSeeder::class,
         ]);
     }
 }

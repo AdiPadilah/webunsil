@@ -19,11 +19,11 @@ class KerjaPraktikResource extends Resource
 {
     protected static ?string $model = KerjaPraktik::class;
 
-    protected static ?string $navigationLabel = 'Kerja Praktik';
+    protected static ?string $navigationLabel = 'Panduan KP & Skripsi';
 
-    protected static ?string $modelLabel = 'Kerja Praktik';
+    protected static ?string $modelLabel = 'Panduan KP & Skripsi';
 
-    protected static ?string $pluralModelLabel = 'Informasi Kerja Praktik';
+    protected static ?string $pluralModelLabel = 'Panduan KP & Skripsi';
 
     protected static string | UnitEnum | null $navigationGroup = 'Layanan Akademik';
 

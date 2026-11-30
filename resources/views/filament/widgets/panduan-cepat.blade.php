@@ -1,6 +1,9 @@
 @php
+    use App\Filament\Resources\Agendas\AgendaResource;
     use App\Filament\Resources\FacilityPhotos\FacilityPhotoResource;
+    use App\Filament\Resources\KemahasiswaanItems\KemahasiswaanResource;
     use App\Filament\Resources\KerjaPraktiks\KerjaPraktikResource;
+    use App\Filament\Resources\Mitras\MitraResource;
     use App\Filament\Resources\SiteSettings\SiteSettingResource;
     use App\Filament\Resources\TenagaKependidikans\TenagaKependidikanResource;
     use Filament\Support\Icons\Heroicon;
@@ -79,12 +82,36 @@
             'color' => '#be123c',
         ],
         [
-            'label' => 'Kerja Praktik',
-            'sub' => 'Panduan & Dokumen KP',
+            'label' => 'Panduan KP & Skripsi',
+            'sub' => 'Kerja Praktik & Alur',
             'href' => KerjaPraktikResource::getUrl(),
             'icon' => Heroicon::OutlinedBriefcase,
             'bg' => 'linear-gradient(145deg, #fef9c3 0%, #fef08a 100%)',
             'color' => '#a16207',
+        ],
+        [
+            'label' => 'Agenda Kegiatan',
+            'sub' => 'Sidebar Agenda Berita',
+            'href' => AgendaResource::getUrl(),
+            'icon' => Heroicon::OutlinedCalendar,
+            'bg' => 'linear-gradient(145deg, #ffedd5 0%, #fed7aa 100%)',
+            'color' => '#c2410c',
+        ],
+        [
+            'label' => 'Mitra & Kolaborasi',
+            'sub' => 'Industri, PUPR & Kampus',
+            'href' => MitraResource::getUrl(),
+            'icon' => Heroicon::OutlinedBuildingOffice2,
+            'bg' => 'linear-gradient(145deg, #e0e7ff 0%, #c7d2fe 100%)',
+            'color' => '#3730a3',
+        ],
+        [
+            'label' => 'HMS & Ikatan Alumni',
+            'sub' => 'Program & Tracer Study',
+            'href' => KemahasiswaanResource::getUrl(),
+            'icon' => Heroicon::OutlinedUserGroup,
+            'bg' => 'linear-gradient(145deg, #ccfbf1 0%, #99f6e4 100%)',
+            'color' => '#0f766e',
         ],
         [
             'label' => 'Statistik & Info Prodi',

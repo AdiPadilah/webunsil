@@ -21,5 +21,6 @@
             </h1>
         </div>
     </section>
-@endsection
 
+    @include('pages._panduan-list', ['halaman' => 'alur-kp-skripsi'])
+@endsection

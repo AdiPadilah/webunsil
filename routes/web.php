@@ -124,6 +124,7 @@ foreach ([
     'muhamad-anugerah',
     'ridha-al-mustafa',
     'gary-raya-prima',
+    'raden-roro-dita',
 ] as $dosenSlug) {
     $routeName = 'dosen.' . $dosenSlug;
 
@@ -133,21 +134,6 @@ foreach ([
 
 Route::get('/dosen/{slug}', fn (string $slug) => $renderDosenProfile($slug, 'dosen.' . $slug, true))
     ->name('dosen.show');
-
-// Profil Dosen Spesifik: Raden Roro Dita Arviananda
-Route::get('/dosen/raden-roro-dita', function () {
-    $dosen = \App\Models\Dosen::where('slug', 'raden-roro-dita')
-        ->orWhere('profile_route', 'dosen.raden-roro-dita')
-        ->first();
-
-    $books = \App\Models\Buku::published()
-        ->where('penulis_route', 'dosen.raden-roro-dita')
-        ->orderByDesc('tahun')
-        ->orderByDesc('id')
-        ->get();
-
-    return view('pages.dosen.raden-roro-dita', compact('dosen', 'books'));
-})->name('dosen.raden-roro-dita');
 
 // 5. Akademik (Hub Page sesuai layout ITS)
 Route::get('/akademik', function () {
@@ -281,7 +267,12 @@ Route::get('/penelitian', function () {
 
 // 9b. Turunan Riset & Kolaborasi: Kolaborasi
 Route::get('/kolaborasi', function () {
-    return view('pages.kolaborasi');
+    $mitras = \App\Models\Mitra::published()
+        ->orderBy('urutan')
+        ->orderBy('id')
+        ->get();
+
+    return view('pages.kolaborasi', compact('mitras'));
 })->name('kolaborasi');
 
 // 9c. Turunan Riset & Kolaborasi: Pengabdian (PkM)
@@ -303,12 +294,19 @@ Route::get('/buku', function () {
 
 // 9e. Turunan Penelitian / Riset: Publikasi
 Route::get('/publikasi', function () {
-    return view('pages.publikasi');
+    $penelitians = \App\Models\Penelitian::published()->orderByDesc('tahun')->orderByDesc('id')->get();
+    $pengabdians = \App\Models\Pengabdian::published()->orderByDesc('tahun')->orderByDesc('id')->get();
+    $books = \App\Models\Buku::published()->orderByDesc('tahun')->orderByDesc('id')->get();
+
+    return view('pages.publikasi', compact('penelitians', 'pengabdians', 'books'));
 })->name('publikasi');
 
 // 10. Karya Dosen
 Route::get('/karya-dosen', function () {
-    return view('pages.karya-dosen');
+    $featuredBooks = \App\Models\Buku::published()->orderByDesc('tahun')->orderByDesc('id')->take(2)->get();
+    $featuredPapers = \App\Models\Penelitian::published()->orderByDesc('tahun')->orderByDesc('id')->take(3)->get();
+
+    return view('pages.karya-dosen', compact('featuredBooks', 'featuredPapers'));
 })->name('karya-dosen');
 
 // 11. Mahasiswa dan Alumni
@@ -317,34 +315,39 @@ Route::get('/mahasiswa-alumni', function () {
 })->name('mahasiswa-alumni');
 
 Route::get('/himpunan-mahasiswa', function () {
-    return view('pages.himpunan-mahasiswa');
+    $items = \App\Models\KemahasiswaanItem::itemsFor('hms');
+
+    return view('pages.himpunan-mahasiswa', compact('items'));
 })->name('himpunan-mahasiswa');
 
 Route::get('/ikatan-alumni', function () {
-    return view('pages.ikatan-alumni');
+    $items = \App\Models\KemahasiswaanItem::itemsFor('alumni');
+
+    return view('pages.ikatan-alumni', compact('items'));
 })->name('ikatan-alumni');
 
 // 11a. Kerja Praktik & Alur Pengurusan Kerja Praktik & Skripsi
-Route::get('/kerja-praktik', function () {
+$renderPanduanPage = function (string $halaman, string $view) {
     $items = \App\Models\KerjaPraktik::published()
+        ->where('halaman', $halaman)
         ->orderBy('urutan')
         ->orderBy('id')
         ->get();
 
-    return view('pages.kerja-praktik', compact('items'));
-})->name('kerja-praktik');
+    return view($view, compact('items'));
+};
 
-Route::get('/alur-pengurusan-kerja-praktik', function () {
-    return view('pages.alur-pengurusan-kerja-praktik');
-})->name('alur-pengurusan-kerja-praktik');
+Route::get('/kerja-praktik', fn () => $renderPanduanPage('kerja-praktik', 'pages.kerja-praktik'))
+    ->name('kerja-praktik');
 
-Route::get('/alur-pengurusan-skripsi', function () {
-    return view('pages.alur-pengurusan-skripsi');
-})->name('alur-pengurusan-skripsi');
+Route::get('/alur-pengurusan-kerja-praktik', fn () => $renderPanduanPage('alur-kerja-praktik', 'pages.alur-pengurusan-kerja-praktik'))
+    ->name('alur-pengurusan-kerja-praktik');
 
-Route::get('/alur-pengurusan-kp-skripsi', function () {
-    return view('pages.alur-pengurusan-kp-skripsi');
-})->name('alur-pengurusan-kp-skripsi');
+Route::get('/alur-pengurusan-skripsi', fn () => $renderPanduanPage('alur-skripsi', 'pages.alur-pengurusan-skripsi'))
+    ->name('alur-pengurusan-skripsi');
+
+Route::get('/alur-pengurusan-kp-skripsi', fn () => $renderPanduanPage('alur-kp-skripsi', 'pages.alur-pengurusan-kp-skripsi'))
+    ->name('alur-pengurusan-kp-skripsi');
 
 // 11b. Jadwal Sidang Skripsi
 Route::get('/jadwal-sidang-skripsi', function () {
@@ -378,7 +381,9 @@ Route::get('/berita', function () {
     $articles = \App\Models\Article::where('is_published', true)
         ->orderBy('published_at', 'desc')
         ->paginate(8);
-    return view('pages.berita', compact('articles'));
+    $agendas = \App\Models\Agenda::groupedForSidebar();
+
+    return view('pages.berita', compact('articles', 'agendas'));
 })->name('berita.index');
 
 Route::get('/berita/detail/{slug}', function ($slug) {

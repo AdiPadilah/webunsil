@@ -58,30 +58,40 @@
 
                 {{-- Buku ber-ISBN — Kolom kanan --}}
                 <div class="lg:col-span-2 flex flex-col gap-5" id="buku">
+                    @php
+                        $karyaBooks = ($featuredBooks ?? collect());
+                        if ($karyaBooks->isEmpty()) {
+                            $karyaBooks = \App\Models\Buku::published()->orderByDesc('tahun')->orderByDesc('id')->take(2)->get();
+                        }
+                        $karyaPapers = ($featuredPapers ?? collect());
+                        if ($karyaPapers->isEmpty()) {
+                            $karyaPapers = \App\Models\Penelitian::published()->orderByDesc('tahun')->orderByDesc('id')->take(3)->get();
+                        }
+                    @endphp
 
-                    {{-- Buku 1 --}}
-                    <div class="group relative rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex-1 min-h-[160px] flex flex-col hover-lift">
-                        <img src="{{ asset('images/workshop-obe.jpg') }}" alt="Buku Manajemen Proyek"
-                             class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/95 via-emerald-900/60 to-transparent"></div>
-                        <div class="relative z-10 mt-auto p-6">
-                            <span class="text-amber-400 text-xs font-semibold block mb-1">Buku Ajar &bull; 2024</span>
-                            <h3 class="text-sm font-bold text-white leading-tight">Manajemen Proyek: Manajemen Kualitas Proyek</h3>
-                            <p class="text-emerald-200 text-[11px] mt-1">Hidayanto, S.T., M.T. · ISBN: 978-623-8722-77-8</p>
+                    @forelse ($karyaBooks as $kBook)
+                        <div class="group relative rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex-1 min-h-[160px] flex flex-col hover-lift">
+                            <img src="{{ $kBook->cover_url ?: asset($loop->first ? 'images/workshop-obe.jpg' : 'images/lab-civil.jpg') }}" alt="{{ $kBook->judul }}"
+                                 class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t {{ $loop->first ? 'from-emerald-900/95 via-emerald-900/60' : 'from-blue-900/95 via-blue-900/60' }} to-transparent"></div>
+                            <div class="relative z-10 mt-auto p-6">
+                                <span class="text-amber-400 text-xs font-semibold block mb-1">{{ $kBook->label ?: 'Buku Ajar' }}{{ $kBook->tahun ? ' • ' . $kBook->tahun : '' }}</span>
+                                <h3 class="text-sm font-bold text-white leading-tight">{{ $kBook->judul }}</h3>
+                                <p class="{{ $loop->first ? 'text-emerald-200' : 'text-blue-200' }} text-[11px] mt-1">
+                                    {{ $kBook->penulis }}{{ $kBook->isbn ? ' · ISBN: ' . $kBook->isbn : '' }}
+                                </p>
+                            </div>
                         </div>
-                    </div>
-
-                    {{-- Buku 2 --}}
-                    <div class="group relative rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex-1 min-h-[160px] flex flex-col hover-lift">
-                        <img src="{{ asset('images/lab-civil.jpg') }}" alt="Buku Manajemen Konstruksi"
-                             class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-blue-900/95 via-blue-900/60 to-transparent"></div>
-                        <div class="relative z-10 mt-auto p-6">
-                            <span class="text-amber-400 text-xs font-semibold block mb-1">Buku Ajar &bull; 2025</span>
-                            <h3 class="text-sm font-bold text-white leading-tight">Manajemen Konstruksi</h3>
-                            <p class="text-blue-200 text-[11px] mt-1">M. Ridha Al Mustafa, S.T., M.T. · ISBN: 978-634-7310-43-9</p>
+                    @empty
+                        <div class="group relative rounded-3xl overflow-hidden shadow-md flex-1 min-h-[160px] flex flex-col">
+                            <img src="{{ asset('images/workshop-obe.jpg') }}" alt="Buku Ajar Dosen" class="absolute inset-0 w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/95 via-emerald-900/60 to-transparent"></div>
+                            <div class="relative z-10 mt-auto p-6">
+                                <span class="text-amber-400 text-xs font-semibold block mb-1">Buku Ajar</span>
+                                <h3 class="text-sm font-bold text-white leading-tight">Katalog Buku Ajar Teknik Sipil UNSIL</h3>
+                            </div>
                         </div>
-                    </div>
+                    @endforelse
 
                     <a href="{{ route('buku') }}"
                        class="inline-flex items-center justify-between px-5 py-3 rounded-2xl bg-[#0B2A4A] hover:bg-[#133E6C] text-white text-xs font-semibold shadow-sm transition">
@@ -92,43 +102,27 @@
                 </div>
             </div>
 
-            {{-- Baris 2: Artikel jurnal terbaru + 1 buku lagi --}}
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 reveal">
-
-                <div class="group relative rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 h-52 flex flex-col hover-lift">
-                    <img src="{{ asset('images/seminar-taiwan-ncku.jpg') }}" alt="Seminar Taiwan"
-                         class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/30 to-transparent"></div>
-                    <div class="relative z-10 mt-auto p-5">
-                        <span class="text-[10px] text-blue-300 font-bold uppercase tracking-wider">Jurnal Akselerasi · 2025</span>
-                        <h4 class="text-sm font-bold text-white mt-0.5 leading-snug">Implementasi BIM 5D pada Perencanaan Kampus di Kab. Majalengka</h4>
-                        <p class="text-slate-400 text-[11px] mt-1">Hidayanto, Empung, dkk.</p>
-                    </div>
+            {{-- Baris 2: Artikel jurnal terbaru dari Admin Penelitian --}}
+            @if ($karyaPapers->isNotEmpty())
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 reveal">
+                    @foreach ($karyaPapers as $paper)
+                        @php
+                            $paperFallbackImgs = ['images/seminar-taiwan-ncku.jpg', 'images/unsil-seminar-hathi-air.jpg', 'images/unsil-seminar-jalan-tol.jpeg'];
+                            $paperThumb = $paper->cover_url ?: asset($paperFallbackImgs[$loop->index % 3]);
+                        @endphp
+                        <div class="group relative rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 h-52 flex flex-col hover-lift">
+                            <img src="{{ $paperThumb }}" alt="{{ $paper->judul }}"
+                                 class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/35 to-transparent"></div>
+                            <div class="relative z-10 mt-auto p-5">
+                                <span class="text-[10px] text-blue-300 font-bold uppercase tracking-wider">{{ $paper->nama_jurnal }}{{ $paper->tahun ? ' · ' . $paper->tahun : '' }}</span>
+                                <h4 class="text-sm font-bold text-white mt-0.5 leading-snug line-clamp-2">{{ $paper->judul }}</h4>
+                                <p class="text-slate-300 text-[11px] mt-1 line-clamp-1">{{ $paper->penulis }}</p>
+                            </div>
+                        </div>
+                    @endforeach
                 </div>
-
-                <div class="group relative rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 h-52 flex flex-col hover-lift">
-                    <img src="{{ asset('images/unsil-seminar-hathi-air.jpg') }}" alt="Erosi DAS Citanduy"
-                         class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/30 to-transparent"></div>
-                    <div class="relative z-10 mt-auto p-5">
-                        <span class="text-[10px] text-cyan-300 font-bold uppercase tracking-wider">Jurnal Akselerasi · 2024</span>
-                        <h4 class="text-sm font-bold text-white mt-0.5 leading-snug">Analisis Laju Erosi DAS Citanduy Hulu Berbasis SIG (MUSLE)</h4>
-                        <p class="text-slate-400 text-[11px] mt-1">E. Khallilah, dkk.</p>
-                    </div>
-                </div>
-
-                <div class="group relative rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 h-52 flex flex-col hover-lift">
-                    <img src="{{ asset('images/unsil-seminar-jalan-tol.jpeg') }}" alt="Redesign Struktur Gedung"
-                         class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/30 to-transparent"></div>
-                    <div class="relative z-10 mt-auto p-5">
-                        <span class="text-[10px] text-emerald-300 font-bold uppercase tracking-wider">Jurnal Akselerasi · 2024</span>
-                        <h4 class="text-sm font-bold text-white mt-0.5 leading-snug">Kajian Redesign Struktur Gedung 5 Lantai Balai Pengobatan UNSIL</h4>
-                        <p class="text-slate-400 text-[11px] mt-1">M.S. Al Huseiny, R. Nursani</p>
-                    </div>
-                </div>
-
-            </div>
+            @endif
         </div>
     </section>
 

@@ -4,6 +4,10 @@
 @section('meta_description', 'Profil Himpunan Mahasiswa Sipil (HMS) Fakultas Teknik Universitas Siliwangi: kegiatan SCIENCE, pengembangan kepemimpinan, pengabdian, dan prestasi mahasiswa.')
 
 @section('content')
+@php
+    $setting = $siteSetting ?? \App\Models\SiteSetting::current();
+    $items = $items ?? \App\Models\KemahasiswaanItem::itemsFor('hms');
+@endphp
 
     {{-- Hero Banner --}}
     <section class="bg-[#0B2A4A] text-white py-12 md:py-16 border-b border-blue-950">
@@ -59,80 +63,52 @@
                             <i class="fa-solid fa-trophy text-[11px] text-amber-300"></i>
                             <span>Lihat Prestasi Mahasiswa</span>
                         </a>
-                        <a href="https://instagram.com/sipilunsil" target="_blank" rel="noopener noreferrer"
+                        <a href="{{ $setting->instagramUrl() }}" target="_blank" rel="noopener noreferrer"
                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition border border-slate-200">
                             <i class="fa-brands fa-instagram text-pink-600 text-sm"></i>
-                            <span>@sipilunsil</span>
+                            <span>{{ $setting->instagramHandle() }}</span>
                         </a>
                     </div>
                 </div>
             </div>
 
             {{-- Fokus Kegiatan HMS --}}
-            <div class="reveal">
-                <div class="mb-6">
-                    <h2 class="text-2xl font-bold text-[#0B2A4A] font-heading">Program &amp; Kegiatan Utama</h2>
-                    <p class="text-slate-600 text-sm mt-1">
-                        Rangkaian agenda tahunan mahasiswa Teknik Sipil Universitas Siliwangi dalam bidang akademik, keprofesian, dan pengabdian.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
-                        <div>
-                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-[#0070BA] flex items-center justify-center text-lg mb-4">
-                                <i class="fa-solid fa-bridge"></i>
-                            </div>
-                            <h3 class="text-base font-bold text-slate-900 font-heading">SCIENCE UNSIL</h3>
-                            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-                                Siliwangi Civil Engineering Creativity (SCIENCE) meliputi <em>National Bridge Design Competition</em>, Lomba Kuat Tekan Beton, Seminar Nasional, dan kunjungan ilmiah.
-                            </p>
-                        </div>
-                        <div class="mt-5 pt-4 border-t border-slate-100">
-                            <a href="{{ route('berita.kompetisi-jembatan') }}" class="text-xs font-semibold text-[#0070BA] hover:underline inline-flex items-center gap-1.5">
-                                <span>Liputan Kompetisi SCIENCE</span>
-                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                            </a>
-                        </div>
+            @if ($items->isNotEmpty())
+                <div class="reveal">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-bold text-[#0B2A4A] font-heading">Program &amp; Kegiatan Utama</h2>
+                        <p class="text-slate-600 text-sm mt-1">
+                            Rangkaian agenda tahunan mahasiswa Teknik Sipil Universitas Siliwangi dalam bidang akademik, keprofesian, dan pengabdian.
+                        </p>
                     </div>
 
-                    <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
-                        <div>
-                            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg mb-4">
-                                <i class="fa-solid fa-medal"></i>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        @foreach ($items as $item)
+                            <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
+                                <div>
+                                    <div class="w-11 h-11 rounded-xl {{ $item->badgeClasses() }} flex items-center justify-center text-lg mb-4">
+                                        <i class="{{ $item->ikon ?: 'fa-solid fa-star' }}"></i>
+                                    </div>
+                                    <h3 class="text-base font-bold text-slate-900 font-heading">{{ $item->judul }}</h3>
+                                    @if (filled($item->deskripsi))
+                                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                                            {{ $item->deskripsi }}
+                                        </p>
+                                    @endif
+                                </div>
+                                @if (filled($item->tautan_url))
+                                    <div class="mt-5 pt-4 border-t border-slate-100">
+                                        <a href="{{ $item->tautan_url }}" class="text-xs font-semibold text-[#0070BA] hover:underline inline-flex items-center gap-1.5">
+                                            <span>{{ $item->tautan_label ?: 'Selengkapnya' }}</span>
+                                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                        </a>
+                                    </div>
+                                @endif
                             </div>
-                            <h3 class="text-base font-bold text-slate-900 font-heading">Kompetisi &amp; PKM</h3>
-                            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-                                Keikutsertaan dan capaian finalis mahasiswa dalam Lomba Kuat Tekan Beton Nasional, Bridge Design Competition, serta Program Kreativitas Mahasiswa (PKM).
-                            </p>
-                        </div>
-                        <div class="mt-5 pt-4 border-t border-slate-100">
-                            <a href="{{ route('prestasi-mahasiswa') }}" class="text-xs font-semibold text-[#0070BA] hover:underline inline-flex items-center gap-1.5">
-                                <span>Daftar Prestasi Mahasiswa</span>
-                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
-                        <div>
-                            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg mb-4">
-                                <i class="fa-solid fa-water"></i>
-                            </div>
-                            <h3 class="text-base font-bold text-slate-900 font-heading">Kunjungan Ilmiah &amp; Seminar</h3>
-                            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-                                Pembelajaran lapangan langsung pada proyek infrastruktur strategis seperti Bendungan Leuwikeris serta seminar nasional rekayasa sipil berkelanjutan.
-                            </p>
-                        </div>
-                        <div class="mt-5 pt-4 border-t border-slate-100">
-                            <a href="{{ route('berita.kunjungan-leuwikeris') }}" class="text-xs font-semibold text-[#0070BA] hover:underline inline-flex items-center gap-1.5">
-                                <span>Berita Kunjungan Leuwikeris</span>
-                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                            </a>
-                        </div>
+                        @endforeach
                     </div>
                 </div>
-            </div>
+            @endif
 
         </div>
     </section>

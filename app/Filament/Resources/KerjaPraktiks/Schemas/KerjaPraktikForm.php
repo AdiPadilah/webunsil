@@ -17,12 +17,17 @@ class KerjaPraktikForm
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Konten Kerja Praktik')
+            Section::make('Konten Kerja Praktik & Alur Akademik')
                 ->schema([
                     TextInput::make('judul')
                         ->label('Judul Informasi / Panduan')
                         ->required()
                         ->columnSpanFull(),
+                    Select::make('halaman')
+                        ->label('Halaman Tujuan')
+                        ->options(KerjaPraktik::halamanOptions())
+                        ->default('kerja-praktik')
+                        ->required(),
                     Select::make('kategori')
                         ->label('Kategori')
                         ->options(KerjaPraktik::kategoriOptions())
@@ -32,7 +37,8 @@ class KerjaPraktikForm
                         ->label('Urutan Tampil')
                         ->numeric()
                         ->default(0)
-                        ->dehydrateStateUsing(fn (mixed $state): int => (int) ($state ?? 0)),
+                        ->dehydrateStateUsing(fn (mixed $state): int => (int) ($state ?? 0))
+                        ->columnSpanFull(),
                     Textarea::make('ringkasan')
                         ->label('Ringkasan Singkat (Opsional)')
                         ->rows(2)

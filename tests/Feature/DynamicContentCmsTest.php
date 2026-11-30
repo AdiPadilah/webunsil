@@ -2,6 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Resources\Agendas\AgendaResource;
+use App\Filament\Resources\Agendas\Pages\CreateAgenda;
+use App\Filament\Resources\Agendas\Pages\EditAgenda;
+use App\Filament\Resources\Agendas\Pages\ListAgendas;
 use App\Filament\Resources\Articles\ArticleResource;
 use App\Filament\Resources\Articles\Pages\CreateArticle;
 use App\Filament\Resources\Articles\Pages\EditArticle;
@@ -28,6 +32,14 @@ use App\Filament\Resources\KerjaPraktiks\KerjaPraktikResource;
 use App\Filament\Resources\KerjaPraktiks\Pages\CreateKerjaPraktik;
 use App\Filament\Resources\KerjaPraktiks\Pages\EditKerjaPraktik;
 use App\Filament\Resources\KerjaPraktiks\Pages\ListKerjaPraktiks;
+use App\Filament\Resources\KemahasiswaanItems\KemahasiswaanResource;
+use App\Filament\Resources\KemahasiswaanItems\Pages\CreateKemahasiswaanItem;
+use App\Filament\Resources\KemahasiswaanItems\Pages\EditKemahasiswaanItem;
+use App\Filament\Resources\KemahasiswaanItems\Pages\ListKemahasiswaanItems;
+use App\Filament\Resources\Mitras\MitraResource;
+use App\Filament\Resources\Mitras\Pages\CreateMitra;
+use App\Filament\Resources\Mitras\Pages\EditMitra;
+use App\Filament\Resources\Mitras\Pages\ListMitras;
 use App\Filament\Resources\Penelitians\Pages\CreatePenelitian;
 use App\Filament\Resources\Penelitians\Pages\EditPenelitian;
 use App\Filament\Resources\Penelitians\Pages\ListPenelitians;
@@ -53,22 +65,27 @@ use App\Filament\Widgets\KomposisiKontenWidget;
 use App\Filament\Widgets\PanduanCepatWidget;
 use App\Filament\Widgets\ProdiStatsWidget;
 use App\Filament\Widgets\WelcomeHeroWidget;
+use App\Models\Agenda;
 use App\Models\Article;
 use App\Models\Buku;
 use App\Models\DefenseSchedule;
 use App\Models\Dosen;
 use App\Models\FacilityPhoto;
+use App\Models\KemahasiswaanItem;
 use App\Models\KerjaPraktik;
+use App\Models\Mitra;
 use App\Models\Penelitian;
 use App\Models\Pengabdian;
 use App\Models\Prestasi;
 use App\Models\SiteSetting;
 use App\Models\TenagaKependidikan;
 use App\Models\User;
+use Database\Seeders\AgendaSeeder;
 use Database\Seeders\ArticleSeeder;
 use Database\Seeders\BukuSeeder;
 use Database\Seeders\DosenSeeder;
 use Database\Seeders\FacilityPhotoSeeder;
+use Database\Seeders\KemahasiswaanItemSeeder;
 use Database\Seeders\PenelitianSeeder;
 use Database\Seeders\PengabdianSeeder;
 use Database\Seeders\PrestasiSeeder;
@@ -97,6 +114,8 @@ class DynamicContentCmsTest extends TestCase
             PrestasiSeeder::class,
             DosenSeeder::class,
             FacilityPhotoSeeder::class,
+            AgendaSeeder::class,
+            KemahasiswaanItemSeeder::class,
         ]);
 
         $this->assertSame(14, Article::count());
@@ -107,6 +126,8 @@ class DynamicContentCmsTest extends TestCase
         $this->assertSame(6, Prestasi::count());
         $this->assertSame(24, Dosen::count());
         $this->assertSame(31, FacilityPhoto::count());
+        $this->assertSame(5, Agenda::count());
+        $this->assertSame(5, KemahasiswaanItem::count());
 
         $this->get('/')
             ->assertOk()
@@ -468,6 +489,12 @@ class DynamicContentCmsTest extends TestCase
         Livewire::test(CreateKerjaPraktik::class)->assertOk();
         Livewire::test(ListFacilityPhotos::class)->assertOk();
         Livewire::test(CreateFacilityPhoto::class)->assertOk();
+        Livewire::test(ListAgendas::class)->assertOk();
+        Livewire::test(CreateAgenda::class)->assertOk();
+        Livewire::test(ListMitras::class)->assertOk();
+        Livewire::test(CreateMitra::class)->assertOk();
+        Livewire::test(ListKemahasiswaanItems::class)->assertOk();
+        Livewire::test(CreateKemahasiswaanItem::class)->assertOk();
 
         Storage::fake('public');
 
@@ -1027,14 +1054,24 @@ class DynamicContentCmsTest extends TestCase
 
         $this->assertDatabaseMissing('facility_photos', ['id' => $aulaPhoto->getKey()]);
 
-        // 11. Portal Layanan Terpadu URL di Pengaturan Website & Redirect Login Mahasiswa
+        // 11. Portal Layanan Terpadu, Instagram & Tracer Study di SiteSetting
         Livewire::test(CreateSiteSetting::class)
             ->fillForm([
                 'layanan_portal_url' => 'https://drive.unsil.ac.id/portal-ta-baru',
+                'instagram_url' => 'https://instagram.com/sipilunsil.official',
+                'alumni_tracer_url' => 'https://tracer.unsil.ac.id/sipil',
             ])
             ->call('create')
             ->assertHasNoFormErrors()
             ->assertRedirect(SiteSettingResource::getUrl('index'));
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('@sipilunsil.official');
+
+        $this->get('/ikatan-alumni')
+            ->assertOk()
+            ->assertSee('https://tracer.unsil.ac.id/sipil', false);
 
         $mahasiswa = User::factory()->create([
             'npm' => '217002999',
@@ -1051,6 +1088,121 @@ class DynamicContentCmsTest extends TestCase
         $this->get('/layanan')
             ->assertOk()
             ->assertSee('https://drive.unsil.ac.id/portal-ta-baru', false);
+
+        // 12. Agenda Kegiatan - Create, Read di sidebar Berita, Update, Delete
+        Livewire::test(CreateAgenda::class)
+            ->fillForm([
+                'judul' => 'Kuliah Umum Rekayasa Gempa 2027',
+                'tanggal_label' => '15 Januari 2027',
+                'status' => 'mendatang',
+                'lokasi' => 'Auditorium FT UNSIL',
+                'subjudul' => 'Pembicara Nasional',
+                'urutan' => 1,
+                'is_published' => true,
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(AgendaResource::getUrl('index'));
+
+        $agenda = Agenda::where('judul', 'Kuliah Umum Rekayasa Gempa 2027')->firstOrFail();
+
+        $this->get('/berita')->assertOk()->assertSee('Kuliah Umum Rekayasa Gempa 2027');
+
+        Livewire::test(EditAgenda::class, ['record' => $agenda->getKey()])
+            ->fillForm(['status' => 'selesai', 'judul' => 'Kuliah Umum Rekayasa Gempa (Selesai)'])
+            ->call('save')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(AgendaResource::getUrl('index'));
+
+        $this->get('/berita')->assertOk()->assertSee('Kuliah Umum Rekayasa Gempa (Selesai)');
+
+        Livewire::test(ListAgendas::class)
+            ->assertCanSeeTableRecords([$agenda])
+            ->callTableAction('delete', $agenda);
+
+        $this->assertDatabaseMissing('agendas', ['id' => $agenda->getKey()]);
+
+        // 13. Mitra & Kolaborasi - Create, Read di Kolaborasi, Update, Delete
+        Livewire::test(CreateMitra::class)
+            ->fillForm([
+                'nama' => 'PT Adhi Karya (Persero) Tbk',
+                'kategori' => 'industri',
+                'periode' => '2025 – 2030',
+                'deskripsi' => 'Magang industri & kuliah praktisi konstruksi jalan tol.',
+                'urutan' => 1,
+                'is_published' => true,
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(MitraResource::getUrl('index'));
+
+        $mitra = Mitra::where('nama', 'PT Adhi Karya (Persero) Tbk')->firstOrFail();
+
+        $this->get('/kolaborasi')->assertOk()->assertSee('PT Adhi Karya (Persero) Tbk');
+
+        Livewire::test(EditMitra::class, ['record' => $mitra->getKey()])
+            ->fillForm(['periode' => '2026 – 2031'])
+            ->call('save')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(MitraResource::getUrl('index'));
+
+        $this->get('/kolaborasi')->assertOk()->assertSee('2026 – 2031');
+
+        Livewire::test(ListMitras::class)
+            ->assertCanSeeTableRecords([$mitra])
+            ->callTableAction('delete', $mitra);
+
+        $this->assertDatabaseMissing('mitras', ['id' => $mitra->getKey()]);
+
+        // 14. HMS & Ikatan Alumni + Alur Skripsi via Panduan KP & Skripsi
+        Livewire::test(CreateKemahasiswaanItem::class)
+            ->fillForm([
+                'bagian' => 'hms',
+                'judul' => 'Civil Engineering Fair 2027',
+                'deskripsi' => 'Kompetisi maket dan seminar nasional HMS.',
+                'ikon' => 'fa-solid fa-star',
+                'warna' => 'blue',
+                'urutan' => 1,
+                'is_published' => true,
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(KemahasiswaanResource::getUrl('index'));
+
+        $hmsItem = KemahasiswaanItem::where('judul', 'Civil Engineering Fair 2027')->firstOrFail();
+
+        $this->get('/himpunan-mahasiswa')->assertOk()->assertSee('Civil Engineering Fair 2027');
+
+        Livewire::test(EditKemahasiswaanItem::class, ['record' => $hmsItem->getKey()])
+            ->fillForm(['judul' => 'Civil Fair UNSIL 2027'])
+            ->call('save')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(KemahasiswaanResource::getUrl('index'));
+
+        $this->get('/himpunan-mahasiswa')->assertOk()->assertSee('Civil Fair UNSIL 2027');
+
+        Livewire::test(ListKemahasiswaanItems::class)
+            ->assertCanSeeTableRecords([$hmsItem])
+            ->callTableAction('delete', $hmsItem);
+
+        $this->assertDatabaseMissing('kemahasiswaan_items', ['id' => $hmsItem->getKey()]);
+
+        Livewire::test(CreateKerjaPraktik::class)
+            ->fillForm([
+                'halaman' => 'alur-skripsi',
+                'judul' => 'Tahap Pengajuan Judul Tugas Akhir',
+                'kategori' => 'alur',
+                'ringkasan' => 'Konsultasikan topik ke koordinator KBK.',
+                'urutan' => 1,
+                'is_published' => true,
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(KerjaPraktikResource::getUrl('index'));
+
+        $alurSkripsi = KerjaPraktik::where('judul', 'Tahap Pengajuan Judul Tugas Akhir')->firstOrFail();
+        $this->get('/alur-pengurusan-skripsi')->assertOk()->assertSee('Tahap Pengajuan Judul Tugas Akhir');
+        $alurSkripsi->delete();
     }
 
     public function test_cv_pdf_upload_auto_fills_dosen_form_and_supports_gemini(): void
