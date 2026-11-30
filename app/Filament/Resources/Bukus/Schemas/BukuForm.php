@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Bukus\Schemas;
 
+use App\Models\Buku;
 use App\Models\Dosen;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
@@ -43,16 +44,13 @@ class BukuForm
         $fields = array_merge($fields, [
             Select::make('kategori')
                 ->label('Kategori Buku')
-                ->options([
-                    'non-fiksi' => 'Buku Ajar / Non-Fiksi',
-                    'fiksi' => 'Fiksi / Novel',
-                ])
-                ->default('non-fiksi')
+                ->options(Buku::kategoriOptions())
+                ->default('referensi')
                 ->required(),
             TextInput::make('label')
                 ->label('Label Badge')
-                ->default('Non-Fiksi')
-                ->placeholder('Buku Referensi / Book Chapter / Novel Fiksi'),
+                ->default('Referensi')
+                ->placeholder('Buku Referensi / Book Chapter / Monograf'),
             TextInput::make('tahun')
                 ->label('Tahun Terbit (Opsional)')
                 ->numeric(),

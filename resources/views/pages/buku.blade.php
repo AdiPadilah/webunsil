@@ -56,8 +56,8 @@
                         $authorCounts[$authorLabel] = ($authorCounts[$authorLabel] ?? 0) + 1;
                     }
                 }
-                $nonFiksiCount = $books->where('kategori', 'non-fiksi')->count();
-                $fiksiCount = $books->where('kategori', 'fiksi')->count();
+                $referensiCount = $books->filter(fn ($book): bool => \App\Models\Buku::normalizeKategori($book->kategori) === 'referensi')->count();
+                $monografCount = $books->filter(fn ($book): bool => \App\Models\Buku::normalizeKategori($book->kategori) === 'monograf')->count();
             @endphp
 
             {{-- Toolbar Filter Multi-Dosen & Kategori --}}
@@ -93,11 +93,11 @@
                     <button type="button" data-cat="all" onclick="setBookCategory('all', this)" class="book-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#0B2A4A] text-white transition">
                         Semua ({{ $totalBooks }})
                     </button>
-                    <button type="button" data-cat="non-fiksi" onclick="setBookCategory('non-fiksi', this)" class="book-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-                        Buku Ajar &amp; Non-Fiksi ({{ $nonFiksiCount }})
+                    <button type="button" data-cat="referensi" onclick="setBookCategory('referensi', this)" class="book-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Referensi ({{ $referensiCount }})
                     </button>
-                    <button type="button" data-cat="fiksi" onclick="setBookCategory('fiksi', this)" class="book-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-                        Fiksi / Sastra ({{ $fiksiCount }})
+                    <button type="button" data-cat="monograf" onclick="setBookCategory('monograf', this)" class="book-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Monograf ({{ $monografCount }})
                     </button>
                 </div>
             </div>
@@ -107,21 +107,22 @@
                 @foreach($books as $index => $book)
                     @php
                         $matchedAuthors = $bookAuthorMap[$book->id] ?? [$book->penulis];
-                        $isFiksi = $book->kategori === 'fiksi';
-                        $labelText = $book->label ?: ($isFiksi ? 'Novel Fiksi' : 'Non-Fiksi');
-                        $badgeClasses = $isFiksi
+                        $normalizedKategori = \App\Models\Buku::normalizeKategori($book->kategori);
+                        $isMonograf = $normalizedKategori === 'monograf';
+                        $labelText = $book->label ?: ($isMonograf ? 'Monograf' : 'Referensi');
+                        $badgeClasses = $isMonograf
                             ? 'text-amber-800 bg-amber-50 border-amber-200/80'
                             : 'text-cyan-800 bg-cyan-50 border-cyan-200/80';
-                        $numClasses = $isFiksi
+                        $numClasses = $isMonograf
                             ? 'bg-amber-100 text-amber-800 border-amber-200/80'
                             : 'bg-cyan-100 text-cyan-800 border-cyan-200/80';
-                        $hoverBorder = $isFiksi ? 'hover:border-amber-400' : 'hover:border-cyan-400';
+                        $hoverBorder = $isMonograf ? 'hover:border-amber-400' : 'hover:border-cyan-400';
                         $coverUrl = $book->cover_url;
                         $penulisUrl = (!empty($book->penulis_route) && Route::has($book->penulis_route))
                             ? route($book->penulis_route)
                             : $book->dosens->first()?->profile_url;
                     @endphp
-                    <article data-category="{{ $book->kategori }}"
+                    <article data-category="{{ $normalizedKategori }}"
                              data-authors="{{ '|' . implode('|', $matchedAuthors) . '|' }}"
                              data-search="{{ strtolower($book->judul . ' ' . $book->penulis . ' ' . ($book->isbn ?? '')) }}"
                              class="book-card bg-white rounded-2xl border border-slate-200/90 {{ $hoverBorder }} p-4 sm:p-5 shadow-xs hover:shadow-md transition-all duration-200 flex items-start gap-4 group">

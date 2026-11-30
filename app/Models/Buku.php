@@ -34,12 +34,32 @@ class Buku extends Model
         ];
     }
 
+    /**
+     * @return array<string, string>
+     */
+    public static function kategoriOptions(): array
+    {
+        return [
+            'referensi' => 'Referensi',
+            'monograf' => 'Monograf',
+        ];
+    }
+
+    public static function normalizeKategori(?string $kategori): string
+    {
+        return match (mb_strtolower(trim((string) $kategori))) {
+            'fiksi', 'monograf' => 'monograf',
+            default => 'referensi',
+        };
+    }
+
     protected static function booted(): void
     {
         static::saving(function (self $buku): void {
             if (is_string($buku->penulis)) {
                 $buku->penulis = static::normalizePenulis($buku->penulis);
             }
+            $buku->kategori = static::normalizeKategori($buku->kategori);
         });
 
         static::saved(function (self $buku): void {

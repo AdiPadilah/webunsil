@@ -26,18 +26,16 @@ class BukuTable
                     ->square(),
                 TextColumn::make('judul')->label('Judul')->searchable()->wrap()->weight('bold'),
                 TextColumn::make('penulis')->label('Penulis')->searchable(),
-                TextColumn::make('kategori')->label('Kategori')->badge()->colors([
-                    'info' => 'non-fiksi',
-                    'warning' => 'fiksi',
-                ]),
+                TextColumn::make('kategori')
+                    ->label('Kategori')
+                    ->badge()
+                    ->formatStateUsing(fn (?string $state): string => Buku::kategoriOptions()[Buku::normalizeKategori($state)] ?? 'Referensi')
+                    ->color(fn (?string $state): string => Buku::normalizeKategori($state) === 'monograf' ? 'warning' : 'info'),
                 TextColumn::make('isbn')->label('ISBN')->copyable(),
                 IconColumn::make('is_published')->label('Tayang')->boolean(),
             ])
             ->filters([
-                SelectFilter::make('kategori')->label('Kategori')->options([
-                    'non-fiksi' => 'Buku Ajar / Non-Fiksi',
-                    'fiksi' => 'Fiksi / Novel',
-                ]),
+                SelectFilter::make('kategori')->label('Kategori')->options(Buku::kategoriOptions()),
             ])
             ->recordActions([
                 EditAction::make(),
