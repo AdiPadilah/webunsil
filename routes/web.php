@@ -316,6 +316,14 @@ Route::get('/mahasiswa-alumni', function () {
     return view('pages.mahasiswa-alumni');
 })->name('mahasiswa-alumni');
 
+Route::get('/himpunan-mahasiswa', function () {
+    return view('pages.himpunan-mahasiswa');
+})->name('himpunan-mahasiswa');
+
+Route::get('/ikatan-alumni', function () {
+    return view('pages.ikatan-alumni');
+})->name('ikatan-alumni');
+
 // 11a. Kerja Praktik & Alur Pengurusan Kerja Praktik & Skripsi
 Route::get('/kerja-praktik', function () {
     $items = \App\Models\KerjaPraktik::published()

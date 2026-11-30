@@ -192,7 +192,7 @@
                                     <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
                                         Ajang tahunan bergengsi National Bridge Design Competition & Lomba Kuat Tekan Beton.
                                     </p>
-                                    <a href="{{ route('mahasiswa-alumni') }}" class="inline-block text-xs font-semibold text-[#0070BA] hover:underline mt-3">
+                                    <a href="{{ route('himpunan-mahasiswa') }}" class="inline-block text-xs font-semibold text-[#0070BA] hover:underline mt-3">
                                         Selengkapnya →
                                     </a>
                                 </div>
@@ -210,7 +210,7 @@
                                     <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
                                         Wadah pengembangan kepemimpinan, keprofesian, dan solidaritas mahasiswa Teknik Sipil UNSIL.
                                     </p>
-                                    <a href="{{ route('mahasiswa-alumni') }}" class="inline-block text-xs font-semibold text-[#0070BA] hover:underline mt-3">
+                                    <a href="{{ route('himpunan-mahasiswa') }}" class="inline-block text-xs font-semibold text-[#0070BA] hover:underline mt-3">
                                         Selengkapnya →
                                     </a>
                                 </div>

@@ -267,7 +267,7 @@
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
                         <h3 class="text-xs font-black text-slate-900 uppercase tracking-wider mb-4">Halaman Terkait</h3>
                         <div class="space-y-3">
-                            <a href="{{ route('mahasiswa-alumni') }}" class="flex items-start gap-3 group">
+                            <a href="{{ route('himpunan-mahasiswa') }}" class="flex items-start gap-3 group">
                                 <div class="w-14 h-12 rounded-lg overflow-hidden bg-slate-100 flex-shrink-0">
                                     <img src="{{ asset('images/event-3.jpg') }}" alt="SCIENCE Bridge" class="w-full h-full object-cover group-hover:scale-105 transition">
                                 </div>

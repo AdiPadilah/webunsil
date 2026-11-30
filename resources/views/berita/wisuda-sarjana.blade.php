@@ -109,8 +109,8 @@
                         <p class="text-xs text-slate-300 leading-relaxed mb-3">
                             Informasi seputar tracer study alumni, lowongan kerja keteknikan, dan kegiatan silaturahmi alumni Teknik Sipil UNSIL.
                         </p>
-                        <a href="{{ route('mahasiswa-alumni') }}" class="inline-flex items-center gap-2 bg-[#0070BA] hover:bg-blue-600 text-white text-xs font-bold px-4 py-2 rounded-xl transition w-full justify-center">
-                            <span>Halaman Mahasiswa &amp; Alumni</span>
+                        <a href="{{ route('ikatan-alumni') }}" class="inline-flex items-center gap-2 bg-[#0070BA] hover:bg-blue-600 text-white text-xs font-bold px-4 py-2 rounded-xl transition w-full justify-center">
+                            <span>Halaman Ikatan Alumni</span>
                             <i class="fa-solid fa-arrow-right text-[10px]"></i>
                         </a>
                     </div>
