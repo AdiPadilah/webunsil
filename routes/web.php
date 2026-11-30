@@ -368,8 +368,20 @@ $renderPanduanPage = function (string $halaman, string $view) {
     return view($view, compact('items'));
 };
 
-Route::get('/kerja-praktik', fn () => $renderPanduanPage('kerja-praktik', 'pages.kerja-praktik'))
-    ->name('kerja-praktik');
+Route::get('/kerja-praktik', function () {
+    $items = \App\Models\KerjaPraktik::published()
+        ->where('halaman', 'kerja-praktik')
+        ->orderBy('urutan')
+        ->orderBy('id')
+        ->get();
+
+    $pesertaList = \App\Models\PesertaKerjaPraktik::published()
+        ->orderBy('urutan')
+        ->orderBy('id')
+        ->get();
+
+    return view('pages.kerja-praktik', compact('items', 'pesertaList'));
+})->name('kerja-praktik');
 
 Route::get('/daftar-kerja-praktik', fn () => view('pages.daftar-kerja-praktik'))
     ->name('daftar-kerja-praktik');

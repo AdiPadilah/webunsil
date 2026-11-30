@@ -32,6 +32,10 @@ use App\Filament\Resources\KerjaPraktiks\KerjaPraktikResource;
 use App\Filament\Resources\KerjaPraktiks\Pages\CreateKerjaPraktik;
 use App\Filament\Resources\KerjaPraktiks\Pages\EditKerjaPraktik;
 use App\Filament\Resources\KerjaPraktiks\Pages\ListKerjaPraktiks;
+use App\Filament\Resources\PesertaKerjaPraktiks\Pages\CreatePesertaKerjaPraktik;
+use App\Filament\Resources\PesertaKerjaPraktiks\Pages\EditPesertaKerjaPraktik;
+use App\Filament\Resources\PesertaKerjaPraktiks\Pages\ListPesertaKerjaPraktiks;
+use App\Filament\Resources\PesertaKerjaPraktiks\PesertaKerjaPraktikResource;
 use App\Filament\Resources\KemahasiswaanItems\KemahasiswaanResource;
 use App\Filament\Resources\KemahasiswaanItems\Pages\CreateKemahasiswaanItem;
 use App\Filament\Resources\KemahasiswaanItems\Pages\EditKemahasiswaanItem;
@@ -73,6 +77,7 @@ use App\Models\Dosen;
 use App\Models\FacilityPhoto;
 use App\Models\KemahasiswaanItem;
 use App\Models\KerjaPraktik;
+use App\Models\PesertaKerjaPraktik;
 use App\Models\Mitra;
 use App\Models\Penelitian;
 use App\Models\Pengabdian;
@@ -152,7 +157,19 @@ class DynamicContentCmsTest extends TestCase
         $beritaPage2->assertSee('Tim Tirta Adhipermana Teknik Sipil UNSIL Menyabet Juara 1');
         $this->assertSame(6, substr_count($beritaPage2->getContent(), '<article class="bg-white rounded-xl'));
         $this->get('/publikasi')->assertOk();
-        $this->get('/kerja-praktik')->assertOk()->assertSee('Kerja Praktik');
+        $this->get('/kerja-praktik')
+            ->assertOk()
+            ->assertSee('Kerja Praktik')
+            ->assertSeeInOrder([
+                'No',
+                'Nama Mahasiswa',
+                'NPM',
+                'Asal Kota',
+                'Nama Perusahaan',
+                'Dosen Wali',
+                'Dosen Pembimbing',
+                'Waktu Pelaksanaan',
+            ]);
         $this->get('/alur-pengurusan-kerja-praktik')->assertOk();
         $this->get('/alur-pengurusan-skripsi')->assertOk()->assertSee('Alur Pengurusan Skripsi');
         $this->get('/fasilitas')
@@ -1017,6 +1034,61 @@ class DynamicContentCmsTest extends TestCase
             ->callTableAction('delete', $kp);
 
         $this->assertDatabaseMissing('kerja_praktiks', ['id' => $kp->getKey()]);
+
+        // 9b. Peserta Kerja Praktik - Create, Read, Hide Unpublished, Update, Delete
+        PesertaKerjaPraktik::create([
+            'nama_mahasiswa' => 'Mahasiswa Draft KP',
+            'npm' => '227011000',
+            'asal_kota' => 'Kota Bandung',
+            'nama_perusahaan' => 'PT Draft Konstruksi',
+            'dosen_wali' => 'Sri Wanto, S.T., M.T.',
+            'dosen_pembimbing' => 'Ir. M. Ridha Al Mustafa, S.T., M.T.',
+            'waktu_pelaksanaan' => 'Juli – Agustus 2026',
+            'is_published' => false,
+        ]);
+
+        Livewire::test(CreatePesertaKerjaPraktik::class)
+            ->fillForm([
+                'nama_mahasiswa' => 'Rizky Pratama Putra',
+                'npm' => '227011042',
+                'asal_kota' => 'Kota Tasikmalaya',
+                'nama_perusahaan' => 'PT Wijaya Karya (Persero) Tbk',
+                'dosen_wali' => 'Sri Wanto, S.T., M.T.',
+                'dosen_pembimbing' => 'Shanti Astri Noviani, S.Pd., M.T.',
+                'waktu_pelaksanaan' => '1 Juli – 31 Agustus 2026',
+                'urutan' => 1,
+                'is_published' => true,
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(PesertaKerjaPraktikResource::getUrl('index'));
+
+        $pesertaKp = PesertaKerjaPraktik::where('npm', '227011042')->firstOrFail();
+
+        $this->get('/kerja-praktik')
+            ->assertOk()
+            ->assertSee('Rizky Pratama Putra')
+            ->assertSee('227011042')
+            ->assertSee('Kota Tasikmalaya')
+            ->assertSee('PT Wijaya Karya (Persero) Tbk')
+            ->assertSee('Sri Wanto, S.T., M.T.')
+            ->assertSee('Shanti Astri Noviani, S.Pd., M.T.')
+            ->assertSee('1 Juli – 31 Agustus 2026')
+            ->assertDontSee('Mahasiswa Draft KP');
+
+        Livewire::test(EditPesertaKerjaPraktik::class, ['record' => $pesertaKp->getKey()])
+            ->fillForm(['nama_perusahaan' => 'PT Adhi Karya (Persero) Tbk'])
+            ->call('save')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(PesertaKerjaPraktikResource::getUrl('index'));
+
+        $this->get('/kerja-praktik')->assertOk()->assertSee('PT Adhi Karya (Persero) Tbk');
+
+        Livewire::test(ListPesertaKerjaPraktiks::class)
+            ->assertCanSeeTableRecords([$pesertaKp])
+            ->callTableAction('delete', $pesertaKp);
+
+        $this->assertDatabaseMissing('peserta_kerja_praktiks', ['id' => $pesertaKp->getKey()]);
 
         // 10. Galeri Fasilitas - Create, Read, Preserve Seeded Image on Edit, Delete
         $this->seed(FacilityPhotoSeeder::class);
