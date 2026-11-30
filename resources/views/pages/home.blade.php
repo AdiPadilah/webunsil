@@ -14,6 +14,7 @@
     @endphp
     
     <section id="beranda" class="hero-banner relative min-h-[560px] lg:min-h-[640px] flex items-center py-20 lg:py-28 border-b border-slate-800 overflow-hidden">
+        <canvas id="hero-particles" class="absolute inset-0 w-full h-full z-0 pointer-events-none" aria-hidden="true"></canvas>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
             <div class="max-w-2xl lg:max-w-3xl space-y-4 reveal">
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white font-heading tracking-tight leading-tight drop-shadow-lg">

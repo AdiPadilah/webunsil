@@ -218,6 +218,95 @@
         .animate-subtle-float {
             animation: subtle-float 3.5s ease-in-out infinite;
         }
+
+        /* ── Scroll Progress Bar ── */
+        #scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 3px;
+            width: 0%;
+            z-index: 9999;
+            background: linear-gradient(90deg, #0070BA 0%, #38bdf8 50%, #F59E0B 100%);
+            background-size: 200% 100%;
+            animation: progress-shimmer 2s linear infinite;
+            border-radius: 0 2px 2px 0;
+            transition: width 0.08s linear;
+            pointer-events: none;
+        }
+        @keyframes progress-shimmer {
+            0%   { background-position: 100% 0; }
+            100% { background-position: -100% 0; }
+        }
+
+        /* ── Magnetic Card Tilt ── */
+        .mag-card {
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+        .mag-card .mag-shine {
+            position: absolute; inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            opacity: 0;
+            background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,0.18) 0%, transparent 60%);
+            transition: opacity 0.3s ease;
+        }
+        .mag-card:hover .mag-shine { opacity: 1; }
+
+        /* ── Ambient Blob Background ── */
+        .ambient-blobs {
+            position: fixed; inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .blob {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(80px);
+            opacity: 0.045;
+            will-change: transform;
+            animation: blob-drift var(--dur, 18s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+        @keyframes blob-drift {
+            0%,100% { transform: translate(0,0) scale(1); }
+            25%      { transform: translate(var(--tx1,30px), var(--ty1,-25px)) scale(1.06); }
+            50%      { transform: translate(var(--tx2,-20px), var(--ty2,20px)) scale(0.96); }
+            75%      { transform: translate(var(--tx3,15px), var(--ty3,10px)) scale(1.03); }
+        }
+
+        /* ── Staggered Reveal (upgraded spring easing) ── */
+        .reveal, .reveal-left, .reveal-right, .reveal-scale {
+            transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+            transition-duration: 0.55s !important;
+        }
+        .reveal-delay-1 { transition-delay: 60ms !important; }
+        .reveal-delay-2 { transition-delay: 120ms !important; }
+        .reveal-delay-3 { transition-delay: 180ms !important; }
+        .reveal-delay-4 { transition-delay: 240ms !important; }
+
+        /* ── Hover Lift with subtle glow ── */
+        .hover-lift {
+            transition: transform 0.32s cubic-bezier(0.22,1,0.36,1),
+                        box-shadow 0.32s cubic-bezier(0.22,1,0.36,1) !important;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px) !important;
+            box-shadow: 0 20px 40px -12px rgba(11,42,74,0.18),
+                        0 4px 12px -4px rgba(0,112,186,0.1) !important;
+        }
+
+        /* ── Link hover underline grow ── */
+        .animated-link {
+            background-image: linear-gradient(90deg, #0070BA, #38bdf8);
+            background-size: 0% 2px;
+            background-position: 0 100%;
+            background-repeat: no-repeat;
+            transition: background-size 0.28s cubic-bezier(0.22,1,0.36,1);
+            padding-bottom: 1px;
+        }
+        .animated-link:hover { background-size: 100% 2px; }
         .img-fallback { background: linear-gradient(135deg, #0B2A4A 0%, #1e4d8c 100%); }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -262,6 +351,21 @@
     @stack('styles')
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-amber-500 selection:text-white flex flex-col min-h-screen">
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Ambient Blob Background -->
+    <div class="ambient-blobs" aria-hidden="true">
+        <div class="blob w-[600px] h-[600px] bg-blue-600 top-[-10%] left-[-8%]"
+             style="--dur:22s;--delay:0s;--tx1:40px;--ty1:-30px;--tx2:-25px;--ty2:35px;--tx3:20px;--ty3:-10px"></div>
+        <div class="blob w-[500px] h-[500px] bg-sky-400 top-[30%] right-[-10%]"
+             style="--dur:28s;--delay:-8s;--tx1:-35px;--ty1:20px;--tx2:30px;--ty2:-40px;--tx3:-15px;--ty3:25px"></div>
+        <div class="blob w-[400px] h-[400px] bg-amber-400 bottom-[10%] left-[20%]"
+             style="--dur:19s;--delay:-4s;--tx1:25px;--ty1:30px;--tx2:-30px;--ty2:-20px;--tx3:15px;--ty3:35px"></div>
+        <div class="blob w-[350px] h-[350px] bg-indigo-500 top-[55%] left-[55%]"
+             style="--dur:24s;--delay:-12s;--tx1:-20px;--ty1:-35px;--tx2:35px;--ty2:15px;--tx3:-25px;--ty3:-10px"></div>
+    </div>
 
     
     <header class="bg-unsil-nav sticky top-0 z-50 shadow-md border-b border-blue-950">
@@ -1153,6 +1257,164 @@
                 openModal('modal-search-global');
             }
         });
+
+        // 8. Scroll Progress Bar
+        (function() {
+            const bar = document.getElementById('scroll-progress');
+            if (!bar) return;
+            function updateBar() {
+                const doc = document.documentElement;
+                const scrolled = doc.scrollTop || document.body.scrollTop;
+                const max = (doc.scrollHeight || document.body.scrollHeight) - window.innerHeight;
+                bar.style.width = max > 0 ? (scrolled / max * 100).toFixed(1) + '%' : '0%';
+            }
+            window.addEventListener('scroll', updateBar, { passive: true });
+            updateBar();
+        })();
+
+        // 9. Magnetic Tilt on hover-lift cards
+        (function() {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const TILT = 7; // max degrees
+            let rafId = null;
+            document.querySelectorAll('.hover-lift').forEach(card => {
+                // Inject shine layer
+                if (!card.querySelector('.mag-shine')) {
+                    card.classList.add('mag-card');
+                    const shine = document.createElement('div');
+                    shine.className = 'mag-shine';
+                    if (getComputedStyle(card).position === 'static') {
+                        card.style.position = 'relative';
+                    }
+                    card.appendChild(shine);
+                }
+
+                let curX = 0, curY = 0, tgtX = 0, tgtY = 0, animating = false;
+
+                function lerp(a, b, t) { return a + (b - a) * t; }
+
+                function animate() {
+                    curX = lerp(curX, tgtX, 0.12);
+                    curY = lerp(curY, tgtY, 0.12);
+                    card.style.transform = `perspective(700px) rotateY(${curX}deg) rotateX(${-curY}deg) translateY(-5px)`;
+                    if (Math.abs(curX - tgtX) > 0.01 || Math.abs(curY - tgtY) > 0.01) {
+                        rafId = requestAnimationFrame(animate);
+                    } else {
+                        animating = false;
+                    }
+                }
+
+                card.addEventListener('mousemove', e => {
+                    const r = card.getBoundingClientRect();
+                    const nx = (e.clientX - r.left) / r.width  - 0.5; // -0.5..0.5
+                    const ny = (e.clientY - r.top)  / r.height - 0.5;
+                    tgtX = nx * TILT * 2;
+                    tgtY = ny * TILT * 2;
+                    // shine
+                    const shine = card.querySelector('.mag-shine');
+                    if (shine) {
+                        shine.style.setProperty('--mx', (nx + 0.5) * 100 + '%');
+                        shine.style.setProperty('--my', (ny + 0.5) * 100 + '%');
+                    }
+                    if (!animating) { animating = true; animate(); }
+                }, { passive: true });
+
+                card.addEventListener('mouseleave', () => {
+                    tgtX = 0; tgtY = 0;
+                    if (!animating) { animating = true; animate(); }
+                }, { passive: true });
+            });
+        })();
+
+        // 10. Hero Canvas Particles
+        (function() {
+            const canvas = document.getElementById('hero-particles');
+            if (!canvas) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            if (window.innerWidth < 640) return; // skip on mobile
+
+            const ctx = canvas.getContext('2d');
+            let W, H, dots, raf;
+            const COUNT = 36, MAX_DIST = 140, SPEED = 0.28;
+
+            function resize() {
+                W = canvas.width  = canvas.offsetWidth;
+                H = canvas.height = canvas.offsetHeight;
+            }
+
+            function mkDot() {
+                const angle = Math.random() * Math.PI * 2;
+                const spd = (0.4 + Math.random() * 0.6) * SPEED;
+                return {
+                    x: Math.random() * W,
+                    y: Math.random() * H,
+                    vx: Math.cos(angle) * spd,
+                    vy: Math.sin(angle) * spd,
+                    r: 1.5 + Math.random() * 1.5,
+                };
+            }
+
+            function init() {
+                resize();
+                dots = Array.from({ length: COUNT }, mkDot);
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, W, H);
+
+                // Update positions
+                dots.forEach(d => {
+                    d.x += d.vx; d.y += d.vy;
+                    if (d.x < 0) d.x = W;
+                    if (d.x > W) d.x = 0;
+                    if (d.y < 0) d.y = H;
+                    if (d.y > H) d.y = 0;
+                });
+
+                // Draw edges
+                for (let i = 0; i < dots.length; i++) {
+                    for (let j = i + 1; j < dots.length; j++) {
+                        const dx = dots[i].x - dots[j].x;
+                        const dy = dots[i].y - dots[j].y;
+                        const dist = Math.sqrt(dx*dx + dy*dy);
+                        if (dist < MAX_DIST) {
+                            const alpha = (1 - dist / MAX_DIST) * 0.22;
+                            ctx.beginPath();
+                            ctx.moveTo(dots[i].x, dots[i].y);
+                            ctx.lineTo(dots[j].x, dots[j].y);
+                            ctx.strokeStyle = `rgba(255,255,255,${alpha})`;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                // Draw dots
+                dots.forEach(d => {
+                    ctx.beginPath();
+                    ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+                    ctx.fill();
+                });
+
+                raf = requestAnimationFrame(draw);
+            }
+
+            init();
+            draw();
+
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => { resize(); }, 200);
+            }, { passive: true });
+
+            // Pause when tab is hidden
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) { cancelAnimationFrame(raf); }
+                else { draw(); }
+            });
+        })();
     </script>
     @stack('scripts')
 
