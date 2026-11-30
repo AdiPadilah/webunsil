@@ -1,7 +1,7 @@
 @php
     $photos = $photos ?? \App\Models\FacilityPhoto::galleryFor($facilityKey);
     $columns = $columns ?? 2;
-    $centerLastOnOdd = $centerLastOnOdd ?? false;
+    $centerLastOnOdd = $centerLastOnOdd ?? true;
     $eyebrow = $eyebrow ?? 'Dokumentasi Ruangan';
     $inline = $inline ?? false;
     $gridClass = $columns === 3
