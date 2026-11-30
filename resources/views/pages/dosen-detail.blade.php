@@ -123,10 +123,6 @@
         ],
         'Transportasi Perkerasan Jalan' => ['penerbit' => 'CV. HEI Publishing • Juli 2025'],
         'Timbunan dan Konstruksi Penahan Tanah' => ['penerbit' => 'Menara Press Indonesia • 2026'],
-        'Manajemen Konstruksi' => [
-            'penerbit' => 'Menara Press Indonesia • 2026',
-            'tim_penulis' => 'Shanti Astri Noviani, S.Pd., M.T.; Ir. M. Ridha Al Mustafa, M.T.; Ikhsan, S.Tr.T., M.T.; Ivana Christine Sembiring Brahmana, S.Tr.T., M.T.; Citra Indriyati, S.T., M.T.; Irna Hendriyani; Dr. Ir. Slamet Widodo, S.T., M.T., ASEAN Eng.; Indrajathie Aziz, S.T., M.T.; Dr. Ir. Yanti, S.T., M.T., IPU., ASEAN Eng., APEC Eng., C.C.L.; Intan Permatasari; Dr. Ir. Rokhman, ST, MM, MT, IPU, ASEAN Eng.',
-        ],
     ];
 
     $platformMeta = [

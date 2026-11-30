@@ -66,7 +66,6 @@
     $bukuMetaByTitle = [
         'Transportasi Perkerasan Jalan' => 'CV. HEI Publishing • Juli 2025',
         'Timbunan dan Konstruksi Penahan Tanah' => 'CV. HEI Publishing • Maret 2026',
-        'Manajemen Konstruksi' => 'Menara Press Indonesia • 2026',
     ];
 @endphp
 

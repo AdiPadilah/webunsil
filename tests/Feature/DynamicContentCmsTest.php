@@ -127,7 +127,7 @@ class DynamicContentCmsTest extends TestCase
         $this->assertSame(1, SiteSetting::count());
         $this->assertSame(24, Penelitian::count());
         $this->assertSame(9, Pengabdian::count());
-        $this->assertSame(24, Buku::count());
+        $this->assertSame(23, Buku::count());
         $this->assertSame(6, Prestasi::count());
         $this->assertSame(24, Dosen::count());
         $this->assertSame(25, FacilityPhoto::count());
@@ -323,10 +323,9 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Andhy Romdani, S.T., M.Eng., Ph.D.')
             ->assertSee('Mukhlisin, M. Ridha Al Mustafa, Andi Sahputra Depari, Muhammad Idris Juradi, Ratnah')
             ->assertSee('Muhammad Nadir, Paharuddin, Syatir Suaib, Nur Aulia, Hamriani Ryka, Irwan, Beny Harjadi, Shanti Astri Noviani, Hadi Surya Wibawanto Sunarwadi')
-            ->assertSee('Shanti Astri Noviani, M. Ridha Al Mustafa, Ikhsan, Ivana Christine Sembiring Brahmana, Citra Indriyati, Irna Hendriyani, Slamet Widodo, Indrajathie Aziz, Yanti, Intan Permatasari, Rokhman')
             ->assertDontSee('Dr. Ir. Mukhlisin')
             ->assertDontSee('Ir. Muhammad Nadir')
-            ->assertDontSee('Shanti Astri Noviani, S.Pd., M.T.;');
+            ->assertDontSee('Ivana Christine Sembiring Brahmana');
 
         $this->get('/prestasi-mahasiswa')
             ->assertOk()
