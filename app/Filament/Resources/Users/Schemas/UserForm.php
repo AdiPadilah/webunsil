@@ -66,7 +66,7 @@ class UserForm
                     Toggle::make('is_verified')
                         ->label('Verifikasi Akun Mahasiswa')
                         ->helperText('Aktifkan untuk mengizinkan mahasiswa login ke Layanan Terpadu. Kosongkan = menunggu, nonaktif = ditolak.')
-                        ->visible(fn (\Filament\Forms\Get $get): bool => $get('role') === \App\Models\User::ROLE_MAHASISWA),
+                        ->visible(fn (\Filament\Schemas\Components\Utilities\Get $get): bool => $get('role') === \App\Models\User::ROLE_MAHASISWA),
                 ])
                 ->columns(2),
         ]);
