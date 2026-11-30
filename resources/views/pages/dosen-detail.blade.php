@@ -91,7 +91,7 @@
         ],
         '978-634-7526-21-2' => [
             'penerbit' => 'CV Hei Publishing Indonesia',
-            'tim_penulis' => 'Faradika, M., Suyasa, W. B., Ikbal, M., Jatnika, G. R., Arviananda, R. R. D., Kusmardini, D., Fadillah, G., & Utami, C. R.',
+            'tim_penulis' => 'Mela Faradika, Wayan Budiarsa Suyasa, Mohammad Ikbal, Galih Rahmat Jatnika, Raden Roro Dita Arviananda, Diah Kusmardini, Ganjar Fadillah, & Cahyaning Rini Utami',
         ],
         '978-634-7905-20-8' => [
             'penerbit' => 'CV Hei Publishing Indonesia • Juni 2026',
