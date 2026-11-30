@@ -208,6 +208,8 @@ class DynamicContentCmsTest extends TestCase
         $this->get('/auditorium')
             ->assertOk()
             ->assertSee('Galeri Auditorium')
+            ->assertDontSee('Fasilitas Ruang Seminar &amp; Sidang', false)
+            ->assertDontSee('Kapasitas 60–100 Orang')
             ->assertSee('sm:col-span-2 sm:w-[calc(50%-0.75rem)] sm:mx-auto', false)
             ->assertSeeInOrder([
                 'images/auditorium-1.jpg',
