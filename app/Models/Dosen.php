@@ -93,11 +93,18 @@ class Dosen extends Model
         );
     }
 
+    /** @var array<string, string>|null */
+    private static ?array $cachedProfileRouteOptions = null;
+
     /**
      * @return array<string, string>
      */
     public static function profileRouteOptions(): array
     {
+        if (static::$cachedProfileRouteOptions !== null) {
+            return static::$cachedProfileRouteOptions;
+        }
+
         $defaults = [
             'dosen.andhy-romdani' => 'Andhy Romdani, S.T., M.Eng., Ph.D.',
             'dosen.sri-wanto' => 'Sri Wanto, S.T., M.T.',
@@ -118,13 +125,18 @@ class Dosen extends Model
                     ])
                     ->all();
 
-                return $dbOptions + $defaults;
+                return static::$cachedProfileRouteOptions = $dbOptions + $defaults;
             }
         } catch (\Throwable) {
             // Abaikan saat migrasi awal belum dijalankan.
         }
 
-        return $defaults;
+        return static::$cachedProfileRouteOptions = $defaults;
+    }
+
+    public static function clearProfileRouteCache(): void
+    {
+        static::$cachedProfileRouteOptions = null;
     }
 
     /**
@@ -237,6 +249,14 @@ class Dosen extends Model
 
     protected static function booted(): void
     {
+        static::saved(function (): void {
+            static::clearProfileRouteCache();
+        });
+
+        static::deleted(function (): void {
+            static::clearProfileRouteCache();
+        });
+
         static::created(function (self $dosen): void {
             $routes = array_values(array_unique(array_filter([
                 filled($dosen->slug) ? 'dosen.' . $dosen->slug : null,
