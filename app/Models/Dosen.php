@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Concerns\ResolvesPublicImage;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
@@ -234,9 +235,40 @@ class Dosen extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+        static::created(function (self $dosen): void {
+            $routes = array_values(array_unique(array_filter([
+                filled($dosen->slug) ? 'dosen.' . $dosen->slug : null,
+                $dosen->profile_route,
+            ])));
+
+            if ($routes === []) {
+                return;
+            }
+
+            $bukuIds = Buku::query()
+                ->whereIn('penulis_route', $routes)
+                ->pluck('id')
+                ->all();
+
+            if ($bukuIds !== []) {
+                $dosen->bukus()->syncWithoutDetaching($bukuIds);
+            }
+        });
+    }
+
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('is_published', true);
+    }
+
+    /**
+     * @return BelongsToMany<Buku, $this>
+     */
+    public function bukus(): BelongsToMany
+    {
+        return $this->belongsToMany(Buku::class, 'buku_dosen')->withTimestamps();
     }
 
     public function getKbkLabelAttribute(): string
@@ -410,7 +442,7 @@ class Dosen extends Model
     public function resolvedBooks(array $routes = []): Collection
     {
         $bookRoutes = array_values(array_unique(array_filter(array_merge($routes, [
-            'dosen.' . $this->slug,
+            filled($this->slug) ? 'dosen.' . $this->slug : null,
             $this->profile_route,
         ]))));
         $baseName = $this->baseName();
@@ -419,6 +451,11 @@ class Dosen extends Model
             ->where(function (Builder $query) use ($bookRoutes, $baseName): void {
                 if (! empty($bookRoutes)) {
                     $query->whereIn('penulis_route', $bookRoutes);
+                }
+                if ($this->exists) {
+                    $query->orWhereHas('dosens', function (Builder $dosenQuery): void {
+                        $dosenQuery->where('dosens.id', $this->getKey());
+                    });
                 }
                 if ($baseName !== '') {
                     $query->orWhere('penulis', 'like', '%' . $baseName . '%');
@@ -456,6 +493,7 @@ class Dosen extends Model
                 'doi' => $doiUrl,
                 'doi_label' => $doiLabel,
                 'badge_label' => $item['badge_label'] ?? null,
+                'gambar' => $item['gambar'] ?? null,
             ];
         })->filter(fn (array $item): bool => filled($item['title']))->values();
 
@@ -492,6 +530,7 @@ class Dosen extends Model
                 'doi' => $item->doi_url,
                 'doi_label' => $item->doi_label,
                 'badge_label' => $item->eyebrow ?: $item->index_type,
+                'gambar' => null,
             ]);
 
         return $synced->concat($manual)->values();

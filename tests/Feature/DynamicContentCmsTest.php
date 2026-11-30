@@ -1337,4 +1337,122 @@ class DynamicContentCmsTest extends TestCase
         $decodedCid = app(PdfTextExtractor::class)->extractFromBinary($cidPdf);
         $this->assertSame('ADI 2017', $decodedCid);
     }
+
+    public function test_dosen_form_manages_books_multi_author_photos_and_docx_cv(): void
+    {
+        Storage::fake('public');
+
+        $admin = User::factory()->create();
+        $this->actingAs($admin);
+
+        // 1. Buat buku bersama (co-author) & tautkan langsung dari form Biodata Dosen.
+        $sharedBook = Buku::create([
+            'judul' => 'Kimia Lingkungan Co-Author Uji',
+            'penulis' => 'Tim Penulis Dosen Teknik Sipil',
+            'penulis_route' => 'dosen.raden-roro-dita',
+            'kategori' => 'non-fiksi',
+            'label' => 'Book Chapter',
+            'tahun' => 2026,
+            'isbn' => '978-634-7526-99-9',
+            'is_published' => true,
+        ]);
+
+        $dita = Dosen::create([
+            'slug' => 'raden-roro-dita',
+            'nama' => 'Raden Roro Dita Arviananda, S.Pd., M.Eng.',
+            'kbk' => 'keairan',
+            'profile_route' => 'dosen.raden-roro-dita',
+            'is_published' => true,
+        ]);
+
+        $galih = Dosen::create([
+            'slug' => 'galih-rahmat-jatnika',
+            'nama' => 'Galih Rahmat Jatnika, M.T.',
+            'kbk' => 'keairan',
+            'is_published' => true,
+        ]);
+
+        // Hubungkan buku milik Bu Dita ke profil Pak Galih langsung lewat EditDosen,
+        // sekaligus tambahkan foto proyek, sertifikasi, dan penelitian.
+        $sampleImg = file_get_contents(public_path('images/event-1.jpg'));
+
+        Livewire::test(EditDosen::class, ['record' => $galih->getKey()])
+            ->fillForm([
+                'bukus' => [$sharedBook->getKey()],
+                'pengalaman_kerja' => [[
+                    'tag' => 'Proyek Lingkungan',
+                    'jabatan' => 'Ketua Tim Kajian TPA',
+                    'instansi' => 'Pemkot Tasikmalaya',
+                    'periode' => '2026',
+                    'deskripsi' => 'Evaluasi kualitas air lindi dan penataan zona TPA.',
+                    'gambar' => [UploadedFile::fake()->createWithContent('foto-proyek.jpg', $sampleImg)],
+                ]],
+                'pelatihan' => [[
+                    'nama' => 'Ahli K3 Konstruksi BNSP',
+                    'penyelenggara' => 'BNSP',
+                    'tahun' => '2026',
+                    'gambar' => [UploadedFile::fake()->createWithContent('sertifikat-k3.jpg', $sampleImg)],
+                ]],
+                'publikasi' => [[
+                    'jenis' => 'Jurnal Nasional Terakreditasi',
+                    'tahun' => '2026',
+                    'judul' => 'Evaluasi Drainase Berbasis EPA SWMM 5.2',
+                    'gambar' => [UploadedFile::fake()->createWithContent('foto-riset.jpg', $sampleImg)],
+                ]],
+            ])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $galih->refresh();
+        $this->assertTrue($galih->bukus()->whereKey($sharedBook->getKey())->exists());
+
+        // Buku co-author tampil di kedua profil dosen sekaligus & link pada /buku aktif.
+        $this->get('/dosen/raden-roro-dita')->assertOk()->assertSee('Kimia Lingkungan Co-Author Uji');
+        $this->get('/dosen/galih-rahmat-jatnika')
+            ->assertOk()
+            ->assertSee('Kimia Lingkungan Co-Author Uji')
+            ->assertSee('Evaluasi kualitas air lindi')
+            ->assertSee('Lihat Sertifikat')
+            ->assertSee('Perbesar dokumentasi Evaluasi Drainase Berbasis EPA SWMM 5.2')
+            ->assertSee('modal-piagam-dosen');
+        $this->get('/buku')->assertOk()->assertSee('Kimia Lingkungan Co-Author Uji');
+
+        // Lepas tautan buku utama lewat EditDosen -> tidak tampil lagi di profil Bu Dita.
+        Livewire::test(EditDosen::class, ['record' => $dita->getKey()])
+            ->fillForm(['bukus' => []])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->get('/dosen/raden-roro-dita')->assertOk()->assertDontSee('Kimia Lingkungan Co-Author Uji');
+
+        // 2. Uji upload file CV .docx langsung di CreateDosen & auto-fill.
+        $docxTmp = tempnam(sys_get_temp_dir(), 'cvdocx_');
+        $zip = new \ZipArchive();
+        $zip->open($docxTmp, \ZipArchive::CREATE | \ZipArchive::OVERWRITE);
+        $zip->addFromString('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="xml" ContentType="application/xml"/></Types>');
+        $zip->addFromString('word/document.xml', '<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
+            .'<w:p><w:r><w:t>Dr. Hendra Wijaya, M.T.</w:t></w:r></w:p>'
+            .'<w:p><w:r><w:t>Dosen Program Studi Teknik Sipil | Email: hendra@unsil.ac.id</w:t></w:r></w:p>'
+            .'<w:p><w:r><w:t>PROFIL SINGKAT</w:t></w:r></w:p>'
+            .'<w:p><w:r><w:t>Hendra Wijaya fokus meneliti teknik transportasi dan perkerasan aspal ramah lingkungan.</w:t></w:r></w:p>'
+            .'<w:p><w:r><w:t>RIWAYAT PENDIDIKAN</w:t></w:r></w:p>'
+            .'<w:p><w:r><w:t>S2 – Teknik Transportasi</w:t><w:br/><w:t>Universitas Indonesia</w:t></w:r></w:p>'
+            .'</w:body></w:document>');
+        $zip->close();
+        $docxBytes = (string) file_get_contents($docxTmp);
+        @unlink($docxTmp);
+
+        $uploadedDocx = UploadedFile::fake()->createWithContent('cv-hendra.docx', $docxBytes);
+
+        $docxForm = Livewire::test(CreateDosen::class)
+            ->fillForm(['cv_file' => $uploadedDocx]);
+
+        $state = $docxForm->get('data');
+        $this->assertSame('Dr. Hendra Wijaya, M.T.', $state['nama']);
+        $this->assertSame('hendra@unsil.ac.id', $state['email']);
+        $this->assertSame('transportasi', $state['kbk']);
+        $this->assertStringContainsString('perkerasan aspal', (string) ($state['biografi'] ?? ''));
+        $this->assertSame('Universitas Indonesia', $state['pendidikan'][array_key_first($state['pendidikan'])]['institusi']);
+        $this->assertSame('Teknik Transportasi', $state['pendidikan'][array_key_first($state['pendidikan'])]['prodi']);
+    }
 }

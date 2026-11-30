@@ -26,7 +26,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
             @php
-                $books = $books ?? \App\Models\Buku::published()->orderByDesc('id')->get();
+                $books = $books ?? \App\Models\Buku::published()->with('dosens')->orderByDesc('id')->get();
                 $totalBooks = $books->count();
                 $profileOptions = \App\Models\Dosen::profileRouteOptions();
                 $authorEntries = collect($profileOptions)->map(fn (string $nama, string $routeKey): array => [
@@ -42,6 +42,7 @@
                         ->filter(fn (array $entry): bool => $entry['route'] === $bookItem->penulis_route
                             || ($entry['base'] !== '' && stripos((string) $bookItem->penulis, $entry['base']) !== false))
                         ->pluck('nama')
+                        ->merge($bookItem->dosens->pluck('nama'))
                         ->unique()
                         ->values()
                         ->all();
@@ -118,7 +119,7 @@
                         $coverUrl = $book->cover_url;
                         $penulisUrl = (!empty($book->penulis_route) && Route::has($book->penulis_route))
                             ? route($book->penulis_route)
-                            : null;
+                            : $book->dosens->first()?->profile_url;
                     @endphp
                     <article data-category="{{ $book->kategori }}"
                              data-authors="{{ '|' . implode('|', $matchedAuthors) . '|' }}"

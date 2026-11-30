@@ -28,7 +28,10 @@
     $pengabdianList = $dosen->resolvedPengabdian();
     $bagianTambahan = $dosen->cleanList($dosen->bagian_tambahan);
     $tautanRiset = $dosen->cleanList($dosen->tautan_riset);
-    $hasPiagamImage = collect($penghargaanList)->contains(fn (array $item): bool => filled($item['gambar'] ?? null));
+    $hasPiagamImage = collect($penghargaanList)->contains(fn (array $item): bool => filled($item['gambar'] ?? null))
+        || collect($pengalamanList)->contains(fn (array $item): bool => filled($item['gambar'] ?? null))
+        || collect($pelatihanList)->contains(fn (array $item): bool => filled($item['gambar'] ?? null))
+        || $publikasiList->contains(fn (array $item): bool => filled($item['gambar'] ?? null));
 
     $kbkThemes = [
         'keairan' => ['hero' => 'bg-cyan-500/20 text-cyan-200 border-cyan-400/20', 'side' => 'text-cyan-800 bg-cyan-50 border-cyan-100', 'icon' => 'fa-solid fa-water text-cyan-600'],
@@ -637,6 +640,27 @@
                                                 @elseif(count($descLines) === 1)
                                                     <p class="text-xs text-slate-600 mt-3 leading-relaxed">{{ $descLines[0] }}</p>
                                                 @endif
+
+                                                @if(filled($exp['gambar'] ?? null))
+                                                    @php $expImgUrl = \App\Models\Dosen::resolvePublicUrl($exp['gambar']); @endphp
+                                                    <div class="mt-3">
+                                                        <button type="button"
+                                                                onclick="openPiagamModal(this)"
+                                                                data-src="{{ $expImgUrl }}"
+                                                                data-title="{{ $exp['jabatan'] ?? $exp['instansi'] ?? 'Dokumentasi Proyek' }}"
+                                                                data-meta="{{ $exp['periode'] ?? $exp['instansi'] ?? 'Dokumentasi Pengalaman' }}"
+                                                                aria-label="Perbesar dokumentasi {{ $exp['jabatan'] ?? $exp['instansi'] ?? 'proyek' }}"
+                                                                class="group/thumb relative inline-flex rounded-xl overflow-hidden border border-slate-200 bg-white shadow-2xs cursor-zoom-in">
+                                                            <img src="{{ $expImgUrl }}"
+                                                                 alt="Dokumentasi {{ $exp['jabatan'] ?? $exp['instansi'] ?? 'Proyek' }}"
+                                                                 loading="lazy"
+                                                                 class="h-28 w-44 object-cover group-hover/thumb:scale-105 transition-transform duration-300">
+                                                            <span class="absolute bottom-1.5 right-1.5 bg-[#0B2A4A]/80 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-0.5 rounded-md inline-flex items-center gap-1">
+                                                                <i class="fa-solid fa-magnifying-glass-plus text-[9px] text-amber-400"></i> Perbesar
+                                                            </span>
+                                                        </button>
+                                                    </div>
+                                                @endif
                                             </div>
                                         @endforeach
                                     </div>
@@ -655,12 +679,30 @@
                                                     default => 'fa-chalkboard-user',
                                                 };
                                             @endphp
-                                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 hover:border-slate-300 transition">
+                                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 hover:border-slate-300 transition flex flex-col">
                                                 <div class="w-7 h-7 rounded-lg {{ $expBg }} flex items-center justify-center text-xs mb-2">
                                                     <i class="fa-solid {{ $expIcon }}"></i>
                                                 </div>
                                                 <span class="font-bold text-slate-900 block text-xs">{{ $exp['tag'] ?? ($exp['jabatan'] ?? '') }}</span>
                                                 <p class="text-slate-500 mt-1 text-[11px] leading-relaxed">{{ $exp['deskripsi'] ?? ($exp['instansi'] ?? '') }}</p>
+                                                @if(filled($exp['gambar'] ?? null))
+                                                    @php $expImgUrl = \App\Models\Dosen::resolvePublicUrl($exp['gambar']); @endphp
+                                                    <button type="button"
+                                                            onclick="openPiagamModal(this)"
+                                                            data-src="{{ $expImgUrl }}"
+                                                            data-title="{{ $exp['jabatan'] ?? $exp['tag'] ?? 'Dokumentasi Proyek' }}"
+                                                            data-meta="{{ $exp['instansi'] ?? 'Dokumentasi Pengalaman' }}"
+                                                            aria-label="Perbesar dokumentasi {{ $exp['jabatan'] ?? $exp['tag'] ?? 'proyek' }}"
+                                                            class="mt-2.5 relative aspect-[16/10] w-full rounded-lg overflow-hidden border border-slate-200 cursor-zoom-in group/thumb">
+                                                        <img src="{{ $expImgUrl }}"
+                                                             alt="Dokumentasi {{ $exp['jabatan'] ?? $exp['tag'] ?? 'Proyek' }}"
+                                                             loading="lazy"
+                                                             class="w-full h-full object-cover group-hover/thumb:scale-105 transition-transform duration-300">
+                                                        <span class="absolute bottom-1.5 right-1.5 bg-[#0B2A4A]/80 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-0.5 rounded-md inline-flex items-center gap-1">
+                                                            <i class="fa-solid fa-magnifying-glass-plus text-[9px] text-amber-400"></i> Foto
+                                                        </span>
+                                                    </button>
+                                                @endif
                                             </div>
                                         @endforeach
                                     </div>
@@ -687,15 +729,35 @@
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     @foreach($pelatihanList as $tr)
-                                        <div class="p-3.5 rounded-xl bg-amber-50/50 border border-amber-200/70 flex items-center justify-between gap-3">
-                                            <div>
-                                                <span class="text-xs font-semibold text-slate-800 block">{{ $tr['nama'] ?? '' }}</span>
-                                                @if(filled($tr['penyelenggara'] ?? null))
-                                                    <span class="text-[10px] text-slate-500 block mt-0.5">{{ $tr['penyelenggara'] }}</span>
+                                        <div class="p-3.5 rounded-xl bg-amber-50/50 border border-amber-200/70 flex flex-col justify-between gap-2.5">
+                                            <div class="flex items-center justify-between gap-3">
+                                                <div>
+                                                    <span class="text-xs font-semibold text-slate-800 block">{{ $tr['nama'] ?? '' }}</span>
+                                                    @if(filled($tr['penyelenggara'] ?? null))
+                                                        <span class="text-[10px] text-slate-500 block mt-0.5">{{ $tr['penyelenggara'] }}</span>
+                                                    @endif
+                                                </div>
+                                                @if(filled($tr['tahun'] ?? null))
+                                                    <span class="text-[11px] font-bold text-amber-800 bg-white px-2.5 py-0.5 rounded-md border border-amber-200 font-mono shrink-0">{{ $tr['tahun'] }}</span>
                                                 @endif
                                             </div>
-                                            @if(filled($tr['tahun'] ?? null))
-                                                <span class="text-[11px] font-bold text-amber-800 bg-white px-2.5 py-0.5 rounded-md border border-amber-200 font-mono shrink-0">{{ $tr['tahun'] }}</span>
+                                            @if(filled($tr['gambar'] ?? null))
+                                                @php $certImgUrl = \App\Models\Dosen::resolvePublicUrl($tr['gambar']); @endphp
+                                                <button type="button"
+                                                        onclick="openPiagamModal(this)"
+                                                        data-src="{{ $certImgUrl }}"
+                                                        data-title="{{ $tr['nama'] ?? 'Sertifikat' }}"
+                                                        data-meta="{{ trim(implode(' • ', array_filter([$tr['tahun'] ?? null, $tr['penyelenggara'] ?? null]))) ?: 'Sertifikasi & Pelatihan' }}"
+                                                        aria-label="Perbesar sertifikat {{ $tr['nama'] ?? 'Sertifikat' }}"
+                                                        class="group/thumb relative aspect-[16/10] w-full rounded-lg overflow-hidden border border-amber-200/80 bg-white cursor-zoom-in">
+                                                    <img src="{{ $certImgUrl }}"
+                                                         alt="Sertifikat {{ $tr['nama'] ?? '' }}"
+                                                         loading="lazy"
+                                                         class="w-full h-full object-cover group-hover/thumb:scale-105 transition-transform duration-300">
+                                                    <span class="absolute bottom-1.5 right-1.5 bg-[#0B2A4A]/80 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-0.5 rounded-md inline-flex items-center gap-1">
+                                                        <i class="fa-solid fa-magnifying-glass-plus text-[9px] text-amber-400"></i> Lihat Sertifikat
+                                                    </span>
+                                                </button>
                                             @endif
                                         </div>
                                     @endforeach
@@ -966,6 +1028,26 @@
                                                     @if(filled($pub['badge_label']))
                                                         <span class="text-[10px] text-indigo-600 font-semibold bg-indigo-50/60 px-2 py-0.5 rounded">{{ $pub['badge_label'] }}</span>
                                                     @endif
+                                                </div>
+                                            @endif
+                                            @if(filled($pub['gambar'] ?? null))
+                                                @php $pubImgUrl = \App\Models\Dosen::resolvePublicUrl($pub['gambar']); @endphp
+                                                <div class="mt-3">
+                                                    <button type="button"
+                                                            onclick="openPiagamModal(this)"
+                                                            data-src="{{ $pubImgUrl }}"
+                                                            data-title="{{ $pub['title'] }}"
+                                                            data-meta="{{ trim(implode(' • ', array_filter([$pub['year'] ?? null, $pub['venue'] ?? $pub['jenis'] ?? null]))) }}"
+                                                            aria-label="Perbesar dokumentasi {{ $pub['title'] }}"
+                                                            class="group/thumb relative inline-flex rounded-xl overflow-hidden border border-indigo-200/70 bg-white shadow-2xs cursor-zoom-in">
+                                                        <img src="{{ $pubImgUrl }}"
+                                                             alt="Dokumentasi {{ $pub['title'] }}"
+                                                             loading="lazy"
+                                                             class="h-28 w-44 object-cover group-hover/thumb:scale-105 transition-transform duration-300">
+                                                        <span class="absolute bottom-1.5 right-1.5 bg-[#0B2A4A]/80 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-0.5 rounded-md inline-flex items-center gap-1">
+                                                            <i class="fa-solid fa-magnifying-glass-plus text-[9px] text-amber-400"></i> Perbesar
+                                                        </span>
+                                                    </button>
                                                 </div>
                                             @endif
                                         </div>

@@ -141,9 +141,22 @@ class CvAutoFiller
 
         $lines = [];
         foreach ($xpath->query('//w:p') ?: [] as $paragraph) {
-            $text = trim(preg_replace('/\s+/u', ' ', (string) $paragraph->textContent) ?? '');
-            if ($text !== '') {
-                $lines[] = $text;
+            $buffer = '';
+            foreach ($xpath->query('.//w:t | .//w:br | .//w:cr | .//w:tab', $paragraph) ?: [] as $node) {
+                if ($node->localName === 'br' || $node->localName === 'cr') {
+                    $buffer .= "\n";
+                } elseif ($node->localName === 'tab') {
+                    $buffer .= ' ';
+                } else {
+                    $buffer .= $node->textContent;
+                }
+            }
+
+            foreach (explode("\n", $buffer) as $segment) {
+                $text = trim(preg_replace('/\s+/u', ' ', $segment) ?? '');
+                if ($text !== '') {
+                    $lines[] = $text;
+                }
             }
         }
 
@@ -449,11 +462,23 @@ class CvAutoFiller
 
         foreach ($lines as $line) {
             $detected = $this->detectSectionKey($line);
+            if ($detected === '__ignore') {
+                continue;
+            }
             if ($detected !== null) {
+                if ($detected === 'biografi' && ! empty($sections['biografi']) && preg_match('/\b(academic biography|biography)\b/iu', $line)) {
+                    break;
+                }
+
                 $current = $detected;
                 $sections[$current] ??= [];
 
                 continue;
+            }
+
+            // Hentikan ketika CV dwibahasa mulai mengulang blok header berbahasa Inggris di tengah isi.
+            if ($current !== '__header' && ! empty($sections['biografi']) && preg_match('/\bEmail\s*:/i', $line) && preg_match('/\b(?:SINTA|ORCID|Google\s+Scholar)\b/i', $line)) {
+                break;
             }
 
             $sections[$current][] = $line;
@@ -477,10 +502,13 @@ class CvAutoFiller
             return null;
         }
 
+        if (preg_match('/^(riwayat pendidikan\s*&\s*bidang keahlian|education\s*&\s*research interests?)$/u', $lower)) {
+            return '__ignore';
+        }
         if (preg_match('/^(identitas akademik|data pribadi|informasi kontak|personal details|identitas diri|kontak|contact)$/u', $lower)) {
             return 'identitas';
         }
-        if (preg_match('/^(profil akademik|profil|biografi|tentang saya|tentang|ringkasan profil|summary|about|about me|profile)$/u', $lower)) {
+        if (preg_match('/^(profil akademik|profil singkat|profil|biografi|academic biography|biography|tentang saya|tentang|ringkasan profil|summary|about|about me|profile)$/u', $lower)) {
             return 'biografi';
         }
         if (preg_match('/^(riwayat pendidikan|pendidikan formal|pendidikan|education|latar belakang pendidikan)$/u', $lower)) {
@@ -501,16 +529,16 @@ class CvAutoFiller
         if (preg_match('/^(sertifikasi.*|pelatihan.*|kursus.*|training|certifications?)$/u', $lower)) {
             return 'pelatihan';
         }
-        if (preg_match('/^(riwayat pengajaran|pengajaran|mata kuliah.*|teaching)$/u', $lower)) {
+        if (preg_match('/^(riwayat pengajaran|pengajaran|mata kuliah.*|courses taught|teaching)$/u', $lower)) {
             return 'pengajaran';
         }
-        if (preg_match('/^(publikasi ilmiah.*|daftar publikasi.*|publikasi|penelitian.*|karya ilmiah.*|publications?)$/u', $lower)) {
+        if (preg_match('/^(?:publikasi ilmiah|daftar publikasi|karya ilmiah|selected publications|publications?|publikasi|penelitian)(?:[\s,:&].*)?$/u', $lower)) {
             return 'publikasi';
         }
         if (preg_match('/^(konferensi.*|seminar ilmiah.*|conferences?)$/u', $lower)) {
             return 'konferensi';
         }
-        if (preg_match('/^(pengabdian.*|community service)$/u', $lower)) {
+        if (preg_match('/^(?:pengabdian|selected community service|community service)(?:[\s,:&].*)?$/u', $lower)) {
             return 'pengabdian';
         }
 
@@ -764,6 +792,18 @@ class CvAutoFiller
             if ($clean === '') {
                 continue;
             }
+
+            if (str_contains($clean, '•')) {
+                foreach (explode('•', $clean) as $part) {
+                    $part = trim($part);
+                    if ($part !== '') {
+                        $tags[] = $part;
+                    }
+                }
+
+                continue;
+            }
+
             if (str_contains($clean, ',') && mb_strlen($clean) > 40) {
                 foreach (explode(',', $clean) as $part) {
                     $part = trim($part);
@@ -826,6 +866,16 @@ class CvAutoFiller
                 }
 
                 continue;
+            }
+
+            if ($items !== [] && ! preg_match('/^(?:Doktor|Ph\.?D|Magister|Master|Sarjana|S-?[123]|Profesi)\b/iu', $clean) && preg_match('/^(?:Universitas|Institut|Politeknik)\b|\bUniversity\b/iu', $clean)) {
+                $lastIdx = count($items) - 1;
+                if ($items[$lastIdx]['prodi'] === null && ! preg_match('/\b(Universitas|Institut|Politeknik|University|SMKN?|SMAN?|SMPN?|SDN?)\b/iu', (string) $items[$lastIdx]['institusi'])) {
+                    $items[$lastIdx]['prodi'] = $items[$lastIdx]['institusi'];
+                    $items[$lastIdx]['institusi'] = $clean;
+
+                    continue;
+                }
             }
 
             $periode = null;
@@ -901,6 +951,16 @@ class CvAutoFiller
                 $items[$lastIdx]['deskripsi'] = trim(implode(' ', array_filter([$items[$lastIdx]['deskripsi'], $clean])));
 
                 continue;
+            }
+
+            if ($items !== [] && ! preg_match('/^(?:Doktor|Ph\.?D|Magister|Master|Sarjana|S-?[123]|Profesi)\b/iu', $clean) && preg_match('/^(?:Universitas|Institut|Politeknik)\b|\bUniversity\b/iu', $clean)) {
+                $lastIdx = count($items) - 1;
+                if ($items[$lastIdx]['prodi'] === null && ! preg_match('/\b(Universitas|Institut|Politeknik|University|SMKN?|SMAN?|SMPN?|SDN?)\b/iu', (string) $items[$lastIdx]['institusi'])) {
+                    $items[$lastIdx]['prodi'] = $items[$lastIdx]['institusi'];
+                    $items[$lastIdx]['institusi'] = $clean;
+
+                    continue;
+                }
             }
 
             $periode = null;
@@ -1026,7 +1086,16 @@ class CvAutoFiller
             }
 
             $grouped[$currentSemester] ??= [];
-            $grouped[$currentSemester][] = $clean;
+            if (str_contains($clean, '•')) {
+                foreach (explode('•', $clean) as $mk) {
+                    $mk = trim($mk);
+                    if ($mk !== '') {
+                        $grouped[$currentSemester][] = $mk;
+                    }
+                }
+            } else {
+                $grouped[$currentSemester][] = $clean;
+            }
         }
 
         $result = [];
@@ -1111,12 +1180,15 @@ class CvAutoFiller
 
         foreach ($pkmLines as $line) {
             $clean = $this->stripBullet($line);
-            if ($clean === '') {
+            if ($clean === '' || preg_match('/^(?:email\s*:|orcid\s*:|sinta(?:\s*id)?\s*:|lecturer\b|dosen(?:\s+tetap)?\s+program studi|galih rahmat jatnika)/i', $clean)) {
                 continue;
             }
 
             $tahun = null;
-            if (preg_match('/\(?(20\d{2}|19\d{2})\)?/', $clean, $m)) {
+            if (preg_match('/^\(?(20\d{2}|19\d{2})\)?\s*:\s*(.+)$/u', $clean, $ym)) {
+                $tahun = $ym[1];
+                $clean = trim($ym[2]);
+            } elseif (preg_match('/\(?(20\d{2}|19\d{2})\)?/', $clean, $m)) {
                 $tahun = $m[1];
             }
 
@@ -1148,10 +1220,15 @@ class CvAutoFiller
             $clean = trim(str_replace($dm[0], '', $clean));
         }
 
+        $jenis = $isConference ? 'Prosiding Konferensi' : 'Publikasi Ilmiah';
         $tahun = null;
         $penulis = null;
         $rest = $clean;
-        if (preg_match('/^(.+?)\s*\((\d{4}(?:\/\d{4})?)\)\.\s*(.+)$/u', $clean, $cm)) {
+        if (preg_match('/^([^:()]{3,55}?)\s*\((\d{4})\)\s*:\s*(.+)$/u', $clean, $lm)) {
+            $jenis = trim($lm[1]);
+            $tahun = $lm[2];
+            $rest = trim($lm[3]);
+        } elseif (preg_match('/^(.+?)\s*\((\d{4}(?:\/\d{4})?)\)\.\s*(.+)$/u', $clean, $cm)) {
             $penulis = trim($cm[1]);
             $tahun = substr($cm[2], 0, 4);
             $rest = trim($cm[3]);
@@ -1161,13 +1238,13 @@ class CvAutoFiller
 
         $judul = $rest;
         $jurnal = null;
-        if (preg_match('/^(.{10,}?(?<!\bDr)(?<!\bIr)(?<!\bMr)(?<!\bMs)(?<!\bSt)(?<!\bal)(?<!\bNo)(?<!\d)[.?])\s+([A-Z"\(].+)$/u', $rest, $rm)) {
+        if (preg_match('/^(.{10,}?(?<!\bDr)(?<!\bIr)(?<!\bMr)(?<!\bMs)(?<!\bSt)(?<!\bal)(?<!\bNo)(?<!\bCV)(?<!\bPT)(?<!\d)[.?])\s+([A-Z"\(].+)$/u', $rest, $rm)) {
             $judul = trim($rm[1], '. ');
             $jurnal = trim($rm[2], '. ');
         }
 
         return [
-            'jenis' => $isConference ? 'Prosiding Konferensi' : 'Publikasi Ilmiah',
+            'jenis' => $jenis,
             'tahun' => $tahun,
             'judul' => $judul,
             'penulis' => $penulis,

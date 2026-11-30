@@ -2,7 +2,9 @@
 
 namespace App\Filament\Resources\Dosens\Schemas;
 
+use App\Filament\Resources\Bukus\Schemas\BukuForm;
 use App\Filament\Resources\Dosens\Support\CvAutoFiller;
+use App\Models\Buku;
 use App\Models\Dosen;
 use Filament\Actions\Action;
 use Filament\Forms\Components\FileUpload;
@@ -18,6 +20,7 @@ use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
@@ -102,8 +105,11 @@ class DosenForm
                             ->disk('public')
                             ->directory('dosen'),
                         FileUpload::make('cv_file')
-                            ->label('Unggah Dokumen CV Resmi PDF (Opsional)')
-                            ->acceptedFileTypes(['application/pdf'])
+                            ->label('Unggah Dokumen CV Resmi PDF / DOCX (Opsional)')
+                            ->acceptedFileTypes([
+                                'application/pdf',
+                                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                            ])
                             ->maxSize(10240)
                             ->openable()
                             ->downloadable()
@@ -113,7 +119,7 @@ class DosenForm
                             })
                             ->disk('public')
                             ->directory('dosen-cv')
-                            ->helperText('Saat PDF diunggah, form biodata otomatis terisi sesuai CV agar tinggal direvisi sebelum disimpan.'),
+                            ->helperText('Saat PDF atau DOCX diunggah, form biodata otomatis terisi sesuai CV agar tinggal direvisi sebelum disimpan.'),
                         Toggle::make('is_published')
                             ->label('Tampilkan di Halaman Dosen?')
                             ->default(true)
@@ -330,6 +336,12 @@ class DosenForm
                                     ->rows(4)
                                     ->helperText('Jika lebih dari satu baris (pisahkan Enter), otomatis ditampilkan sebagai daftar poin (bullet list).')
                                     ->columnSpanFull(),
+                                FileUpload::make('gambar')
+                                    ->label('Foto Dokumentasi Proyek / Kegiatan (Opsional — dapat diperbesar pengunjung)')
+                                    ->image()
+                                    ->disk('public')
+                                    ->directory('pengalaman')
+                                    ->columnSpanFull(),
                             ])
                             ->columns(2)
                             ->defaultItems(0)
@@ -340,7 +352,7 @@ class DosenForm
                             ->columnSpanFull(),
                     ]),
 
-                Section::make('Penghargaan & Pelatihan / Sertifikasi')
+                Section::make('Penghargaan, Sertifikasi & Pelatihan')
                     ->schema([
                         Repeater::make('penghargaan')
                             ->label('Penghargaan & Rekognisi Kehormatan')
@@ -371,24 +383,30 @@ class DosenForm
                             ->columnSpanFull(),
 
                         Repeater::make('pelatihan')
-                            ->label('Pelatihan & Sertifikasi Keahlian')
+                            ->label('Sertifikasi Kompetensi & Pelatihan Keahlian')
                             ->schema([
                                 TextInput::make('nama')
-                                    ->label('Nama Pelatihan / Sertifikat')
-                                    ->placeholder('Contoh: 5D BIM Application Basic Level Cubicost TBQ'),
+                                    ->label('Nama Sertifikat / Pelatihan')
+                                    ->placeholder('Contoh: Ahli Madya Teknik Jalan (SKK LPJK) / 5D BIM Cubicost'),
                                 TextInput::make('penyelenggara')
-                                    ->label('Lembaga Penyelenggara (Opsional)')
-                                    ->placeholder('Contoh: Glodon / BNSP / PUPR'),
+                                    ->label('Lembaga Penyelenggara / Penerbit (Opsional)')
+                                    ->placeholder('Contoh: BNSP / LPJK / PUPR / Glodon'),
                                 TextInput::make('tahun')
                                     ->label('Tahun')
                                     ->placeholder('2025'),
+                                FileUpload::make('gambar')
+                                    ->label('Foto / Scan Sertifikat (Opsional — dapat diperbesar pengunjung)')
+                                    ->image()
+                                    ->disk('public')
+                                    ->directory('sertifikat')
+                                    ->columnSpanFull(),
                             ])
                             ->columns(3)
                             ->defaultItems(0)
                             ->collapsible()
                             ->collapsed()
-                            ->itemLabel(fn (array $state): string => trim(($state['tahun'] ?? '').' '.($state['nama'] ?? '')) ?: 'Pelatihan / Sertifikasi')
-                            ->addActionLabel('Tambah Pelatihan / Sertifikasi')
+                            ->itemLabel(fn (array $state): string => trim(($state['tahun'] ?? '').' '.($state['nama'] ?? '')) ?: 'Sertifikasi / Pelatihan')
+                            ->addActionLabel('Tambah Sertifikasi / Pelatihan')
                             ->columnSpanFull(),
                     ]),
             ]);
@@ -399,8 +417,27 @@ class DosenForm
         return Tab::make('Pengajaran, Karya & Riset')
             ->icon(Heroicon::OutlinedBookOpen)
             ->schema([
-                Section::make('Sinkronisasi Otomatis Buku, Penelitian & Pengabdian')
-                    ->description('Atur penarikan data otomatis dari menu Buku, Penelitian, dan Pengabdian Masyarakat di Admin. Untuk menambah karya buku, buka menu Buku (Riset & Karya Dosen) di sidebar, lalu tautkan ke halaman biodata dosen ini.')
+                Section::make('Karya Buku Dosen')
+                    ->description('Tambah buku baru langsung dari sini (klik tombol +) atau tautkan buku bersama/co-author yang sudah ada di katalog Buku Admin.')
+                    ->schema([
+                        Select::make('bukus')
+                            ->label('Daftar Karya Buku Terhubung')
+                            ->relationship(
+                                name: 'bukus',
+                                titleAttribute: 'judul',
+                                modifyQueryUsing: fn (Builder $query): Builder => $query->orderByDesc('tahun')->orderByDesc('id'),
+                            )
+                            ->getOptionLabelFromRecordUsing(fn (Buku $record): string => $record->judul . ($record->tahun ? " ({$record->tahun})" : ''))
+                            ->multiple()
+                            ->preload()
+                            ->searchable(['judul', 'penulis', 'isbn'])
+                            ->createOptionForm(fn (callable $get): array => BukuForm::sharedFields($get('nama')))
+                            ->helperText('Buku yang ditambahkan atau ditautkan di sini otomatis tampil pada profil dosen dan halaman /buku.')
+                            ->columnSpanFull(),
+                    ]),
+
+                Section::make('Sinkronisasi Penelitian & Pengabdian Pusat')
+                    ->description('Atur penarikan data otomatis dari menu Penelitian dan Pengabdian Masyarakat di Admin.')
                     ->schema([
                         Toggle::make('sinkron_penelitian')
                             ->label('Gabungkan otomatis data dari menu Penelitian Admin?')
@@ -470,6 +507,12 @@ class DosenForm
                                 TextInput::make('doi_url')
                                     ->label('Tautan URL DOI (Opsional)')
                                     ->placeholder('https://doi.org/...')
+                                    ->columnSpanFull(),
+                                FileUpload::make('gambar')
+                                    ->label('Foto Dokumentasi Penelitian / Publikasi (Opsional — dapat diperbesar pengunjung)')
+                                    ->image()
+                                    ->disk('public')
+                                    ->directory('publikasi')
                                     ->columnSpanFull(),
                             ])
                             ->columns(2)

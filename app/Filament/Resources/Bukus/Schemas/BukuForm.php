@@ -12,43 +12,86 @@ use Filament\Schemas\Schema;
 
 class BukuForm
 {
+    /**
+     * Komponen identitas & sampul buku yang dipakai ulang oleh form Buku dan modal tambah buku di form Dosen.
+     *
+     * @return array<int, \Filament\Schemas\Components\Component>
+     */
+    public static function sharedFields(?string $defaultPenulis = null, bool $includeAuthorLinks = false): array
+    {
+        $fields = [
+            TextInput::make('judul')
+                ->label('Judul Buku')
+                ->required()
+                ->columnSpanFull(),
+            TextInput::make('penulis')
+                ->label('Nama Penulis (dengan gelar)')
+                ->placeholder('Contoh: Andhy Romdani, S.T., M.Eng., Ph.D.')
+                ->default($defaultPenulis)
+                ->required(),
+        ];
+
+        if ($includeAuthorLinks) {
+            $fields[] = Select::make('penulis_route')
+                ->label('Tautan Profil Utama Dosen (Opsional)')
+                ->options(Dosen::profileRouteOptions())
+                ->placeholder('Tidak perlu ditautkan')
+                ->nullable();
+        }
+
+        $fields = array_merge($fields, [
+            Select::make('kategori')
+                ->label('Kategori Buku')
+                ->options([
+                    'non-fiksi' => 'Buku Ajar / Non-Fiksi',
+                    'fiksi' => 'Fiksi / Novel',
+                ])
+                ->default('non-fiksi')
+                ->required(),
+            TextInput::make('label')
+                ->label('Label Badge')
+                ->default('Non-Fiksi')
+                ->placeholder('Buku Referensi / Book Chapter / Novel Fiksi'),
+            TextInput::make('tahun')
+                ->label('Tahun Terbit (Opsional)')
+                ->numeric(),
+            TextInput::make('isbn')
+                ->label('Nomor ISBN (Opsional)')
+                ->placeholder('Contoh: 978-623-xxxx-xx-x'),
+        ]);
+
+        if (! $includeAuthorLinks) {
+            $fields[] = FileUpload::make('cover')
+                ->label('Upload Gambar Cover Buku (Opsional)')
+                ->image()
+                ->disk('public')
+                ->directory('buku-covers')
+                ->helperText('Jika tidak diunggah, website menampilkan sampul bawaan biru Teknik Sipil.')
+                ->columnSpanFull();
+            $fields[] = Toggle::make('is_published')
+                ->label('Tampilkan di Halaman Buku & Profil Dosen?')
+                ->default(true)
+                ->columnSpanFull();
+        }
+
+        return $fields;
+    }
+
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
             Section::make('Identitas Buku & Penulis')
                 ->description('Data buku akan tampil pada katalog Buku Ajar & Referensi Dosen dan bisa dicari langsung.')
                 ->schema([
-                    TextInput::make('judul')
-                        ->label('Judul Buku')
-                        ->required()
+                    ...static::sharedFields(includeAuthorLinks: true),
+                    Select::make('dosens')
+                        ->label('Tautkan ke Beberapa Profil Dosen / Co-Author (Opsional)')
+                        ->relationship('dosens', 'nama')
+                        ->multiple()
+                        ->preload()
+                        ->searchable()
+                        ->helperText('Pilih semua dosen penulis agar buku otomatis muncul di profil masing-masing.')
                         ->columnSpanFull(),
-                    TextInput::make('penulis')
-                        ->label('Nama Penulis (dengan gelar)')
-                        ->placeholder('Contoh: Andhy Romdani, S.T., M.Eng., Ph.D.')
-                        ->required(),
-                    Select::make('penulis_route')
-                        ->label('Tautkan ke Halaman Biodata Dosen (Opsional)')
-                        ->options(Dosen::profileRouteOptions())
-                        ->placeholder('Tidak perlu ditautkan')
-                        ->nullable(),
-                    Select::make('kategori')
-                        ->label('Kategori Buku')
-                        ->options([
-                            'non-fiksi' => 'Buku Ajar / Non-Fiksi',
-                            'fiksi' => 'Fiksi / Novel',
-                        ])
-                        ->default('non-fiksi')
-                        ->required(),
-                    TextInput::make('label')
-                        ->label('Label Badge')
-                        ->default('Non-Fiksi')
-                        ->placeholder('Non-Fiksi / Novel Fiksi'),
-                    TextInput::make('tahun')
-                        ->label('Tahun Terbit (Opsional)')
-                        ->numeric(),
-                    TextInput::make('isbn')
-                        ->label('Nomor ISBN')
-                        ->placeholder('Contoh: 978-623-xxxx-xx-x'),
                 ])
                 ->columns(2),
 
