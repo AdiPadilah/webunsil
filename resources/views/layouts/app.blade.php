@@ -285,7 +285,7 @@
 
                     
                     <div class="relative dropdown">
-                        <a href="{{ route('akademik') }}" id="nav-akademik" class="nav-link px-2 py-1.5 hover:text-amber-400 hover:bg-unsil-navhover rounded-lg flex items-center space-x-1 transition whitespace-nowrap {{ request()->routeIs('akademik', 'kurikulum', 'layanan', 'kerja-praktik', 'alur-pengurusan-kp-skripsi', 'alur-pengurusan-kerja-praktik', 'alur-pengurusan-skripsi', 'jadwal-sidang-skripsi', 'seminar-proposal', 'seminar-hasil', 'sidang-akhir') ? 'active-nav text-amber-400' : '' }}">
+                        <a href="{{ route('akademik') }}" id="nav-akademik" class="nav-link px-2 py-1.5 hover:text-amber-400 hover:bg-unsil-navhover rounded-lg flex items-center space-x-1 transition whitespace-nowrap {{ request()->routeIs('akademik', 'kurikulum', 'layanan', 'kerja-praktik', 'daftar-kerja-praktik', 'alur-pengurusan-kp-skripsi', 'alur-pengurusan-kerja-praktik', 'alur-pengurusan-skripsi', 'jadwal-sidang-skripsi', 'seminar-proposal', 'seminar-hasil', 'sidang-akhir') ? 'active-nav text-amber-400' : '' }}">
                             <span>Akademik</span>
                             <i class="fa-solid fa-chevron-down text-[8px] text-slate-400 ml-0.5"></i>
                         </a>
@@ -294,13 +294,13 @@
                             <a href="{{ route('layanan') }}" class="nav-link block px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('layanan') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">Layanan Terpadu</a>
                             <div class="border-t border-slate-100 my-1"></div>
                             <div class="relative sub-dropdown">
-                                <a href="{{ route('daftar-kerja-praktik') }}" class="nav-link flex items-center justify-between px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('daftar-kerja-praktik', 'kerja-praktik', 'alur-pengurusan-kerja-praktik') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">
-                                    <span>Daftar Kerja Praktik</span>
+                                <a href="{{ route('kerja-praktik') }}" class="nav-link flex items-center justify-between px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('kerja-praktik', 'daftar-kerja-praktik', 'alur-pengurusan-kerja-praktik') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">
+                                    <span>Kerja Praktik</span>
                                     <i class="fa-solid fa-chevron-right text-[9px] text-slate-400 ml-2"></i>
                                 </a>
                                 <div class="sub-dropdown-menu hidden absolute left-full -top-2 w-56 bg-white border border-slate-200 shadow-2xl rounded-xl py-2 z-50 text-slate-800">
-                                    <a href="{{ route('kerja-praktik') }}" class="nav-link block px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('kerja-praktik') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">Kerja Praktik</a>
                                     <a href="{{ route('alur-pengurusan-kerja-praktik') }}" class="nav-link block px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('alur-pengurusan-kerja-praktik') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">Alur Pengurusan Kerja Praktik</a>
+                                    <a href="{{ route('daftar-kerja-praktik') }}" class="nav-link block px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('daftar-kerja-praktik') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">Daftar Kerja Praktik</a>
                                 </div>
                             </div>
                             <div class="relative sub-dropdown">
@@ -426,8 +426,8 @@
             <a href="{{ route('kurikulum') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('kurikulum') ? 'text-amber-400 font-bold' : '' }}">&mdash; Kurikulum</a>
             <a href="{{ route('layanan') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('layanan') ? 'text-amber-400 font-bold' : '' }}">&mdash; Layanan Terpadu</a>
             <a href="{{ route('kerja-praktik') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('kerja-praktik') ? 'text-amber-400 font-bold' : '' }}">&mdash; Kerja Praktik</a>
-            <a href="{{ route('daftar-kerja-praktik') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('daftar-kerja-praktik') ? 'text-amber-400 font-bold' : '' }}">&mdash; Daftar Kerja Praktik</a>
             <a href="{{ route('alur-pengurusan-kerja-praktik') }}" class="nav-link block py-1.5 pl-8 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('alur-pengurusan-kerja-praktik') ? 'text-amber-400 font-bold' : '' }}">&bull; Alur Pengurusan Kerja Praktik</a>
+            <a href="{{ route('daftar-kerja-praktik') }}" class="nav-link block py-1.5 pl-8 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('daftar-kerja-praktik') ? 'text-amber-400 font-bold' : '' }}">&bull; Daftar Kerja Praktik</a>
             <a href="{{ route('jadwal-sidang-skripsi') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('jadwal-sidang-skripsi') ? 'text-amber-400 font-bold' : '' }}">&mdash; Jadwal Sidang Skripsi</a>
             <a href="{{ route('alur-pengurusan-skripsi') }}" class="nav-link block py-1.5 pl-8 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('alur-pengurusan-skripsi') ? 'text-amber-400 font-bold' : '' }}">&bull; Alur Pengurusan Skripsi</a>
             <a href="{{ route('seminar-proposal') }}" class="nav-link block py-1.5 pl-8 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('seminar-proposal') ? 'text-amber-400 font-bold' : '' }}">&bull; Seminar Proposal</a>

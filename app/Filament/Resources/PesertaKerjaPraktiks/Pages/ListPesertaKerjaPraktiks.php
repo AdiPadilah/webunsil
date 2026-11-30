@@ -17,7 +17,7 @@ class ListPesertaKerjaPraktiks extends ListRecords
         return [
             Action::make('lihatWeb')
                 ->label('Lihat di Web')
-                ->url(route('kerja-praktik'), shouldOpenInNewTab: true)
+                ->url(route('daftar-kerja-praktik'), shouldOpenInNewTab: true)
                 ->icon(Heroicon::OutlinedArrowTopRightOnSquare)
                 ->color('gray'),
             CreateAction::make(),

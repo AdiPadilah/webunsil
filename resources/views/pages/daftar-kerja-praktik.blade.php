@@ -22,7 +22,5 @@
         </div>
     </section>
 
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <p class="text-slate-500 text-sm">Halaman ini sedang dalam pengembangan.</p>
-    </section>
+    @include('pages._peserta-kp-table')
 @endsection

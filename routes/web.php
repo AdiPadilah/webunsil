@@ -383,8 +383,14 @@ Route::get('/kerja-praktik', function () {
     return view('pages.kerja-praktik', compact('items', 'pesertaList'));
 })->name('kerja-praktik');
 
-Route::get('/daftar-kerja-praktik', fn () => view('pages.daftar-kerja-praktik'))
-    ->name('daftar-kerja-praktik');
+Route::get('/daftar-kerja-praktik', function () {
+    $pesertaList = \App\Models\PesertaKerjaPraktik::published()
+        ->orderBy('urutan')
+        ->orderBy('id')
+        ->get();
+
+    return view('pages.daftar-kerja-praktik', compact('pesertaList'));
+})->name('daftar-kerja-praktik');
 
 Route::get('/alur-pengurusan-kerja-praktik', fn () => $renderPanduanPage('alur-kerja-praktik', 'pages.alur-pengurusan-kerja-praktik'))
     ->name('alur-pengurusan-kerja-praktik');

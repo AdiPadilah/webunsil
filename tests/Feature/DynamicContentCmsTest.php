@@ -142,6 +142,11 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee(route('ruang-komunal-mahasiswa'), false)
             ->assertSee('Ruang Komunal Mahasiswa')
             ->assertSeeInOrder([
+                route('kerja-praktik'),
+                route('alur-pengurusan-kerja-praktik'),
+                route('daftar-kerja-praktik'),
+            ], false)
+            ->assertSeeInOrder([
                 route('penelitian'),
                 route('pengabdian'),
                 route('kolaborasi'),
@@ -171,6 +176,19 @@ class DynamicContentCmsTest extends TestCase
                 'Waktu Pelaksanaan',
             ]);
         $this->get('/alur-pengurusan-kerja-praktik')->assertOk();
+        $this->get('/daftar-kerja-praktik')
+            ->assertOk()
+            ->assertSee('Daftar Kerja Praktik')
+            ->assertSeeInOrder([
+                'No',
+                'Nama Mahasiswa',
+                'NPM',
+                'Asal Kota',
+                'Nama Perusahaan',
+                'Dosen Wali',
+                'Dosen Pembimbing',
+                'Waktu Pelaksanaan',
+            ]);
         $this->get('/alur-pengurusan-skripsi')->assertOk()->assertSee('Alur Pengurusan Skripsi');
         $this->get('/fasilitas')
             ->assertOk()
@@ -1074,6 +1092,11 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Sri Wanto, S.T., M.T.')
             ->assertSee('Shanti Astri Noviani, S.Pd., M.T.')
             ->assertSee('1 Juli – 31 Agustus 2026')
+            ->assertDontSee('Mahasiswa Draft KP');
+
+        $this->get('/daftar-kerja-praktik')
+            ->assertOk()
+            ->assertSee('Rizky Pratama Putra')
             ->assertDontSee('Mahasiswa Draft KP');
 
         Livewire::test(EditPesertaKerjaPraktik::class, ['record' => $pesertaKp->getKey()])
