@@ -319,7 +319,14 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Konstruksi Struktur Jembatan')
             ->assertSee('978-634-7526-24-3')
             ->assertSee('Manajemen Sungai dan Banjir')
-            ->assertSee('978-623-8221-10-3');
+            ->assertSee('978-623-8221-10-3')
+            ->assertSee('Andhy Romdani, S.T., M.Eng., Ph.D.')
+            ->assertSee('Mukhlisin, M. Ridha Al Mustafa, Andi Sahputra Depari, Muhammad Idris Juradi, Ratnah')
+            ->assertSee('Muhammad Nadir, Paharuddin, Syatir Suaib, Nur Aulia, Hamriani Ryka, Irwan, Beny Harjadi, Shanti Astri Noviani, Hadi Surya Wibawanto Sunarwadi')
+            ->assertSee('Shanti Astri Noviani, M. Ridha Al Mustafa, Ikhsan, Ivana Christine Sembiring Brahmana, Citra Indriyati, Irna Hendriyani, Slamet Widodo, Indrajathie Aziz, Yanti, Intan Permatasari, Rokhman')
+            ->assertDontSee('Dr. Ir. Mukhlisin')
+            ->assertDontSee('Ir. Muhammad Nadir')
+            ->assertDontSee('Shanti Astri Noviani, S.Pd., M.T.;');
 
         $this->get('/prestasi-mahasiswa')
             ->assertOk()

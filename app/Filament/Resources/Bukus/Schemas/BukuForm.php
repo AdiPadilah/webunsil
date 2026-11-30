@@ -25,8 +25,9 @@ class BukuForm
                 ->required()
                 ->columnSpanFull(),
             TextInput::make('penulis')
-                ->label('Nama Penulis (dengan gelar)')
-                ->placeholder('Contoh: Andhy Romdani, S.T., M.Eng., Ph.D.')
+                ->label('Nama Penulis')
+                ->placeholder('Contoh 1 penulis: Andhy Romdani, S.T., M.Eng., Ph.D.')
+                ->helperText('Jika lebih dari 1 penulis, pisahkan dengan koma tanpa gelar (gelar otomatis dihapus).')
                 ->default($defaultPenulis)
                 ->required(),
         ];
