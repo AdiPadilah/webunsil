@@ -776,7 +776,7 @@ class DynamicContentCmsTest extends TestCase
 
         $this->assertDatabaseMissing('defense_schedules', ['id' => $schedule->getKey()]);
 
-        // 4. Dosen & Pengajar - Create (termasuk urutan null & biodata CV lengkap), Read, Update, Delete
+        // 4. Dosen & Pengajar - Create (termasuk biodata CV lengkap), Read, Update, Delete
         Storage::fake('public');
 
         Livewire::test(CreateDosen::class)
@@ -817,7 +817,6 @@ class DynamicContentCmsTest extends TestCase
                     ['key' => 'pelatihan', 'tampil' => false],
                 ],
                 'cv_file' => UploadedFile::fake()->create('cv-budi.pdf', 120, 'application/pdf'),
-                'urutan' => null,
                 'is_published' => true,
             ])
             ->call('create')
@@ -853,7 +852,6 @@ class DynamicContentCmsTest extends TestCase
             ->fillForm([
                 'nama' => 'Dr. Ir. Budi Santoso, M.T.',
                 'is_published' => false,
-                'urutan' => '',
             ])
             ->call('save')
             ->assertHasNoFormErrors()
@@ -997,7 +995,6 @@ class DynamicContentCmsTest extends TestCase
                 'jabatan' => 'Pranata Laboratorium Komputasi',
                 'bidang' => 'laboratorium',
                 'email' => 'dedi@unsil.ac.id',
-                'urutan' => 1,
                 'is_published' => true,
             ])
             ->call('create')
@@ -1049,7 +1046,6 @@ class DynamicContentCmsTest extends TestCase
                 'ringkasan' => 'Mahasiswa minimal telah menempuh 90 SKS aktif.',
                 'konten' => '<p>Unggah transkrip sementara dan surat permohonan instansi.</p>',
                 'tautan_url' => 'https://sipil.unsil.ac.id/panduan-kp',
-                'urutan' => 1,
                 'is_published' => true,
             ])
             ->call('create')
@@ -1104,7 +1100,6 @@ class DynamicContentCmsTest extends TestCase
                 'dosen_pembimbing' => 'Shanti Astri Noviani, S.Pd., M.T.',
                 'waktu_pelaksanaan' => '1 Juli – 31 Agustus 2026',
                 'status' => 'Berlangsung',
-                'urutan' => 1,
                 'is_published' => true,
             ])
             ->call('create')
@@ -1176,7 +1171,6 @@ class DynamicContentCmsTest extends TestCase
                     file_get_contents(public_path('images/event-1.jpg'))
                 ),
                 'caption' => 'Panggung Utama Aula FT',
-                'urutan' => 1,
                 'is_published' => true,
             ])
             ->call('create')
@@ -1242,7 +1236,6 @@ class DynamicContentCmsTest extends TestCase
                 'status' => 'mendatang',
                 'lokasi' => 'Auditorium FT UNSIL',
                 'subjudul' => 'Pembicara Nasional',
-                'urutan' => 1,
                 'is_published' => true,
             ])
             ->call('create')
@@ -1274,7 +1267,6 @@ class DynamicContentCmsTest extends TestCase
                 'kategori' => 'industri',
                 'periode' => '2025 – 2030',
                 'deskripsi' => 'Magang industri & kuliah praktisi konstruksi jalan tol.',
-                'urutan' => 1,
                 'is_published' => true,
             ])
             ->call('create')
@@ -1307,7 +1299,6 @@ class DynamicContentCmsTest extends TestCase
                 'deskripsi' => 'Kompetisi maket dan seminar nasional HMS.',
                 'ikon' => 'fa-solid fa-star',
                 'warna' => 'blue',
-                'urutan' => 1,
                 'is_published' => true,
             ])
             ->call('create')
@@ -1338,7 +1329,6 @@ class DynamicContentCmsTest extends TestCase
                 'judul' => 'Tahap Pengajuan Judul Tugas Akhir',
                 'kategori' => 'alur',
                 'ringkasan' => 'Konsultasikan topik ke koordinator KBK.',
-                'urutan' => 1,
                 'is_published' => true,
             ])
             ->call('create')

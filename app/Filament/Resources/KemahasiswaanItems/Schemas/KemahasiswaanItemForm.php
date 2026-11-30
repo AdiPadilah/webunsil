@@ -44,14 +44,10 @@ class KemahasiswaanItemForm
                     TextInput::make('tautan_url')
                         ->label('Tautan URL (Opsional)')
                         ->placeholder('/berita/... atau https://...'),
-                    TextInput::make('urutan')
-                        ->label('Urutan Tampil')
-                        ->numeric()
-                        ->default(0)
-                        ->dehydrateStateUsing(fn (mixed $state): int => (int) ($state ?? 0)),
                     Toggle::make('is_published')
                         ->label('Tampilkan di Website?')
-                        ->default(true),
+                        ->default(true)
+                        ->columnSpanFull(),
                 ])
                 ->columns(2),
         ]);

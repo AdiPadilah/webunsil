@@ -37,10 +37,6 @@ class TenagaKependidikanTable
                     ->label('Bidang')
                     ->badge()
                     ->formatStateUsing(fn (string $state): string => TenagaKependidikan::bidangOptions()[$state] ?? $state),
-                TextColumn::make('urutan')
-                    ->label('Urutan')
-                    ->sortable()
-                    ->alignCenter(),
                 IconColumn::make('is_published')
                     ->label('Tayang')
                     ->boolean(),

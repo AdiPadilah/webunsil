@@ -33,12 +33,6 @@ class KerjaPraktikForm
                         ->options(KerjaPraktik::kategoriOptions())
                         ->default('informasi')
                         ->required(),
-                    TextInput::make('urutan')
-                        ->label('Urutan Tampil')
-                        ->numeric()
-                        ->default(0)
-                        ->dehydrateStateUsing(fn (mixed $state): int => (int) ($state ?? 0))
-                        ->columnSpanFull(),
                     Textarea::make('ringkasan')
                         ->label('Ringkasan Singkat (Opsional)')
                         ->rows(2)

@@ -33,10 +33,6 @@ class FacilityPhotoTable
                     ->label('Judul Foto')
                     ->searchable()
                     ->wrap(),
-                TextColumn::make('urutan')
-                    ->label('Urutan')
-                    ->sortable()
-                    ->alignCenter(),
                 IconColumn::make('is_published')
                     ->label('Tayang')
                     ->boolean(),

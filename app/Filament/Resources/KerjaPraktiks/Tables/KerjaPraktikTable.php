@@ -31,10 +31,6 @@ class KerjaPraktikTable
                     ->label('Kategori')
                     ->badge()
                     ->formatStateUsing(fn (string $state): string => KerjaPraktik::kategoriOptions()[$state] ?? $state),
-                TextColumn::make('urutan')
-                    ->label('Urutan')
-                    ->sortable()
-                    ->alignCenter(),
                 IconColumn::make('is_published')
                     ->label('Tayang')
                     ->boolean(),

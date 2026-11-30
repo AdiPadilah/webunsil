@@ -88,12 +88,6 @@ class DosenForm
                             ->label('Homebase / Unit Kerja')
                             ->placeholder('Contoh: Fakultas Teknik • Universitas Siliwangi')
                             ->columnSpanFull(),
-                        TextInput::make('urutan')
-                            ->label('Urutan Tampil')
-                            ->numeric()
-                            ->default(0)
-                            ->dehydrateStateUsing(fn (mixed $state): int => (int) ($state ?? 0))
-                            ->helperText('Angka lebih kecil tampil lebih awal di daftar dosen.'),
                     ])
                     ->columns(2),
 

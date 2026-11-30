@@ -31,10 +31,6 @@ class AgendaTable
                     ->badge()
                     ->color(fn (string $state): string => $state === 'mendatang' ? 'warning' : 'success')
                     ->formatStateUsing(fn (string $state): string => Agenda::statusOptions()[$state] ?? $state),
-                TextColumn::make('urutan')
-                    ->label('Urutan')
-                    ->sortable()
-                    ->alignCenter(),
                 IconColumn::make('is_published')
                     ->label('Tayang')
                     ->boolean(),

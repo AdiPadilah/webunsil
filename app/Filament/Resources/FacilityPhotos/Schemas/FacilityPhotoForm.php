@@ -36,14 +36,10 @@ class FacilityPhotoForm
                     TextInput::make('caption')
                         ->label('Keterangan Singkat di Bawah Foto (Opsional)')
                         ->columnSpanFull(),
-                    TextInput::make('urutan')
-                        ->label('Urutan Tampil')
-                        ->numeric()
-                        ->default(0)
-                        ->dehydrateStateUsing(fn (mixed $state): int => (int) ($state ?? 0)),
                     Toggle::make('is_published')
                         ->label('Tampilkan di Halaman Fasilitas?')
-                        ->default(true),
+                        ->default(true)
+                        ->columnSpanFull(),
                 ])
                 ->columns(2),
         ]);

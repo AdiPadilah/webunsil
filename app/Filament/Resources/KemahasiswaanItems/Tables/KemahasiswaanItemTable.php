@@ -28,10 +28,6 @@ class KemahasiswaanItemTable
                     ->badge()
                     ->color(fn (string $state): string => $state === 'hms' ? 'info' : 'warning')
                     ->formatStateUsing(fn (string $state): string => KemahasiswaanItem::bagianOptions()[$state] ?? $state),
-                TextColumn::make('urutan')
-                    ->label('Urutan')
-                    ->sortable()
-                    ->alignCenter(),
                 IconColumn::make('is_published')
                     ->label('Tayang')
                     ->boolean(),

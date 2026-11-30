@@ -31,12 +31,8 @@ class AgendaForm
                         ->default('mendatang')
                         ->required(),
                     TextInput::make('lokasi')
-                        ->label('Lokasi / Penyelenggara (Opsional)'),
-                    TextInput::make('urutan')
-                        ->label('Urutan Tampil')
-                        ->numeric()
-                        ->default(0)
-                        ->dehydrateStateUsing(fn (mixed $state): int => (int) ($state ?? 0)),
+                        ->label('Lokasi / Penyelenggara (Opsional)')
+                        ->columnSpanFull(),
                     Textarea::make('subjudul')
                         ->label('Keterangan / Narasumber (Opsional)')
                         ->rows(2)

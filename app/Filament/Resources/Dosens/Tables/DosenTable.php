@@ -40,7 +40,6 @@ class DosenTable
                     ->state(fn (Dosen $record): string => $record->hasBiodata() ? 'Lengkap' : 'Dasar')
                     ->badge()
                     ->color(fn (string $state): string => $state === 'Lengkap' ? 'success' : 'gray'),
-                TextColumn::make('urutan')->label('Urutan')->sortable(),
                 IconColumn::make('is_published')->label('Tayang')->boolean(),
             ])
             ->filters([

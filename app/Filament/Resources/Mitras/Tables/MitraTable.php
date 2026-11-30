@@ -35,10 +35,6 @@ class MitraTable
                     ->formatStateUsing(fn (string $state): string => Mitra::kategoriOptions()[$state] ?? $state),
                 TextColumn::make('periode')
                     ->label('Periode'),
-                TextColumn::make('urutan')
-                    ->label('Urutan')
-                    ->sortable()
-                    ->alignCenter(),
                 IconColumn::make('is_published')
                     ->label('Tayang')
                     ->boolean(),

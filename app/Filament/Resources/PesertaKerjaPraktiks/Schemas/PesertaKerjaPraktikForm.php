@@ -66,12 +66,6 @@ class PesertaKerjaPraktikForm
                         ->options(PesertaKerjaPraktik::statusOptions())
                         ->default('Terjadwal')
                         ->required(),
-                    TextInput::make('urutan')
-                        ->label('Urutan Tampil')
-                        ->numeric()
-                        ->default(0)
-                        ->dehydrateStateUsing(fn (mixed $state): int => (int) ($state ?? 0))
-                        ->columnSpanFull(),
                     Toggle::make('is_published')
                         ->label('Tampilkan di Halaman Daftar Kerja Praktik?')
                         ->default(true)

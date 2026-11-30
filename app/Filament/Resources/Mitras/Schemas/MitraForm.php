@@ -42,14 +42,10 @@ class MitraForm
                     TextInput::make('tautan_url')
                         ->label('Tautan Resmi / Dokumen MoU (Opsional)')
                         ->url(),
-                    TextInput::make('urutan')
-                        ->label('Urutan Tampil')
-                        ->numeric()
-                        ->default(0)
-                        ->dehydrateStateUsing(fn (mixed $state): int => (int) ($state ?? 0)),
                     Toggle::make('is_published')
                         ->label('Tampilkan di Halaman Kolaborasi?')
-                        ->default(true),
+                        ->default(true)
+                        ->columnSpanFull(),
                 ])
                 ->columns(2),
         ]);

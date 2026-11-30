@@ -46,15 +46,12 @@ class TenagaKependidikanForm
                         ->image()
                         ->disk('public')
                         ->directory('tenaga-kependidikan')
-                        ->imageEditor(),
-                    TextInput::make('urutan')
-                        ->label('Urutan Tampil')
-                        ->numeric()
-                        ->default(0)
-                        ->dehydrateStateUsing(fn (mixed $state): int => (int) ($state ?? 0)),
+                        ->imageEditor()
+                        ->columnSpanFull(),
                     Toggle::make('is_published')
                         ->label('Tampilkan di Website?')
-                        ->default(true),
+                        ->default(true)
+                        ->columnSpanFull(),
                 ])
                 ->columns(2),
         ]);

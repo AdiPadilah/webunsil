@@ -53,11 +53,6 @@ class PesertaKerjaPraktikTable
                         'success' => 'Selesai',
                         'danger' => 'Ditunda',
                     ]),
-                TextColumn::make('urutan')
-                    ->label('Urutan')
-                    ->sortable()
-                    ->alignCenter()
-                    ->toggleable(isToggledHiddenByDefault: true),
                 IconColumn::make('is_published')
                     ->label('Tayang')
                     ->boolean(),
