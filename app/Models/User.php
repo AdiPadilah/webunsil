@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'npm', 'role', 'password', 'is_active'])]
+#[Fillable(['name', 'email', 'npm', 'role', 'password', 'is_active', 'is_verified'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements FilamentUser
 {
@@ -46,6 +46,21 @@ class User extends Authenticatable implements FilamentUser
         return $this->role === self::ROLE_MAHASISWA;
     }
 
+    /** Admin & super_admin selalu dianggap terverifikasi. */
+    public function isVerified(): bool
+    {
+        if ($this->isAdmin()) {
+            return true;
+        }
+
+        return $this->is_verified === true || $this->is_verified === 1;
+    }
+
+    public function isPendingVerification(): bool
+    {
+        return $this->isMahasiswa() && is_null($this->is_verified);
+    }
+
     public function getRoleLabelAttribute(): string
     {
         return match ($this->role) {
@@ -68,6 +83,7 @@ class User extends Authenticatable implements FilamentUser
         'role',
         'password',
         'is_active',
+        'is_verified',
     ];
 
     /**
@@ -81,6 +97,7 @@ class User extends Authenticatable implements FilamentUser
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'is_active' => 'boolean',
+            'is_verified' => 'boolean',
         ];
     }
 }

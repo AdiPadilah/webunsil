@@ -13,11 +13,12 @@ class LayananAuthIsolationTest extends TestCase
     public function test_mahasiswa_login_uses_layanan_guard_and_does_not_block_admin_panel(): void
     {
         $mahasiswa = User::factory()->create([
-            'npm' => '217002099',
-            'email' => 'mhs@student.unsil.ac.id',
-            'role' => User::ROLE_MAHASISWA,
-            'password' => 'rahasia123',
-            'is_active' => true,
+            'npm'         => '217002099',
+            'email'       => 'mhs@student.unsil.ac.id',
+            'role'        => User::ROLE_MAHASISWA,
+            'password'    => 'rahasia123',
+            'is_active'   => true,
+            'is_verified' => true,
         ]);
 
         $response = $this->post(route('layanan.login'), [
@@ -43,11 +44,12 @@ class LayananAuthIsolationTest extends TestCase
         ]);
 
         $mahasiswa = User::factory()->create([
-            'npm' => '217002088',
-            'email' => 'mhs2@student.unsil.ac.id',
-            'role' => User::ROLE_MAHASISWA,
-            'password' => 'rahasia123',
-            'is_active' => true,
+            'npm'         => '217002088',
+            'email'       => 'mhs2@student.unsil.ac.id',
+            'role'        => User::ROLE_MAHASISWA,
+            'password'    => 'rahasia123',
+            'is_active'   => true,
+            'is_verified' => true,
         ]);
 
         $this->actingAs($admin, 'web');

@@ -62,6 +62,11 @@ class UserForm
                         ->label('Status Akun Aktif')
                         ->default(true)
                         ->helperText('Jika dinonaktifkan, akun ini tidak dapat login ke website maupun admin panel.'),
+
+                    Toggle::make('is_verified')
+                        ->label('Verifikasi Akun Mahasiswa')
+                        ->helperText('Aktifkan untuk mengizinkan mahasiswa login ke Layanan Terpadu. Kosongkan = menunggu, nonaktif = ditolak.')
+                        ->visible(fn (\Filament\Forms\Get $get): bool => $get('role') === \App\Models\User::ROLE_MAHASISWA),
                 ])
                 ->columns(2),
         ]);

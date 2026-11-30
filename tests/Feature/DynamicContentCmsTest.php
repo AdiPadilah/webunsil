@@ -1077,10 +1077,11 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('https://tracer.unsil.ac.id/sipil', false);
 
         $mahasiswa = User::factory()->create([
-            'npm' => '217002999',
-            'role' => User::ROLE_MAHASISWA,
-            'password' => 'rahasia123',
-            'is_active' => true,
+            'npm'         => '217002999',
+            'role'        => User::ROLE_MAHASISWA,
+            'password'    => 'rahasia123',
+            'is_active'   => true,
+            'is_verified' => true,
         ]);
 
         $this->post(route('layanan.login'), [

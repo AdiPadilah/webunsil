@@ -210,6 +210,13 @@
                     </button>
                 </div>
             </form>
+
+            <!-- Link Daftar -->
+            <div class="mt-5 text-center">
+                <a href="{{ route('layanan.register') }}" class="text-xs font-medium text-slate-500 hover:text-sky-600 transition">
+                    Belum punya akun? <span class="font-semibold text-sky-600">Daftar di sini</span>
+                </a>
+            </div>
         @endauth
     </div>
 

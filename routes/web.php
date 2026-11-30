@@ -155,6 +155,36 @@ Route::get('/layanan', function () {
     return view('pages.layanan-login');
 })->name('layanan');
 
+Route::get('/layanan/daftar', function () {
+    return view('pages.layanan-register');
+})->name('layanan.register');
+
+Route::post('/layanan/daftar', function (\Illuminate\Http\Request $request) {
+    $data = $request->validate([
+        'name'                  => ['required', 'string', 'max:255'],
+        'npm'                   => ['required', 'string', 'max:30', 'unique:users,npm'],
+        'email'                 => ['required', 'email', 'max:255', 'unique:users,email'],
+        'password'              => ['required', 'string', 'min:8', 'confirmed'],
+    ], [
+        'npm.unique'   => 'NPM sudah terdaftar. Jika lupa kata sandi, hubungi admin.',
+        'email.unique' => 'Email sudah terdaftar.',
+        'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
+        'password.min'       => 'Kata sandi minimal 8 karakter.',
+    ]);
+
+    \App\Models\User::create([
+        'name'        => $data['name'],
+        'npm'         => $data['npm'],
+        'email'       => $data['email'],
+        'password'    => $data['password'],
+        'role'        => \App\Models\User::ROLE_MAHASISWA,
+        'is_active'   => true,
+        'is_verified' => null, // menunggu verifikasi admin
+    ]);
+
+    return redirect()->route('layanan')->with('info', 'Pendaftaran berhasil! Akun Anda sedang menunggu verifikasi dari admin. Silakan coba masuk setelah disetujui.');
+})->name('layanan.register.store')->middleware('throttle:5,1');
+
 // Autentikasi Mahasiswa / Sivitas untuk Akses Dokumen Privat Layanan Terpadu
 Route::post('/layanan/login', function (\Illuminate\Http\Request $request) {
     $credentials = $request->validate([
@@ -173,6 +203,11 @@ Route::post('/layanan/login', function (\Illuminate\Http\Request $request) {
 
     if (! $user->is_active) {
         return back()->withInput()->with('login_error', 'Akun Anda dinonaktifkan. Silakan hubungi admin prodi.');
+    }
+
+    // Cek verifikasi untuk mahasiswa
+    if ($user->isMahasiswa() && ! $user->isVerified()) {
+        return back()->withInput()->with('login_error', 'Akun Anda masih menunggu verifikasi admin. Harap bersabar atau hubungi admin prodi.');
     }
 
     // Block admin/super_admin dari layanan mahasiswa
