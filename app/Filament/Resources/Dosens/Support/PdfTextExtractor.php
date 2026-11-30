@@ -637,6 +637,40 @@ class PdfTextExtractor
             return null;
         }
 
+        // Batalkan pemisahan 2 kolom bila baris-baris isi di bawah header ternyata membentang kontinu melintasi celah tengah.
+        $bridgingBodyLines = 0;
+        foreach ($byY as $lineRuns) {
+            if ($headerBottomY !== null && max(array_column($lineRuns, 'y')) >= $headerBottomY) {
+                continue;
+            }
+
+            usort($lineRuns, fn (array $a, array $b): int => $a['x'] <=> $b['x']);
+
+            $bridges = false;
+            foreach ($lineRuns as $idx => $run) {
+                $approxEnd = $run['x'] + mb_strlen(trim($run['text'])) * $run['size'] * 0.45;
+                if ($run['x'] < $bestMid - 8.0 && $approxEnd > $bestMid + 8.0) {
+                    $bridges = true;
+                    break;
+                }
+
+                if ($run['x'] < $bestMid && isset($lineRuns[$idx + 1]) && $lineRuns[$idx + 1]['x'] >= $bestMid) {
+                    $visualGap = $lineRuns[$idx + 1]['x'] - $approxEnd;
+                    if ($visualGap < max(14.0, $run['size'] * 1.4)) {
+                        $bridges = true;
+                        break;
+                    }
+                }
+            }
+
+            if ($bridges) {
+                $bridgingBodyLines++;
+                if ($bridgingBodyLines >= 2) {
+                    return null;
+                }
+            }
+        }
+
         return ['split_x' => $bestMid, 'header_bottom_y' => $headerBottomY];
     }
 

@@ -336,6 +336,9 @@ $renderPanduanPage = function (string $halaman, string $view) {
 Route::get('/kerja-praktik', fn () => $renderPanduanPage('kerja-praktik', 'pages.kerja-praktik'))
     ->name('kerja-praktik');
 
+Route::get('/daftar-kerja-praktik', fn () => view('pages.daftar-kerja-praktik'))
+    ->name('daftar-kerja-praktik');
+
 Route::get('/alur-pengurusan-kerja-praktik', fn () => $renderPanduanPage('alur-kerja-praktik', 'pages.alur-pengurusan-kerja-praktik'))
     ->name('alur-pengurusan-kerja-praktik');
 

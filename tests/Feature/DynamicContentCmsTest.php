@@ -1454,5 +1454,68 @@ class DynamicContentCmsTest extends TestCase
         $this->assertStringContainsString('perkerasan aspal', (string) ($state['biografi'] ?? ''));
         $this->assertSame('Universitas Indonesia', $state['pendidikan'][array_key_first($state['pendidikan'])]['institusi']);
         $this->assertSame('Teknik Transportasi', $state['pendidikan'][array_key_first($state['pendidikan'])]['prodi']);
+
+        // 3. Uji PDF 1-kolom Word dengan tabel 2-kolom kecil, baris judul membungkus, & bagian dwibahasa.
+        $wordLines = [
+            ['x' => 56, 'y' => 780, 'text' => 'Dr. Sari Wulandari, M.T.'],
+            ['x' => 56, 'y' => 764, 'text' => 'Dosen Program Studi Teknik Sipil | Fakultas Teknik, Universitas Siliwangi'],
+            ['x' => 56, 'y' => 748, 'text' => 'Email: sariwulandari@unsil.ac.id | SINTA ID: 6889900 | ORCID: 0009-0002-1111-2222'],
+            ['x' => 56, 'y' => 724, 'text' => 'PROFIL SINGKAT'],
+            ['x' => 56, 'y' => 706, 'text' => 'Sari Wulandari adalah dosen tetap Teknik Sipil Universitas Siliwangi yang meneliti manajemen sumber'],
+            ['x' => 420, 'y' => 706, 'text' => 'daya air dan'],
+            ['x' => 56, 'y' => 692, 'text' => 'drainase perkotaan berkelanjutan di wilayah Priangan Timur secara aktif bersama mahasiswa.'],
+            ['x' => 56, 'y' => 668, 'text' => 'RIWAYAT PENDIDIKAN & BIDANG KEAHLIAN'],
+            ['x' => 56, 'y' => 652, 'text' => 'Riwayat Pendidikan'],
+            ['x' => 310, 'y' => 652, 'text' => 'Bidang Keahlian / Minat Riset'],
+            ['x' => 56, 'y' => 636, 'text' => 'S2 - Teknik Lingkungan'],
+            ['x' => 310, 'y' => 636, 'text' => "\x95 Pengelolaan Lingkungan"],
+            ['x' => 56, 'y' => 622, 'text' => 'Universitas Indonesia'],
+            ['x' => 310, 'y' => 622, 'text' => "\x95 Pengolahan Limbah Padat"],
+            ['x' => 56, 'y' => 596, 'text' => 'MATA KULIAH YANG DIAMPU'],
+            ['x' => 56, 'y' => 580, 'text' => "Rekayasa Lingkungan \x95 Etika Profesi"],
+            ['x' => 56, 'y' => 566, 'text' => '& Kewirausahaan'],
+            ['x' => 56, 'y' => 540, 'text' => 'PUBLIKASI, PENELITIAN & BUKU PILIHAN'],
+            ['x' => 56, 'y' => 524, 'text' => "\x95 Jurnal Nasional Terakreditasi (2026): Evaluasi Sistem Drainase Kota Tasikmalaya Menggunakan"],
+            ['x' => 56, 'y' => 510, 'text' => 'Pemodelan EPA SWMM 5.2.'],
+            ['x' => 56, 'y' => 484, 'text' => 'PENGABDIAN KEPADA MASYARAKAT PILIHAN'],
+            ['x' => 56, 'y' => 468, 'text' => "\x95 2026: Intervensi Keselamatan Kesehatan Kerja (K3) di"],
+            ['x' => 56, 'y' => 454, 'text' => 'TPA Ciangir Kota Tasikmalaya.'],
+            ['x' => 56, 'y' => 420, 'text' => 'Dr. Sari Wulandari, M.T.'],
+            ['x' => 56, 'y' => 404, 'text' => 'ACADEMIC BIOGRAPHY'],
+            ['x' => 56, 'y' => 388, 'text' => 'Sari Wulandari is a lecturer at Universitas Siliwangi.'],
+        ];
+
+        $wordCommands = "BT\n/F1 10 Tf\n";
+        foreach ($wordLines as $wl) {
+            $esc = str_replace(['\\', '(', ')'], ['\\\\', '\\(', '\\)'], $wl['text']);
+            $wordCommands .= "1 0 0 1 {$wl['x']} {$wl['y']} Tm ({$esc}) Tj\n";
+        }
+        $wordCommands .= 'ET';
+        $wordCompressed = gzcompress($wordCommands);
+        $wordPdf = "%PDF-1.4\n"
+            ."1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n"
+            ."2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n"
+            ."3 0 obj << /Type /Page /Parent 2 0 R /Contents 4 0 R >> endobj\n"
+            .'4 0 obj << /Length '.strlen($wordCompressed)." /Filter /FlateDecode >>\nstream\n{$wordCompressed}\nendstream\nendobj\n%%EOF";
+
+        $wordTmp = tempnam(sys_get_temp_dir(), 'wordcv_');
+        file_put_contents($wordTmp, $wordPdf);
+        try {
+            $wordExtracted = app(CvAutoFiller::class)->extractFromPath($wordTmp, 'application/pdf');
+        } finally {
+            @unlink($wordTmp);
+        }
+
+        $wf = $wordExtracted['fields'];
+        $this->assertSame('Dr. Sari Wulandari, M.T.', $wf['nama']);
+        $this->assertStringNotContainsString('Riwayat Pendidikan', (string) ($wf['biografi'] ?? ''));
+        $this->assertSame(['Pengelolaan Lingkungan', 'Pengolahan Limbah Padat'], $wf['fokus_keahlian'] ?? []);
+        $this->assertSame('Universitas Indonesia', $wf['pendidikan'][0]['institusi'] ?? null);
+        $this->assertSame('Teknik Lingkungan', $wf['pendidikan'][0]['prodi'] ?? null);
+        $this->assertSame(['Rekayasa Lingkungan', 'Etika Profesi & Kewirausahaan'], $wf['pengajaran'][0]['mata_kuliah'] ?? []);
+        $this->assertCount(1, $wf['publikasi'] ?? []);
+        $this->assertSame('Evaluasi Sistem Drainase Kota Tasikmalaya Menggunakan Pemodelan EPA SWMM 5.2.', $wf['publikasi'][0]['judul'] ?? null);
+        $this->assertCount(1, $wf['pengabdian_list'] ?? []);
+        $this->assertSame('Intervensi Keselamatan Kesehatan Kerja (K3) di TPA Ciangir Kota Tasikmalaya.', $wf['pengabdian_list'][0]['judul'] ?? null);
     }
 }

@@ -407,9 +407,14 @@ class CvAutoFiller
         $homebase = $this->extractHomebase($headerLines, $fullText);
         $tautanRiset = $this->extractResearchLinks($fullText);
         $biografi = $this->extractBiography($sections['biografi'] ?? []);
-        $fokusKeahlian = $this->extractFocusTags($sections['keahlian'] ?? []);
+
+        [$combinedEduLines, $combinedFocusTags] = $this->splitCombinedEducationAndFocus($sections['pendidikan_dan_keahlian'] ?? []);
+        $fokusKeahlian = array_values(array_unique(array_merge(
+            $this->extractFocusTags($sections['keahlian'] ?? []),
+            $combinedFocusTags,
+        )));
         $keahlianGrup = $this->extractSoftwareGroups($sections['software'] ?? []);
-        $pendidikan = $this->extractEducation($sections['pendidikan'] ?? []);
+        $pendidikan = $this->extractEducation(array_merge($sections['pendidikan'] ?? [], $combinedEduLines));
         $pengalaman = $this->extractExperience($sections['pengalaman'] ?? []);
         $penghargaan = $this->extractAwards($sections['penghargaan'] ?? []);
         $pelatihan = $this->extractTrainings($sections['pelatihan'] ?? []);
@@ -459,6 +464,7 @@ class CvAutoFiller
     {
         $sections = ['__header' => []];
         $current = '__header';
+        $headerName = null;
 
         foreach ($lines as $line) {
             $detected = $this->detectSectionKey($line);
@@ -476,9 +482,21 @@ class CvAutoFiller
                 continue;
             }
 
-            // Hentikan ketika CV dwibahasa mulai mengulang blok header berbahasa Inggris di tengah isi.
-            if ($current !== '__header' && ! empty($sections['biografi']) && preg_match('/\bEmail\s*:/i', $line) && preg_match('/\b(?:SINTA|ORCID|Google\s+Scholar)\b/i', $line)) {
-                break;
+            if ($current === '__header' && $headerName === null && ! str_contains($line, ':') && ! str_contains($line, '|') && ! str_contains($line, '@') && mb_strlen($line) >= 4) {
+                $headerName = mb_strtolower(trim($line));
+            }
+
+            // Hentikan ketika CV dwibahasa mulai mengulang blok header atau identitas berbahasa Inggris di tengah isi.
+            if ($current !== '__header' && ! empty($sections['biografi'])) {
+                if ($headerName !== null && mb_strtolower(trim($line)) === $headerName) {
+                    break;
+                }
+                if (preg_match('/^Lecturer\s*,/i', $line)) {
+                    break;
+                }
+                if (preg_match('/\bEmail\s*:/i', $line) && preg_match('/\b(?:SINTA|ORCID|Google\s+Scholar)\b/i', $line)) {
+                    break;
+                }
             }
 
             $sections[$current][] = $line;
@@ -496,14 +514,14 @@ class CvAutoFiller
 
         $lower = mb_strtolower($clean);
         $isHeadingStyle = ($line === mb_strtoupper($line, 'UTF-8') && preg_match('/[A-Z]/', $line))
-            || mb_strlen($clean) <= 45;
+            || mb_strlen($clean) <= 55;
 
         if (! $isHeadingStyle) {
             return null;
         }
 
-        if (preg_match('/^(riwayat pendidikan\s*&\s*bidang keahlian|education\s*&\s*research interests?)$/u', $lower)) {
-            return '__ignore';
+        if (preg_match('/^(?:riwayat pendidikan\s*(?:&\s*)?bidang keahlian(?:\s*\/\s*minat riset)?|education\s*(?:&\s*)?research interests?)$/u', $lower)) {
+            return 'pendidikan_dan_keahlian';
         }
         if (preg_match('/^(identitas akademik|data pribadi|informasi kontak|personal details|identitas diri|kontak|contact)$/u', $lower)) {
             return 'identitas';
@@ -839,6 +857,48 @@ class CvAutoFiller
     }
 
     /**
+     * Memisahkan blok tabel 2-kolom (pendidikan di kiri, keahlian berpoin • di kanan).
+     *
+     * @param  array<int, string>  $lines
+     * @return array{0: array<int, string>, 1: array<int, string>}
+     */
+    private function splitCombinedEducationAndFocus(array $lines): array
+    {
+        $eduLines = [];
+        $focusTags = [];
+
+        foreach ($lines as $line) {
+            $trimmed = trim($line);
+            if ($trimmed === '' || preg_match('/^(?:riwayat pendidikan\s+bidang keahlian.*|education\s+research interests?)$/iu', $trimmed)) {
+                continue;
+            }
+
+            if (str_contains($trimmed, '•')) {
+                [$left, $right] = array_pad(explode('•', $trimmed, 2), 2, '');
+                $left = trim($left);
+                $right = trim($right);
+                if ($left !== '') {
+                    $eduLines[] = $left;
+                }
+                if ($right !== '') {
+                    foreach (explode('•', $right) as $tag) {
+                        $tag = trim($tag);
+                        if ($tag !== '') {
+                            $focusTags[] = $tag;
+                        }
+                    }
+                }
+
+                continue;
+            }
+
+            $eduLines[] = $trimmed;
+        }
+
+        return [$eduLines, $focusTags];
+    }
+
+    /**
      * @param  array<int, string>  $lines
      * @return array<int, array{jenjang: string, periode: ?string, institusi: string, prodi: ?string, predikat: ?string}>
      */
@@ -1062,10 +1122,23 @@ class CvAutoFiller
             return [];
         }
 
+        $joinedLines = [];
+        foreach ($lines as $line) {
+            $trimmed = trim($line);
+            if ($trimmed === '') {
+                continue;
+            }
+            if ($joinedLines !== [] && (str_starts_with($trimmed, '&') || str_starts_with($trimmed, 'dan ') || preg_match('/^[a-z]/u', $trimmed))) {
+                $joinedLines[count($joinedLines) - 1] .= ' ' . $trimmed;
+            } else {
+                $joinedLines[] = $trimmed;
+            }
+        }
+
         $grouped = [];
         $currentSemester = 'Mata Kuliah Diampu';
 
-        foreach ($lines as $line) {
+        foreach ($joinedLines as $line) {
             $clean = $this->stripBullet($line);
             if ($clean === '') {
                 continue;
@@ -1121,6 +1194,10 @@ class CvAutoFiller
         $konferensi = [];
         $pengabdian = [];
         $subMode = 'publikasi';
+
+        $pubLines = $this->joinWrappedEntries($pubLines);
+        $confLines = $this->joinWrappedEntries($confLines);
+        $pkmLines = $this->joinWrappedEntries($pkmLines);
 
         foreach ($pubLines as $line) {
             $lower = mb_strtolower($this->stripBullet($line));
@@ -1200,6 +1277,46 @@ class CvAutoFiller
         }
 
         return [$publikasi, $konferensi, $pengabdian];
+    }
+
+    /**
+     * Menggabungkan baris lanjutan akibat batas margin PDF menjadi satu entri utuh.
+     *
+     * @param  array<int, string>  $lines
+     * @return array<int, string>
+     */
+    private function joinWrappedEntries(array $lines): array
+    {
+        $entries = [];
+        foreach ($lines as $line) {
+            $trimmed = trim($line);
+            if ($trimmed === '') {
+                continue;
+            }
+
+            $isSubHeading = preg_match('/^(?:prosiding|konferensi|karya buku|buku|book chapter|jurnal|artikel|pengabdian)$/iu', $this->stripBullet($trimmed)) === 1;
+            $startsBullet = preg_match('/^(?:[\x{2022}\x{25AA}\x{25AB}\x{25CF}\x{25CB}\x{25A0}\-\*]|\d+\.)\s+/u', $trimmed) === 1;
+            $startsLabeledEntry = preg_match('/^(?:\(?(?:19|20)\d{2}\)?\s*:|[^:()]{3,55}\(\d{4}\)\s*:|[A-Z][^()]{2,80}\(\d{4}(?:\/\d{4})?\)\.)/u', $this->stripBullet($trimmed)) === 1;
+
+            if ($entries === [] || $isSubHeading || $startsBullet || $startsLabeledEntry) {
+                $entries[] = $trimmed;
+
+                continue;
+            }
+
+            $last = $entries[count($entries) - 1];
+            $lastClean = $this->stripBullet($last);
+            $lastWasSubHeading = preg_match('/^(?:prosiding|konferensi|karya buku|buku|book chapter|jurnal|artikel|pengabdian)$/iu', $lastClean) === 1;
+            if ($lastWasSubHeading) {
+                $entries[] = $trimmed;
+
+                continue;
+            }
+
+            $entries[count($entries) - 1] = $last . (str_ends_with($last, '-') ? '' : ' ') . $trimmed;
+        }
+
+        return $entries;
     }
 
     /**
