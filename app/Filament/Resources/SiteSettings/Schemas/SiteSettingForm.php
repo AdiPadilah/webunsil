@@ -103,6 +103,16 @@ class SiteSettingForm
                         ->required(),
                 ])
                 ->columns(2),
+
+            Section::make('Portal Layanan Terpadu')
+                ->schema([
+                    TextInput::make('layanan_portal_url')
+                        ->label('Tautan Portal Tugas Akhir')
+                        ->url()
+                        ->default($defaults['layanan_portal_url'])
+                        ->required()
+                        ->columnSpanFull(),
+                ]),
         ]);
     }
 }

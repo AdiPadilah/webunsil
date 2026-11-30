@@ -28,25 +28,11 @@
     </section>
 
     {{-- Galeri Foto Dokumentasi Ruang Komunal Mahasiswa --}}
-    <section class="py-12 md:py-16 bg-slate-50 min-h-screen">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-xl mx-auto mb-12">
-                <span class="text-blue-700 font-bold uppercase text-xs tracking-wider">Dokumentasi Ruangan</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 font-heading">Galeri Ruang Komunal Mahasiswa</h2>
-                <div class="w-14 h-1 bg-amber-500 mx-auto mt-3.5 rounded-full"></div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                @foreach([1, 2, 4, 5, 6, 7] as $i)
-                    <div class="group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition duration-300">
-                        <div class="aspect-[4/3] overflow-hidden bg-slate-100">
-                            <img src="{{ asset("images/ruang-komunal-{$i}.jpg") }}" alt="Ruang Komunal Mahasiswa {{ $loop->iteration }}"
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
+    @include('pages._facility-gallery', [
+        'facilityKey' => 'ruang-komunal',
+        'eyebrow' => 'Dokumentasi Ruangan',
+        'heading' => 'Galeri Ruang Komunal Mahasiswa',
+        'columns' => 2,
+    ])
 
 @endsection

@@ -45,7 +45,29 @@ class SiteSetting extends Model
             'akreditasi_berlaku' => '21 Agustus 2023 - 20 Agustus 2028',
             'kontak_email' => 'sipil@unsil.ac.id',
             'jam_layanan' => 'Senin s.d. Jumat, 07.30 - 16.00 WIB',
+            'layanan_portal_url' => 'https://s.id/Tugas-akhir-TSipil',
         ];
+    }
+
+    public function portalUrl(): string
+    {
+        $url = trim((string) $this->layanan_portal_url);
+
+        if ($url !== '') {
+            return $url;
+        }
+
+        return (string) static::defaults()['layanan_portal_url'];
+    }
+
+    public function portalHost(): string
+    {
+        $url = $this->portalUrl();
+        $host = parse_url($url, PHP_URL_HOST) ?? '';
+        $path = parse_url($url, PHP_URL_PATH) ?? '';
+        $formatted = trim($host . $path, '/');
+
+        return $formatted !== '' ? $formatted : $url;
     }
 
     public static function current(): self

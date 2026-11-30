@@ -70,7 +70,10 @@
         </div>
 
         @auth('layanan')
-            @php($layananUser = Auth::guard('layanan')->user())
+            @php
+                $layananUser = Auth::guard('layanan')->user();
+                $portalUrl = \App\Models\SiteSetting::current()->portalUrl();
+            @endphp
             <!-- STATE: SUDAH LOGIN -->
             <div class="text-center">
                 <h1 class="text-2xl font-bold text-slate-900 tracking-tight mb-2">
@@ -101,7 +104,7 @@
                 </div>
 
                 <div class="space-y-3">
-                    <a href="https://s.id/Tugas-akhir-TSipil" target="_blank" rel="noopener noreferrer"
+                    <a href="{{ $portalUrl }}" target="_blank" rel="noopener noreferrer"
                        class="w-full py-2.5 px-4 bg-[#38BDF8] hover:bg-[#0284C7] text-white font-semibold text-sm rounded-lg shadow-sm hover:shadow transition flex items-center justify-center gap-2">
                         <span>Lanjut ke Portal Tugas Akhir (s.id)</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

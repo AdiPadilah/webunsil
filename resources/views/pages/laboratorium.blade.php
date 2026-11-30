@@ -148,6 +148,13 @@
 
             </div>
 
+            @include('pages._facility-gallery', [
+                'facilityKey' => 'laboratorium',
+                'heading' => 'Galeri Laboratorium',
+                'columns' => 3,
+                'inline' => true,
+            ])
+
         </div>
     </section>
 

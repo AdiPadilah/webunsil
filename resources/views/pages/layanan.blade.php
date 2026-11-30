@@ -4,6 +4,11 @@
 @section('meta_description', 'Gerbang layanan terpadu dan portal tugas akhir terproteksi Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi.')
 
 @section('content')
+@php
+    $siteSetting = \App\Models\SiteSetting::current();
+    $portalUrl = $siteSetting->portalUrl();
+    $portalHost = $siteSetting->portalHost();
+@endphp
     <!-- Hero Header -->
     <section class="bg-gradient-to-r from-[#0B2A4A] via-[#0e355c] to-[#133E6C] text-white py-12 md:py-16 relative overflow-hidden border-b border-blue-950">
         <div class="absolute inset-0 opacity-10 bg-repeat pointer-events-none mix-blend-screen"
@@ -50,7 +55,7 @@
                         </div>
                     </div>
                     <div class="text-xs text-blue-200 bg-blue-950/60 px-3 py-1.5 rounded-full border border-blue-700/50">
-                        <i class="fa-solid fa-link text-amber-400 mr-1"></i> Target: <span class="font-mono font-semibold text-white">s.id/Tugas-akhir-TSipil</span>
+                        <i class="fa-solid fa-link text-amber-400 mr-1"></i> Target: <span class="font-mono font-semibold text-white">{{ $portalHost }}</span>
                     </div>
                 </div>
 
@@ -121,7 +126,7 @@
                                 </div>
 
                                 <div class="shrink-0">
-                                    <a href="https://s.id/Tugas-akhir-TSipil" target="_blank" rel="noopener noreferrer"
+                                    <a href="{{ $portalUrl }}" target="_blank" rel="noopener noreferrer"
                                        class="inline-flex items-center justify-center gap-3 w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white font-black rounded-2xl shadow-xl hover:shadow-2xl transition transform hover:-translate-y-0.5 text-base group">
                                         <i class="fa-solid fa-folder-open text-amber-300 text-xl group-hover:scale-110 transition"></i>
                                         <span>Buka Portal Tugas Akhir</span>
@@ -141,7 +146,7 @@
                                     Masuk untuk Membuka Tautan Tugas Akhir
                                 </h3>
                                 <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                                    Untuk mencegah penyalahgunaan formulir dan melindungi privasi dokumen bimbingan tugas akhir mahasiswa Teknik Sipil UNSIL, tautan langsung ke repositori <strong class="text-slate-800">s.id/Tugas-akhir-TSipil</strong> hanya dapat diakses setelah melakukan verifikasi akun.
+                                    Untuk mencegah penyalahgunaan formulir dan melindungi privasi dokumen bimbingan tugas akhir mahasiswa Teknik Sipil UNSIL, tautan langsung ke repositori <strong class="text-slate-800">{{ $portalHost }}</strong> hanya dapat diakses setelah melakukan verifikasi akun.
                                 </p>
                                 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">

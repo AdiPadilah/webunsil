@@ -61,7 +61,12 @@ Route::get('/dosen', function () {
 
 // 4b. Tenaga Kependidikan
 Route::get('/tenaga-kependidikan', function () {
-    return view('pages.tenaga-kependidikan');
+    $tendiks = \App\Models\TenagaKependidikan::published()
+        ->orderBy('urutan')
+        ->orderBy('id')
+        ->get();
+
+    return view('pages.tenaga-kependidikan', compact('tendiks'));
 })->name('tenaga-kependidikan');
 
 // Profil Dosen Khusus & Dinamis (terhubung penuh ke Admin Dosen, Buku, Penelitian & Pengabdian)
@@ -196,8 +201,8 @@ Route::post('/layanan/login', function (\Illuminate\Http\Request $request) {
     \Illuminate\Support\Facades\Auth::guard('layanan')->login($user, (bool) $request->boolean('remember'));
     $request->session()->regenerate();
 
-    // Langsung redirect ke tautan Tugas Akhir
-    return redirect()->away('https://s.id/Tugas-akhir-TSipil');
+    // Langsung redirect ke tautan Tugas Akhir dari Pengaturan Website Admin
+    return redirect()->away(\App\Models\SiteSetting::current()->portalUrl());
 })->name('layanan.login')->middleware('throttle:10,1');
 
 Route::post('/layanan/logout', function () {
@@ -313,7 +318,12 @@ Route::get('/mahasiswa-alumni', function () {
 
 // 11a. Kerja Praktik & Alur Pengurusan Kerja Praktik & Skripsi
 Route::get('/kerja-praktik', function () {
-    return view('pages.kerja-praktik');
+    $items = \App\Models\KerjaPraktik::published()
+        ->orderBy('urutan')
+        ->orderBy('id')
+        ->get();
+
+    return view('pages.kerja-praktik', compact('items'));
 })->name('kerja-praktik');
 
 Route::get('/alur-pengurusan-kerja-praktik', function () {

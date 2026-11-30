@@ -28,44 +28,11 @@
     </section>
 
     {{-- Galeri Foto Dokumentasi Ruang Rapat --}}
-    <section class="py-12 md:py-16 bg-slate-50 min-h-screen">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-xl mx-auto mb-12">
-                <span class="text-blue-700 font-bold uppercase text-xs tracking-wider">Dokumentasi Ruangan</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 font-heading">Galeri Ruang Rapat</h2>
-                <div class="w-14 h-1 bg-amber-500 mx-auto mt-3.5 rounded-full"></div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div class="group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition duration-300">
-                    <div class="aspect-[4/3] overflow-hidden bg-slate-100">
-                        <img src="{{ asset('images/ruang-rapat-1.jpg') }}" alt="Ruang Rapat 1"
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                </div>
-
-                <div class="group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition duration-300">
-                    <div class="aspect-[4/3] overflow-hidden bg-slate-100">
-                        <img src="{{ asset('images/ruang-rapat-2.jpg') }}" alt="Ruang Rapat 2"
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                </div>
-
-                <div class="group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition duration-300">
-                    <div class="aspect-[4/3] overflow-hidden bg-slate-100">
-                        <img src="{{ asset('images/ruang-rapat-3.jpg') }}" alt="Ruang Rapat 3"
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                </div>
-
-                <div class="group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition duration-300">
-                    <div class="aspect-[4/3] overflow-hidden bg-slate-100">
-                        <img src="{{ asset('images/ruang-rapat-4.jpg') }}" alt="Ruang Rapat 4"
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    @include('pages._facility-gallery', [
+        'facilityKey' => 'ruang-rapat',
+        'eyebrow' => 'Dokumentasi Ruangan',
+        'heading' => 'Galeri Ruang Rapat',
+        'columns' => 2,
+    ])
 
 @endsection

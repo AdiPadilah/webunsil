@@ -1,5 +1,8 @@
 @php
+    use App\Filament\Resources\FacilityPhotos\FacilityPhotoResource;
+    use App\Filament\Resources\KerjaPraktiks\KerjaPraktikResource;
     use App\Filament\Resources\SiteSettings\SiteSettingResource;
+    use App\Filament\Resources\TenagaKependidikans\TenagaKependidikanResource;
     use Filament\Support\Icons\Heroicon;
 
     $shortcuts = [
@@ -60,8 +63,32 @@
             'color' => '#0e7490',
         ],
         [
+            'label' => 'Tenaga Kependidikan',
+            'sub' => 'Staf & Laboran Prodi',
+            'href' => TenagaKependidikanResource::getUrl(),
+            'icon' => Heroicon::OutlinedUsers,
+            'bg' => 'linear-gradient(145deg, #f3e8ff 0%, #e9d5ff 100%)',
+            'color' => '#7e22ce',
+        ],
+        [
+            'label' => 'Galeri Fasilitas',
+            'sub' => 'Kantin, KBK & Ruangan',
+            'href' => FacilityPhotoResource::getUrl(),
+            'icon' => Heroicon::OutlinedPhoto,
+            'bg' => 'linear-gradient(145deg, #ffe4e6 0%, #fecdd3 100%)',
+            'color' => '#be123c',
+        ],
+        [
+            'label' => 'Kerja Praktik',
+            'sub' => 'Panduan & Dokumen KP',
+            'href' => KerjaPraktikResource::getUrl(),
+            'icon' => Heroicon::OutlinedBriefcase,
+            'bg' => 'linear-gradient(145deg, #fef9c3 0%, #fef08a 100%)',
+            'color' => '#a16207',
+        ],
+        [
             'label' => 'Statistik & Info Prodi',
-            'sub' => 'Akreditasi & Kaprodi',
+            'sub' => 'Akreditasi, Kaprodi & Portal',
             'href' => SiteSettingResource::getUrl(),
             'icon' => Heroicon::OutlinedAdjustmentsHorizontal,
             'bg' => 'linear-gradient(145deg, #f1f5f9 0%, #e2e8f0 100%)',

@@ -20,6 +20,14 @@ use App\Filament\Resources\Dosens\Pages\EditDosen;
 use App\Filament\Resources\Dosens\Pages\ListDosens;
 use App\Filament\Resources\Dosens\Support\CvAutoFiller;
 use App\Filament\Resources\Dosens\Support\PdfTextExtractor;
+use App\Filament\Resources\FacilityPhotos\FacilityPhotoResource;
+use App\Filament\Resources\FacilityPhotos\Pages\CreateFacilityPhoto;
+use App\Filament\Resources\FacilityPhotos\Pages\EditFacilityPhoto;
+use App\Filament\Resources\FacilityPhotos\Pages\ListFacilityPhotos;
+use App\Filament\Resources\KerjaPraktiks\KerjaPraktikResource;
+use App\Filament\Resources\KerjaPraktiks\Pages\CreateKerjaPraktik;
+use App\Filament\Resources\KerjaPraktiks\Pages\EditKerjaPraktik;
+use App\Filament\Resources\KerjaPraktiks\Pages\ListKerjaPraktiks;
 use App\Filament\Resources\Penelitians\Pages\CreatePenelitian;
 use App\Filament\Resources\Penelitians\Pages\EditPenelitian;
 use App\Filament\Resources\Penelitians\Pages\ListPenelitians;
@@ -36,6 +44,10 @@ use App\Filament\Resources\SiteSettings\Pages\CreateSiteSetting;
 use App\Filament\Resources\SiteSettings\Pages\EditSiteSetting;
 use App\Filament\Resources\SiteSettings\Pages\ListSiteSettings;
 use App\Filament\Resources\SiteSettings\SiteSettingResource;
+use App\Filament\Resources\TenagaKependidikans\Pages\CreateTenagaKependidikan;
+use App\Filament\Resources\TenagaKependidikans\Pages\EditTenagaKependidikan;
+use App\Filament\Resources\TenagaKependidikans\Pages\ListTenagaKependidikans;
+use App\Filament\Resources\TenagaKependidikans\TenagaKependidikanResource;
 use App\Filament\Widgets\AnalitikKontenWidget;
 use App\Filament\Widgets\KomposisiKontenWidget;
 use App\Filament\Widgets\PanduanCepatWidget;
@@ -45,14 +57,18 @@ use App\Models\Article;
 use App\Models\Buku;
 use App\Models\DefenseSchedule;
 use App\Models\Dosen;
+use App\Models\FacilityPhoto;
+use App\Models\KerjaPraktik;
 use App\Models\Penelitian;
 use App\Models\Pengabdian;
 use App\Models\Prestasi;
 use App\Models\SiteSetting;
+use App\Models\TenagaKependidikan;
 use App\Models\User;
 use Database\Seeders\ArticleSeeder;
 use Database\Seeders\BukuSeeder;
 use Database\Seeders\DosenSeeder;
+use Database\Seeders\FacilityPhotoSeeder;
 use Database\Seeders\PenelitianSeeder;
 use Database\Seeders\PengabdianSeeder;
 use Database\Seeders\PrestasiSeeder;
@@ -80,6 +96,7 @@ class DynamicContentCmsTest extends TestCase
             BukuSeeder::class,
             PrestasiSeeder::class,
             DosenSeeder::class,
+            FacilityPhotoSeeder::class,
         ]);
 
         $this->assertSame(14, Article::count());
@@ -89,6 +106,7 @@ class DynamicContentCmsTest extends TestCase
         $this->assertSame(26, Buku::count());
         $this->assertSame(6, Prestasi::count());
         $this->assertSame(24, Dosen::count());
+        $this->assertSame(26, FacilityPhoto::count());
 
         $this->get('/')
             ->assertOk()
@@ -154,6 +172,20 @@ class DynamicContentCmsTest extends TestCase
                 'images/ruang-komunal-4.jpg',
                 'images/ruang-komunal-5.jpg',
             ], false);
+        $this->get('/kantin')
+            ->assertOk()
+            ->assertSee('Galeri Kantin')
+            ->assertSee('images/kantin-1.jpg', false)
+            ->assertSee('images/kantin-9.jpg', false)
+            ->assertDontSee('images/kantin-2.jpg', false);
+        $this->get('/ruang-rapat')
+            ->assertOk()
+            ->assertSee('Galeri Ruang Rapat')
+            ->assertSee('images/ruang-rapat-1.jpg', false)
+            ->assertSee('images/ruang-rapat-4.jpg', false);
+        $this->get('/tenaga-kependidikan')
+            ->assertOk()
+            ->assertSee('Tenaga');
         $this->get('/seminar-proposal')->assertOk();
         $this->get('/seminar-hasil')->assertOk();
         $this->get('/sidang-akhir')->assertOk();
@@ -418,6 +450,12 @@ class DynamicContentCmsTest extends TestCase
         Livewire::test(CreatePrestasi::class)->assertOk();
         Livewire::test(ListDosens::class)->assertOk();
         Livewire::test(CreateDosen::class)->assertOk();
+        Livewire::test(ListTenagaKependidikans::class)->assertOk();
+        Livewire::test(CreateTenagaKependidikan::class)->assertOk();
+        Livewire::test(ListKerjaPraktiks::class)->assertOk();
+        Livewire::test(CreateKerjaPraktik::class)->assertOk();
+        Livewire::test(ListFacilityPhotos::class)->assertOk();
+        Livewire::test(CreateFacilityPhoto::class)->assertOk();
 
         Storage::fake('public');
 
@@ -843,6 +881,164 @@ class DynamicContentCmsTest extends TestCase
             ->callTableAction('delete', $prestasi);
 
         $this->assertDatabaseMissing('prestasis', ['id' => $prestasi->getKey()]);
+
+        // 8. Tenaga Kependidikan - Create, Read, Hide Unpublished, Update, Delete
+        TenagaKependidikan::create([
+            'nama' => 'Staf Draft Uji',
+            'jabatan' => 'Staf Rahasia',
+            'bidang' => 'administrasi',
+            'is_published' => false,
+        ]);
+
+        Livewire::test(CreateTenagaKependidikan::class)
+            ->fillForm([
+                'nama' => 'Dedi Hermawan, S.Kom.',
+                'nip' => '199001012020121001',
+                'jabatan' => 'Pranata Laboratorium Komputasi',
+                'bidang' => 'laboratorium',
+                'email' => 'dedi@unsil.ac.id',
+                'urutan' => 1,
+                'is_published' => true,
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(TenagaKependidikanResource::getUrl('index'));
+
+        $tendik = TenagaKependidikan::where('nama', 'Dedi Hermawan, S.Kom.')->firstOrFail();
+
+        $this->get('/tenaga-kependidikan')
+            ->assertOk()
+            ->assertSee('Dedi Hermawan, S.Kom.')
+            ->assertSee('Pranata Laboratorium Komputasi')
+            ->assertDontSee('Staf Draft Uji');
+
+        Livewire::test(EditTenagaKependidikan::class, ['record' => $tendik->getKey()])
+            ->fillForm(['jabatan' => 'Kepala Teknisi Laboratorium'])
+            ->call('save')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(TenagaKependidikanResource::getUrl('index'));
+
+        $this->get('/tenaga-kependidikan')->assertOk()->assertSee('Kepala Teknisi Laboratorium');
+
+        Livewire::test(ListTenagaKependidikans::class)
+            ->assertCanSeeTableRecords([$tendik])
+            ->callTableAction('delete', $tendik);
+
+        $this->assertDatabaseMissing('tenaga_kependidikans', ['id' => $tendik->getKey()]);
+
+        // 9. Kerja Praktik - Create, Read, Hide Unpublished, Update, Delete
+        KerjaPraktik::create([
+            'judul' => 'Draft Panduan KP Rahasia',
+            'kategori' => 'informasi',
+            'is_published' => false,
+        ]);
+
+        Livewire::test(CreateKerjaPraktik::class)
+            ->fillForm([
+                'judul' => 'Syarat Pengajuan Surat Pengantar Kerja Praktik',
+                'kategori' => 'persyaratan',
+                'ringkasan' => 'Mahasiswa minimal telah menempuh 90 SKS aktif.',
+                'konten' => '<p>Unggah transkrip sementara dan surat permohonan instansi.</p>',
+                'tautan_url' => 'https://sipil.unsil.ac.id/panduan-kp',
+                'urutan' => 1,
+                'is_published' => true,
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(KerjaPraktikResource::getUrl('index'));
+
+        $kp = KerjaPraktik::where('judul', 'Syarat Pengajuan Surat Pengantar Kerja Praktik')->firstOrFail();
+
+        $this->get('/kerja-praktik')
+            ->assertOk()
+            ->assertSee('Syarat Pengajuan Surat Pengantar Kerja Praktik')
+            ->assertSee('Mahasiswa minimal telah menempuh 90 SKS aktif.')
+            ->assertDontSee('Draft Panduan KP Rahasia');
+
+        Livewire::test(EditKerjaPraktik::class, ['record' => $kp->getKey()])
+            ->fillForm(['judul' => 'Syarat & Alur Surat Pengantar Kerja Praktik'])
+            ->call('save')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(KerjaPraktikResource::getUrl('index'));
+
+        $this->get('/kerja-praktik')->assertOk()->assertSee('Syarat &amp; Alur Surat Pengantar Kerja Praktik', false);
+
+        Livewire::test(ListKerjaPraktiks::class)
+            ->assertCanSeeTableRecords([$kp])
+            ->callTableAction('delete', $kp);
+
+        $this->assertDatabaseMissing('kerja_praktiks', ['id' => $kp->getKey()]);
+
+        // 10. Galeri Fasilitas - Create, Read, Preserve Seeded Image on Edit, Delete
+        $this->seed(FacilityPhotoSeeder::class);
+
+        $seededKantin = FacilityPhoto::where('facility_key', 'kantin')->orderBy('urutan')->firstOrFail();
+
+        Livewire::test(EditFacilityPhoto::class, ['record' => $seededKantin->getKey()])
+            ->fillForm(['caption' => 'Area Makan Utama Kantin Teknik'])
+            ->call('save')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(FacilityPhotoResource::getUrl('index'));
+
+        $seededKantin->refresh();
+        $this->assertSame('images/kantin-1.jpg', $seededKantin->image);
+        $this->get('/kantin')->assertOk()->assertSee('Area Makan Utama Kantin Teknik');
+
+        Livewire::test(CreateFacilityPhoto::class)
+            ->fillForm([
+                'facility_key' => 'aula',
+                'title' => 'Foto Aula Uji Baru',
+                'image' => UploadedFile::fake()->createWithContent(
+                    'aula-baru.jpg',
+                    file_get_contents(public_path('images/event-1.jpg'))
+                ),
+                'caption' => 'Panggung Utama Aula FT',
+                'urutan' => 1,
+                'is_published' => true,
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(FacilityPhotoResource::getUrl('index'));
+
+        $aulaPhoto = FacilityPhoto::where('title', 'Foto Aula Uji Baru')->firstOrFail();
+
+        $this->get('/aula')
+            ->assertOk()
+            ->assertSee('Galeri Aula')
+            ->assertSee('Panggung Utama Aula FT');
+
+        Livewire::test(ListFacilityPhotos::class)
+            ->assertCanSeeTableRecords([$aulaPhoto])
+            ->filterTable('facility_key', 'aula')
+            ->assertCanSeeTableRecords([$aulaPhoto])
+            ->callTableAction('delete', $aulaPhoto);
+
+        $this->assertDatabaseMissing('facility_photos', ['id' => $aulaPhoto->getKey()]);
+
+        // 11. Portal Layanan Terpadu URL di Pengaturan Website & Redirect Login Mahasiswa
+        Livewire::test(CreateSiteSetting::class)
+            ->fillForm([
+                'layanan_portal_url' => 'https://drive.unsil.ac.id/portal-ta-baru',
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(SiteSettingResource::getUrl('index'));
+
+        $mahasiswa = User::factory()->create([
+            'npm' => '217002999',
+            'role' => User::ROLE_MAHASISWA,
+            'password' => 'rahasia123',
+            'is_active' => true,
+        ]);
+
+        $this->post(route('layanan.login'), [
+            'login' => '217002999',
+            'password' => 'rahasia123',
+        ])->assertRedirect('https://drive.unsil.ac.id/portal-ta-baru');
+
+        $this->get('/layanan')
+            ->assertOk()
+            ->assertSee('https://drive.unsil.ac.id/portal-ta-baru', false);
     }
 
     public function test_cv_pdf_upload_auto_fills_dosen_form_and_supports_gemini(): void

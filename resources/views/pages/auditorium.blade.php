@@ -108,6 +108,12 @@
 
             </div>
 
+            @include('pages._facility-gallery', [
+                'facilityKey' => 'auditorium',
+                'heading' => 'Galeri Auditorium',
+                'columns' => 3,
+                'inline' => true,
+            ])
 
         </div>
     </section>
