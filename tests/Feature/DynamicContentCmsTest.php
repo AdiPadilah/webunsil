@@ -147,6 +147,14 @@ class DynamicContentCmsTest extends TestCase
                 route('daftar-kerja-praktik'),
             ], false)
             ->assertSeeInOrder([
+                '<span>Skripsi</span>',
+                route('alur-pengurusan-skripsi'),
+                route('jadwal-sidang-skripsi'),
+                route('seminar-proposal'),
+                route('seminar-hasil'),
+                route('sidang-akhir'),
+            ], false)
+            ->assertSeeInOrder([
                 route('penelitian'),
                 route('pengabdian'),
                 route('kolaborasi'),
