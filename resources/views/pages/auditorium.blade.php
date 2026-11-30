@@ -111,7 +111,8 @@
             @include('pages._facility-gallery', [
                 'facilityKey' => 'auditorium',
                 'heading' => 'Galeri Auditorium',
-                'columns' => 3,
+                'columns' => 2,
+                'centerLastOnOdd' => true,
                 'inline' => true,
             ])
 

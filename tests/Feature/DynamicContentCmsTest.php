@@ -106,7 +106,7 @@ class DynamicContentCmsTest extends TestCase
         $this->assertSame(26, Buku::count());
         $this->assertSame(6, Prestasi::count());
         $this->assertSame(24, Dosen::count());
-        $this->assertSame(26, FacilityPhoto::count());
+        $this->assertSame(31, FacilityPhoto::count());
 
         $this->get('/')
             ->assertOk()
@@ -137,6 +137,7 @@ class DynamicContentCmsTest extends TestCase
         $this->get('/fasilitas')
             ->assertOk()
             ->assertSee('images/kelas-1.jpg', false)
+            ->assertSee('images/auditorium-1.jpg', false)
             ->assertSee('images/ruang-sidang-1.jpg', false)
             ->assertSee('images/ruang-komunal-1.jpg', false)
             ->assertSee('Ruang Komunal Mahasiswa');
@@ -183,6 +184,17 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Galeri Ruang Rapat')
             ->assertSee('images/ruang-rapat-1.jpg', false)
             ->assertSee('images/ruang-rapat-4.jpg', false);
+        $this->get('/auditorium')
+            ->assertOk()
+            ->assertSee('Galeri Auditorium')
+            ->assertSee('sm:col-span-2 sm:w-[calc(50%-0.75rem)] sm:mx-auto', false)
+            ->assertSeeInOrder([
+                'images/auditorium-1.jpg',
+                'images/auditorium-2.jpg',
+                'images/auditorium-3.jpg',
+                'images/auditorium-4.jpg',
+                'images/auditorium-5.jpg',
+            ], false);
         $this->get('/tenaga-kependidikan')
             ->assertOk()
             ->assertSee('Tenaga');

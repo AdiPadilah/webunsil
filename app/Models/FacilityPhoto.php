@@ -111,6 +111,13 @@ class FacilityPhoto extends Model
                 ['title' => 'Ruang Rapat 3', 'image' => 'images/ruang-rapat-3.jpg'],
                 ['title' => 'Ruang Rapat 4', 'image' => 'images/ruang-rapat-4.jpg'],
             ],
+            'auditorium' => [
+                ['title' => 'Auditorium FT UNSIL 1', 'image' => 'images/auditorium-1.jpg'],
+                ['title' => 'Auditorium FT UNSIL 2', 'image' => 'images/auditorium-2.jpg'],
+                ['title' => 'Auditorium FT UNSIL 3', 'image' => 'images/auditorium-3.jpg'],
+                ['title' => 'Auditorium FT UNSIL 4', 'image' => 'images/auditorium-4.jpg'],
+                ['title' => 'Auditorium FT UNSIL 5', 'image' => 'images/auditorium-5.jpg'],
+            ],
         ];
     }
 
