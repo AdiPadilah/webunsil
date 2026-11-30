@@ -429,7 +429,7 @@
                                                 Kimia Lingkungan
                                             </h5>
                                             <p class="text-xs text-slate-500 mt-1">
-                                                Penulis: <span class="font-semibold text-slate-700">Faradika, M., Suyasa, W. B., Ikbal, M., Jatnika, G. R., Arviananda, R. R. D., Kusmardini, D., Fadillah, G., &amp; Utami, C. R.</span>
+                                                Penulis: <span class="font-semibold text-slate-700">Mela Faradika, Wayan Budiarsa Suyasa, Mohammad Ikbal, Galih Rahmat Jatnika, Raden Roro Dita Arviananda, Diah Kusmardini, Ganjar Fadillah, Cahyaning Rini Utami</span>
                                             </p>
                                         </div>
                                     </div>
