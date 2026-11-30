@@ -107,11 +107,7 @@ $renderDosenProfile = function (string $dosenSlug, ?string $routeName = null, bo
         $dosen->profile_route,
     ])));
 
-    $books = \App\Models\Buku::published()
-        ->whereIn('penulis_route', $bookRoutes)
-        ->orderByDesc('tahun')
-        ->orderByDesc('id')
-        ->get();
+    $books = $dosen->resolvedBooks($bookRoutes);
 
     return view('pages.dosen-detail', compact('dosen', 'books'));
 };

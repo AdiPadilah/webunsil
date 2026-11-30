@@ -29,9 +29,32 @@
                 $books = $books ?? \App\Models\Buku::published()->orderByDesc('id')->get();
                 $totalBooks = $books->count();
                 $profileOptions = \App\Models\Dosen::profileRouteOptions();
-                $authorCounts = $books->countBy(
-                    fn ($b): string => $profileOptions[$b->penulis_route ?? ''] ?? $b->penulis
-                );
+                $authorEntries = collect($profileOptions)->map(fn (string $nama, string $routeKey): array => [
+                    'route' => $routeKey,
+                    'nama' => $nama,
+                    'base' => (new \App\Models\Dosen(['nama' => $nama]))->baseName(),
+                ])->values();
+
+                $bookAuthorMap = [];
+                $authorCounts = collect();
+                foreach ($books as $bookItem) {
+                    $matched = $authorEntries
+                        ->filter(fn (array $entry): bool => $entry['route'] === $bookItem->penulis_route
+                            || ($entry['base'] !== '' && stripos((string) $bookItem->penulis, $entry['base']) !== false))
+                        ->pluck('nama')
+                        ->unique()
+                        ->values()
+                        ->all();
+
+                    if (empty($matched)) {
+                        $matched = [($profileOptions[$bookItem->penulis_route ?? ''] ?? $bookItem->penulis)];
+                    }
+
+                    $bookAuthorMap[$bookItem->id] = $matched;
+                    foreach ($matched as $authorLabel) {
+                        $authorCounts[$authorLabel] = ($authorCounts[$authorLabel] ?? 0) + 1;
+                    }
+                }
                 $nonFiksiCount = $books->where('kategori', 'non-fiksi')->count();
                 $fiksiCount = $books->where('kategori', 'fiksi')->count();
             @endphp
@@ -82,6 +105,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5" id="book-catalog-grid">
                 @foreach($books as $index => $book)
                     @php
+                        $matchedAuthors = $bookAuthorMap[$book->id] ?? [$book->penulis];
                         $isFiksi = $book->kategori === 'fiksi';
                         $labelText = $book->label ?: ($isFiksi ? 'Novel Fiksi' : 'Non-Fiksi');
                         $badgeClasses = $isFiksi
@@ -97,7 +121,7 @@
                             : null;
                     @endphp
                     <article data-category="{{ $book->kategori }}"
-                             data-author="{{ $book->penulis }}"
+                             data-authors="{{ '|' . implode('|', $matchedAuthors) . '|' }}"
                              data-search="{{ strtolower($book->judul . ' ' . $book->penulis . ' ' . ($book->isbn ?? '')) }}"
                              class="book-card bg-white rounded-2xl border border-slate-200/90 {{ $hoverBorder }} p-4 sm:p-5 shadow-xs hover:shadow-md transition-all duration-200 flex items-start gap-4 group">
                         @if($coverUrl)
@@ -187,7 +211,7 @@
 
             document.querySelectorAll('.book-card').forEach(function (card) {
                 const matchCat = activeBookCategory === 'all' || card.dataset.category === activeBookCategory;
-                const matchAuthor = author === 'all' || card.dataset.author === author;
+                const matchAuthor = author === 'all' || (card.dataset.authors || '').includes('|' + author + '|');
                 const matchQuery = query === '' || card.dataset.search.includes(query);
                 const visible = matchCat && matchAuthor && matchQuery;
 

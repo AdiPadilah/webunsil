@@ -373,6 +373,18 @@ class Dosen extends Model
     }
 
     /**
+     * Mengambil nama inti dosen tanpa gelar depan maupun belakang.
+     */
+    public function baseName(): string
+    {
+        $baseName = trim((string) explode(',', (string) $this->nama)[0]);
+        $baseName = preg_replace('/^(Prof\.|Dr\.|Ir\.|H\.|Hj\.)\s*/i', '', $baseName) ?? $baseName;
+        $baseName = preg_replace('/^(Prof\.|Dr\.|Ir\.|H\.|Hj\.)\s*/i', '', trim($baseName)) ?? $baseName;
+
+        return trim($baseName);
+    }
+
+    /**
      * Mengambil daftar kata kunci pencocokan nama dosen di tabel Penelitian & Pengabdian.
      *
      * @return array<int, string>
@@ -384,12 +396,37 @@ class Dosen extends Model
             return $explicit;
         }
 
-        // Ambil nama inti tanpa gelar depan/belakang (mis. "Dr. Ir. Empung, S.T., M.T." -> "Empung").
-        $baseName = trim((string) explode(',', $this->nama)[0]);
-        $baseName = preg_replace('/^(Prof\.|Dr\.|Ir\.|H\.|Hj\.)\s*/i', '', $baseName) ?? $baseName;
-        $baseName = preg_replace('/^(Prof\.|Dr\.|Ir\.|H\.|Hj\.)\s*/i', '', trim($baseName)) ?? $baseName;
+        $baseName = $this->baseName();
 
-        return array_values(array_filter([$baseName !== '' ? trim($baseName) : null]));
+        return array_values(array_filter([$baseName !== '' ? $baseName : null]));
+    }
+
+    /**
+     * Mengambil daftar buku terpublikasi yang ditulis atau ikut ditulis oleh dosen ini.
+     *
+     * @param  array<int, string>  $routes
+     * @return Collection<int, Buku>
+     */
+    public function resolvedBooks(array $routes = []): Collection
+    {
+        $bookRoutes = array_values(array_unique(array_filter(array_merge($routes, [
+            'dosen.' . $this->slug,
+            $this->profile_route,
+        ]))));
+        $baseName = $this->baseName();
+
+        return Buku::published()
+            ->where(function (Builder $query) use ($bookRoutes, $baseName): void {
+                if (! empty($bookRoutes)) {
+                    $query->whereIn('penulis_route', $bookRoutes);
+                }
+                if ($baseName !== '') {
+                    $query->orWhere('penulis', 'like', '%' . $baseName . '%');
+                }
+            })
+            ->orderByDesc('tahun')
+            ->orderByDesc('id')
+            ->get();
     }
 
     /**

@@ -98,6 +98,14 @@
             'penerbit' => 'CV Hei Publishing Indonesia • Juni 2026',
             'tim_penulis' => 'Munadrah, Zainal Abidin, Kukuh Mahi Sudrajat, Muhamad Anugerah Ramadhan, Muhammad Djaya Bakri, Eva Olivia Hutasoit, Kiki Frida Sulistyani, Iif Ahmad Syarif, Mariana Diah Puspitasari, Azis Susanto, Ahmad Jihad, Kartika Seinari Manggala',
         ],
+        '9786347310439' => [
+            'penerbit' => 'CV Hei Publishing Indonesia • 2025',
+            'tim_penulis' => 'Israjunna, Effy Hidayaty, M. Ridha Al Mustafa, Syahidus Syuhada, Sri Wanto, Indrajathie Aziz, Miskar Maini, Galih Rio Prayogi, Kartika Seinari Manggala, Junita Eka Susanti, Putri Ayu Dwiyana',
+        ],
+        '978-634-7310-43-9' => [
+            'penerbit' => 'CV Hei Publishing Indonesia • 2025',
+            'tim_penulis' => 'Israjunna, Effy Hidayaty, M. Ridha Al Mustafa, Syahidus Syuhada, Sri Wanto, Indrajathie Aziz, Miskar Maini, Galih Rio Prayogi, Kartika Seinari Manggala, Junita Eka Susanti, Putri Ayu Dwiyana',
+        ],
         'Transportasi Perkerasan Jalan' => ['penerbit' => 'CV. HEI Publishing • Juli 2025'],
         'Timbunan dan Konstruksi Penahan Tanah' => ['penerbit' => 'CV. HEI Publishing • Maret 2026'],
         'Manajemen Konstruksi' => ['penerbit' => 'Menara Press Indonesia • 2026'],
