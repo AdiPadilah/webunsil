@@ -59,7 +59,7 @@ class PenelitianForm
                         ->placeholder('Contoh: Volume 14 / Ahead-of-Print'),
                     TextInput::make('terbitan')
                         ->label('Terbitan / Halaman')
-                        ->placeholder('Contoh: Issue 1 (Hlm. 29–40), Juni 2026'),
+                        ->placeholder('Contoh ID: Nomor 2 (Hlm. 11–17), April 2018 | EN: Issue 1 (pp. 29–40), June 2026'),
                     TextInput::make('article_id')
                         ->label('Nomor Halaman / ID Artikel (Opsional)')
                         ->placeholder('Contoh: Hlm. 1–11'),

@@ -59,7 +59,7 @@ class PengabdianForm
                         ->placeholder('Contoh: Volume 4'),
                     TextInput::make('terbitan')
                         ->label('Terbitan / Halaman')
-                        ->placeholder('Contoh: Issue 1 (Hlm. 156–174), Mei 2026'),
+                        ->placeholder('Contoh ID: Nomor 1 (Hlm. 156–174), Mei 2026 | EN: Issue 2 (pp. 250–258), December 2025'),
                     TextInput::make('article_id')
                         ->label('Nomor Halaman / ID Artikel (Opsional)'),
                     TextInput::make('doi_label')
