@@ -338,6 +338,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Fiksi / Sastra (4)')
             ->assertSee('Dasar-Dasar Survey dan Pemetaan')
             ->assertSee('978-634-7214-92-8')
+            ->assertSee('/storage/buku-covers/dasar-dasar-survey-dan-pemetaan.jpg', false)
             ->assertSee('Buku Referensi')
             ->assertSee('Monograf')
             ->assertDontSee('Buku Ajar &amp; Non-Fiksi', false)
@@ -459,6 +460,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Certified Practitioner of Internal Audit (CPIA)')
             ->assertSee('Dasar-Dasar Survey dan Pemetaan')
             ->assertSee('978-634-7214-92-8')
+            ->assertSee('/storage/buku-covers/dasar-dasar-survey-dan-pemetaan.jpg', false)
             ->assertSee('Manajemen Proyek')
             ->assertSee('978-623-8722-77-8')
             ->assertDontSee('PENGALMAN KERJA');
