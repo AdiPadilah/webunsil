@@ -745,6 +745,39 @@
 
                     </div>
 
+                    {{-- 6. International Reviewer --}}
+                    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8 hover:shadow-md transition-shadow duration-300">
+                        <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
+                            <div class="w-10 h-10 rounded-xl bg-slate-100 text-[#0B2A4A] border border-slate-200 flex items-center justify-center font-bold text-base shadow-sm">
+                                <i class="fa-solid fa-globe"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-bold text-[#0B2A4A] font-heading tracking-tight">
+                                    International Reviewer
+                                </h3>
+                                <p class="text-xs text-slate-400 font-medium">Mitra bestari (peer reviewer) pada jurnal ilmiah internasional bereputasi</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            @foreach([
+                                'Journal of Sea Research',
+                                'Journal of Ocean Engineering',
+                                'Journal of Continental Shelf',
+                                'Journal of Coastal Conservation',
+                                'Journal of Marine Development',
+                                'Journal of Ocean Dynamics',
+                                'Journal of Hydrology: Regional Studies',
+                                'Journal of Natural Hazards Research',
+                                'Journal of the Transactions on Maritime Science',
+                            ] as $journalName)
+                                <div class="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:border-blue-300 hover:bg-white transition-all duration-200">
+                                    <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">{{ $journalName }}</h4>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+
                 </div>
 
             </div>

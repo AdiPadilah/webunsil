@@ -312,6 +312,24 @@ class DosenBiodataSeeder
                         'lokasi' => 'Yogyakarta, Indonesia',
                     ],
                 ],
+                'bagian_tambahan' => [
+                    [
+                        'judul' => 'International Reviewer',
+                        'subjudul' => 'Mitra bestari (peer reviewer) pada jurnal ilmiah internasional bereputasi',
+                        'ikon' => 'globe',
+                        'items' => [
+                            ['judul' => 'Journal of Sea Research'],
+                            ['judul' => 'Journal of Ocean Engineering'],
+                            ['judul' => 'Journal of Continental Shelf'],
+                            ['judul' => 'Journal of Coastal Conservation'],
+                            ['judul' => 'Journal of Marine Development'],
+                            ['judul' => 'Journal of Ocean Dynamics'],
+                            ['judul' => 'Journal of Hydrology: Regional Studies'],
+                            ['judul' => 'Journal of Natural Hazards Research'],
+                            ['judul' => 'Journal of the Transactions on Maritime Science'],
+                        ],
+                    ],
+                ],
                 'urutan_bagian' => [
                     ['key' => 'biografi', 'judul' => 'Biografi & Profil Akademik', 'subjudul' => 'Ringkasan perjalanan akademik dan dedikasi profesional', 'tampil' => true],
                     ['key' => 'pendidikan', 'judul' => 'Pendidikan & Rekognisi', 'subjudul' => 'Kualifikasi gelar akademik S1–S3 dan predikat lulusan terbaik', 'tampil' => true],
@@ -320,6 +338,7 @@ class DosenBiodataSeeder
                     ['key' => 'buku', 'judul' => 'Koleksi Karya Buku', 'subjudul' => 'Koleksi buku referensi, monograf keteknik-sipilan, dan sastra fiksi ber-ISBN', 'tampil' => true],
                     ['key' => 'publikasi', 'judul' => 'Publikasi Jurnal Internasional', 'subjudul' => 'Artikel ilmiah peer-reviewed bereputasi global (ASCE, Elsevier, Taylor & Francis)', 'tampil' => true],
                     ['key' => 'konferensi', 'judul' => 'Konferensi Internasional', 'subjudul' => 'Penyajian hasil riset di forum ilmiah dunia', 'tampil' => true],
+                    ['key' => 'tambahan', 'judul' => 'International Reviewer', 'subjudul' => 'Mitra bestari pada jurnal ilmiah internasional bereputasi', 'tampil' => true],
                 ],
             ],
 

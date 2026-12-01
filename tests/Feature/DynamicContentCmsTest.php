@@ -348,7 +348,20 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Andhy Romdani, S.T., M.Eng., Ph.D.')
             ->assertSee('Manajemen Sungai dan Banjir')
             ->assertSee('6 Hero dan Ancaman Bom di Borobudur')
-            ->assertSee('/storage/dosen/andhy-romdani.jpg', false);
+            ->assertSee('/storage/dosen/andhy-romdani.jpg', false)
+            ->assertSeeInOrder([
+                'Konferensi Internasional',
+                'International Reviewer',
+                'Journal of Sea Research',
+                'Journal of Ocean Engineering',
+                'Journal of Continental Shelf',
+                'Journal of Coastal Conservation',
+                'Journal of Marine Development',
+                'Journal of Ocean Dynamics',
+                'Journal of Hydrology: Regional Studies',
+                'Journal of Natural Hazards Research',
+                'Journal of the Transactions on Maritime Science',
+            ]);
 
         $this->get('/dosen/sri-wanto')
             ->assertOk()
