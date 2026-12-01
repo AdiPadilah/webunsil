@@ -13,13 +13,13 @@
             <nav class="flex items-center gap-2 text-xs text-amber-400 mb-3 font-medium">
                 <a href="{{ route('home') }}" class="hover:underline flex items-center gap-1.5 text-slate-300 hover:text-amber-400 transition"><i class="fa-solid fa-house text-[10px]"></i> Beranda</a>
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
-                <span class="text-slate-200">Mahasiswa &amp; Alumni</span>
+                <span class="text-slate-200">Mahasiswa dan Alumni</span>
             </nav>
             <p class="text-[#0070BA] font-medium text-xs">
                 Komunitas &amp; Jejak Lulusan
             </p>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white mt-1">
-                Mahasiswa &amp; Alumni
+                Mahasiswa dan Alumni
             </h1>
         </div>
     </section>

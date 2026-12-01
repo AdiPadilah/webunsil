@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Kolaborasi & Kemitraan | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
+@section('title', 'Kolaborasi | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
 @section('meta_description', 'Kemitraan strategis Program Studi S-1 Teknik Sipil FT UNSIL dengan BUMN Karya, Kementerian PUPR, asosiasi profesi PII, dan universitas internasional.')
 
 @section('content')
@@ -15,12 +15,12 @@
                     <i class="fa-solid fa-house text-[10px]"></i> Beranda
                 </a>
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
-                <a href="{{ route('riset') }}" class="hover:underline text-slate-300 hover:text-amber-400 transition">Riset & Kolaborasi</a>
+                <a href="{{ route('riset') }}" class="hover:underline text-slate-300 hover:text-amber-400 transition">Riset dan Kolaborasi</a>
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
                 <span class="text-slate-200">Kolaborasi</span>
             </nav>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white mt-1">
-                Kolaborasi Industri &amp; Instansi
+                Kolaborasi
             </h1>
         </div>
     </section>

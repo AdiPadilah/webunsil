@@ -16,7 +16,7 @@
                     <i class="fa-solid fa-house text-[10px]"></i> Beranda
                 </a>
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-500"></i>
-                <a href="{{ route('mahasiswa-alumni') }}" class="hover:text-white transition">Mahasiswa &amp; Alumni</a>
+                <a href="{{ route('mahasiswa-alumni') }}" class="hover:text-white transition">Mahasiswa dan Alumni</a>
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-500"></i>
                 <span class="text-white">Prestasi Mahasiswa</span>
             </nav>

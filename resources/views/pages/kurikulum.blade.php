@@ -19,7 +19,7 @@
                 Pendidikan Sarjana (S-1)
             </p>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black font-heading tracking-tight text-white mt-1">
-                Kurikulum &amp; Pembelajaran
+                Kurikulum
             </h1>
         </div>
     </section>

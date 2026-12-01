@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Publikasi Ilmiah & Jurnal | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
+@section('title', 'Publikasi | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
 @section('meta_description', 'Publikasi jurnal ilmiah terakreditasi SINTA 4 (Jurnal Akselerasi), publikasi internasional Scopus dosen dan mahasiswa Teknik Sipil FT UNSIL.')
 
 @section('content')
@@ -23,7 +23,7 @@
                 Luaran Penelitian &amp; Publikasi
             </p>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white mt-1">
-                Publikasi Ilmiah &amp; Jurnal Rekayasa
+                Publikasi
             </h1>
         </div>
     </section>

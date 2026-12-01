@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Ruang Kelas & Perkuliahan | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
+@section('title', 'Ruang Kelas | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
 @section('meta_description', 'Fasilitas ruang kelas representatif ber-AC, proyektor multimedia, dan smart classroom di Gedung Fakultas Teknik UNSIL Kampus 2 Mugarsari.')
 
 @section('content')
@@ -16,13 +16,13 @@
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
                 <a href="{{ route('fasilitas') }}" class="hover:underline text-slate-300 hover:text-amber-400 transition">Fasilitas</a>
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
-                <span class="text-slate-200">Kelas</span>
+                <span class="text-slate-200">Ruang Kelas</span>
             </nav>
             <p class="text-[#0070BA] font-medium text-xs">
                 Lingkungan Pembelajaran Interaktif
             </p>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black font-heading tracking-tight text-white mt-1">
-                Ruang Kelas <span class="text-amber-400">&amp; Perkuliahan</span>
+                Ruang Kelas
             </h1>
         </div>
     </section>

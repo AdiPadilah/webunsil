@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Laboratorium Kejuruan | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
+@section('title', 'Laboratorium | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
 @section('meta_description', 'Fasilitas laboratorium kejuruan Program Studi S-1 Teknik Sipil FT Universitas Siliwangi Kampus 2 Mugarsari.')
 
 @section('content')
@@ -22,7 +22,7 @@
                 Pusat Pengujian &amp; Komputasi Kejuruan
             </p>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black font-heading tracking-tight text-white mt-1">
-                Laboratorium <span class="text-amber-400">Teknik Sipil</span>
+                Laboratorium
             </h1>
         </div>
     </section>

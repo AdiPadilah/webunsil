@@ -224,7 +224,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('images/kelas-3.jpg', false);
         $this->get('/aula')
             ->assertOk()
-            ->assertSee('Galeri Aula')
+            ->assertSee('Galeri Ruang Aula')
             ->assertDontSee('Fasilitas &amp; Keunggulan Aula', false)
             ->assertDontSee('Kapasitas 300 Kursi')
             ->assertSee('sm:col-span-2 sm:w-[calc(50%-0.75rem)] sm:mx-auto', false)
@@ -273,7 +273,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertDontSee('images/ruang-rapat-4.jpg', false);
         $this->get('/auditorium')
             ->assertOk()
-            ->assertSee('Galeri Auditorium')
+            ->assertSee('Galeri Ruang Auditorium')
             ->assertDontSee('Fasilitas Ruang Seminar &amp; Sidang', false)
             ->assertDontSee('Kapasitas 60–100 Orang')
             ->assertSee('sm:col-span-2 sm:w-[calc(50%-0.75rem)] sm:mx-auto', false)
@@ -1256,7 +1256,7 @@ class DynamicContentCmsTest extends TestCase
 
         $this->get('/aula')
             ->assertOk()
-            ->assertSee('Galeri Aula')
+            ->assertSee('Galeri Ruang Aula')
             ->assertSee('Panggung Utama Aula FT');
 
         Livewire::test(ListFacilityPhotos::class)
@@ -1886,5 +1886,64 @@ class DynamicContentCmsTest extends TestCase
         $groupedWithFuture = Agenda::groupedForSidebar();
         $this->assertCount(1, $groupedWithFuture['upcoming']);
         $this->assertSame('Kuliah Tamu Beton Prategang 2027', $groupedWithFuture['upcoming']->first()->judul);
+    }
+
+    public function test_page_headings_and_galih_biodata_stay_aligned_with_navbar(): void
+    {
+        Storage::fake('public');
+        $this->seed(DosenSeeder::class);
+
+        $expectedPageHeadings = [
+            '/tentang-kami' => 'Tentang Kami',
+            '/visi-misi' => 'Visi & Misi',
+            '/sejarah' => 'Sejarah Program Studi',
+            '/dosen' => 'Dosen',
+            '/tenaga-kependidikan' => 'Tenaga Kependidikan',
+            '/akademik' => 'Akademik',
+            '/kurikulum' => 'Kurikulum',
+            '/alur-pengurusan-kerja-praktik' => 'Alur Pengurusan Kerja Praktik',
+            '/daftar-kerja-praktik' => 'Daftar Kerja Praktik',
+            '/alur-pengurusan-skripsi' => 'Alur Pengurusan Skripsi',
+            '/jadwal-sidang-skripsi' => 'Jadwal Sidang Skripsi',
+            '/seminar-proposal' => 'Seminar Proposal',
+            '/seminar-hasil' => 'Seminar Hasil',
+            '/sidang-akhir' => 'Sidang Akhir',
+            '/fasilitas' => 'Fasilitas',
+            '/laboratorium' => 'Laboratorium',
+            '/kelas' => 'Ruang Kelas',
+            '/aula' => 'Ruang Aula',
+            '/auditorium' => 'Ruang Auditorium',
+            '/ruang-sidang' => 'Ruang Sidang',
+            '/ruang-rapat' => 'Ruang Rapat',
+            '/ruang-konsentrasi-keahlian' => 'Ruang Konsentrasi Keahlian (KBK)',
+            '/ruang-komunal-mahasiswa' => 'Ruang Komunal Mahasiswa',
+            '/kantin' => 'Kantin',
+            '/riset' => 'Riset dan Kolaborasi',
+            '/penelitian' => 'Penelitian',
+            '/pengabdian' => 'Pengabdian',
+            '/kolaborasi' => 'Kolaborasi',
+            '/buku' => 'Buku',
+            '/publikasi' => 'Publikasi',
+            '/mahasiswa-alumni' => 'Mahasiswa dan Alumni',
+            '/prestasi-mahasiswa' => 'Prestasi Mahasiswa',
+            '/himpunan-mahasiswa' => 'Himpunan Mahasiswa (HMS)',
+            '/ikatan-alumni' => 'Ikatan Alumni',
+        ];
+
+        foreach ($expectedPageHeadings as $path => $heading) {
+            $html = $this->get($path)->assertOk()->getContent();
+            $this->assertSame(1, preg_match('/<h1\b[^>]*>(.*?)<\/h1>/is', $html, $match), "Missing <h1> on {$path}");
+            $renderedH1 = html_entity_decode(trim(preg_replace('/\s+/', ' ', strip_tags($match[1]))), ENT_QUOTES);
+            $this->assertSame($heading, $renderedH1, "Heading mismatch on {$path}");
+        }
+
+        $this->assertMatchesRegularExpression('/<h1\b[^>]*>[\s\S]*?Layanan Terpadu[\s\S]*?<\/h1>/u', view('pages.layanan')->render());
+        $this->get('/layanan')->assertOk()->assertSee('Layanan Terpadu');
+        $this->get('/ruang-sidang')->assertDontSee('&amp; Ujian', false);
+        $this->get('/dosen/galih-rahmat-jatnika')
+            ->assertOk()
+            ->assertSee('Galih Rahmat Jatnika')
+            ->assertSee('Universitas Indonesia')
+            ->assertSee('0009-0004-0383-7057');
     }
 }

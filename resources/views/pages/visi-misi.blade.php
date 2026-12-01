@@ -18,7 +18,7 @@
                 Identitas &amp; Pedoman Akademik
             </p>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white mt-1">
-                Visi &amp; Misi Program Studi
+                Visi &amp; Misi
             </h1>
         </div>
     </section>

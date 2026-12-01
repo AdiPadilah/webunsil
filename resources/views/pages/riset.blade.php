@@ -11,13 +11,13 @@
             <nav class="flex items-center gap-2 text-xs text-amber-400 mb-3 font-medium">
                 <a href="{{ route('home') }}" class="hover:underline flex items-center gap-1.5 text-slate-300 hover:text-amber-400 transition"><i class="fa-solid fa-house text-[10px]"></i> Beranda</a>
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
-                <span class="text-slate-200">Riset &amp; Kolaborasi</span>
+                <span class="text-slate-200">Riset dan Kolaborasi</span>
             </nav>
             <p class="text-[#0070BA] font-semibold text-xs uppercase tracking-wide">
                 Inovasi, Industri &amp; Pengabdian
             </p>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white mt-1">
-                Riset &amp; Kolaborasi
+                Riset dan Kolaborasi
             </h1>
 
         </div>

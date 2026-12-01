@@ -23,7 +23,7 @@
                 Tenaga Pengajar
             </p>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white mt-1">
-                Dosen &amp; Tenaga Pengajar
+                Dosen
             </h1>
         </div>
     </section>

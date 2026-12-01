@@ -47,7 +47,7 @@
                 Informasi Sidang
             </p>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white mt-1">
-                Jadwal Sidang Skripsi &amp; Seminar
+                Jadwal Sidang Skripsi
             </h1>
         </div>
     </section>

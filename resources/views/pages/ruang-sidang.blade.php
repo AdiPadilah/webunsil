@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Ruang Sidang & Ujian Akademik | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
+@section('title', 'Ruang Sidang | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
 @section('meta_description', 'Fasilitas Ruang Sidang Skripsi, Seminar Proposal, dan Seminar Hasil Program Studi S-1 Teknik Sipil FT Universitas Siliwangi Kampus 2 Mugarsari.')
 
 @section('content')
@@ -22,7 +22,7 @@
                 Ruang Ujian Skripsi &amp; Seminar Akademik
             </p>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black font-heading tracking-tight text-white mt-1">
-                Ruang Sidang <span class="text-amber-400">&amp; Ujian</span>
+                Ruang Sidang
             </h1>
         </div>
     </section>

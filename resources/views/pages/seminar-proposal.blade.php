@@ -17,7 +17,7 @@
             </nav>
             <p class="text-[#0070BA] font-medium text-xs">Tahapan Skripsi 1</p>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white mt-1">
-                Seminar Proposal (Sempro)
+                Seminar Proposal
             </h1>
         </div>
     </section>

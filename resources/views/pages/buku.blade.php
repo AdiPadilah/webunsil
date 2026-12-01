@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Buku Referensi & Monograf | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
+@section('title', 'Buku | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
 @section('meta_description', 'Katalog buku referensi, monograf, dan karya fiksi ber-ISBN karya staf pengajar Program Studi S-1 Teknik Sipil FT Universitas Siliwangi.')
 
 @section('content')
@@ -17,7 +17,7 @@
                 Luaran Penelitian &amp; Karya Buku
             </p>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white mt-1">
-                Buku Referensi &amp; Monograf Dosen
+                Buku
             </h1>
         </div>
     </section>

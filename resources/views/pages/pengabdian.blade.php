@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Pengabdian Kepada Masyarakat (PkM) | Program Studi S-1 Teknik Sipil FT Universitas Siliwangi')
+@section('title', 'Pengabdian | Program Studi S-1 Teknik Sipil FT Universitas Siliwangi')
 @section('meta_description', 'Program Pengabdian Kepada Masyarakat (PkM) dosen dan mahasiswa Program Studi S-1 Teknik Sipil FT Universitas Siliwangi untuk pemberdayaan masyarakat dan pembangunan desa.')
 
 @section('content')
@@ -16,7 +16,7 @@
                     <i class="fa-solid fa-house text-[10px]" aria-hidden="true"></i> Beranda
                 </a>
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400" aria-hidden="true"></i>
-                <a href="{{ route('riset') }}" class="hover:underline text-slate-300 hover:text-amber-400 transition">Riset &amp; Kolaborasi</a>
+                <a href="{{ route('riset') }}" class="hover:underline text-slate-300 hover:text-amber-400 transition">Riset dan Kolaborasi</a>
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400" aria-hidden="true"></i>
                 <span class="text-slate-200">Pengabdian</span>
             </nav>
@@ -24,7 +24,7 @@
                 Hilirisasi Keilmuan &amp; Pemberdayaan Masyarakat
             </p>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white mt-1">
-                Pengabdian Kepada Masyarakat (PkM)
+                Pengabdian
             </h1>
         </div>
     </section>

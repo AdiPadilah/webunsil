@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Ruang Rapat & Diskusi Akademik | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
+@section('title', 'Ruang Rapat | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
 @section('meta_description', 'Fasilitas Ruang Rapat Pimpinan dan Diskusi Dosen Program Studi S-1 Teknik Sipil FT Universitas Siliwangi Kampus 2 Mugarsari — dilengkapi smart display, AC, hybrid meeting set, dan WiFi Eduroam.')
 
 @section('content')
@@ -22,7 +22,7 @@
                 Pusat Koordinasi &amp; Musyawarah Akademik
             </p>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black font-heading tracking-tight text-white mt-1">
-                Ruang Rapat <span class="text-amber-400">&amp; Diskusi</span>
+                Ruang Rapat
             </h1>
         </div>
     </section>

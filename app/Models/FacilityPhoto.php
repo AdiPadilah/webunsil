@@ -41,11 +41,11 @@ class FacilityPhoto extends Model
             'kantin' => 'Kantin',
             'ruang-kbk' => 'Ruang Konsentrasi Keahlian (KBK)',
             'ruang-komunal' => 'Ruang Komunal Mahasiswa',
-            'kelas' => 'Ruang Kelas & Perkuliahan',
+            'kelas' => 'Ruang Kelas',
             'ruang-sidang' => 'Ruang Sidang',
             'ruang-rapat' => 'Ruang Rapat',
             'aula' => 'Ruang Aula',
-            'auditorium' => 'Auditorium',
+            'auditorium' => 'Ruang Auditorium',
             'laboratorium' => 'Laboratorium',
         ];
     }

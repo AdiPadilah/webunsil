@@ -619,15 +619,15 @@
                 <div>
                     <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-5">Halaman Utama</h4>
                     <div class="grid grid-cols-2 gap-x-2 gap-y-1.5 text-slate-400">
-                        <a href="{{ route('visi-misi') }}" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[8px] text-amber-400"></i> Visi Misi</a>
-                        <a href="{{ route('sejarah') }}" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[8px] text-amber-400"></i> Sejarah</a>
+                        <a href="{{ route('visi-misi') }}" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[8px] text-amber-400"></i> Visi &amp; Misi</a>
+                        <a href="{{ route('sejarah') }}" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[8px] text-amber-400"></i> Sejarah Program Studi</a>
                         <a href="{{ route('dosen') }}" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[8px] text-amber-400"></i> Dosen</a>
                         <a href="{{ route('kurikulum') }}" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[8px] text-amber-400"></i> Kurikulum</a>
-                        <a href="{{ route('layanan') }}" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[8px] text-amber-400"></i> Layanan</a>
+                        <a href="{{ route('layanan') }}" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[8px] text-amber-400"></i> Layanan Terpadu</a>
                         <a href="{{ route('fasilitas') }}" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[8px] text-amber-400"></i> Fasilitas</a>
-                        <a href="{{ route('riset') }}" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[8px] text-amber-400"></i> Riset</a>
+                        <a href="{{ route('riset') }}" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[8px] text-amber-400"></i> Riset dan Kolaborasi</a>
                         <a href="{{ route('publikasi') }}" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[8px] text-amber-400"></i> Publikasi</a>
-                        <a href="{{ route('mahasiswa-alumni') }}" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[8px] text-amber-400"></i> Mahasiswa</a>
+                        <a href="{{ route('mahasiswa-alumni') }}" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[8px] text-amber-400"></i> Mahasiswa dan Alumni</a>
                         <a href="{{ route('berita.index') }}" class="hover:text-amber-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[8px] text-amber-400"></i> Berita &amp; Informasi</a>
                     </div>
                 </div>
@@ -638,9 +638,9 @@
                 <div class="flex items-center space-x-4">
                     <a href="{{ route('home') }}" class="hover:text-slate-300 transition">Beranda</a>
                     <span>&bull;</span>
-                    <a href="{{ route('visi-misi') }}" class="hover:text-slate-300 transition">Visi Misi</a>
+                    <a href="{{ route('visi-misi') }}" class="hover:text-slate-300 transition">Visi &amp; Misi</a>
                     <span>&bull;</span>
-                    <a href="{{ route('layanan') }}" class="hover:text-slate-300 transition">Layanan</a>
+                    <a href="{{ route('layanan') }}" class="hover:text-slate-300 transition">Layanan Terpadu</a>
                 </div>
             </div>
         </div>
@@ -816,7 +816,7 @@
                             <i class="fa-solid fa-book-open text-sm"></i>
                         </div>
                         <div>
-                            <p class="text-xs font-bold text-slate-900 group-hover:text-blue-700">Kurikulum OBE</p>
+                            <p class="text-xs font-bold text-slate-900 group-hover:text-blue-700">Kurikulum</p>
                             <p class="text-[11px] text-slate-500">Sebaran 8 semester, 5 peminatan KBK, dan silabus mata kuliah</p>
                         </div>
                     </div>
@@ -829,7 +829,7 @@
                             <i class="fa-solid fa-bell-concierge text-sm"></i>
                         </div>
                         <div>
-                            <p class="text-xs font-bold text-slate-900 group-hover:text-blue-700">Layanan Terpadu &amp; Persuratan</p>
+                            <p class="text-xs font-bold text-slate-900 group-hover:text-blue-700">Layanan Terpadu</p>
                             <p class="text-[11px] text-slate-500">Pengajuan surat aktif, izin penelitian, kerja praktik, dan ujian skripsi</p>
                         </div>
                     </div>
@@ -843,7 +843,7 @@
                             <i class="fa-solid fa-flask-vial text-sm"></i>
                         </div>
                         <div>
-                            <p class="text-xs font-bold text-slate-900 group-hover:text-blue-700">Fasilitas Laboratorium (6 Unit)</p>
+                            <p class="text-xs font-bold text-slate-900 group-hover:text-blue-700">Fasilitas</p>
                             <p class="text-[11px] text-slate-500">Laboratorium bahan struktur, mekanika tanah, keairan, ukur tanah, dsb</p>
                         </div>
                     </div>
@@ -869,7 +869,7 @@
                             <i class="fa-solid fa-newspaper text-sm"></i>
                         </div>
                         <div>
-                            <p class="text-xs font-bold text-slate-900 group-hover:text-blue-700">Publikasi &amp; Karya Dosen</p>
+                            <p class="text-xs font-bold text-slate-900 group-hover:text-blue-700">Publikasi</p>
                             <p class="text-[11px] text-slate-500">Karya ilmiah terindeks Sinta, Scopus, jurnal Akselerasi, dan publikasi</p>
                         </div>
                     </div>
@@ -895,7 +895,7 @@
                             <i class="fa-solid fa-people-group text-sm"></i>
                         </div>
                         <div>
-                            <p class="text-xs font-bold text-slate-900 group-hover:text-blue-700">Himpunan Mahasiswa Sipil (HMS)</p>
+                            <p class="text-xs font-bold text-slate-900 group-hover:text-blue-700">Himpunan Mahasiswa (HMS)</p>
                             <p class="text-[11px] text-slate-500">Organisasi mahasiswa, SCIENCE, kegiatan ilmiah, dan pengabdian</p>
                         </div>
                     </div>
@@ -908,7 +908,7 @@
                             <i class="fa-solid fa-user-graduate text-sm"></i>
                         </div>
                         <div>
-                            <p class="text-xs font-bold text-slate-900 group-hover:text-blue-700">Ikatan Alumni Teknik Sipil</p>
+                            <p class="text-xs font-bold text-slate-900 group-hover:text-blue-700">Ikatan Alumni</p>
                             <p class="text-[11px] text-slate-500">Jejaring lulusan IKATSI UNSIL, tracer study, dan transisi karier</p>
                         </div>
                     </div>

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Layanan Terpadu & Portal Tugas Akhir | Program Studi S-1 Teknik Sipil FT UNSIL')
+@section('title', 'Layanan Terpadu | Program Studi S-1 Teknik Sipil FT UNSIL')
 @section('meta_description', 'Gerbang layanan terpadu dan portal tugas akhir terproteksi Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi.')
 
 @section('content')
@@ -26,7 +26,7 @@
                 <i class="fa-solid fa-shield-halved"></i> Akses Terpadu Sivitas Akademika
             </p>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black font-heading tracking-tight text-white mt-1">
-                Layanan Terpadu &amp; Portal Tugas Akhir
+                Layanan Terpadu
             </h1>
             <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
                 Pusat layanan administrasi akademik, pengajuan surat pengantar, bebas laboratorium, serta portal repositori tugas akhir resmi Teknik Sipil UNSIL.

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Ikatan Alumni Teknik Sipil (IKATSI) | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
+@section('title', 'Ikatan Alumni | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
 @section('meta_description', 'Jejaring Ikatan Alumni Teknik Sipil (IKATSI) Universitas Siliwangi, tracer study lulusan, mentoring karier, dan kontribusi alumni di industri konstruksi nasional.')
 
 @section('content')
@@ -17,7 +17,7 @@
                     <i class="fa-solid fa-house text-[10px]"></i> Beranda
                 </a>
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
-                <a href="{{ route('mahasiswa-alumni') }}" class="hover:underline text-slate-300 hover:text-amber-400 transition">Mahasiswa &amp; Alumni</a>
+                <a href="{{ route('mahasiswa-alumni') }}" class="hover:underline text-slate-300 hover:text-amber-400 transition">Mahasiswa dan Alumni</a>
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
                 <span class="text-slate-200">Ikatan Alumni</span>
             </nav>
@@ -25,7 +25,7 @@
                 Jejaring Lulusan Sarjana Teknik Sipil UNSIL
             </p>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white mt-1">
-                Ikatan Alumni Teknik Sipil
+                Ikatan Alumni
             </h1>
         </div>
     </section>

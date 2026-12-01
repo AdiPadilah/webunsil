@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Aula Pertemuan Fakultas Teknik | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
+@section('title', 'Ruang Aula | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
 @section('meta_description', 'Fasilitas Aula Fakultas Teknik Universitas Siliwangi untuk seminar nasional keteknikan, kuliah umum praktisi, yudisium kelulusan, dan kegiatan kemahasiswaan.')
 
 @section('content')
@@ -16,13 +16,13 @@
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
                 <a href="{{ route('fasilitas') }}" class="hover:underline text-slate-300 hover:text-amber-400 transition">Fasilitas</a>
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
-                <span class="text-slate-200">Aula</span>
+                <span class="text-slate-200">Ruang Aula</span>
             </nav>
             <p class="text-[#0070BA] font-medium text-xs">
                 Pusat Pertemuan &amp; Konferensi Akademik
             </p>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black font-heading tracking-tight text-white mt-1">
-                Aula
+                Ruang Aula
             </h1>
         </div>
     </section>
@@ -31,7 +31,7 @@
     @include('pages._facility-gallery', [
         'facilityKey' => 'aula',
         'eyebrow' => 'Dokumentasi Ruangan',
-        'heading' => 'Galeri Aula',
+        'heading' => 'Galeri Ruang Aula',
         'columns' => 2,
         'centerLastOnOdd' => true,
     ])

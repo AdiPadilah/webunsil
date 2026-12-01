@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Kantin Kampus Sehat & Halal | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
+@section('title', 'Kantin | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
 @section('meta_description', 'Fasilitas kantin kampus Fakultas Teknik UNSIL Kampus 2 Mugarsari dengan sajian higienis, tersertifikasi halal, harga ramah mahasiswa, dan area semi-outdoor.')
 
 @section('content')

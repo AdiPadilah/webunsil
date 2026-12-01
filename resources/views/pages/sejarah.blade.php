@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Sejarah | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
+@section('title', 'Sejarah Program Studi | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
 @section('meta_description', 'Sejarah dan rekam jejak perjalanan Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi sejak berdiri tahun 1984 hingga penegerian PTN tahun 2014 dan era Kampus 2 Mugarsari.')
 
 @section('content')
@@ -18,7 +18,7 @@
                 Rekam Jejak
             </p>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white mt-1 leading-tight">
-                Sejarah Program Studi S-1 Teknik Sipil
+                Sejarah Program Studi
             </h1>
 
         </div>

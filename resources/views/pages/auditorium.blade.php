@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Ruang Seminar & Sidang Teknik Sipil | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
+@section('title', 'Ruang Auditorium | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
 @section('meta_description', 'Fasilitas Ruang Seminar dan Sidang Tugas Akhir Program Studi S-1 Teknik Sipil FT Universitas Siliwangi Kampus 2 Mugarsari — dilengkapi proyektor, AC, sound system, dan layar motorized.')
 
 @section('content')
@@ -16,13 +16,13 @@
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
                 <a href="{{ route('fasilitas') }}" class="hover:underline text-slate-300 hover:text-amber-400 transition">Fasilitas</a>
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
-                <span class="text-slate-200">Auditorium</span>
+                <span class="text-slate-200">Ruang Auditorium</span>
             </nav>
             <p class="text-[#0070BA] font-medium text-xs">
                 Ruang Presentasi &amp; Sidang Ilmiah
             </p>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black font-heading tracking-tight text-white mt-1">
-                Auditorium
+                Ruang Auditorium
             </h1>
         </div>
     </section>
@@ -31,7 +31,7 @@
     @include('pages._facility-gallery', [
         'facilityKey' => 'auditorium',
         'eyebrow' => 'Dokumentasi Ruangan',
-        'heading' => 'Galeri Auditorium',
+        'heading' => 'Galeri Ruang Auditorium',
         'columns' => 2,
         'centerLastOnOdd' => true,
     ])
