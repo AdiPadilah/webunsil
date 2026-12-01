@@ -261,6 +261,8 @@ class DynamicContentCmsTest extends TestCase
         $this->get('/kantin')
             ->assertOk()
             ->assertSee('Galeri Kantin')
+            ->assertSee('grid-cols-1 sm:grid-cols-2 gap-6', false)
+            ->assertDontSee('lg:grid-cols-3', false)
             ->assertSee('images/kantin-1.jpg', false)
             ->assertSee('images/kantin-9.jpg', false)
             ->assertDontSee('images/kantin-2.jpg', false);

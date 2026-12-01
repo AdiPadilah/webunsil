@@ -32,7 +32,7 @@
         'facilityKey' => 'kantin',
         'eyebrow' => 'Dokumentasi Fasilitas',
         'heading' => 'Galeri Kantin',
-        'columns' => 3,
+        'columns' => 2,
     ])
 
 @endsection
