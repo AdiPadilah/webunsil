@@ -39,7 +39,7 @@ class FacilityPhoto extends Model
     {
         return [
             'kantin' => 'Kantin',
-            'ruang-kbk' => 'Ruang Konsentrasi Keahlian (KBK)',
+            'ruang-kbk' => 'Konsentrasi Bidang Keahlian (KBK)',
             'ruang-komunal' => 'Ruang Komunal Mahasiswa',
             'kelas' => 'Ruang Kelas',
             'ruang-sidang' => 'Ruang Sidang',

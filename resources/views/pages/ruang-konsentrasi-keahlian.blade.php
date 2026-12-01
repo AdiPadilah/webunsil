@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Ruang Konsentrasi Keahlian (KBK) | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
-@section('meta_description', 'Fasilitas Ruang Konsentrasi Keahlian (KBK) Program Studi S-1 Teknik Sipil FT Universitas Siliwangi Kampus 2 Mugarsari sebagai pusat riset, diskusi kelompok keilmuan dosen, dan bimbingan skripsi.')
+@section('title', 'Konsentrasi Bidang Keahlian (KBK) | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
+@section('meta_description', 'Fasilitas Konsentrasi Bidang Keahlian (KBK) Program Studi S-1 Teknik Sipil FT Universitas Siliwangi Kampus 2 Mugarsari sebagai pusat riset, diskusi kelompok keilmuan dosen, dan bimbingan skripsi.')
 
 @section('content')
 
@@ -16,13 +16,13 @@
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
                 <a href="{{ route('fasilitas') }}" class="hover:underline text-slate-300 hover:text-amber-400 transition">Fasilitas</a>
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
-                <span class="text-slate-200">Ruang Konsentrasi Keahlian (KBK)</span>
+                <span class="text-slate-200">Konsentrasi Bidang Keahlian (KBK)</span>
             </nav>
             <p class="text-[#0070BA] font-medium text-xs">
                 Pusat Riset Kelompok Bidang Keahlian &amp; Bimbingan Akademik
             </p>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black font-heading tracking-tight text-white mt-1">
-                Ruang Konsentrasi <span class="text-amber-400">Keahlian (KBK)</span>
+                Konsentrasi Bidang <span class="text-amber-400">Keahlian (KBK)</span>
             </h1>
         </div>
     </section>
@@ -31,7 +31,7 @@
     @include('pages._facility-gallery', [
         'facilityKey' => 'ruang-kbk',
         'eyebrow' => 'Dokumentasi Ruangan',
-        'heading' => 'Galeri Ruang KBK',
+        'heading' => 'Galeri Konsentrasi Bidang Keahlian (KBK)',
         'columns' => 2,
     ])
 

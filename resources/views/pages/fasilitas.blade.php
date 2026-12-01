@@ -165,22 +165,22 @@
                     </div>
                 </div>
 
-                {{-- 7. Ruang Konsentrasi Keahlian (KBK) --}}
+                {{-- 7. Konsentrasi Bidang Keahlian (KBK) --}}
                 <div id="ruang-konsentrasi-keahlian" class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm group hover:shadow-md transition-shadow hover-lift">
                     <a href="{{ route('ruang-konsentrasi-keahlian') }}" class="block h-48 overflow-hidden bg-slate-100">
-                        <img loading="lazy" src="{{ $facilityCover('ruang-kbk', 'images/ruang-kbk-1.jpg') }}" alt="Ruang Konsentrasi Keahlian (KBK)"
+                        <img loading="lazy" src="{{ $facilityCover('ruang-kbk', 'images/ruang-kbk-1.jpg') }}" alt="Konsentrasi Bidang Keahlian (KBK)"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </a>
 
                     <div class="p-6">
                         <h3 class="text-lg font-bold text-slate-900 leading-tight group-hover:text-[#0070BA] transition">
-                            <a href="{{ route('ruang-konsentrasi-keahlian') }}">Ruang Konsentrasi Keahlian (KBK)</a>
+                            <a href="{{ route('ruang-konsentrasi-keahlian') }}">Konsentrasi Bidang Keahlian (KBK)</a>
                         </h3>
                         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-2">
                             Pusat kolaborasi riset 5 Kelompok Bidang Keahlian, koordinasi keilmuan dosen, bimbingan tugas akhir, dan asistensi kepakaran mahasiswa.
                         </p>
                         <a href="{{ route('ruang-konsentrasi-keahlian') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0070BA] hover:underline mt-4">
-                            <span>Lihat Detail Ruang KBK</span>
+                            <span>Lihat Detail Konsentrasi Bidang Keahlian (KBK)</span>
                             <i class="fa-solid fa-arrow-right text-[10px]"></i>
                         </a>
                     </div>

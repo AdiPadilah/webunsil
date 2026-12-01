@@ -240,7 +240,7 @@ class DynamicContentCmsTest extends TestCase
             ], false);
         $this->get('/ruang-konsentrasi-keahlian')
             ->assertOk()
-            ->assertSee('Galeri Ruang KBK')
+            ->assertSee('Galeri Konsentrasi Bidang Keahlian (KBK)')
             ->assertSee('images/ruang-kbk-1.jpg', false)
             ->assertSee('images/ruang-kbk-2.jpg', false)
             ->assertDontSee('images/ruang-kbk-3.jpg', false)
@@ -1919,7 +1919,7 @@ class DynamicContentCmsTest extends TestCase
             '/auditorium' => 'Ruang Auditorium',
             '/ruang-sidang' => 'Ruang Sidang',
             '/ruang-rapat' => 'Ruang Rapat',
-            '/ruang-konsentrasi-keahlian' => 'Ruang Konsentrasi Keahlian (KBK)',
+            '/ruang-konsentrasi-keahlian' => 'Konsentrasi Bidang Keahlian (KBK)',
             '/ruang-komunal-mahasiswa' => 'Ruang Komunal Mahasiswa',
             '/kantin' => 'Kantin',
             '/riset' => 'Riset dan Kolaborasi',
