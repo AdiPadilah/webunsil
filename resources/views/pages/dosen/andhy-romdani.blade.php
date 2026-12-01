@@ -778,6 +778,54 @@
                         </div>
                     </div>
 
+                    {{-- 7. Pengabdian pada Masyarakat --}}
+                    @php
+                        $pengabdianAndhy = \App\Models\Pengabdian::published()
+                            ->where('penulis', 'like', '%Andhy Romdani%')
+                            ->orderByDesc('tahun')
+                            ->orderByDesc('id')
+                            ->get();
+                    @endphp
+                    @if($pengabdianAndhy->isNotEmpty())
+                        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8 hover:shadow-md transition-shadow duration-300">
+                            <div class="flex items-center justify-between flex-wrap gap-3 mb-6 pb-4 border-b border-slate-100">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 border border-teal-100/80 flex items-center justify-center font-bold text-base shadow-sm">
+                                        <i class="fa-solid fa-hand-holding-heart"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-lg sm:text-xl font-bold text-[#0B2A4A] font-heading tracking-tight">
+                                            Pengabdian pada Masyarakat
+                                        </h3>
+                                        <p class="text-xs text-slate-400 font-medium">Hilirisasi keilmuan dan pemberdayaan masyarakat tersinkron dengan menu Pengabdian Admin</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold px-3.5 py-1 bg-teal-50 text-teal-800 rounded-full border border-teal-200 shadow-sm">
+                                    {{ $pengabdianAndhy->count() }} Kegiatan
+                                </span>
+                            </div>
+
+                            <div class="space-y-3">
+                                @foreach($pengabdianAndhy as $index => $pkm)
+                                    <div class="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:border-teal-400 hover:bg-white transition-all duration-200 flex items-start justify-between gap-3">
+                                        <div class="space-y-1">
+                                            <span class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-teal-50 text-teal-700 border border-teal-200/60">
+                                                #{{ $index + 1 }}
+                                            </span>
+                                            <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">{{ $pkm->judul }}</h4>
+                                            <p class="text-[11px] text-slate-500">{{ collect([$pkm->nama_jurnal, $pkm->index_detail ?: $pkm->index_type])->filter()->implode(' • ') }}</p>
+                                        </div>
+                                        @if($pkm->tahun)
+                                            <span class="text-[11px] font-bold text-slate-500 bg-slate-100/90 px-2.5 py-0.5 rounded-md border border-slate-200/60 font-mono shrink-0">
+                                                {{ $pkm->tahun }}
+                                            </span>
+                                        @endif
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+
                 </div>
 
             </div>

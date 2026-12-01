@@ -25,7 +25,7 @@ class DosenBiodataSeeder
                 'email' => 'andhyromdani@unsil.ac.id',
                 'meta_description' => 'Biodata dan profil akademik Andhy Romdani, S.T., M.Eng., Ph.D. - Ketua Program Studi S-1 Teknik Sipil FT Universitas Siliwangi, pakar Rekayasa Sumber Daya Air, penulis buku dan publikasi internasional.',
                 'sinkron_penelitian' => false,
-                'sinkron_pengabdian' => false,
+                'sinkron_pengabdian' => true,
                 'tautan_riset' => [
                     [
                         'platform' => 'orcid',
@@ -339,6 +339,7 @@ class DosenBiodataSeeder
                     ['key' => 'publikasi', 'judul' => 'Publikasi Jurnal Internasional', 'subjudul' => 'Artikel ilmiah peer-reviewed bereputasi global (ASCE, Elsevier, Taylor & Francis)', 'tampil' => true],
                     ['key' => 'konferensi', 'judul' => 'Konferensi Internasional', 'subjudul' => 'Penyajian hasil riset di forum ilmiah dunia', 'tampil' => true],
                     ['key' => 'tambahan', 'judul' => 'International Reviewer', 'subjudul' => 'Mitra bestari pada jurnal ilmiah internasional bereputasi', 'tampil' => true],
+                    ['key' => 'pengabdian', 'judul' => 'Pengabdian pada Masyarakat', 'subjudul' => 'Hilirisasi keilmuan dan pemberdayaan masyarakat tersinkron dengan menu Pengabdian Admin', 'tampil' => true],
                 ],
             ],
 

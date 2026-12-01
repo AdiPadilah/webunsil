@@ -379,6 +379,9 @@ class DynamicContentCmsTest extends TestCase
                 'Journal of Hydrology: Regional Studies',
                 'Journal of Natural Hazards Research',
                 'Journal of the Transactions on Maritime Science',
+                'Pengabdian pada Masyarakat',
+                'Pendampingan UMKM Kerajinan Tangan Tasikmalaya',
+                'Optimalisasi Pekarangan Rumah dengan Kebun Gizi',
             ]);
 
         $this->get('/dosen/sri-wanto')
