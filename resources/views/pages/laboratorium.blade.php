@@ -51,7 +51,7 @@
                 <article id="lab-struktur" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     <div class="lg:col-span-6">
                         <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 aspect-[16/10] bg-slate-900 group">
-                            <img loading="lazy" src="{{ asset('images/unsil-final-bridge-competition.jpeg') }}"
+                            <img loading="lazy" src="{{ asset('images/laboratorium/lab-struktur-utm-2.jpg') }}"
                                  alt="Laboratorium Rekayasa Struktur dan Bahan FT UNSIL"
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                                  onerror="this.src='{{ asset('images/lab-civil.jpg') }}'">
@@ -71,10 +71,10 @@
                 <article id="lab-sda" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     <div class="lg:col-span-6 lg:order-2">
                         <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 aspect-[16/10] bg-slate-900 group">
-                            <img loading="lazy" src="{{ asset('images/unsil-kunjungan-leuwikeris.jpeg') }}"
+                            <img loading="lazy" src="{{ asset('images/laboratorium/lab-sda-flume-1.jpg') }}"
                                  alt="Laboratorium Rekayasa Sumber Daya Air FT UNSIL"
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                                 onerror="this.src='{{ asset('images/unsil-seminar-hathi-air.jpg') }}'">
+                                 onerror="this.src='{{ asset('images/laboratorium/lab-sda-panel.jpg') }}'">
                         </div>
                     </div>
                     <div class="lg:col-span-6 lg:order-1">
@@ -91,9 +91,10 @@
                 <article id="lab-geoteknik" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     <div class="lg:col-span-6">
                         <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 aspect-[16/10] bg-slate-900 group">
-                            <img loading="lazy" src="{{ asset('images/tugu-fakultas-teknik-unsil.jpg') }}"
+                            <img loading="lazy" src="{{ asset('images/laboratorium/lab-geoteknik-triaxial.jpg') }}"
                                  alt="Laboratorium Rekayasa Geoteknik FT UNSIL"
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                 onerror="this.src='{{ asset('images/laboratorium/lab-geoteknik-ruang.jpg') }}'">
                         </div>
                     </div>
                     <div class="lg:col-span-6">
@@ -130,10 +131,10 @@
                 <article id="lab-mrk" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     <div class="lg:col-span-6">
                         <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 aspect-[16/10] bg-slate-900 group">
-                            <img loading="lazy" src="{{ asset('images/workshop-obe.jpg') }}"
+                            <img loading="lazy" src="{{ asset('images/laboratorium/lab-mrk-bim-revit.jpg') }}"
                                  alt="Laboratorium Manajemen Rekayasa Konstruksi FT UNSIL"
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                                 onerror="this.src='{{ asset('images/gedung-rektorat-unsil.jpg') }}'">
+                                 onerror="this.src='{{ asset('images/laboratorium/lab-mrk-bim-kelas.jpg') }}'">
                         </div>
                     </div>
                     <div class="lg:col-span-6">
@@ -154,6 +155,33 @@
                 'columns' => 3,
                 'inline' => true,
             ])
+
+            {{-- Video Dokumentasi Laboratorium --}}
+            <div class="pt-10 border-t border-slate-200 mt-10">
+                <div class="text-center max-w-xl mx-auto mb-8">
+                    <span class="text-blue-700 font-bold uppercase text-xs tracking-wider">Video Praktikum</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 font-heading">Video Dokumentasi Laboratorium</h2>
+                    <div class="w-14 h-1 bg-amber-500 mx-auto mt-3.5 rounded-full"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+                        <video controls preload="metadata" poster="{{ asset('images/laboratorium/lab-struktur-loading-frame-1.jpg') }}" class="w-full aspect-video bg-slate-900 object-cover">
+                            <source src="{{ asset('videos/laboratorium/lab-struktur-loading-frame.mp4') }}" type="video/mp4">
+                        </video>
+                        <div class="px-4 py-3 border-t border-slate-100 text-xs font-semibold text-slate-700">
+                            Pengujian Loading Frame KRS — Lab Rekayasa Struktur &amp; Bahan
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+                        <video controls preload="metadata" poster="{{ asset('images/laboratorium/lab-struktur-loading-frame-2.jpg') }}" class="w-full aspect-video bg-slate-900 object-cover">
+                            <source src="{{ asset('videos/laboratorium/lab-struktur-overhead-crane.mp4') }}" type="video/mp4">
+                        </video>
+                        <div class="px-4 py-3 border-t border-slate-100 text-xs font-semibold text-slate-700">
+                            Pengoperasian Overhead Crane — Lab Rekayasa Struktur &amp; Bahan
+                        </div>
+                    </div>
+                </div>
+            </div>
 
         </div>
     </section>

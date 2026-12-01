@@ -42,7 +42,7 @@
                 {{-- 1. Laboratorium --}}
                 <div id="laboratorium" class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm group hover:shadow-md transition-shadow hover-lift">
                     <a href="{{ route('laboratorium') }}" class="block h-48 overflow-hidden bg-slate-100">
-                        <img loading="lazy" src="{{ $facilityCover('laboratorium', 'images/lab-civil.jpg') }}" alt="Laboratorium Teknik Sipil"
+                        <img loading="lazy" src="{{ $facilityCover('laboratorium', 'images/laboratorium/lab-struktur-utm-2.jpg') }}" alt="Laboratorium Teknik Sipil"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </a>
 

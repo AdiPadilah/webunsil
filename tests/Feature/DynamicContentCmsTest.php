@@ -130,7 +130,7 @@ class DynamicContentCmsTest extends TestCase
         $this->assertSame(25, Buku::count());
         $this->assertSame(6, Prestasi::count());
         $this->assertSame(24, Dosen::count());
-        $this->assertSame(23, FacilityPhoto::count());
+        $this->assertSame(39, FacilityPhoto::count());
         $this->assertSame(5, Agenda::count());
         $this->assertSame(5, KemahasiswaanItem::count());
 
@@ -1949,5 +1949,15 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Galih Rahmat Jatnika')
             ->assertSee('Universitas Indonesia')
             ->assertSee('0009-0004-0383-7057');
+
+        $this->get('/laboratorium')
+            ->assertOk()
+            ->assertSee('Galeri Laboratorium')
+            ->assertSee('images/laboratorium/lab-struktur-utm-2.jpg', false)
+            ->assertSee('images/laboratorium/lab-sda-flume-1.jpg', false)
+            ->assertSee('images/laboratorium/lab-geoteknik-triaxial.jpg', false)
+            ->assertSee('images/laboratorium/lab-mrk-bim-revit.jpg', false)
+            ->assertSee('videos/laboratorium/lab-struktur-loading-frame.mp4', false)
+            ->assertSee('videos/laboratorium/lab-struktur-overhead-crane.mp4', false);
     }
 }
