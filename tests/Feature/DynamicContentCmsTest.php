@@ -1959,6 +1959,8 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('images/laboratorium/lab-mrk-bim-kelas.jpg', false)
             ->assertDontSee('images/laboratorium/lab-mrk-bim-revit.jpg', false)
             ->assertSee('videos/laboratorium/lab-struktur-loading-frame.mp4', false)
-            ->assertSee('videos/laboratorium/lab-struktur-overhead-crane.mp4', false);
+            ->assertSee('videos/laboratorium/lab-struktur-overhead-crane.mp4', false)
+            ->assertDontSee('Loading Frame KRS —', false)
+            ->assertDontSee('Overhead Crane —', false);
     }
 }

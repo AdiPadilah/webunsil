@@ -169,7 +169,7 @@
                             <source src="{{ asset('videos/laboratorium/lab-struktur-loading-frame.mp4') }}" type="video/mp4">
                         </video>
                         <div class="px-4 py-3 border-t border-slate-100 text-xs font-semibold text-slate-700">
-                            Pengujian Loading Frame KRS — Lab Rekayasa Struktur &amp; Bahan
+                            Pengujian Loading Frame KRS di Lab Rekayasa Struktur &amp; Bahan
                         </div>
                     </div>
                     <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
@@ -177,7 +177,7 @@
                             <source src="{{ asset('videos/laboratorium/lab-struktur-overhead-crane.mp4') }}" type="video/mp4">
                         </video>
                         <div class="px-4 py-3 border-t border-slate-100 text-xs font-semibold text-slate-700">
-                            Pengoperasian Overhead Crane — Lab Rekayasa Struktur &amp; Bahan
+                            Pengoperasian Overhead Crane di Lab Rekayasa Struktur &amp; Bahan
                         </div>
                     </div>
                 </div>
