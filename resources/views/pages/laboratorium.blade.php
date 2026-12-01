@@ -62,7 +62,7 @@
                             Laboratorium Rekayasa Struktur dan Bahan
                         </h3>
                         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                            -
+                            Pusat praktikum mekanika bahan serta pengujian kekuatan beton, baja tulangan, dan agregat sesuai standar SNI di Kampus 2 Mugarsari. Dilengkapi mesin uji UTM VTS, mesin kuat tekan beton, portal Loading Frame KRS, serta overhead crane untuk pengujian beban komponen struktur.
                         </p>
                     </div>
                 </article>
@@ -82,7 +82,7 @@
                             Laboratorium Rekayasa Sumber Daya Air
                         </h3>
                         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                            -
+                            Fasilitas praktikum hidraulika, hidrologi terapan, dan aliran fluida untuk kajian sistem irigasi, drainase, serta pengendalian banjir di Kampus 2 Mugarsari. Dilengkapi saluran terbuka (flume) Armfield beserta panel kendali aliran dan kontrol gelombang.
                         </p>
                     </div>
                 </article>
@@ -102,7 +102,7 @@
                             Laboratorium Rekayasa Geoteknik
                         </h3>
                         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                            -
+                            Ruang pengujian mekanika tanah untuk mengetahui sifat fisis, kuat geser, daya dukung fondasi, serta kestabilan lereng di Kampus 2 Mugarsari. Mendukung praktikum mahasiswa dan penelitian geoteknik terapan melalui pengujian Triaxial, uji sondir, serta penyelidikan karakteristik tanah lapangan.
                         </p>
                     </div>
                 </article>
@@ -122,7 +122,7 @@
                             Laboratorium Rekayasa Transportasi dan Jalan Raya
                         </h3>
                         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                            -
+                            Pusat praktikum pengujian bahan perkerasan jalan raya, campuran aspal, dan analisis rekayasa lalu lintas di Kampus 2 Mugarsari. Memfasilitasi pengujian mutu perkerasan seperti Marshall Test, survei lalu lintas, serta kajian kinerja geometrik jalan dan transportasi berkelanjutan.
                         </p>
                     </div>
                 </article>
@@ -142,7 +142,7 @@
                             Laboratorium Manajemen Rekayasa Konstruksi
                         </h3>
                         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                            -
+                            Sarana praktikum manajemen proyek konstruksi, penjadwalan kerja, estimasi anggaran biaya (RAB), dan penerapan K3 konstruksi di Kampus 2 Mugarsari. Terintegrasi dengan studio komputasi berfasilitas smart display untuk perancangan CAD, analisis struktur digital, serta Building Information Modeling (BIM).
                         </p>
                     </div>
                 </article>
