@@ -381,6 +381,9 @@ Route::get('/daftar-kerja-praktik', function () {
     return view('pages.daftar-kerja-praktik', compact('pesertaList'));
 })->name('daftar-kerja-praktik');
 
+Route::get('/dokumentasi-kerja-praktik', fn () => view('pages.dokumentasi-kerja-praktik'))
+    ->name('dokumentasi-kerja-praktik');
+
 Route::get('/alur-pengurusan-kerja-praktik', fn () => $renderPanduanPage('alur-kerja-praktik', 'pages.alur-pengurusan-kerja-praktik'))
     ->name('alur-pengurusan-kerja-praktik');
 

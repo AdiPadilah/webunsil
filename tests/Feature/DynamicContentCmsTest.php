@@ -145,6 +145,7 @@ class DynamicContentCmsTest extends TestCase
                 '<span>Kerja Praktik</span>',
                 route('alur-pengurusan-kerja-praktik'),
                 route('daftar-kerja-praktik'),
+                route('dokumentasi-kerja-praktik'),
             ], false)
             ->assertSeeInOrder([
                 '<span>Skripsi</span>',
@@ -207,6 +208,9 @@ class DynamicContentCmsTest extends TestCase
                 'Waktu Pelaksanaan',
                 'Status',
             ]);
+        $this->get('/dokumentasi-kerja-praktik')
+            ->assertOk()
+            ->assertSee('Dokumentasi Kerja Praktik');
         $this->get('/alur-pengurusan-skripsi')->assertOk()->assertSee('Alur Pengurusan Skripsi');
         $this->get('/fasilitas')
             ->assertOk()
@@ -349,6 +353,9 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Dasar-Dasar Survey dan Pemetaan')
             ->assertSee('978-634-7214-92-8')
             ->assertSee('/storage/buku-covers/dasar-dasar-survey-dan-pemetaan.jpg', false)
+            ->assertSee('Manajemen Proyek')
+            ->assertSee('978-623-8722-77-8')
+            ->assertSee('/storage/buku-covers/manajemen-proyek.jpg', false)
             ->assertSee('Buku Referensi')
             ->assertSee('Monograf')
             ->assertDontSee('Buku Ajar &amp; Non-Fiksi', false)
@@ -475,6 +482,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('/storage/buku-covers/dasar-dasar-survey-dan-pemetaan.jpg', false)
             ->assertSee('Manajemen Proyek')
             ->assertSee('978-623-8722-77-8')
+            ->assertSee('/storage/buku-covers/manajemen-proyek.jpg', false)
             ->assertSee('Sandra Melly, Iranita Haryono, Ely Mulyati, Dyah Setyawati, Andi Ibrahim Yunus, Hidayanto, Eddy Jajang Jaya Atmaja, Ulmardi')
             ->assertDontSee('Ir. Eddy Jajang Jaya Atmaja')
             ->assertDontSee('PENGALMAN KERJA');
@@ -1915,6 +1923,7 @@ class DynamicContentCmsTest extends TestCase
             '/kurikulum' => 'Kurikulum',
             '/alur-pengurusan-kerja-praktik' => 'Alur Pengurusan Kerja Praktik',
             '/daftar-kerja-praktik' => 'Daftar Kerja Praktik',
+            '/dokumentasi-kerja-praktik' => 'Dokumentasi Kerja Praktik',
             '/alur-pengurusan-skripsi' => 'Alur Pengurusan Skripsi',
             '/jadwal-sidang-skripsi' => 'Jadwal Sidang Skripsi',
             '/seminar-proposal' => 'Seminar Proposal',

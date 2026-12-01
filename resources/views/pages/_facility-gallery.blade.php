@@ -21,7 +21,7 @@
 
             @if ($photos->isEmpty())
                 <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
-                    Belum ada foto dokumentasi yang ditayangkan untuk fasilitas ini.
+                    {{ $emptyText ?? 'Belum ada foto dokumentasi yang ditayangkan untuk fasilitas ini.' }}
                 </div>
             @else
                 <div class="grid {{ $gridClass }}">
