@@ -14,6 +14,7 @@ class FacilityPhoto extends Model
 
     protected $fillable = [
         'facility_key',
+        'angkatan',
         'title',
         'image',
         'caption',

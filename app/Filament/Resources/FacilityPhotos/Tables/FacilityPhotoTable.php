@@ -29,6 +29,12 @@ class FacilityPhotoTable
                     ->badge()
                     ->formatStateUsing(fn (string $state): string => FacilityPhoto::categoryOptions()[$state] ?? $state)
                     ->sortable(),
+                TextColumn::make('angkatan')
+                    ->label('Angkatan')
+                    ->badge()
+                    ->placeholder('-')
+                    ->sortable()
+                    ->toggleable(),
                 TextColumn::make('title')
                     ->label('Judul Foto')
                     ->searchable()

@@ -8,6 +8,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 
 class FacilityPhotoForm
@@ -21,7 +22,13 @@ class FacilityPhotoForm
                         ->label('Kategori Ruang / Fasilitas')
                         ->options(FacilityPhoto::categoryOptions())
                         ->default('kantin')
+                        ->live()
                         ->required(),
+                    TextInput::make('angkatan')
+                        ->label('Angkatan (Khusus Dokumentasi KP)')
+                        ->placeholder('Contoh: 2022')
+                        ->maxLength(20)
+                        ->visible(fn (Get $get): bool => $get('facility_key') === 'dokumentasi-kerja-praktik'),
                     TextInput::make('title')
                         ->label('Judul / Teks Alt Foto (Opsional)'),
                     FileUpload::make('image')

@@ -211,6 +211,35 @@ class DynamicContentCmsTest extends TestCase
         $this->get('/dokumentasi-kerja-praktik')
             ->assertOk()
             ->assertSee('Dokumentasi Kerja Praktik');
+
+        $kpPhoto2022 = FacilityPhoto::create([
+            'facility_key' => 'dokumentasi-kerja-praktik',
+            'angkatan' => '2022',
+            'title' => 'KP Proyek Jembatan 2022',
+            'image' => 'images/lab-civil.jpg',
+            'caption' => 'Mahasiswa KP Angkatan 2022',
+            'is_published' => true,
+        ]);
+        $kpPhoto2023 = FacilityPhoto::create([
+            'facility_key' => 'dokumentasi-kerja-praktik',
+            'angkatan' => '2023',
+            'title' => 'KP Bendungan 2023',
+            'image' => 'images/gedung-unsil.jpg',
+            'caption' => 'Mahasiswa KP Angkatan 2023',
+            'is_published' => true,
+        ]);
+
+        $this->get('/dokumentasi-kerja-praktik')
+            ->assertOk()
+            ->assertSee('lg:grid-cols-3', false)
+            ->assertSee('Semua Angkatan (2)')
+            ->assertSee('Angkatan 2023 (1)')
+            ->assertSee('Angkatan 2022 (1)')
+            ->assertSee('data-angkatan="2022"', false)
+            ->assertSee('data-angkatan="2023"', false);
+
+        $kpPhoto2022->delete();
+        $kpPhoto2023->delete();
         $this->get('/alur-pengurusan-skripsi')->assertOk()->assertSee('Alur Pengurusan Skripsi');
         $this->get('/fasilitas')
             ->assertOk()
