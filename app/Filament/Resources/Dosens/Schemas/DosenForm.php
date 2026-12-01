@@ -293,7 +293,7 @@ class DosenForm
                                     ->placeholder('Contoh: Jurusan Teknik Sipil, Fakultas Teknik'),
                                 TextInput::make('predikat')
                                     ->label('Lencana Predikat / Lulusan Terbaik (Opsional)')
-                                    ->placeholder('Contoh: Lulusan Terbaik Program Pascasarjana Teknik')
+                                    ->placeholder('Contoh: Lulusan Terbaik Program Pascasarjana Fakultas Teknik')
                                     ->columnSpanFull(),
                             ])
                             ->columns(2)

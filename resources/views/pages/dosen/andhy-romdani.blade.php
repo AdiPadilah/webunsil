@@ -242,7 +242,7 @@
                                     <h5 class="text-sm sm:text-base font-bold text-slate-900 mt-1.5">Universitas Gadjah Mada (UGM), Yogyakarta</h5>
                                     <p class="text-xs text-slate-600 mt-0.5">Jurusan Teknik Sipil, Fakultas Teknik</p>
                                     <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700 bg-amber-50/80 border border-amber-200/70 px-2.5 py-1 rounded-lg mt-2">
-                                        <i class="fa-solid fa-award text-amber-500"></i> Lulusan Terbaik Program Pascasarjana Teknik
+                                        <i class="fa-solid fa-award text-amber-500"></i> Lulusan Terbaik Program Pascasarjana Fakultas Teknik
                                     </div>
                                 </div>
 
