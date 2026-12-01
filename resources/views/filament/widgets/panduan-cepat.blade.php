@@ -44,7 +44,7 @@
         ],
         [
             'label' => 'Tambah Buku',
-            'sub' => 'Buku Ajar & ISBN',
+            'sub' => 'Buku Referensi & Monograf',
             'href' => route('filament.admin.resources.bukus.create'),
             'icon' => Heroicon::OutlinedBookOpen,
             'bg' => 'linear-gradient(145deg, #fef3c7 0%, #fde68a 100%)',

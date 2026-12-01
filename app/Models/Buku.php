@@ -40,16 +40,16 @@ class Buku extends Model
     public static function kategoriOptions(): array
     {
         return [
-            'referensi' => 'Referensi',
-            'monograf' => 'Monograf',
+            'non-fiksi' => 'Buku Referensi & Monograf',
+            'fiksi' => 'Fiksi / Sastra',
         ];
     }
 
     public static function normalizeKategori(?string $kategori): string
     {
         return match (mb_strtolower(trim((string) $kategori))) {
-            'fiksi', 'monograf' => 'monograf',
-            default => 'referensi',
+            'fiksi' => 'fiksi',
+            default => 'non-fiksi',
         };
     }
 

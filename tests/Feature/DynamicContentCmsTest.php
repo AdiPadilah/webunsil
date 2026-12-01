@@ -316,10 +316,9 @@ class DynamicContentCmsTest extends TestCase
 
         $this->get('/buku')
             ->assertOk()
-            ->assertSee('Referensi (19)')
-            ->assertSee('Monograf (4)')
+            ->assertSee('Buku Referensi &amp; Monograf (19)', false)
+            ->assertSee('Fiksi / Sastra (4)')
             ->assertDontSee('Buku Ajar &amp; Non-Fiksi', false)
-            ->assertDontSee('Fiksi / Sastra')
             ->assertSee('Konstruksi Struktur Jembatan')
             ->assertSee('978-634-7526-24-3')
             ->assertSee('Manajemen Sungai dan Banjir')
@@ -618,7 +617,7 @@ class DynamicContentCmsTest extends TestCase
             'judul' => 'Draft Buku Sri Wanto',
             'penulis' => 'Sri Wanto, S.T., M.T.',
             'penulis_route' => 'dosen.sri-wanto',
-            'kategori' => 'referensi',
+            'kategori' => 'non-fiksi',
             'is_published' => false,
         ]);
 
@@ -626,7 +625,7 @@ class DynamicContentCmsTest extends TestCase
             'judul' => 'Buku Baru Sri Wanto',
             'penulis' => 'Sri Wanto, S.T., M.T.',
             'penulis_route' => 'dosen.sri-wanto',
-            'kategori' => 'referensi',
+            'kategori' => 'non-fiksi',
             'tahun' => 2026,
             'is_published' => true,
         ]);
@@ -702,7 +701,7 @@ class DynamicContentCmsTest extends TestCase
                 'judul' => 'Buku Dinamika Gelombang Uji',
                 'penulis' => 'Andhy Romdani, S.T., M.Eng., Ph.D.',
                 'penulis_route' => 'dosen.andhy-romdani',
-                'kategori' => 'referensi',
+                'kategori' => 'non-fiksi',
                 'label' => 'Buku Referensi',
                 'tahun' => 2026,
                 'isbn' => '978-623-0000-11-1',
@@ -1500,7 +1499,7 @@ class DynamicContentCmsTest extends TestCase
             'judul' => 'Kimia Lingkungan Co-Author Uji',
             'penulis' => 'Tim Penulis Dosen Teknik Sipil',
             'penulis_route' => 'dosen.raden-roro-dita',
-            'kategori' => 'referensi',
+            'kategori' => 'non-fiksi',
             'label' => 'Book Chapter',
             'tahun' => 2026,
             'isbn' => '978-634-7526-99-9',

@@ -3,8 +3,8 @@
 @php
     /** @var \App\Models\Dosen $dosen */
     $books ??= collect();
-    $bukuSipil = $books->filter(fn ($b): bool => \App\Models\Buku::normalizeKategori($b->kategori) === 'referensi')->values();
-    $bukuFiksi = $books->filter(fn ($b): bool => \App\Models\Buku::normalizeKategori($b->kategori) === 'monograf')->values();
+    $bukuSipil = $books->filter(fn ($b): bool => \App\Models\Buku::normalizeKategori($b->kategori) === 'non-fiksi')->values();
+    $bukuFiksi = $books->filter(fn ($b): bool => \App\Models\Buku::normalizeKategori($b->kategori) === 'fiksi')->values();
 
     $namaDosen = $dosen->nama;
     $kbkLabel = $dosen->kbk_label;
@@ -798,7 +798,7 @@
                                 @if($bukuFiksi->isNotEmpty())
                                     <div class="mb-8">
                                         <div class="flex items-center gap-2 mb-3.5 pb-2 border-b border-slate-100">
-                                            <h4 class="text-sm font-bold text-slate-800">Buku Referensi</h4>
+                                            <h4 class="text-sm font-bold text-slate-800">Buku Referensi &amp; Monograf</h4>
                                             <span class="text-[10px] text-cyan-800 font-semibold bg-cyan-50 border border-cyan-200/60 px-2.5 py-0.5 rounded-full ml-auto">{{ $bukuSipil->count() }} Judul</span>
                                         </div>
                                         <div class="space-y-2.5">
@@ -820,12 +820,12 @@
                                                             @if(! empty($buku->isbn))
                                                                 <span class="text-slate-500 font-mono text-[10px] bg-white px-2 py-0.5 rounded border border-slate-200/80">ISBN: {{ $buku->isbn }}</span>
                                                             @endif
-                                                            <span class="text-cyan-700 bg-cyan-50 font-semibold text-[10px] px-2 py-0.5 rounded-full border border-cyan-200/70">{{ $buku->label ?: 'Referensi' }}</span>
+                                                            <span class="text-cyan-700 bg-cyan-50 font-semibold text-[10px] px-2 py-0.5 rounded-full border border-cyan-200/70">{{ $buku->label ?: 'Buku Referensi' }}</span>
                                                         </div>
                                                     </div>
                                                 </div>
                                             @empty
-                                                <p class="text-xs text-slate-400">Belum ada buku referensi yang tertaut.</p>
+                                                <p class="text-xs text-slate-400">Belum ada buku referensi atau monograf yang tertaut.</p>
                                             @endforelse
                                         </div>
                                     </div>
@@ -833,7 +833,7 @@
                                     <div>
                                         <div class="flex items-center gap-2 mb-3.5 pb-2 border-b border-slate-100">
                                             <i class="fa-solid fa-feather-pointed text-amber-600 text-sm"></i>
-                                            <h4 class="text-sm font-bold text-slate-800">Monograf</h4>
+                                            <h4 class="text-sm font-bold text-slate-800">Buku Fiksi (Novel Kreatif)</h4>
                                             <span class="text-[10px] text-amber-800 font-semibold bg-amber-50 border border-amber-200/60 px-2.5 py-0.5 rounded-full ml-auto">{{ $bukuFiksi->count() }} Judul</span>
                                         </div>
                                         <div class="space-y-2.5">
@@ -855,7 +855,7 @@
                                                             @if(! empty($novel->isbn))
                                                                 <span class="text-slate-500 font-mono text-[10px] bg-white px-2 py-0.5 rounded border border-slate-200/80">ISBN: {{ $novel->isbn }}</span>
                                                             @endif
-                                                            <span class="text-amber-700 bg-amber-100/70 font-semibold text-[10px] px-2 py-0.5 rounded-full border border-amber-200">{{ $novel->label ?: 'Monograf' }}</span>
+                                                            <span class="text-amber-700 bg-amber-100/70 font-semibold text-[10px] px-2 py-0.5 rounded-full border border-amber-200">{{ $novel->label ?: 'Novel Fiksi' }}</span>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -868,7 +868,7 @@
                                             @php
                                                 $coverUrl = $book->cover_url;
                                                 $detailMeta = $bukuMetaLookup[$book->isbn ?? ''] ?? ($bukuMetaLookup[$book->judul] ?? null);
-                                                $badgeLabel = $book->label ?: (\App\Models\Buku::normalizeKategori($book->kategori) === 'monograf' ? 'Monograf' : 'Referensi');
+                                                $badgeLabel = $book->label ?: (\App\Models\Buku::normalizeKategori($book->kategori) === 'fiksi' ? 'Novel Fiksi' : 'Buku Referensi');
                                             @endphp
                                             <div class="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:border-cyan-400 hover:bg-white hover:shadow-sm transition-all duration-200 flex items-start gap-4 group">
                                                 @if($coverUrl)

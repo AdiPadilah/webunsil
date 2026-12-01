@@ -45,12 +45,12 @@ class BukuForm
             Select::make('kategori')
                 ->label('Kategori Buku')
                 ->options(Buku::kategoriOptions())
-                ->default('referensi')
+                ->default('non-fiksi')
                 ->required(),
             TextInput::make('label')
                 ->label('Label Badge')
-                ->default('Referensi')
-                ->placeholder('Buku Referensi / Book Chapter / Monograf'),
+                ->default('Buku Referensi')
+                ->placeholder('Buku Referensi / Monograf / Book Chapter / Novel Fiksi'),
             TextInput::make('tahun')
                 ->label('Tahun Terbit (Opsional)')
                 ->numeric(),
@@ -80,7 +80,7 @@ class BukuForm
     {
         return $schema->components([
             Section::make('Identitas Buku & Penulis')
-                ->description('Data buku akan tampil pada katalog Buku Ajar & Referensi Dosen dan bisa dicari langsung.')
+                ->description('Data buku akan tampil pada katalog Buku Referensi & Monograf Dosen dan bisa dicari langsung.')
                 ->schema([
                     ...static::sharedFields(includeAuthorLinks: true),
                     Select::make('dosens')

@@ -29,8 +29,8 @@ class BukuTable
                 TextColumn::make('kategori')
                     ->label('Kategori')
                     ->badge()
-                    ->formatStateUsing(fn (?string $state): string => Buku::kategoriOptions()[Buku::normalizeKategori($state)] ?? 'Referensi')
-                    ->color(fn (?string $state): string => Buku::normalizeKategori($state) === 'monograf' ? 'warning' : 'info'),
+                    ->formatStateUsing(fn (?string $state): string => Buku::kategoriOptions()[Buku::normalizeKategori($state)] ?? 'Buku Referensi & Monograf')
+                    ->color(fn (?string $state): string => Buku::normalizeKategori($state) === 'fiksi' ? 'warning' : 'info'),
                 TextColumn::make('isbn')->label('ISBN')->copyable(),
                 IconColumn::make('is_published')->label('Tayang')->boolean(),
             ])
