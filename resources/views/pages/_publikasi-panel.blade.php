@@ -82,8 +82,21 @@
             {{-- Penulis --}}
             <p class="text-[11px] text-slate-600 flex items-start gap-1.5 leading-relaxed">
                 <i class="fa-solid fa-user-pen text-[9px] text-[#0070BA] shrink-0 mt-0.5" aria-hidden="true"></i>
-                <span class="line-clamp-2">{{ $authors }}</span>
+                <span>{{ $authors }}</span>
             </p>
+            @if(!empty($matchedDosens))
+                <div class="flex flex-wrap items-center gap-1.5 pl-[18px] pt-0.5">
+                    <span class="text-[10px] font-semibold text-slate-400">Dosen UNSIL:</span>
+                    @foreach($matchedDosens as $matchedDosen)
+                        <button type="button"
+                                data-filter-dosen="{{ $matchedDosen['slug'] }}"
+                                title="Filter penelitian oleh {{ $matchedDosen['nama'] }}"
+                                class="riset-dosen-chip text-[10px] font-semibold px-2 py-0.5 rounded-md bg-blue-50/80 text-[#0B2A4A] border border-blue-200/80 hover:bg-[#0070BA] hover:text-white hover:border-[#0070BA] transition cursor-pointer">
+                            {{ $matchedDosen['short'] }}
+                        </button>
+                    @endforeach
+                </div>
+            @endif
 
             {{-- Nama Jurnal --}}
             <p class="text-[11px] font-semibold text-[#0B2A4A] flex items-start gap-1.5">

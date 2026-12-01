@@ -36,6 +36,7 @@
         'items' => $risetList,
         'prefix' => 'riset',
         'unitLabel' => 'artikel',
+        'showDosenFilter' => true,
         'searchPlaceholder' => 'Cari judul artikel, nama dosen, jurnal, atau DOI...',
         'tabAriaLabel' => 'Filter indeks penelitian',
         'indexLabels' => [

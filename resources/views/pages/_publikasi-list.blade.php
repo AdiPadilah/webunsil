@@ -8,6 +8,46 @@
         ])
         ->filter(static fn (array $tab): bool => $tab['count'] > 0)
         ->values();
+
+    $enableDosenFilter = (bool) ($showDosenFilter ?? false);
+    $itemDosensMap = [];
+    $dosenOptions = collect();
+
+    if ($enableDosenFilter && $items->isNotEmpty()) {
+        $publishedDosens = \App\Models\Dosen::published()
+            ->orderBy('urutan')
+            ->orderBy('nama')
+            ->get(['id', 'slug', 'nama', 'kata_kunci_riset', 'urutan']);
+
+        $dosenMatchCounts = [];
+        foreach ($items as $item) {
+            $matchedForItem = [];
+            foreach ($publishedDosens as $dosen) {
+                if ($dosen->matchesAuthors($item->penulis)) {
+                    $matchedForItem[] = [
+                        'slug' => $dosen->slug,
+                        'nama' => $dosen->nama,
+                        'short' => $dosen->baseName() ?: $dosen->nama,
+                    ];
+                    $dosenMatchCounts[$dosen->slug] = ($dosenMatchCounts[$dosen->slug] ?? 0) + 1;
+                }
+            }
+            $itemDosensMap[$item->id] = $matchedForItem;
+        }
+
+        $dosenOptions = $publishedDosens
+            ->filter(static fn (\App\Models\Dosen $dosen): bool => ($dosenMatchCounts[$dosen->slug] ?? 0) > 0)
+            ->map(static fn (\App\Models\Dosen $dosen): array => [
+                'slug' => $dosen->slug,
+                'nama' => $dosen->nama,
+                'urutan' => (int) ($dosen->urutan ?? 999),
+                'count' => $dosenMatchCounts[$dosen->slug] ?? 0,
+            ])
+            ->sortBy([['count', 'desc'], ['urutan', 'asc'], ['nama', 'asc']])
+            ->values();
+    }
+
+    $hasDosenFilter = $enableDosenFilter && $dosenOptions->isNotEmpty();
 @endphp
 
 <section id="{{ $prefix }}Section" class="py-12 sm:py-16 bg-slate-50 min-h-screen">
@@ -19,7 +59,7 @@
             <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5 space-y-4">
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
                     {{-- Search --}}
-                    <div class="md:col-span-8 relative">
+                    <div class="{{ $hasDosenFilter ? 'md:col-span-5' : 'md:col-span-8' }} relative">
                         <i class="fa-solid fa-magnifying-glass text-xs text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
                         <input type="search"
                                id="{{ $prefix }}SearchInput"
@@ -27,20 +67,34 @@
                                class="w-full pl-9 pr-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#0070BA] focus:ring-2 focus:ring-blue-100 outline-none transition">
                     </div>
 
+                    @if($hasDosenFilter)
+                        {{-- Filter Dosen --}}
+                        <div class="md:col-span-4">
+                            <select id="{{ $prefix }}DosenFilter"
+                                    aria-label="Filter berdasarkan dosen"
+                                    class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#0070BA] focus:ring-2 focus:ring-blue-100 outline-none transition text-slate-700 font-medium">
+                                <option value="all">Semua Dosen ({{ $totalItems }})</option>
+                                @foreach($dosenOptions as $option)
+                                    <option value="{{ $option['slug'] }}">{{ $option['nama'] }} ({{ $option['count'] }})</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    @endif
+
                     {{-- Count --}}
-                    <div class="md:col-span-4 flex items-center justify-start md:justify-end text-xs text-slate-500">
+                    <div class="{{ $hasDosenFilter ? 'md:col-span-3' : 'md:col-span-4' }} flex items-center justify-start md:justify-end text-xs text-slate-500">
                         <span>Menampilkan <strong id="{{ $prefix }}VisibleCount" class="text-[#0B2A4A]">{{ min(5, $totalItems) }}</strong> dari <strong id="{{ $prefix }}FilteredTotal" class="text-slate-700">{{ $totalItems }}</strong> {{ $unitLabel }}</span>
                     </div>
                 </div>
 
                 {{-- Tab Filter Index --}}
                 <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100" role="tablist" aria-label="{{ $tabAriaLabel }}">
-                    <button type="button" data-idx="all"
+                    <button type="button" data-idx="all" data-base-label="Semua"
                             class="{{ $prefix }}-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#0B2A4A] text-white transition">
                         Semua ({{ $totalItems }})
                     </button>
                     @foreach($filterCounts as $tab)
-                        <button type="button" data-idx="{{ $tab['type'] }}"
+                        <button type="button" data-idx="{{ $tab['type'] }}" data-base-label="{{ $tab['label'] }}"
                                 class="{{ $prefix }}-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
                             {{ $tab['label'] }} ({{ $tab['count'] }})
                         </button>
@@ -51,10 +105,17 @@
             {{-- Daftar 1 kolom --}}
             <div class="grid grid-cols-1 gap-4" id="{{ $prefix }}Grid">
                 @foreach($items as $index => $item)
+                    @php
+                        $matchedDosens = $itemDosensMap[$item->id] ?? [];
+                        $dosenAttr = ! empty($matchedDosens)
+                            ? '|' . collect($matchedDosens)->pluck('slug')->implode('|') . '|'
+                            : '';
+                    @endphp
                     <div class="{{ $prefix }}-card-wrap"
                          data-idx="{{ $item->index_type }}"
+                         data-dosens="{{ $dosenAttr }}"
                          data-search="{{ strtolower(implode(' ', array_filter([$item->judul, $item->penulis, $item->nama_jurnal, $item->index_detail, $item->doi_label, $item->tahun]))) }}">
-                        @include('pages._publikasi-panel', ['item' => $item, 'nomor' => $index + 1])
+                        @include('pages._publikasi-panel', ['item' => $item, 'nomor' => $index + 1, 'matchedDosens' => $matchedDosens])
                     </div>
                 @endforeach
             </div>
@@ -86,12 +147,35 @@
         const wraps = Array.from(document.querySelectorAll('.' + prefix + '-card-wrap'));
         const filterBtns = Array.from(document.querySelectorAll('.' + prefix + '-filter-btn'));
         const searchEl = document.getElementById(prefix + 'SearchInput');
+        const dosenEl = document.getElementById(prefix + 'DosenFilter');
         const visibleCountEl = document.getElementById(prefix + 'VisibleCount');
         const filteredTotalEl = document.getElementById(prefix + 'FilteredTotal');
         const emptyEl = document.getElementById(prefix + 'EmptyState');
         const pagEl = document.getElementById(prefix + 'Pagination');
         const sectionEl = document.getElementById(prefix + 'Section');
+        const dosenChips = Array.from(sectionEl.querySelectorAll('[data-filter-dosen]'));
         let activeIndex = 'all';
+
+        function syncChipStates(activeDosen) {
+            dosenChips.forEach(function (chip) {
+                const isActive = activeDosen !== 'all' && chip.dataset.filterDosen === activeDosen;
+                chip.classList.toggle('bg-[#0B2A4A]', isActive);
+                chip.classList.toggle('text-white', isActive);
+                chip.classList.toggle('border-[#0B2A4A]', isActive);
+                chip.classList.toggle('bg-blue-50/80', !isActive);
+                chip.classList.toggle('text-[#0B2A4A]', !isActive);
+                chip.classList.toggle('border-blue-200/80', !isActive);
+            });
+        }
+
+        function updateTabCounts(countsByIdx, totalForScope) {
+            filterBtns.forEach(function (btn) {
+                const idx = btn.dataset.idx;
+                const base = btn.dataset.baseLabel || '';
+                const count = idx === 'all' ? totalForScope : (countsByIdx[idx] || 0);
+                btn.textContent = base + ' (' + count + ')';
+            });
+        }
 
         function renderPagination(currentPage, totalPages) {
             pagEl.innerHTML = '';
@@ -155,18 +239,31 @@
 
         function applyFilters(page) {
             const query = searchEl.value.trim().toLowerCase();
+            const activeDosen = dosenEl ? dosenEl.value : 'all';
+            const countsByIdx = {};
+            let totalForScope = 0;
             const matched = [];
 
             wraps.forEach(function (wrap) {
-                const matchIdx = activeIndex === 'all' || wrap.dataset.idx === activeIndex;
+                const matchDosen = activeDosen === 'all' || (wrap.dataset.dosens || '').includes('|' + activeDosen + '|');
                 const matchQuery = query === '' || wrap.dataset.search.includes(query);
 
-                if (matchIdx && matchQuery) {
+                if (matchDosen && matchQuery) {
+                    totalForScope++;
+                    countsByIdx[wrap.dataset.idx] = (countsByIdx[wrap.dataset.idx] || 0) + 1;
+                }
+
+                const matchIdx = activeIndex === 'all' || wrap.dataset.idx === activeIndex;
+
+                if (matchIdx && matchDosen && matchQuery) {
                     matched.push(wrap);
                 } else {
                     wrap.style.display = 'none';
                 }
             });
+
+            updateTabCounts(countsByIdx, totalForScope);
+            syncChipStates(activeDosen);
 
             const totalFiltered = matched.length;
             const totalPages = Math.max(1, Math.ceil(totalFiltered / PER_PAGE));
@@ -204,6 +301,25 @@
                 btn.classList.add('bg-[#0B2A4A]', 'text-white');
                 applyFilters(1);
             });
+        });
+
+        if (dosenEl) {
+            dosenEl.addEventListener('change', function () {
+                applyFilters(1);
+            });
+        }
+
+        sectionEl.addEventListener('click', function (event) {
+            const chip = event.target.closest('[data-filter-dosen]');
+            if (!chip || !dosenEl) {
+                return;
+            }
+            const slug = chip.dataset.filterDosen;
+            dosenEl.value = dosenEl.value === slug ? 'all' : slug;
+            applyFilters(1);
+            if (sectionEl.getBoundingClientRect().top < 0) {
+                sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         });
 
         searchEl.addEventListener('input', function () {

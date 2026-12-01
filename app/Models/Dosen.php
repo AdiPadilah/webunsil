@@ -454,6 +454,26 @@ class Dosen extends Model
     }
 
     /**
+     * Memeriksa apakah nama dosen ini tercantum dalam string daftar penulis.
+     */
+    public function matchesAuthors(?string $authors): bool
+    {
+        $authors = trim((string) $authors);
+        if ($authors === '') {
+            return false;
+        }
+
+        foreach ($this->searchKeywords() as $keyword) {
+            $pattern = '/(?<![\pL\pN])' . preg_quote($keyword, '/') . '(?![\pL\pN])/iu';
+            if (preg_match($pattern, $authors) === 1) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * Mengambil daftar buku terpublikasi yang ditulis atau ikut ditulis oleh dosen ini.
      *
      * @param  array<int, string>  $routes
