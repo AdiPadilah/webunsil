@@ -116,7 +116,7 @@ class FacilityPhoto extends Model
                 ['title' => 'Lab Rekayasa Struktur & Bahan: Mesin Uji UTM VTS', 'image' => 'images/laboratorium/lab-struktur-utm-2.jpg'],
                 ['title' => 'Lab Rekayasa Struktur & Bahan: Uji Material & Konsol PC', 'image' => 'images/laboratorium/lab-struktur-utm-1.jpg'],
                 ['title' => 'Lab Rekayasa Struktur & Bahan: Area Mesin Kuat Tekan Beton', 'image' => 'images/laboratorium/lab-struktur-utm-wide.jpg'],
-                ['title' => 'Lab Rekayasa Struktur & Bahan: Loading Frame', 'image' => 'images/laboratorium/lab-struktur-loading-frame-dosen.jpg'],
+                ['title' => 'Lab Rekayasa Struktur & Bahan: Loading Frame', 'image' => 'images/laboratorium/lab-struktur-loading-frame-wide.jpg'],
                 ['title' => 'Lab Rekayasa Struktur & Bahan: Overhead Crane & Portal Uji', 'image' => 'images/laboratorium/lab-struktur-loading-frame-1.jpg'],
                 ['title' => 'Lab Rekayasa Struktur & Bahan: Penjelasan Loading Frame KRS', 'image' => 'images/laboratorium/lab-struktur-loading-frame-2.jpg'],
                 ['title' => 'Lab Rekayasa Struktur & Bahan: Ruang Alat Uji Struktur', 'image' => 'images/laboratorium/lab-struktur-ruang.jpg'],

@@ -1967,6 +1967,8 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Marshall Test, survei lalu lintas')
             ->assertSee('Building Information Modeling (BIM)')
             ->assertSee('images/laboratorium/lab-struktur-utm-2.jpg', false)
+            ->assertSee('images/laboratorium/lab-struktur-loading-frame-wide.jpg', false)
+            ->assertDontSee('images/laboratorium/lab-struktur-loading-frame-dosen.jpg', false)
             ->assertSee('images/laboratorium/lab-sda-flume-1.jpg', false)
             ->assertSee('images/laboratorium/lab-geoteknik-triaxial.jpg', false)
             ->assertSee('images/laboratorium/lab-mrk-bim-kelas.jpg', false)
