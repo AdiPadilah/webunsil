@@ -38,6 +38,7 @@
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
             "@php artisan key:generate",
             "@php artisan migrate --force",
+            "@php -r \"file_exists('public/storage') || passthru('php artisan storage:link --no-interaction');\"",
             "npm install --ignore-scripts",
             "npm run build"
         ],
@@ -52,6 +53,7 @@
         "sync": [
             "@php artisan migrate --force",
             "@php artisan db:seed --force",
+            "@php -r \"file_exists('public/storage') || passthru('php artisan storage:link --no-interaction');\"",
             "@php artisan filament:upgrade",
             "@php artisan optimize:clear"
         ],

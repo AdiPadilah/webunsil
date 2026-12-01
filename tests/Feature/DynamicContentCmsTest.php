@@ -1781,4 +1781,54 @@ class DynamicContentCmsTest extends TestCase
         $this->assertCount(1, $wf['pengabdian_list'] ?? []);
         $this->assertSame('Intervensi Keselamatan Kesehatan Kerja (K3) di TPA Ciangir Kota Tasikmalaya.', $wf['pengabdian_list'][0]['judul'] ?? null);
     }
+
+    public function test_public_image_resolution_and_storage_fallback_work_without_synced_storage(): void
+    {
+        Storage::fake('public');
+
+        $this->assertSame(
+            asset('images/dosen/hidayanto.jpg'),
+            Dosen::resolvePublicUrl('dosen/hidayanto.jpg')
+        );
+        $this->assertSame(
+            asset('images/buku/dasar-dasar-survey-dan-pemetaan.jpg'),
+            Buku::resolvePublicUrl('buku-covers/dasar-dasar-survey-dan-pemetaan.jpg')
+        );
+        $this->assertSame(
+            asset('images/buku/manajemen-konstruksi.jpg'),
+            Buku::resolvePublicUrl('buku-covers/manajemen-konstruksi.png')
+        );
+        $this->assertSame(
+            asset('images/seminar-hasil-uns/foto-2.jpg'),
+            Article::resolvePublicUrl('articles/seminar-hasil-uns-foto-2.jpg')
+        );
+        $this->assertSame(
+            asset('images/koordinator-prodi.jpg'),
+            SiteSetting::resolvePublicUrl('settings/koordinator-prodi.jpg')
+        );
+
+        $this->get('/storage/dosen/hidayanto.jpg')->assertOk();
+        $this->get('/storage/buku-covers/dasar-dasar-survey-dan-pemetaan.jpg')->assertOk();
+        $this->get('/storage/tidak-ada/file.jpg')->assertNotFound();
+        $this->get('/storage/../../.env')->assertNotFound();
+
+        $buku = Buku::create([
+            'judul' => 'Manajemen Konstruksi',
+            'penulis' => 'Kartika Seinari Manggala',
+            'penulis_route' => 'dosen.kartika-seinari',
+            'kategori' => 'non-fiksi',
+            'label' => 'Buku Referensi',
+            'tahun' => 2025,
+            'isbn' => '9786347310439',
+            'cover' => 'buku-covers/manajemen-konstruksi.png',
+            'is_published' => true,
+        ]);
+
+        $migration = require database_path('migrations/2026_12_01_094500_sync_public_images_to_storage_and_fix_paths.php');
+        $migration->up();
+
+        $this->assertSame('buku-covers/manajemen-konstruksi.jpg', $buku->fresh()->cover);
+        $this->assertTrue(Storage::disk('public')->exists('buku-covers/dasar-dasar-survey-dan-pemetaan.jpg'));
+        $this->assertTrue(Storage::disk('public')->exists('buku-covers/manajemen-konstruksi.jpg'));
+    }
 }

@@ -135,7 +135,7 @@
                     @forelse($articles as $art)
                     @php
                         $artUrl = Route::has('berita.' . $art->slug) ? route('berita.' . $art->slug) : route('berita.show', $art->slug);
-                        $artThumb = $art->thumbnail ? (str_starts_with($art->thumbnail, 'images/') ? asset($art->thumbnail) : asset('storage/' . $art->thumbnail)) : asset('images/unsil-seminar-jalan-tol.jpeg');
+                        $artThumb = \App\Models\Article::resolvePublicUrl($art->thumbnail) ?? asset('images/unsil-seminar-jalan-tol.jpeg');
                     @endphp
                     <article class="bg-white rounded-lg overflow-hidden border border-slate-200 flex flex-col group">
                         <div class="h-48 overflow-hidden bg-slate-100">

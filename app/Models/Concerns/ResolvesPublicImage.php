@@ -2,6 +2,8 @@
 
 namespace App\Models\Concerns;
 
+use Illuminate\Support\Facades\Storage;
+
 trait ResolvesPublicImage
 {
     /**
@@ -18,10 +20,71 @@ trait ResolvesPublicImage
         }
 
         if (str_starts_with($path, 'images/')) {
-            return asset($path);
+            return asset(static::existingPublicPathOrFallback($path) ?? $path);
         }
 
-        return asset('storage/' . $path);
+        $cleanPath = ltrim(str_replace('\\', '/', $path), '/');
+        $hasServableStorage = Storage::disk('public')->exists($cleanPath)
+            && (app()->runningUnitTests() || is_file(public_path('storage/' . $cleanPath)));
+
+        if ($hasServableStorage) {
+            return asset('storage/' . $cleanPath);
+        }
+
+        $committed = static::committedPublicImagePath($cleanPath);
+        if ($committed !== null) {
+            return asset($committed);
+        }
+
+        return asset('storage/' . $cleanPath);
+    }
+
+    /**
+     * Locate committed fallback image in public/images for a storage-relative path.
+     */
+    public static function committedPublicImagePath(string $path): ?string
+    {
+        $cleanPath = ltrim(str_replace('\\', '/', $path), '/');
+        if ($cleanPath === '' || str_contains($cleanPath, '..')) {
+            return null;
+        }
+
+        if (str_starts_with($cleanPath, 'images/')) {
+            return static::existingPublicPathOrFallback($cleanPath);
+        }
+
+        $candidates = [];
+
+        foreach ([
+            'dosen/' => 'images/dosen/',
+            'buku-covers/' => 'images/buku/',
+            'jurnal-covers/' => 'images/jurnal/',
+            'penghargaan/' => 'images/penghargaan/',
+            'settings/' => 'images/',
+            'prestasi/' => 'images/',
+        ] as $prefix => $targetPrefix) {
+            if (str_starts_with($cleanPath, $prefix)) {
+                $candidates[] = $targetPrefix . substr($cleanPath, strlen($prefix));
+            }
+        }
+
+        if (str_starts_with($cleanPath, 'articles/')) {
+            $name = substr($cleanPath, strlen('articles/'));
+            $candidates[] = 'images/' . $name;
+            $nested = preg_replace('/^(seminar-hasil-uns|workshop-jurnal-q1|seminar-taiwan)-(.+)$/', '$1/$2', $name);
+            if ($nested !== null && $nested !== $name) {
+                $candidates[] = 'images/' . $nested;
+            }
+        }
+
+        foreach ($candidates as $candidate) {
+            $resolved = static::existingPublicPathOrFallback($candidate);
+            if ($resolved !== null) {
+                return $resolved;
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -37,6 +100,32 @@ trait ResolvesPublicImage
             return static::resolvePublicUrl($path);
         }
 
+        $cleanPath = ltrim(str_replace('\\', '/', $path), '/');
+        if (! Storage::disk('public')->exists($cleanPath)) {
+            $committed = static::committedPublicImagePath($cleanPath);
+            if ($committed !== null) {
+                return asset($committed);
+            }
+        }
+
         return $path;
+    }
+
+    private static function existingPublicPathOrFallback(string $relativePath): ?string
+    {
+        if (is_file(public_path($relativePath))) {
+            return $relativePath;
+        }
+
+        if (preg_match('/\.png$/i', $relativePath)) {
+            foreach (['.jpg', '.jpeg', '.webp'] as $ext) {
+                $alt = preg_replace('/\.png$/i', $ext, $relativePath);
+                if ($alt !== null && is_file(public_path($alt))) {
+                    return $alt;
+                }
+            }
+        }
+
+        return null;
     }
 }

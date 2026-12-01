@@ -328,7 +328,7 @@
                         
                         @if(isset($agendaTerdekat) && $agendaTerdekat)
                         @php
-                            $agThumb = $agendaTerdekat->thumbnail ? (str_starts_with($agendaTerdekat->thumbnail, 'images/') ? asset($agendaTerdekat->thumbnail) : asset('storage/' . $agendaTerdekat->thumbnail)) : asset('images/workshop-obe.jpg');
+                            $agThumb = \App\Models\Article::resolvePublicUrl($agendaTerdekat->thumbnail) ?? asset('images/workshop-obe.jpg');
                             $agUrl = Route::has('berita.' . $agendaTerdekat->slug) ? route('berita.' . $agendaTerdekat->slug) : route('berita.show', $agendaTerdekat->slug);
                         @endphp
                         <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-slate-200 group">
@@ -392,7 +392,7 @@
                             @forelse($articles as $art)
                             @php
                                 $artUrl = Route::has('berita.' . $art->slug) ? route('berita.' . $art->slug) : route('berita.show', $art->slug);
-                                $artThumb = $art->thumbnail ? (str_starts_with($art->thumbnail, 'images/') ? asset($art->thumbnail) : asset('storage/' . $art->thumbnail)) : asset('images/unsil-seminar-jalan-tol.jpeg');
+                                $artThumb = \App\Models\Article::resolvePublicUrl($art->thumbnail) ?? asset('images/unsil-seminar-jalan-tol.jpeg');
                             @endphp
                             <article class="flex items-start gap-3 group">
                                 <a href="{{ $artUrl }}" class="w-24 flex-shrink-0 rounded-lg overflow-hidden bg-slate-200 aspect-video block">

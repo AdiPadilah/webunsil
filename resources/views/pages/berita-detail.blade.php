@@ -47,9 +47,7 @@
                     {{-- Cover image --}}
                     @if($article->thumbnail)
                     @php
-                        $thumb = str_starts_with($article->thumbnail, 'images/')
-                            ? asset($article->thumbnail)
-                            : asset('storage/' . $article->thumbnail);
+                        $thumb = \App\Models\Article::resolvePublicUrl($article->thumbnail);
                     @endphp
                     <figure class="mb-8 rounded-2xl overflow-hidden shadow-lg border border-slate-200">
                         <img loading="lazy" src="{{ $thumb }}" alt="{{ $article->title }}" class="w-full object-cover">
@@ -127,11 +125,7 @@
                                 $relUrl = Route::has('berita.' . $rel->slug)
                                     ? route('berita.' . $rel->slug)
                                     : route('berita.show', $rel->slug);
-                                $relThumb = $rel->thumbnail
-                                    ? (str_starts_with($rel->thumbnail, 'images/')
-                                        ? asset($rel->thumbnail)
-                                        : asset('storage/' . $rel->thumbnail))
-                                    : null;
+                                $relThumb = \App\Models\Article::resolvePublicUrl($rel->thumbnail);
                             @endphp
                             <a href="{{ $relUrl }}" class="flex items-start gap-3 group">
                                 <div class="w-14 h-12 rounded-lg overflow-hidden bg-slate-100 flex-shrink-0">

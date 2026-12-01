@@ -38,13 +38,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         @foreach($articles as $art)
                         @php
-                            $artThumb = $art->thumbnail
-                                ? (str_starts_with($art->thumbnail, 'http://') || str_starts_with($art->thumbnail, 'https://')
-                                    ? $art->thumbnail
-                                    : (str_starts_with($art->thumbnail, 'images/')
-                                        ? asset($art->thumbnail)
-                                        : asset('storage/' . $art->thumbnail)))
-                                : null;
+                            $artThumb = \App\Models\Article::resolvePublicUrl($art->thumbnail);
                         @endphp
                         <article class="bg-white rounded-xl overflow-hidden shadow-sm transition-all duration-300 border border-slate-200 flex flex-col justify-between group">
                             <div>
