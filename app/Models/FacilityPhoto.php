@@ -117,7 +117,6 @@ class FacilityPhoto extends Model
                 ['title' => 'Lab Rekayasa Struktur & Bahan — Loading Frame', 'image' => 'images/laboratorium/lab-struktur-loading-frame-dosen.jpg'],
                 ['title' => 'Lab Rekayasa Sumber Daya Air — Flume Armfield', 'image' => 'images/laboratorium/lab-sda-flume-1.jpg'],
                 ['title' => 'Lab Rekayasa Geoteknik — Pengujian Triaxial', 'image' => 'images/laboratorium/lab-geoteknik-triaxial.jpg'],
-                ['title' => 'Studio Komputasi & BIM — Pemodelan 3D Revit', 'image' => 'images/laboratorium/lab-mrk-bim-revit.jpg'],
                 ['title' => 'Lab Rekayasa Struktur & Bahan — Uji Material & Konsol PC', 'image' => 'images/laboratorium/lab-struktur-utm-1.jpg'],
                 ['title' => 'Lab Rekayasa Sumber Daya Air — Panel Kendali Flume', 'image' => 'images/laboratorium/lab-sda-panel.jpg'],
                 ['title' => 'Lab Rekayasa Struktur & Bahan — Overhead Crane & Portal Uji', 'image' => 'images/laboratorium/lab-struktur-loading-frame-1.jpg'],

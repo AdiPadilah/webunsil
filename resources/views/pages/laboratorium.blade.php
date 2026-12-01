@@ -131,10 +131,10 @@
                 <article id="lab-mrk" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     <div class="lg:col-span-6">
                         <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 aspect-[16/10] bg-slate-900 group">
-                            <img loading="lazy" src="{{ asset('images/laboratorium/lab-mrk-bim-revit.jpg') }}"
+                            <img loading="lazy" src="{{ asset('images/laboratorium/lab-mrk-bim-kelas.jpg') }}"
                                  alt="Laboratorium Manajemen Rekayasa Konstruksi FT UNSIL"
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                                 onerror="this.src='{{ asset('images/laboratorium/lab-mrk-bim-kelas.jpg') }}'">
+                                 onerror="this.src='{{ asset('images/workshop-obe.jpg') }}'">
                         </div>
                     </div>
                     <div class="lg:col-span-6">
