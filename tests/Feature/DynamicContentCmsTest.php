@@ -1970,6 +1970,14 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('images/laboratorium/lab-sda-flume-1.jpg', false)
             ->assertSee('images/laboratorium/lab-geoteknik-triaxial.jpg', false)
             ->assertSee('images/laboratorium/lab-mrk-bim-kelas.jpg', false)
+            ->assertSeeInOrder([
+                'images/laboratorium/lab-struktur-ruang.jpg',
+                'images/laboratorium/lab-sda-flume-1.jpg',
+                'images/laboratorium/lab-sda-flume-panel.jpg',
+                'images/laboratorium/lab-geoteknik-triaxial.jpg',
+                'images/laboratorium/lab-geoteknik-ruang.jpg',
+                'images/laboratorium/lab-mrk-bim-kelas.jpg',
+            ])
             ->assertDontSee('images/laboratorium/lab-mrk-bim-revit.jpg', false)
             ->assertSee('videos/laboratorium/lab-struktur-loading-frame.mp4', false)
             ->assertSee('videos/laboratorium/lab-struktur-overhead-crane.mp4', false)
