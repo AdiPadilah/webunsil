@@ -123,6 +123,8 @@
         ],
         'Transportasi Perkerasan Jalan' => ['penerbit' => 'CV. HEI Publishing • Juli 2025'],
         'Timbunan dan Konstruksi Penahan Tanah' => ['penerbit' => 'Menara Press Indonesia • 2026'],
+        '978-634-7214-92-8' => ['penerbit' => 'CV HEI Publishing Indonesia • 2025'],
+        '978-623-8722-77-8' => ['penerbit' => 'CV HEI Publishing Indonesia • 2024'],
     ];
 
     $platformMeta = [

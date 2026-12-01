@@ -34,6 +34,8 @@ class BukuSeeder extends Seeder
             ['judul' => '6 Hero dan Ancaman Bom di Borobudur (Seri 2): Pelumpuhan Profesor Gila Peramu Formula Penghancur', 'penulis' => 'Andhy Romdani, S.T., M.Eng., Ph.D.', 'penulis_route' => 'dosen.andhy-romdani', 'kategori' => 'fiksi', 'label' => 'Novel Fiksi', 'tahun' => null, 'isbn' => '978-623-508-074-1', 'cover' => 'images/buku/6-hero-dan-ancaman-bom-di-borobudur-seri-2.jpg'],
             ['judul' => 'Dua Burung Gereja di Kubah Emas Masjid', 'penulis' => 'Andhy Romdani, S.T., M.Eng., Ph.D.', 'penulis_route' => 'dosen.andhy-romdani', 'kategori' => 'fiksi', 'label' => 'Novel Fiksi', 'tahun' => null, 'isbn' => '978-623-508-037-6', 'cover' => 'images/buku/dua-burung-gereja-di-kubah-emas-masjid.jpg'],
             ['judul' => 'Adam dan Hawa: Ketika Mereka Bukan dari Surga', 'penulis' => 'Andhy Romdani, S.T., M.Eng., Ph.D.', 'penulis_route' => 'dosen.andhy-romdani', 'kategori' => 'fiksi', 'label' => 'Novel Fiksi', 'tahun' => null, 'isbn' => '978-624-226-110-1', 'cover' => 'images/buku/adam-dan-hawa-ketika-mereka-bukan-dari-surga.jpg'],
+            ['judul' => 'Dasar-Dasar Survey dan Pemetaan', 'penulis' => 'Hidayanto, S.T., M.T.', 'penulis_route' => 'dosen.hidayanto', 'kategori' => 'non-fiksi', 'label' => 'Buku Referensi', 'tahun' => 2025, 'isbn' => '978-634-7214-92-8', 'cover' => null],
+            ['judul' => 'Manajemen Proyek', 'penulis' => 'Hidayanto, S.T., M.T.', 'penulis_route' => 'dosen.hidayanto', 'kategori' => 'non-fiksi', 'label' => 'Buku Referensi', 'tahun' => 2024, 'isbn' => '978-623-8722-77-8', 'cover' => null],
         ];
 
         foreach (array_reverse($books) as $row) {

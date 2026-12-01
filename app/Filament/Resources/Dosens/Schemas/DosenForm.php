@@ -789,6 +789,8 @@ class DosenForm
             'pengabdian_list',
         ];
 
+        $extractedBooks = Arr::pull($fields, 'buku', []);
+
         foreach ($fields as $key => $value) {
             if (in_array($key, $repeaterKeys, true) && is_array($value)) {
                 $keyed = [];
@@ -803,8 +805,27 @@ class DosenForm
             $set($key, $value);
         }
 
+        $resolvedSlug = filled($get('slug'))
+            ? (string) $get('slug')
+            : (filled($fields['nama'] ?? null) ? Str::slug((string) $fields['nama']) : null);
+
         if (filled($fields['nama'] ?? null) && ($operation === 'create' || blank($get('slug')))) {
-            $set('slug', Str::slug((string) $fields['nama']));
+            $set('slug', $resolvedSlug);
+        }
+
+        if (is_array($extractedBooks) && $extractedBooks !== []) {
+            $authorName = filled($get('nama'))
+                ? (string) $get('nama')
+                : (string) ($fields['nama'] ?? 'Tim Penulis Teknik Sipil');
+            $bookIds = app(CvAutoFiller::class)->syncExtractedBooks(
+                $extractedBooks,
+                $authorName,
+                $resolvedSlug,
+                Arr::wrap($get('bukus')),
+            );
+            if ($bookIds !== []) {
+                $set('bukus', $bookIds);
+            }
         }
 
         Notification::make()

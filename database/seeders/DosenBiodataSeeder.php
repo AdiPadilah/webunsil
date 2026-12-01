@@ -1348,6 +1348,98 @@ class DosenBiodataSeeder
                     ['tahun' => '2014', 'judul' => 'Model Distribusi Headway (Waktu Antara) Pada Ruas Jalan Tol.', 'penulis' => 'Gary Raya Prima', 'jurnal' => 'KOKOH – Jurnal Teknik Sipil UPI', 'badge_label' => 'Jurnal Ilmiah', 'doi_url' => 'http://jurnal.upi.edu/kokoh/view/4622/model-distribusi-headway--waktu-antara--pada-ruas-jalan-tol.html'],
                 ],
             ],
+
+            'hidayanto' => [
+                'nama' => 'Hidayanto, S.T., M.T.',
+                'kbk' => 'manajemen',
+                'badge_peran' => 'Dosen Tetap',
+                'jabatan_akademik' => 'Dosen Manajemen Konstruksi',
+                'nidn' => '199102082022031006',
+                'homebase' => 'Fakultas Teknik • Universitas Siliwangi',
+                'email' => 'hidayanto@unsil.ac.id',
+                'telepon' => '089654034699',
+                'meta_description' => 'Biodata dan profil akademik Hidayanto, S.T., M.T. - Dosen Manajemen Konstruksi Program Studi S-1 Teknik Sipil FT Universitas Siliwangi.',
+                'pendidikan' => [
+                    [
+                        'jenjang' => 'Magister (S2)',
+                        'periode' => '2014 – 2017',
+                        'institusi' => 'Institut Teknologi Bandung',
+                        'prodi' => 'Manajemen dan Rekayasa Konstruksi',
+                        'predikat' => null,
+                    ],
+                    [
+                        'jenjang' => 'Sarjana (S1)',
+                        'periode' => '2008 – 2012',
+                        'institusi' => 'Universitas Putra Indonesia',
+                        'prodi' => 'Teknik Sipil',
+                        'predikat' => null,
+                    ],
+                ],
+                'pengalaman_kerja' => [
+                    [
+                        'tag' => 'Akademisi',
+                        'jabatan' => 'Satuan Pengawas Internal (SPI)',
+                        'instansi' => 'Universitas Siliwangi',
+                        'periode' => '2025 – Sekarang',
+                        'lokasi' => null,
+                        'deskripsi' => null,
+                    ],
+                    [
+                        'tag' => 'Akademisi',
+                        'jabatan' => 'Dosen Manajemen Konstruksi',
+                        'instansi' => 'Jurusan Teknik Sipil, Fakultas Teknik, Universitas Siliwangi',
+                        'periode' => '2022 – Sekarang',
+                        'lokasi' => null,
+                        'deskripsi' => null,
+                    ],
+                    [
+                        'tag' => 'Industri / Konsultan',
+                        'jabatan' => 'Engineer',
+                        'instansi' => 'PT. Bumi Cakrawala Infrastruktur',
+                        'periode' => '2019 – 2022',
+                        'lokasi' => 'Bandung, Jawa Barat',
+                        'deskripsi' => null,
+                    ],
+                    [
+                        'tag' => 'Konstruksi',
+                        'jabatan' => 'Pelaksana Lapangan',
+                        'instansi' => 'PT. Alam Surya Megah',
+                        'periode' => '2013 – 2014',
+                        'lokasi' => 'Padang, Sumatra Barat',
+                        'deskripsi' => 'Proyek Perumahan Alam Surya Megah',
+                    ],
+                    [
+                        'tag' => 'Konstruksi',
+                        'jabatan' => 'Pelaksana Lapangan',
+                        'instansi' => 'CV. Anggi Pratama',
+                        'periode' => '2012 – 2013',
+                        'lokasi' => 'Padang, Sumatra Barat',
+                        'deskripsi' => null,
+                    ],
+                ],
+                'pelatihan' => [
+                    [
+                        'nama' => 'Certified Practitioner of Internal Audit (CPIA)',
+                        'penyelenggara' => 'Sertifikasi',
+                        'tahun' => '2025 – 2028',
+                    ],
+                    [
+                        'nama' => 'Pengadaan Barang/Jasa Pemerintah (PBJP) Level 1',
+                        'penyelenggara' => 'Sertifikasi',
+                        'tahun' => '2025 – Sekarang',
+                    ],
+                    [
+                        'nama' => 'Pemeriksaan Infrastruktur Gedung dan Bangunan',
+                        'penyelenggara' => 'Pelatihan',
+                        'tahun' => '2026',
+                    ],
+                    [
+                        'nama' => 'Probity Audit',
+                        'penyelenggara' => 'Pelatihan',
+                        'tahun' => '2026',
+                    ],
+                ],
+            ],
         ];
     }
 

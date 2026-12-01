@@ -127,7 +127,7 @@ class DynamicContentCmsTest extends TestCase
         $this->assertSame(1, SiteSetting::count());
         $this->assertSame(24, Penelitian::count());
         $this->assertSame(9, Pengabdian::count());
-        $this->assertSame(23, Buku::count());
+        $this->assertSame(25, Buku::count());
         $this->assertSame(6, Prestasi::count());
         $this->assertSame(24, Dosen::count());
         $this->assertSame(25, FacilityPhoto::count());
@@ -334,8 +334,10 @@ class DynamicContentCmsTest extends TestCase
 
         $this->get('/buku')
             ->assertOk()
-            ->assertSee('Buku Referensi &amp; Monograf (19)', false)
+            ->assertSee('Buku Referensi &amp; Monograf (21)', false)
             ->assertSee('Fiksi / Sastra (4)')
+            ->assertSee('Dasar-Dasar Survey dan Pemetaan')
+            ->assertSee('978-634-7214-92-8')
             ->assertSee('Buku Referensi')
             ->assertSee('Monograf')
             ->assertDontSee('Buku Ajar &amp; Non-Fiksi', false)
@@ -445,6 +447,21 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Kimia Lingkungan')
             ->assertSee('978-634-7526-21-2')
             ->assertSee('Gemini Certified Educator');
+
+        $this->get('/dosen/hidayanto')
+            ->assertOk()
+            ->assertSee('Hidayanto, S.T., M.T.')
+            ->assertSee('Dosen Manajemen Konstruksi')
+            ->assertSee('199102082022031006')
+            ->assertSee('Institut Teknologi Bandung')
+            ->assertSee('Manajemen dan Rekayasa Konstruksi')
+            ->assertSee('Satuan Pengawas Internal (SPI)')
+            ->assertSee('Certified Practitioner of Internal Audit (CPIA)')
+            ->assertSee('Dasar-Dasar Survey dan Pemetaan')
+            ->assertSee('978-634-7214-92-8')
+            ->assertSee('Manajemen Proyek')
+            ->assertSee('978-623-8722-77-8')
+            ->assertDontSee('PENGALMAN KERJA');
     }
 
     public function test_unpublished_records_stay_hidden_and_filament_pages_render(): void
@@ -1522,6 +1539,64 @@ class DynamicContentCmsTest extends TestCase
 
         $decodedCid = app(PdfTextExtractor::class)->extractFromBinary($cidPdf);
         $this->assertSame('ADI 2017', $decodedCid);
+
+        // Pastikan jalur parser lokal yang diuji tanpa intervensi Gemini fake dari blok sebelumnya.
+        config(['services.gemini.key' => '']);
+
+        // Verifikasi format CV gaya Hidayanto (typo PENGALMAN KERJA, Sertifikasi, Pelatihan, BUKU tanpa cover) otomatis terisi dan tertaut.
+        $hidayantoLikeLines = [
+            'CURRICULUM VITAE',
+            'DATA PRIBADI',
+            'Nama : RIZKI PRATAMA, S.T., M.T.',
+            'NIP : 199203102022031002',
+            'e-mail : rizkipratama@unsil.ac.id',
+            'Handphone : 081311223344',
+            'PENDIDIKAN FORMAL',
+            '1. 2015 - 2018 : Program Magister, Fakultas Teknik Sipil dan Lingkungan, Prog. Studi',
+            'Manajemen dan Rekayasa Konstruksi, Institut Teknologi Bandung, Bandung, Jawa Barat.',
+            'PENGALMAN KERJA',
+            '1. 2022 - Sekarang : Dosen Manajemen Konstruksi, Jurusan Teknik Sipil, Fakultas',
+            'Teknik, Universitas Siliwangi.',
+            'Sertifikasi',
+            '1. 2025 - 2028 : Certified Practitioner of Internal Audit (CPIA).',
+            'Pelatihan',
+            '1. 2026 : Probity Audit',
+            'BUKU',
+            '1. 2025 - Rekayasa Biaya Konstruksi Modern. Bandung: CV Uji Terbit. ISBN',
+            '978-623-9999-01-1.',
+        ];
+        $hCommands = "BT\n/F1 11 Tf\n50 760 Td\n14 TL\n";
+        foreach ($hidayantoLikeLines as $idx => $line) {
+            $escaped = str_replace(['\\', '(', ')'], ['\\\\', '\\(', '\\)'], $line);
+            $hCommands .= ($idx === 0 ? "({$escaped}) Tj\n" : "({$escaped}) '\n");
+        }
+        $hCommands .= 'ET';
+        $hCompressed = gzcompress($hCommands);
+        $hPdf = "%PDF-1.4\n"
+            ."1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n"
+            ."2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n"
+            ."3 0 obj << /Type /Page /Parent 2 0 R /Contents 4 0 R >> endobj\n"
+            .'4 0 obj << /Length '.strlen($hCompressed)." /Filter /FlateDecode >>\nstream\n{$hCompressed}\nendstream\nendobj\n%%EOF";
+
+        $hUploaded = UploadedFile::fake()->createWithContent('cv-rizki.pdf', $hPdf);
+        $hForm = Livewire::test(CreateDosen::class)->fillForm(['cv_file' => $hUploaded]);
+        $hState = $hForm->get('data');
+
+        $this->assertSame('Rizki Pratama, S.T., M.T.', $hState['nama']);
+        $this->assertSame('manajemen', $hState['kbk']);
+        $this->assertCount(1, $hState['pendidikan']);
+        $this->assertSame('Institut Teknologi Bandung', $hState['pendidikan'][array_key_first($hState['pendidikan'])]['institusi']);
+        $this->assertCount(1, $hState['pengalaman_kerja']);
+        $this->assertCount(2, $hState['pelatihan']);
+        $this->assertNotEmpty($hState['bukus'] ?? []);
+
+        $hForm->call('create')->assertHasNoFormErrors();
+        $rizki = Dosen::where('slug', 'rizki-pratama-st-mt')->firstOrFail();
+        $this->assertTrue($rizki->bukus()->where('isbn', '978-623-9999-01-1')->exists());
+        $this->get('/dosen/rizki-pratama-st-mt')
+            ->assertOk()
+            ->assertSee('Rekayasa Biaya Konstruksi Modern')
+            ->assertSee('Certified Practitioner of Internal Audit (CPIA)');
     }
 
     public function test_dosen_form_manages_books_multi_author_photos_and_docx_cv(): void
