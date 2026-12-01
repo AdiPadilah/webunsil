@@ -1,16 +1,25 @@
 @extends('layouts.app')
 
 @section('title', 'Dokumentasi Kerja Praktik | Program Studi S-1 Teknik Sipil FT UNSIL')
-@section('meta_description', 'Galeri dokumentasi kegiatan Kerja Praktik mahasiswa Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi.')
+@section('meta_description', 'Dokumentasi kegiatan Kerja Praktik mahasiswa Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi.')
 
 @section('content')
     @php
         $photos = \App\Models\FacilityPhoto::galleryFor('dokumentasi-kerja-praktik');
         $totalPhotos = $photos->count();
-        $angkatanGroups = $photos
+        $photoCountsByAngkatan = $photos
             ->filter(fn ($photo): bool => filled($photo->angkatan))
             ->groupBy(fn ($photo): string => trim((string) $photo->angkatan))
-            ->sortKeysDesc();
+            ->map->count();
+
+        $defaultAngkatans = collect(range(2023, max(2026, (int) now()->year)))
+            ->map(fn (int $year): string => (string) $year);
+
+        $angkatanList = $defaultAngkatans
+            ->merge($photoCountsByAngkatan->keys())
+            ->unique()
+            ->sort()
+            ->values();
     @endphp
 
     <section class="bg-[#0B2A4A] text-white py-12 md:py-16 border-b border-blue-950">
@@ -36,47 +45,41 @@
     <section class="py-12 md:py-16 bg-slate-50 min-h-screen">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <div class="text-center max-w-xl mx-auto">
-                <span class="text-blue-700 font-bold uppercase text-xs tracking-wider">Galeri Kegiatan</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 font-heading">Galeri Kerja Praktik</h2>
+                <span class="text-blue-700 font-bold uppercase text-xs tracking-wider">Dokumentasi Kegiatan</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 font-heading">Dokumentasi Kerja Praktik</h2>
                 <div class="w-14 h-1 bg-amber-500 mx-auto mt-3.5 rounded-full"></div>
             </div>
 
-            @if ($photos->isEmpty())
-                <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
-                    Belum ada foto dokumentasi kerja praktik yang ditayangkan.
-                </div>
-            @else
-                {{-- Filter Angkatan & Pencarian --}}
-                <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-5 space-y-4">
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-                        <div class="md:col-span-8 relative">
-                            <i class="fa-solid fa-magnifying-glass text-xs text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                            <input type="search"
-                                   id="kpPhotoSearchInput"
-                                   oninput="applyKpPhotoFilters()"
-                                   placeholder="Cari keterangan foto atau angkatan..."
-                                   class="w-full pl-9 pr-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#0070BA] focus:ring-2 focus:ring-blue-100 outline-none transition">
-                        </div>
-                        <div class="md:col-span-4 flex items-center justify-start md:justify-end text-xs text-slate-500">
-                            <span>Menampilkan <strong id="visibleKpPhotoCount" class="text-[#0B2A4A]">{{ $totalPhotos }}</strong> dari {{ $totalPhotos }} foto</span>
-                        </div>
+            {{-- Filter Angkatan & Pencarian --}}
+            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-5 space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                    <div class="md:col-span-8 relative">
+                        <i class="fa-solid fa-magnifying-glass text-xs text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input type="search"
+                               id="kpPhotoSearchInput"
+                               oninput="applyKpPhotoFilters()"
+                               placeholder="Cari keterangan foto atau angkatan..."
+                               class="w-full pl-9 pr-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#0070BA] focus:ring-2 focus:ring-blue-100 outline-none transition">
                     </div>
-
-                    @if ($angkatanGroups->isNotEmpty())
-                        <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100" role="tablist" aria-label="Filter angkatan dokumentasi kerja praktik">
-                            <button type="button" data-angkatan="all" onclick="setKpPhotoAngkatan('all', this)" class="kp-photo-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#0B2A4A] text-white transition">
-                                Semua Angkatan ({{ $totalPhotos }})
-                            </button>
-                            @foreach ($angkatanGroups as $angkatan => $group)
-                                <button type="button" data-angkatan="{{ $angkatan }}" onclick="setKpPhotoAngkatan('{{ $angkatan }}', this)" class="kp-photo-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-                                    Angkatan {{ $angkatan }} ({{ $group->count() }})
-                                </button>
-                            @endforeach
-                        </div>
-                    @endif
+                    <div class="md:col-span-4 flex items-center justify-start md:justify-end text-xs text-slate-500">
+                        <span>Menampilkan <strong id="visibleKpPhotoCount" class="text-[#0B2A4A]">{{ $totalPhotos }}</strong> dari {{ $totalPhotos }} foto</span>
+                    </div>
                 </div>
 
-                {{-- Grid 3 Kolom (Layout seperti Galeri Laboratorium) --}}
+                <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100" role="tablist" aria-label="Filter angkatan dokumentasi kerja praktik">
+                    <button type="button" data-angkatan="all" onclick="setKpPhotoAngkatan('all', this)" class="kp-photo-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#0B2A4A] text-white transition">
+                        Semua Angkatan ({{ $totalPhotos }})
+                    </button>
+                    @foreach ($angkatanList as $angkatan)
+                        <button type="button" data-angkatan="{{ $angkatan }}" onclick="setKpPhotoAngkatan('{{ $angkatan }}', this)" class="kp-photo-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            Angkatan {{ $angkatan }} ({{ $photoCountsByAngkatan->get($angkatan, 0) }})
+                        </button>
+                    @endforeach
+                </div>
+            </div>
+
+            @if ($photos->isNotEmpty())
+                {{-- Grid 3 Kolom --}}
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="kp-photo-grid">
                     @foreach ($photos as $photo)
                         @php
@@ -104,53 +107,51 @@
                         </div>
                     @endforeach
                 </div>
-
-                <div id="kpPhotoEmptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
-                    Tidak ada foto dokumentasi yang cocok dengan filter angkatan atau pencarian tersebut.
-                </div>
             @endif
+
+            <div id="kpPhotoEmptyState" class="{{ $photos->isNotEmpty() ? 'hidden' : '' }} bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+                Belum ada foto dokumentasi kerja praktik yang ditayangkan untuk filter tersebut.
+            </div>
         </div>
     </section>
 
-    @if ($photos->isNotEmpty())
-        <script>
-            let activeKpAngkatan = 'all';
+    <script>
+        let activeKpAngkatan = 'all';
 
-            function setKpPhotoAngkatan(angkatan, btn) {
-                activeKpAngkatan = angkatan;
-                document.querySelectorAll('.kp-photo-filter-btn').forEach(function (el) {
-                    el.classList.remove('bg-[#0B2A4A]', 'text-white');
-                    el.classList.add('bg-slate-100', 'text-slate-700');
-                });
-                btn.classList.remove('bg-slate-100', 'text-slate-700');
-                btn.classList.add('bg-[#0B2A4A]', 'text-white');
-                applyKpPhotoFilters();
-            }
+        function setKpPhotoAngkatan(angkatan, btn) {
+            activeKpAngkatan = angkatan;
+            document.querySelectorAll('.kp-photo-filter-btn').forEach(function (el) {
+                el.classList.remove('bg-[#0B2A4A]', 'text-white');
+                el.classList.add('bg-slate-100', 'text-slate-700');
+            });
+            btn.classList.remove('bg-slate-100', 'text-slate-700');
+            btn.classList.add('bg-[#0B2A4A]', 'text-white');
+            applyKpPhotoFilters();
+        }
 
-            function applyKpPhotoFilters() {
-                const query = (document.getElementById('kpPhotoSearchInput')?.value || '').trim().toLowerCase();
-                let visibleCount = 0;
+        function applyKpPhotoFilters() {
+            const query = (document.getElementById('kpPhotoSearchInput')?.value || '').trim().toLowerCase();
+            let visibleCount = 0;
 
-                document.querySelectorAll('.kp-photo-card').forEach(function (card) {
-                    const matchAngkatan = activeKpAngkatan === 'all' || card.dataset.angkatan === activeKpAngkatan;
-                    const matchQuery = query === '' || (card.dataset.search || '').includes(query);
-                    const visible = matchAngkatan && matchQuery;
+            document.querySelectorAll('.kp-photo-card').forEach(function (card) {
+                const matchAngkatan = activeKpAngkatan === 'all' || card.dataset.angkatan === activeKpAngkatan;
+                const matchQuery = query === '' || (card.dataset.search || '').includes(query);
+                const visible = matchAngkatan && matchQuery;
 
-                    card.style.display = visible ? '' : 'none';
-                    if (visible) {
-                        visibleCount++;
-                    }
-                });
-
-                const countEl = document.getElementById('visibleKpPhotoCount');
-                if (countEl) {
-                    countEl.textContent = visibleCount;
+                card.style.display = visible ? '' : 'none';
+                if (visible) {
+                    visibleCount++;
                 }
-                const emptyEl = document.getElementById('kpPhotoEmptyState');
-                if (emptyEl) {
-                    emptyEl.classList.toggle('hidden', visibleCount > 0);
-                }
+            });
+
+            const countEl = document.getElementById('visibleKpPhotoCount');
+            if (countEl) {
+                countEl.textContent = visibleCount;
             }
-        </script>
-    @endif
+            const emptyEl = document.getElementById('kpPhotoEmptyState');
+            if (emptyEl) {
+                emptyEl.classList.toggle('hidden', visibleCount > 0);
+            }
+        }
+    </script>
 @endsection

@@ -26,7 +26,8 @@ class FacilityPhotoForm
                         ->required(),
                     TextInput::make('angkatan')
                         ->label('Angkatan (Khusus Dokumentasi KP)')
-                        ->placeholder('Contoh: 2022')
+                        ->placeholder('Contoh: 2023')
+                        ->datalist(['2023', '2024', '2025', '2026'])
                         ->maxLength(20)
                         ->visible(fn (Get $get): bool => $get('facility_key') === 'dokumentasi-kerja-praktik'),
                     TextInput::make('title')
