@@ -5,18 +5,24 @@
 
 @section('content')
     @php
-        $photos = \App\Models\FacilityPhoto::galleryFor('dokumentasi-kerja-praktik');
-        $totalPhotos = $photos->count();
-        $photoCountsByAngkatan = $photos
-            ->filter(fn ($photo): bool => filled($photo->angkatan))
-            ->groupBy(fn ($photo): string => trim((string) $photo->angkatan))
+        $items = \App\Models\DokumentasiKerjaPraktik::published()
+            ->orderByDesc('angkatan')
+            ->orderByDesc('id')
+            ->get();
+        $photos = $items->where('media_type', '!=', 'video')->values();
+        $videos = $items->where('media_type', 'video')->values();
+        $totalItems = $items->count();
+
+        $countsByAngkatan = $items
+            ->filter(fn ($item): bool => filled($item->angkatan))
+            ->groupBy(fn ($item): string => trim((string) $item->angkatan))
             ->map->count();
 
         $defaultAngkatans = collect(range(2023, max(2026, (int) now()->year)))
             ->map(fn (int $year): string => (string) $year);
 
         $angkatanList = $defaultAngkatans
-            ->merge($photoCountsByAngkatan->keys())
+            ->merge($countsByAngkatan->keys())
             ->unique()
             ->sort()
             ->values();
@@ -56,47 +62,54 @@
                     <div class="md:col-span-8 relative">
                         <i class="fa-solid fa-magnifying-glass text-xs text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                         <input type="search"
-                               id="kpPhotoSearchInput"
-                               oninput="applyKpPhotoFilters()"
-                               placeholder="Cari keterangan foto atau angkatan..."
+                               id="kpMediaSearchInput"
+                               oninput="applyKpMediaFilters()"
+                               placeholder="Cari judul, keterangan foto/video, atau angkatan..."
                                class="w-full pl-9 pr-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#0070BA] focus:ring-2 focus:ring-blue-100 outline-none transition">
                     </div>
                     <div class="md:col-span-4 flex items-center justify-start md:justify-end text-xs text-slate-500">
-                        <span>Menampilkan <strong id="visibleKpPhotoCount" class="text-[#0B2A4A]">{{ $totalPhotos }}</strong> dari {{ $totalPhotos }} foto</span>
+                        <span>Menampilkan <strong id="visibleKpMediaCount" class="text-[#0B2A4A]">{{ $totalItems }}</strong> dari {{ $totalItems }} dokumentasi</span>
                     </div>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100" role="tablist" aria-label="Filter angkatan dokumentasi kerja praktik">
-                    <button type="button" data-angkatan="all" onclick="setKpPhotoAngkatan('all', this)" class="kp-photo-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#0B2A4A] text-white transition">
-                        Semua Angkatan ({{ $totalPhotos }})
+                    <button type="button" data-angkatan="all" onclick="setKpMediaAngkatan('all', this)" class="kp-media-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#0B2A4A] text-white transition">
+                        Semua Angkatan ({{ $totalItems }})
                     </button>
                     @foreach ($angkatanList as $angkatan)
-                        <button type="button" data-angkatan="{{ $angkatan }}" onclick="setKpPhotoAngkatan('{{ $angkatan }}', this)" class="kp-photo-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-                            Angkatan {{ $angkatan }} ({{ $photoCountsByAngkatan->get($angkatan, 0) }})
+                        <button type="button" data-angkatan="{{ $angkatan }}" onclick="setKpMediaAngkatan('{{ $angkatan }}', this)" class="kp-media-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            Angkatan {{ $angkatan }} ({{ $countsByAngkatan->get($angkatan, 0) }})
                         </button>
                     @endforeach
                 </div>
             </div>
 
+            {{-- Foto Dokumentasi (Grid 3 Kolom seperti Galeri Laboratorium) --}}
             @if ($photos->isNotEmpty())
-                {{-- Grid 3 Kolom --}}
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="kp-photo-grid">
                     @foreach ($photos as $photo)
                         @php
                             $angkatanValue = trim((string) ($photo->angkatan ?? ''));
                         @endphp
-                        <div class="kp-photo-card group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition duration-300"
+                        <div class="kp-media-card kp-photo-card group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition duration-300"
                              data-angkatan="{{ $angkatanValue }}"
-                             data-search="{{ mb_strtolower(trim($photo->title . ' ' . $photo->caption . ' ' . $angkatanValue)) }}">
+                             data-search="{{ mb_strtolower(trim($photo->judul . ' ' . $photo->caption . ' ' . $angkatanValue)) }}">
                             <div class="aspect-[4/3] overflow-hidden bg-slate-100">
-                                <img loading="lazy" src="{{ $photo->image_url }}"
-                                     alt="{{ $photo->title ?: ('Dokumentasi Kerja Praktik ' . $loop->iteration) }}"
+                                <img loading="lazy" src="{{ $photo->media_url }}"
+                                     alt="{{ $photo->judul ?: ('Dokumentasi Kerja Praktik ' . $loop->iteration) }}"
                                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                      decoding="async">
                             </div>
-                            @if (filled($photo->caption) || filled($angkatanValue))
+                            @if (filled($photo->judul) || filled($photo->caption) || filled($angkatanValue))
                                 <div class="px-4 py-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                                    <p class="text-xs text-slate-600 line-clamp-2">{{ $photo->caption ?: $photo->title }}</p>
+                                    <div class="min-w-0">
+                                        @if (filled($photo->judul))
+                                            <p class="text-xs font-bold text-slate-800 truncate">{{ $photo->judul }}</p>
+                                        @endif
+                                        @if (filled($photo->caption))
+                                            <p class="text-xs text-slate-600 line-clamp-2">{{ $photo->caption }}</p>
+                                        @endif
+                                    </div>
                                     @if (filled($angkatanValue))
                                         <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-[#0B2A4A] border border-blue-200/80">
                                             Angkatan {{ $angkatanValue }}
@@ -109,8 +122,65 @@
                 </div>
             @endif
 
-            <div id="kpPhotoEmptyState" class="{{ $photos->isNotEmpty() ? 'hidden' : '' }} bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
-                Belum ada foto dokumentasi kerja praktik yang ditayangkan untuk filter tersebut.
+            {{-- Video Dokumentasi Kerja Praktik --}}
+            @if ($videos->isNotEmpty())
+                <div id="kpVideoSection" class="{{ $photos->isNotEmpty() ? 'pt-8 border-t border-slate-200' : '' }} space-y-6">
+                    <div class="text-center max-w-xl mx-auto">
+                        <span class="text-blue-700 font-bold uppercase text-xs tracking-wider">Video Kegiatan</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5 font-heading">Video Dokumentasi Kerja Praktik</h3>
+                        <div class="w-14 h-1 bg-amber-500 mx-auto mt-3 rounded-full"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="kp-video-grid">
+                        @foreach ($videos as $video)
+                            @php
+                                $angkatanValue = trim((string) ($video->angkatan ?? ''));
+                                $embedUrl = $video->youtube_embed_url;
+                                $videoSrc = $video->media_url;
+                            @endphp
+                            <div class="kp-media-card kp-video-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm"
+                                 data-angkatan="{{ $angkatanValue }}"
+                                 data-search="{{ mb_strtolower(trim($video->judul . ' ' . $video->caption . ' ' . $angkatanValue)) }}">
+                                @if ($videoSrc)
+                                    <video controls preload="metadata" class="w-full aspect-video bg-slate-900 object-cover">
+                                        <source src="{{ $videoSrc }}">
+                                    </video>
+                                @elseif ($embedUrl)
+                                    <iframe src="{{ $embedUrl }}"
+                                            title="{{ $video->judul ?: 'Video Dokumentasi Kerja Praktik' }}"
+                                            class="w-full aspect-video bg-slate-900"
+                                            allowfullscreen
+                                            loading="lazy"></iframe>
+                                @elseif (filled($video->video_url))
+                                    <div class="aspect-video bg-slate-900 flex items-center justify-center p-6 text-center">
+                                        <a href="{{ $video->video_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-bold hover:bg-amber-300 transition">
+                                            <i class="fa-solid fa-play"></i> Buka Video Dokumentasi
+                                        </a>
+                                    </div>
+                                @endif
+                                <div class="px-4 py-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                                    <div class="min-w-0">
+                                        @if (filled($video->judul))
+                                            <p class="text-xs font-semibold text-slate-800 truncate">{{ $video->judul }}</p>
+                                        @endif
+                                        @if (filled($video->caption))
+                                            <p class="text-xs text-slate-500 line-clamp-2">{{ $video->caption }}</p>
+                                        @endif
+                                    </div>
+                                    @if (filled($angkatanValue))
+                                        <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80">
+                                            Angkatan {{ $angkatanValue }}
+                                        </span>
+                                    @endif
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
+            <div id="kpMediaEmptyState" class="{{ $totalItems > 0 ? 'hidden' : '' }} bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+                Belum ada foto atau video dokumentasi kerja praktik yang ditayangkan untuk filter tersebut.
             </div>
         </div>
     </section>
@@ -118,22 +188,23 @@
     <script>
         let activeKpAngkatan = 'all';
 
-        function setKpPhotoAngkatan(angkatan, btn) {
+        function setKpMediaAngkatan(angkatan, btn) {
             activeKpAngkatan = angkatan;
-            document.querySelectorAll('.kp-photo-filter-btn').forEach(function (el) {
+            document.querySelectorAll('.kp-media-filter-btn').forEach(function (el) {
                 el.classList.remove('bg-[#0B2A4A]', 'text-white');
                 el.classList.add('bg-slate-100', 'text-slate-700');
             });
             btn.classList.remove('bg-slate-100', 'text-slate-700');
             btn.classList.add('bg-[#0B2A4A]', 'text-white');
-            applyKpPhotoFilters();
+            applyKpMediaFilters();
         }
 
-        function applyKpPhotoFilters() {
-            const query = (document.getElementById('kpPhotoSearchInput')?.value || '').trim().toLowerCase();
+        function applyKpMediaFilters() {
+            const query = (document.getElementById('kpMediaSearchInput')?.value || '').trim().toLowerCase();
             let visibleCount = 0;
+            let visibleVideos = 0;
 
-            document.querySelectorAll('.kp-photo-card').forEach(function (card) {
+            document.querySelectorAll('.kp-media-card').forEach(function (card) {
                 const matchAngkatan = activeKpAngkatan === 'all' || card.dataset.angkatan === activeKpAngkatan;
                 const matchQuery = query === '' || (card.dataset.search || '').includes(query);
                 const visible = matchAngkatan && matchQuery;
@@ -141,14 +212,21 @@
                 card.style.display = visible ? '' : 'none';
                 if (visible) {
                     visibleCount++;
+                    if (card.classList.contains('kp-video-card')) {
+                        visibleVideos++;
+                    }
                 }
             });
 
-            const countEl = document.getElementById('visibleKpPhotoCount');
+            const videoSection = document.getElementById('kpVideoSection');
+            if (videoSection) {
+                videoSection.classList.toggle('hidden', visibleVideos === 0);
+            }
+            const countEl = document.getElementById('visibleKpMediaCount');
             if (countEl) {
                 countEl.textContent = visibleCount;
             }
-            const emptyEl = document.getElementById('kpPhotoEmptyState');
+            const emptyEl = document.getElementById('kpMediaEmptyState');
             if (emptyEl) {
                 emptyEl.classList.toggle('hidden', visibleCount > 0);
             }

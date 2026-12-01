@@ -14,7 +14,6 @@ class FacilityPhoto extends Model
 
     protected $fillable = [
         'facility_key',
-        'angkatan',
         'title',
         'image',
         'caption',
@@ -48,7 +47,6 @@ class FacilityPhoto extends Model
             'aula' => 'Ruang Aula',
             'auditorium' => 'Ruang Auditorium',
             'laboratorium' => 'Laboratorium',
-            'dokumentasi-kerja-praktik' => 'Dokumentasi Kerja Praktik',
         ];
     }
 

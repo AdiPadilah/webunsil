@@ -18,6 +18,10 @@ use App\Filament\Resources\DefenseSchedules\DefenseScheduleResource;
 use App\Filament\Resources\DefenseSchedules\Pages\CreateDefenseSchedule;
 use App\Filament\Resources\DefenseSchedules\Pages\EditDefenseSchedule;
 use App\Filament\Resources\DefenseSchedules\Pages\ListDefenseSchedules;
+use App\Filament\Resources\DokumentasiKerjaPraktiks\DokumentasiKerjaPraktikResource;
+use App\Filament\Resources\DokumentasiKerjaPraktiks\Pages\CreateDokumentasiKerjaPraktik;
+use App\Filament\Resources\DokumentasiKerjaPraktiks\Pages\EditDokumentasiKerjaPraktik;
+use App\Filament\Resources\DokumentasiKerjaPraktiks\Pages\ListDokumentasiKerjaPraktiks;
 use App\Filament\Resources\Dosens\DosenResource;
 use App\Filament\Resources\Dosens\Pages\CreateDosen;
 use App\Filament\Resources\Dosens\Pages\EditDosen;
@@ -73,6 +77,7 @@ use App\Models\Agenda;
 use App\Models\Article;
 use App\Models\Buku;
 use App\Models\DefenseSchedule;
+use App\Models\DokumentasiKerjaPraktik;
 use App\Models\Dosen;
 use App\Models\FacilityPhoto;
 use App\Models\KemahasiswaanItem;
@@ -218,20 +223,20 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Angkatan 2025 (0)')
             ->assertSee('Angkatan 2026 (0)');
 
-        $kpPhoto2023 = FacilityPhoto::create([
-            'facility_key' => 'dokumentasi-kerja-praktik',
+        $kpPhoto2023 = DokumentasiKerjaPraktik::create([
             'angkatan' => '2023',
-            'title' => 'KP Proyek Jembatan 2023',
-            'image' => 'images/lab-civil.jpg',
+            'media_type' => 'foto',
+            'judul' => 'KP Proyek Jembatan 2023',
+            'media_file' => 'images/lab-civil.jpg',
             'caption' => 'Mahasiswa KP Angkatan 2023',
             'is_published' => true,
         ]);
-        $kpPhoto2024 = FacilityPhoto::create([
-            'facility_key' => 'dokumentasi-kerja-praktik',
+        $kpVideo2024 = DokumentasiKerjaPraktik::create([
             'angkatan' => '2024',
-            'title' => 'KP Bendungan 2024',
-            'image' => 'images/gedung-unsil.jpg',
-            'caption' => 'Mahasiswa KP Angkatan 2024',
+            'media_type' => 'video',
+            'judul' => 'Video KP Bendungan 2024',
+            'video_url' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+            'caption' => 'Video KP Angkatan 2024',
             'is_published' => true,
         ]);
 
@@ -244,10 +249,12 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Angkatan 2025 (0)')
             ->assertSee('Angkatan 2026 (0)')
             ->assertSee('data-angkatan="2023"', false)
-            ->assertSee('data-angkatan="2024"', false);
+            ->assertSee('data-angkatan="2024"', false)
+            ->assertSee('Video Dokumentasi Kerja Praktik')
+            ->assertSee('https://www.youtube.com/embed/dQw4w9WgXcQ', false);
 
         $kpPhoto2023->delete();
-        $kpPhoto2024->delete();
+        $kpVideo2024->delete();
         $this->get('/alur-pengurusan-skripsi')->assertOk()->assertSee('Alur Pengurusan Skripsi');
         $this->get('/fasilitas')
             ->assertOk()
@@ -1278,6 +1285,49 @@ class DynamicContentCmsTest extends TestCase
             ->callTableAction('delete', $pesertaKp);
 
         $this->assertDatabaseMissing('peserta_kerja_praktiks', ['id' => $pesertaKp->getKey()]);
+
+        // 9c. Dokumentasi Kerja Praktik - Create (Foto & Video), Read, Edit, Delete under Layanan Akademik
+        $this->assertSame('Layanan Akademik', DokumentasiKerjaPraktikResource::getNavigationGroup());
+
+        Livewire::test(CreateDokumentasiKerjaPraktik::class)
+            ->fillForm([
+                'media_type' => 'foto',
+                'angkatan' => '2023',
+                'judul' => 'Dokumentasi Lapangan Tol Cisumdawu',
+                'media_file' => UploadedFile::fake()->image('kp-tol-2023.jpg'),
+                'caption' => 'Peninjauan pembesian pier jembatan.',
+                'is_published' => true,
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(DokumentasiKerjaPraktikResource::getUrl('index'));
+
+        $dokKp = DokumentasiKerjaPraktik::where('judul', 'Dokumentasi Lapangan Tol Cisumdawu')->firstOrFail();
+
+        $this->get('/dokumentasi-kerja-praktik')
+            ->assertOk()
+            ->assertSee('Dokumentasi Lapangan Tol Cisumdawu')
+            ->assertSee('Angkatan 2023 (1)');
+
+        Livewire::test(EditDokumentasiKerjaPraktik::class, ['record' => $dokKp->getKey()])
+            ->fillForm([
+                'angkatan' => '2024',
+                'caption' => 'Peninjauan pier jembatan diperbarui.',
+            ])
+            ->call('save')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(DokumentasiKerjaPraktikResource::getUrl('index'));
+
+        $this->get('/dokumentasi-kerja-praktik')
+            ->assertOk()
+            ->assertSee('Angkatan 2024 (1)')
+            ->assertSee('Peninjauan pier jembatan diperbarui.');
+
+        Livewire::test(ListDokumentasiKerjaPraktiks::class)
+            ->assertCanSeeTableRecords([$dokKp])
+            ->callTableAction('delete', $dokKp);
+
+        $this->assertDatabaseMissing('dokumentasi_kerja_praktiks', ['id' => $dokKp->getKey()]);
 
         // 10. Galeri Fasilitas - Create, Read, Preserve Seeded Image on Edit, Delete
         $this->seed(FacilityPhotoSeeder::class);
