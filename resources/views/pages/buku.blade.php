@@ -112,7 +112,9 @@
                         $labelText = $book->label ?: ($isFiksi ? 'Novel Fiksi' : 'Buku Referensi');
                         $badgeClasses = $isFiksi
                             ? 'text-amber-800 bg-amber-50 border-amber-200/80'
-                            : 'text-cyan-800 bg-cyan-50 border-cyan-200/80';
+                            : (mb_strtolower((string) $labelText) === 'monograf'
+                                ? 'text-indigo-800 bg-indigo-50 border-indigo-200/80'
+                                : 'text-cyan-800 bg-cyan-50 border-cyan-200/80');
                         $numClasses = $isFiksi
                             ? 'bg-amber-100 text-amber-800 border-amber-200/80'
                             : 'bg-cyan-100 text-cyan-800 border-cyan-200/80';

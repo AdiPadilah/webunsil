@@ -273,7 +273,7 @@
                             @forelse($books as $index => $book)
                                 @php
                                     $coverUrl = $book->cover_url;
-                                    $badgeLabel = $book->label ?: ($book->kategori === 'fiksi' ? 'Novel Fiksi' : 'Non-Fiksi');
+                                    $badgeLabel = $book->label ?: ($book->kategori === 'fiksi' ? 'Novel Fiksi' : 'Buku Referensi');
                                 @endphp
                                 <div class="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:border-cyan-400 hover:bg-white hover:shadow-sm transition-all duration-200 flex items-start gap-4 group">
                                     @if($coverUrl)

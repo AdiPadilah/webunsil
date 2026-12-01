@@ -317,7 +317,7 @@ class DosenBiodataSeeder
                     ['key' => 'pendidikan', 'judul' => 'Pendidikan & Rekognisi', 'subjudul' => 'Kualifikasi gelar akademik S1–S3 dan predikat lulusan terbaik', 'tampil' => true],
                     ['key' => 'penghargaan', 'judul' => 'Penghargaan & Rekognisi Kehormatan', 'subjudul' => 'Prestasi akademik internasional dan piagam penghargaan penerbit', 'tampil' => true],
                     ['key' => 'pengalaman', 'judul' => 'Pengalaman Praktis & Industri', 'subjudul' => 'Rekam jejak kepemimpinan akademik, kontraktor BUMN, dan media literasi', 'tampil' => true],
-                    ['key' => 'buku', 'judul' => 'Koleksi Karya Buku', 'subjudul' => 'Koleksi buku non-fiksi keteknik-sipilan dan sastra fiksi ber-ISBN', 'tampil' => true],
+                    ['key' => 'buku', 'judul' => 'Koleksi Karya Buku', 'subjudul' => 'Koleksi buku referensi, monograf keteknik-sipilan, dan sastra fiksi ber-ISBN', 'tampil' => true],
                     ['key' => 'publikasi', 'judul' => 'Publikasi Jurnal Internasional', 'subjudul' => 'Artikel ilmiah peer-reviewed bereputasi global (ASCE, Elsevier, Taylor & Francis)', 'tampil' => true],
                     ['key' => 'konferensi', 'judul' => 'Konferensi Internasional', 'subjudul' => 'Penyajian hasil riset di forum ilmiah dunia', 'tampil' => true],
                 ],

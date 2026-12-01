@@ -372,15 +372,15 @@
                                     <h3 class="text-lg sm:text-xl font-bold text-[#0B2A4A] font-heading tracking-tight">
                                         Koleksi Karya Buku
                                     </h3>
-                                    <p class="text-xs text-slate-400 font-medium">Koleksi buku non-fiksi keteknik-sipilan dan sastra fiksi ber-ISBN</p>
+                                    <p class="text-xs text-slate-400 font-medium">Koleksi buku referensi, monograf keteknik-sipilan, dan sastra fiksi ber-ISBN</p>
                                 </div>
                             </div>
                         </div>
 
-                        {{-- Buku Non-Fiksi Keteknik-sipilan --}}
+                        {{-- Buku Referensi & Monograf Keteknik-sipilan --}}
                         <div class="mb-8">
                             <div class="flex items-center gap-2 mb-3.5 pb-2 border-b border-slate-100">
-                                <h4 class="text-sm font-bold text-slate-800">Buku Non-Fiksi (Keteknik-sipilan)</h4>
+                                <h4 class="text-sm font-bold text-slate-800">Buku Referensi &amp; Monograf</h4>
                                 <span class="text-[10px] text-cyan-800 font-semibold bg-cyan-50 border border-cyan-200/60 px-2.5 py-0.5 rounded-full ml-auto">{{ $bukuSipil->count() }} Judul</span>
                             </div>
 
@@ -414,12 +414,12 @@
                                             @if(!empty($buku->isbn))
                                                 <span class="text-slate-500 font-mono text-[10px] bg-white px-2 py-0.5 rounded border border-slate-200/80">ISBN: {{ $buku->isbn }}</span>
                                             @endif
-                                            <span class="text-cyan-700 bg-cyan-50 font-semibold text-[10px] px-2 py-0.5 rounded-full border border-cyan-200/70">{{ $buku->label ?: 'Non-Fiksi' }}</span>
+                                            <span class="text-cyan-700 bg-cyan-50 font-semibold text-[10px] px-2 py-0.5 rounded-full border border-cyan-200/70">{{ $buku->label ?: 'Buku Referensi' }}</span>
                                         </div>
                                     </div>
                                 </div>
                                 @empty
-                                <p class="text-xs text-slate-400">Belum ada buku non-fiksi yang tertaut.</p>
+                                <p class="text-xs text-slate-400">Belum ada buku referensi atau monograf yang tertaut.</p>
                                 @endforelse
                             </div>
                         </div>
