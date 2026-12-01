@@ -100,9 +100,7 @@ class FacilityPhoto extends Model
             ],
             'ruang-rapat' => [
                 ['title' => 'Ruang Rapat 1', 'image' => 'images/ruang-rapat-1.jpg'],
-                ['title' => 'Ruang Rapat 2', 'image' => 'images/ruang-rapat-2.jpg'],
-                ['title' => 'Ruang Rapat 3', 'image' => 'images/ruang-rapat-3.jpg'],
-                ['title' => 'Ruang Rapat 4', 'image' => 'images/ruang-rapat-4.jpg'],
+                ['title' => 'Ruang Rapat 2', 'image' => 'images/ruang-rapat-3.jpg'],
             ],
             'aula' => [
                 ['title' => 'Ruang Aula 1', 'image' => 'images/aula-1.jpg'],

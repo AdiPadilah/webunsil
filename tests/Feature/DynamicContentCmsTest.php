@@ -130,7 +130,7 @@ class DynamicContentCmsTest extends TestCase
         $this->assertSame(25, Buku::count());
         $this->assertSame(6, Prestasi::count());
         $this->assertSame(24, Dosen::count());
-        $this->assertSame(25, FacilityPhoto::count());
+        $this->assertSame(23, FacilityPhoto::count());
         $this->assertSame(5, Agenda::count());
         $this->assertSame(5, KemahasiswaanItem::count());
 
@@ -268,7 +268,9 @@ class DynamicContentCmsTest extends TestCase
             ->assertOk()
             ->assertSee('Galeri Ruang Rapat')
             ->assertSee('images/ruang-rapat-1.jpg', false)
-            ->assertSee('images/ruang-rapat-4.jpg', false);
+            ->assertSee('images/ruang-rapat-3.jpg', false)
+            ->assertDontSee('images/ruang-rapat-2.jpg', false)
+            ->assertDontSee('images/ruang-rapat-4.jpg', false);
         $this->get('/auditorium')
             ->assertOk()
             ->assertSee('Galeri Auditorium')

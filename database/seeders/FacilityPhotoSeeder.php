@@ -53,6 +53,16 @@ class FacilityPhotoSeeder extends Seeder
             ->update(['title' => 'Ruang Sidang 2', 'urutan' => 2]);
 
         FacilityPhoto::query()
+            ->where('facility_key', 'ruang-rapat')
+            ->whereIn('image', ['images/ruang-rapat-2.jpg', 'images/ruang-rapat-4.jpg'])
+            ->delete();
+
+        FacilityPhoto::query()
+            ->where('facility_key', 'ruang-rapat')
+            ->where('image', 'images/ruang-rapat-3.jpg')
+            ->update(['title' => 'Ruang Rapat 2', 'urutan' => 2]);
+
+        FacilityPhoto::query()
             ->where('facility_key', 'ruang-komunal')
             ->whereIn('image', ['images/ruang-komunal-1.jpg', 'images/ruang-komunal-6.jpg', 'images/ruang-komunal-7.jpg'])
             ->delete();
