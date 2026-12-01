@@ -467,6 +467,8 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('/storage/buku-covers/dasar-dasar-survey-dan-pemetaan.jpg', false)
             ->assertSee('Manajemen Proyek')
             ->assertSee('978-623-8722-77-8')
+            ->assertSee('Sandra Melly, Iranita Haryono, Ely Mulyati, Dyah Setyawati, Andi Ibrahim Yunus, Hidayanto, Eddy Jajang Jaya Atmaja, Ulmardi')
+            ->assertDontSee('Ir. Eddy Jajang Jaya Atmaja')
             ->assertDontSee('PENGALMAN KERJA');
     }
 

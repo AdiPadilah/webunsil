@@ -166,11 +166,11 @@ class Buku extends Model
             return false;
         }
 
-        if (preg_match('/^(?:(?:ASEAN|APEC)\s+Eng\.?|Ph\.?\s*D\.?|Dr\.?\s*(?:Eng|Phil|Sc)\.?|Dipl\.?\s*Ing\.?)$/i', $trimmed) === 1) {
+        if (preg_match('/^(?:(?:ASEAN|APEC)\s+Eng\.?|P\.?\s*h\.?\s*D\.?(?:\s*\(Cand\))?\.?|Dr\.?\s*(?:Eng|Phil|Sc)\.?|Dipl\.?\s*Ing\.?)$/i', $trimmed) === 1) {
             return true;
         }
 
-        if (preg_match('/^(?:A\.Md|S|M|B|D|C|Ph|Dr|Ir|Ns|Apt)(?:\.[A-Za-z]{1,6})+\.?$/i', $trimmed) === 1) {
+        if (preg_match('/^(?:A\.Md|S|M|B|D|C|Ph|Dr|Ir|Ns|Apt)(?:\.\s*[A-Za-z]{1,6})+\.?$/i', $trimmed) === 1) {
             return true;
         }
 
