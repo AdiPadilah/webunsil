@@ -1831,4 +1831,58 @@ class DynamicContentCmsTest extends TestCase
         $this->assertTrue(Storage::disk('public')->exists('buku-covers/dasar-dasar-survey-dan-pemetaan.jpg'));
         $this->assertTrue(Storage::disk('public')->exists('buku-covers/manajemen-konstruksi.jpg'));
     }
+
+    public function test_completed_agendas_are_hidden_on_home_and_auto_marked_finished(): void
+    {
+        Storage::fake('public');
+        $this->seed([ArticleSeeder::class, AgendaSeeder::class]);
+
+        // Semua agenda seed bertanggal sebelum hari ini => disembunyikan dari blok Agenda Beranda
+        $homePastOnly = $this->get('/')->assertOk();
+        $homePastOnly->assertDontSee('id="beranda-agenda-section"', false);
+
+        // Agenda yang sudah lewat tanggal otomatis masuk kategori Telah Selesai di sidebar Berita
+        $grouped = Agenda::groupedForSidebar();
+        $this->assertCount(0, $grouped['upcoming']);
+        $this->assertCount(5, $grouped['past']);
+        $this->assertSame('selesai', Agenda::where('tanggal_label', '27 November 2026')->firstOrFail()->effective_status);
+
+        // Meskipun disimpan dengan status "mendatang", tanggal yang sudah lewat otomatis tersimpan sebagai "selesai"
+        $pastAgenda = Agenda::create([
+            'judul' => 'Seminar Infrastruktur Terlewati',
+            'tanggal_label' => '10 November 2026',
+            'status' => 'mendatang',
+            'is_published' => true,
+        ]);
+        $this->assertSame('selesai', $pastAgenda->fresh()->status);
+
+        // Jika ada agenda mendatang (>= hari ini), kembali tampil di Beranda & tab Mendatang
+        $futureDate = now()->addDays(10);
+        Article::create([
+            'title' => 'Kuliah Tamu Beton Prategang 2027',
+            'slug' => 'kuliah-tamu-beton-prategang-2027',
+            'category' => 'Agenda',
+            'thumbnail' => 'images/workshop-obe.jpg',
+            'excerpt' => 'Kuliah tamu rekayasa struktur.',
+            'content' => '<p>Detail kuliah tamu.</p>',
+            'published_at' => $futureDate,
+            'is_published' => true,
+        ]);
+
+        Agenda::create([
+            'judul' => 'Kuliah Tamu Beton Prategang 2027',
+            'tanggal_label' => '15 Januari 2027',
+            'status' => 'mendatang',
+            'is_published' => true,
+        ]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('id="beranda-agenda-section"', false)
+            ->assertSee('Kuliah Tamu Beton Prategang 2027');
+
+        $groupedWithFuture = Agenda::groupedForSidebar();
+        $this->assertCount(1, $groupedWithFuture['upcoming']);
+        $this->assertSame('Kuliah Tamu Beton Prategang 2027', $groupedWithFuture['upcoming']->first()->judul);
+    }
 }

@@ -318,15 +318,14 @@
                 <div class="lg:col-span-4 space-y-8 lg:pl-2">
                     
                     
-                    <div class="reveal">
+                    @if(isset($agendaTerdekat) && $agendaTerdekat)
+                    <div id="beranda-agenda-section" class="reveal">
                         <div class="flex items-center justify-between mb-4">
                             <h2 class="text-2xl font-bold text-[#0B2A4A] font-heading">
                                 Agenda
                             </h2>
                         </div>
-                        
-                        
-                        @if(isset($agendaTerdekat) && $agendaTerdekat)
+
                         @php
                             $agThumb = \App\Models\Article::resolvePublicUrl($agendaTerdekat->thumbnail) ?? asset('images/workshop-obe.jpg');
                             $agUrl = Route::has('berita.' . $agendaTerdekat->slug) ? route('berita.' . $agendaTerdekat->slug) : route('berita.show', $agendaTerdekat->slug);
@@ -352,30 +351,8 @@
                                 </a>
                             </div>
                         </div>
-                        @else
-                        <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-slate-200 group">
-                            <div class="overflow-hidden bg-slate-100">
-                                <img loading="lazy" src="{{ asset('images/workshop-obe.jpg') }}" alt="Workshop OBE" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500">
-                            </div>
-                            <div class="p-4 space-y-3">
-                                <div>
-                                    <span class="text-[11px] font-semibold text-slate-400 block mb-1">27 November 2026</span>
-                                    <h4 class="text-sm font-bold text-slate-900 leading-snug">
-                                        Workshop Penguatan Kurikulum Teknik Sipil Berbasis OBE
-                                    </h4>
-                                </div>
-                                <div class="text-xs text-slate-500 space-y-1 pt-1 border-t border-slate-100">
-                                    <p><strong>Narasumber:</strong> Dr. Eng. Ir. Halwan Alfisa S., ST., MT., IPU. (UNS)</p>
-                                    <p>Jum'at, 27 Nov 2026 · 08.00 WIB s.d. Selesai</p>
-                                    <p>Kampus 2 Universitas Siliwangi</p>
-                                </div>
-                                <a href="{{ route('berita.workshop-obe') }}" class="inline-block text-xs font-semibold text-[#0070BA] hover:underline">
-                                    Selengkapnya →
-                                </a>
-                            </div>
-                        </div>
-                        @endif
                     </div>
+                    @endif
 
                     
                     <div>

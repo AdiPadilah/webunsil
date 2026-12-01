@@ -126,6 +126,7 @@
                         $agendaGroup = $agendas ?? \App\Models\Agenda::groupedForSidebar();
                         $upcomingAgendas = $agendaGroup['upcoming'];
                         $pastAgendas = $agendaGroup['past'];
+                        $hasUpcomingAgendas = $upcomingAgendas->isNotEmpty();
                     @endphp
 
                     <!-- Widget Agenda -->
@@ -141,19 +142,19 @@
                         </div>
 
                         <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl mb-4 text-xs">
-                            <button type="button" onclick="switchAgendaTab('mendatang')" id="tab-btn-mendatang" class="flex-1 py-1.5 px-3 rounded-lg bg-white text-[#0070BA] shadow-sm font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+                            <button type="button" onclick="switchAgendaTab('mendatang')" id="tab-btn-mendatang" class="{{ $hasUpcomingAgendas ? 'flex-1 py-1.5 px-3 rounded-lg bg-white text-[#0070BA] shadow-sm font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer' : 'flex-1 py-1.5 px-3 rounded-lg text-slate-500 hover:text-slate-800 font-semibold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer' }}">
                                 <i class="fa-solid fa-clock text-[#0070BA]"></i>
                                 <span>Mendatang</span>
                                 <span class="bg-blue-100 text-[#0070BA] text-[10px] px-1.5 py-0.2 rounded-full font-extrabold">{{ $upcomingAgendas->count() }}</span>
                             </button>
-                            <button type="button" onclick="switchAgendaTab('selesai')" id="tab-btn-selesai" class="flex-1 py-1.5 px-3 rounded-lg text-slate-500 hover:text-slate-800 font-semibold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+                            <button type="button" onclick="switchAgendaTab('selesai')" id="tab-btn-selesai" class="{{ $hasUpcomingAgendas ? 'flex-1 py-1.5 px-3 rounded-lg text-slate-500 hover:text-slate-800 font-semibold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer' : 'flex-1 py-1.5 px-3 rounded-lg bg-white text-emerald-700 shadow-sm font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer' }}">
                                 <i class="fa-solid fa-circle-check text-slate-400"></i>
                                 <span>Telah Selesai</span>
                                 <span class="bg-slate-200 text-slate-700 text-[10px] px-1.5 py-0.2 rounded-full font-extrabold">{{ $pastAgendas->count() }}</span>
                             </button>
                         </div>
 
-                        <div id="panel-agenda-mendatang" class="space-y-3.5">
+                        <div id="panel-agenda-mendatang" class="{{ $hasUpcomingAgendas ? 'space-y-3.5' : 'hidden space-y-3.5' }}">
                             @forelse ($upcomingAgendas as $agenda)
                                 <div class="p-3.5 rounded-xl bg-blue-50/80 border border-blue-200 hover:shadow-sm transition">
                                     <div class="flex items-center justify-between gap-2">
@@ -180,7 +181,7 @@
                             @endforelse
                         </div>
 
-                        <div id="panel-agenda-selesai" class="hidden space-y-3">
+                        <div id="panel-agenda-selesai" class="{{ $hasUpcomingAgendas ? 'hidden space-y-3' : 'space-y-3' }}">
                             @forelse ($pastAgendas as $agenda)
                                 <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 opacity-90 hover:opacity-100 transition">
                                     <div class="flex items-center justify-between gap-2">

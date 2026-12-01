@@ -16,11 +16,7 @@ Route::get('/', function () {
         ->where('category', 'Agenda')
         ->where('published_at', '>=', now()->startOfDay())
         ->orderBy('published_at', 'asc')
-        ->first()
-        ?? \App\Models\Article::where('is_published', true)
-            ->where('category', 'Agenda')
-            ->orderBy('published_at', 'desc')
-            ->first();
+        ->first();
 
     $articles = \App\Models\Article::where('is_published', true)
         ->when($agendaTerdekat, fn ($q) => $q->where('id', '!=', $agendaTerdekat->id))

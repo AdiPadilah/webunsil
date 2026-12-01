@@ -29,6 +29,7 @@ class AgendaTable
                 TextColumn::make('status')
                     ->label('Status')
                     ->badge()
+                    ->getStateUsing(fn (Agenda $record): string => $record->effective_status)
                     ->color(fn (string $state): string => $state === 'mendatang' ? 'warning' : 'success')
                     ->formatStateUsing(fn (string $state): string => Agenda::statusOptions()[$state] ?? $state),
                 IconColumn::make('is_published')

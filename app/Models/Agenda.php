@@ -4,11 +4,27 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Schema;
 
 class Agenda extends Model
 {
+    private const MONTH_MAP = [
+        'januari' => 1, 'jan' => 1, 'january' => 1,
+        'februari' => 2, 'feb' => 2, 'february' => 2, 'pebruari' => 2,
+        'maret' => 3, 'mar' => 3, 'march' => 3,
+        'april' => 4, 'apr' => 4,
+        'mei' => 5, 'may' => 5,
+        'juni' => 6, 'jun' => 6, 'june' => 6,
+        'juli' => 7, 'jul' => 7, 'july' => 7,
+        'agustus' => 8, 'agu' => 8, 'ags' => 8, 'aug' => 8, 'august' => 8,
+        'september' => 9, 'sep' => 9, 'sept' => 9,
+        'oktober' => 10, 'okt' => 10, 'oct' => 10, 'october' => 10,
+        'november' => 11, 'nov' => 11, 'nopember' => 11,
+        'desember' => 12, 'des' => 12, 'dec' => 12, 'december' => 12,
+    ];
+
     protected $fillable = [
         'judul',
         'tanggal_label',
@@ -43,9 +59,72 @@ class Agenda extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+        static::saving(function (self $agenda): void {
+            if ($agenda->isExpired()) {
+                $agenda->status = 'selesai';
+            }
+        });
+    }
+
+    public static function parseEndDate(?string $label): ?Carbon
+    {
+        if (blank($label)) {
+            return null;
+        }
+
+        $text = mb_strtolower(trim($label));
+
+        if (preg_match('/\b(20\d{2})[-\/](\d{1,2})[-\/](\d{1,2})\b/', $text, $iso)) {
+            return Carbon::createSafe((int) $iso[1], (int) $iso[2], (int) $iso[3])?->endOfDay();
+        }
+
+        $months = implode('|', array_keys(self::MONTH_MAP));
+        preg_match_all('/\b(20\d{2})\b/', $text, $yearMatches);
+        $fallbackYear = ! empty($yearMatches[1]) ? (int) end($yearMatches[1]) : null;
+
+        $pattern = '/(?:(?:\d{1,2})\s*[–-]\s*)?(\d{1,2})?\s*\b(' . $months . ')\b(?:\s*(20\d{2}))?/iu';
+        if (preg_match_all($pattern, $text, $matches, PREG_SET_ORDER)) {
+            $last = end($matches);
+            $month = self::MONTH_MAP[mb_strtolower($last[2])] ?? null;
+            $year = ! empty($last[3]) ? (int) $last[3] : $fallbackYear;
+            if ($month !== null && $year !== null) {
+                if (! empty($last[1])) {
+                    return Carbon::createSafe($year, $month, (int) $last[1])?->endOfDay();
+                }
+
+                return Carbon::createSafe($year, $month, 1)?->endOfMonth()->endOfDay();
+            }
+        }
+
+        return null;
+    }
+
+    public function isExpired(?Carbon $referenceDate = null): bool
+    {
+        $endDate = static::parseEndDate($this->tanggal_label);
+        if ($endDate === null) {
+            return false;
+        }
+
+        $today = ($referenceDate ?? now())->copy()->startOfDay();
+
+        return $endDate->lt($today);
+    }
+
+    public function getEffectiveStatusAttribute(): string
+    {
+        if ($this->status === 'selesai' || $this->isExpired()) {
+            return 'selesai';
+        }
+
+        return 'mendatang';
+    }
+
     public function getStatusLabelAttribute(): string
     {
-        return static::statusOptions()[$this->status] ?? ucfirst((string) $this->status);
+        return static::statusOptions()[$this->effective_status] ?? ucfirst((string) $this->effective_status);
     }
 
     public function scopePublished(Builder $query): Builder
@@ -66,7 +145,7 @@ class Agenda extends Model
                 'tanggal_label' => '27 November 2026',
                 'subjudul' => 'Narasumber: Dr. Eng. Ir. Halwan Alfisa S., ST., MT., IPU. (UNS)',
                 'lokasi' => 'Kampus 2 UNSIL',
-                'status' => 'mendatang',
+                'status' => 'selesai',
                 'tautan_url' => '/berita/workshop-penguatan-kurikulum-obe-2026',
                 'tautan_label' => 'Selengkapnya',
                 'urutan' => 1,
@@ -129,8 +208,8 @@ class Agenda extends Model
                 $rows = static::published()->orderBy('urutan')->orderBy('id')->get();
 
                 return [
-                    'upcoming' => $rows->where('status', 'mendatang')->values(),
-                    'past' => $rows->where('status', 'selesai')->values(),
+                    'upcoming' => $rows->filter(fn (self $agenda): bool => $agenda->effective_status === 'mendatang')->values(),
+                    'past' => $rows->filter(fn (self $agenda): bool => $agenda->effective_status === 'selesai')->values(),
                 ];
             }
         } catch (\Throwable) {
@@ -140,8 +219,8 @@ class Agenda extends Model
         $defaults = collect(static::defaultCatalog())->map(fn (array $row): static => new static($row));
 
         return [
-            'upcoming' => $defaults->where('status', 'mendatang')->values(),
-            'past' => $defaults->where('status', 'selesai')->values(),
+            'upcoming' => $defaults->filter(fn (self $agenda): bool => $agenda->effective_status === 'mendatang')->values(),
+            'past' => $defaults->filter(fn (self $agenda): bool => $agenda->effective_status === 'selesai')->values(),
         ];
     }
 }
