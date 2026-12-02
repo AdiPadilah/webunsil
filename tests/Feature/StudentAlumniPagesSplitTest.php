@@ -20,6 +20,8 @@ class StudentAlumniPagesSplitTest extends TestCase
             ->assertSee('aspect-video')
             ->assertSee('https://www.instagram.com/reel/DKQwpd1ocAm/', false)
             ->assertSee('Aktivitas Himpunan Mahasiswa Sipil')
+            ->assertSee('https://unsil.ac.id/category/berita/', false)
+            ->assertSee('Tim Joetata (UNDIP)')
             ->assertSee('Kunjungan Ilmiah ke Bendungan Leuwikeris')
             ->assertSee('Strategi Pembangunan Jalan Tol Berkelanjutan')
             ->assertSee('Babak Final National Bridge Design Competition')

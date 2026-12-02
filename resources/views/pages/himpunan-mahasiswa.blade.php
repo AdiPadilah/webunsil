@@ -116,7 +116,7 @@
                         'date' => '23 Oktober 2026',
                         'tag' => 'Kunjungan Ilmiah • SCIENCE 2026',
                         'title' => 'Himpunan Mahasiswa Sipil Universitas Siliwangi Perluas Wawasan Keteknikan melalui Kunjungan Ilmiah ke Bendungan Leuwikeris',
-                        'summary' => 'HMS UNSIL melaksanakan kunjungan ilmiah ke Bendungan Leuwikeris (22/10/2026) bersama jajaran dosen Teknik Sipil dan Unit Pengelola Bendungan (UPB) Leuwikeris untuk mempelajari konstruksi, instrumentasi, pemantauan deformasi, rembesan, serta bangunan pelimpah.',
+                        'summary' => 'HMS UNSIL yang dipimpin Ketua HMS Muhammad Naufal Alwan dan Ketua Pelaksana Restu Ramadhan bersama empat dosen Teknik Sipil meninjau Bendungan Leuwikeris (22/10/2026) bersama Kepala UPB Soni Senjaya Efendi, S.T., M.T. guna mempelajari konstruksi, instrumentasi, deformasi, rembesan, dan bangunan pelimpah.',
                         'image' => 'images/unsil-kunjungan-leuwikeris.jpeg',
                         'url' => 'https://unsil.ac.id/2026/10/23/himpunan-mahasiswa-sipil-universitas-siliwangi-perluas-wawasan-keteknikan-melalui-kunjungan-ilmiah-ke-bendungan-leuwikeris/',
                     ],
@@ -124,7 +124,7 @@
                         'date' => '20 Oktober 2026',
                         'tag' => 'Seminar Nasional • SCIENCE 2026',
                         'title' => 'Seminar Nasional SCIENCE 2026 Himpunan Mahasiswa Sipil UNSIL Angkat Strategi Pembangunan Jalan Tol Berkelanjutan',
-                        'summary' => 'HMS FT UNSIL menggelar Seminar Nasional bertema “Sustainable Strategies for Toll Road Construction and Planning” di Auditorium Rektorat UNSIL bersama pimpinan fakultas/prodi dan narasumber PT Adhi Karya (Persero) Tbk.',
+                        'summary' => 'Digelar di Auditorium Rektorat UNSIL (20/10/2026) dengan tema “Sustainable Strategies for Toll Road Construction and Planning”, menghadirkan Wakil Dekan I Dr. Ir. Yusep Ramdani, Kaprodi Andhy Romdani, Ph.D., dan narasumber Ir. Darmawan Adi Susanto, S.T., M.T., IPU, ASEAN Eng. dari PT Adhi Karya (Persero) Tbk.',
                         'image' => 'images/unsil-seminar-jalan-tol.jpeg',
                         'url' => 'https://unsil.ac.id/2026/10/20/seminar-nasional-science-2026-himpunan-mahasiswa-sipil-unsil-angkat-strategi-pembangunan-jalan-tol-berkelanjutan/',
                     ],
@@ -132,7 +132,7 @@
                         'date' => '20 Oktober 2026',
                         'tag' => 'Kompetisi Nasional • SCIENCE 2026',
                         'title' => 'Himpunan Mahasiswa Sipil FT-Unsil Selenggarakan Babak Final National Bridge Design Competition dalam Ajang Bergengsi SCIENCE 2026',
-                        'summary' => 'HMS FT UNSIL menggelar babak final National Bridge Design Competition di Aula Gedung Teknik Sipil UNSIL (19/10/2026) yang mempertemukan tim finalis perancang jembatan dari UNDIP dan UNTIDAR bersama dewan juri dosen Teknik Sipil UNSIL.',
+                        'summary' => 'Berlangsung di Aula Gedung Teknik Sipil UNSIL (19/10/2026) bersama juri dosen Teknik Sipil UNSIL, babak final kompetisi rancang jembatan nasional ini menobatkan Tim Joetata (UNDIP) sebagai Juara 1, Tim Eljatar Closingan (UNTIDAR) Juara 2, dan Tim Circle Zenith (UNDIP) Juara 3.',
                         'image' => 'images/unsil-final-bridge-competition.jpeg',
                         'url' => 'https://unsil.ac.id/2026/10/20/himpunan-mahasiswa-sipil-ft-unsil-selenggarakan-babak-final-national-bridge-design-competition-dalam-ajang-bergengsi-science-2026/',
                     ],
@@ -149,10 +149,14 @@
                             Aktivitas Himpunan Mahasiswa Sipil
                         </h2>
                     </div>
-                    <span class="text-xs text-slate-500 inline-flex items-center gap-1.5">
-                        <i class="fa-solid fa-newspaper text-[#0070BA]"></i>
-                        Sumber Berita: Website Resmi UNSIL (unsil.ac.id)
-                    </span>
+                    <a href="https://unsil.ac.id/category/berita/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-blue-50 text-xs font-semibold text-[#0070BA] border border-slate-200 transition shadow-xs">
+                        <i class="fa-solid fa-newspaper"></i>
+                        <span>Portal Berita UNSIL (unsil.ac.id)</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
