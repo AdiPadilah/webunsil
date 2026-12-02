@@ -54,8 +54,19 @@
 </head>
 <body class="min-h-screen flex flex-col justify-center items-center p-4 sm:p-6 text-slate-800 antialiased selection:bg-sky-200">
 
+    <!-- Top Back Link (Aligned Left Above Card) -->
+    <div class="w-full max-w-[28.5rem] mb-3 flex items-center">
+        <a href="{{ route('home') }}"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200/90 shadow-[0_1px_2px_rgba(0,0,0,0.03)] text-xs font-medium text-slate-600 hover:text-slate-900 transition">
+            <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+            </svg>
+            <span>Kembali ke Website Utama</span>
+        </a>
+    </div>
+
     <!-- Main Card -->
-    <div class="w-full max-w-[28.5rem] bg-white rounded-2xl shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06),0_2px_8px_-2px_rgba(0,0,0,0.04)] border border-slate-200/80 p-8 sm:p-10 transition-all">
+    <div class="w-full max-w-[28.5rem] bg-white rounded-2xl shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06),0_2px_8px_-2px_rgba(0,0,0,0.04)] border border-slate-200/80 p-7 sm:p-9 transition-all">
 
         <!-- Brand Logo Header -->
         <div class="flex items-center justify-center gap-2.5 mb-6">
@@ -217,17 +228,6 @@
                 Sudah punya akun? <span class="font-semibold text-sky-600">Masuk di sini</span>
             </a>
         </div>
-    </div>
-
-    <!-- Bottom Back Link -->
-    <div class="mt-6 text-center">
-        <a href="{{ route('home') }}"
-           class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-800 transition">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-            </svg>
-            <span>Kembali ke Website Utama</span>
-        </a>
     </div>
 
     <script>
