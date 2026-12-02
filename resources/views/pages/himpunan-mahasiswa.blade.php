@@ -74,17 +74,24 @@
             {{-- Video Dokumentasi Kegiatan HMS --}}
             <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm reveal">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <div class="lg:col-span-7">
-                        <div class="w-full aspect-video rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 shadow-sm">
-                            <iframe src="https://www.instagram.com/reel/DKQwpd1ocAm/embed/"
-                                    title="Video Kegiatan HMS FT UNSIL — Sipil Apresiasi Jembatan Balsa"
-                                    class="w-full h-full border-0"
-                                    loading="lazy"
-                                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                                    allowfullscreen></iframe>
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="w-full max-w-[400px] mx-auto">
+                            <blockquote class="instagram-media"
+                                        data-instgrm-permalink="https://www.instagram.com/reel/DKQwpd1ocAm/?utm_source=ig_embed&amp;utm_campaign=loading"
+                                        data-instgrm-version="14"
+                                        style="background:#FFF; border:1px solid #e2e8f0; border-radius:16px; box-shadow:none; margin:0 auto; max-width:400px; min-width:280px; padding:0; width:100%;">
+                                <div style="padding:16px; text-align:center;">
+                                    <a href="https://www.instagram.com/reel/DKQwpd1ocAm/"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="text-xs font-semibold text-[#0070BA] hover:underline">
+                                        Lihat Video Sipil Apresiasi Jembatan Balsa di Instagram (@hmsft_unsil)
+                                    </a>
+                                </div>
+                            </blockquote>
                         </div>
                     </div>
-                    <div class="lg:col-span-5 space-y-4">
+                    <div class="lg:col-span-7 space-y-4">
                         <span class="text-xs text-[#0070BA] font-semibold uppercase tracking-wider block">
                             Video Kegiatan • @hmsft_unsil
                         </span>
@@ -110,5 +117,16 @@
 
         </div>
     </section>
+
+    @push('scripts')
+        <script async src="https://www.instagram.com/embed.js"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                if (window.instgrm && window.instgrm.Embeds) {
+                    window.instgrm.Embeds.process();
+                }
+            });
+        </script>
+    @endpush
 
 @endsection
