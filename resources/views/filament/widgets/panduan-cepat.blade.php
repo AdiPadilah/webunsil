@@ -1,5 +1,6 @@
 @php
     use App\Filament\Resources\Agendas\AgendaResource;
+    use App\Filament\Resources\DokumentasiKerjaPraktiks\DokumentasiKerjaPraktikResource;
     use App\Filament\Resources\FacilityPhotos\FacilityPhotoResource;
     use App\Filament\Resources\KemahasiswaanItems\KemahasiswaanResource;
     use App\Filament\Resources\KerjaPraktiks\KerjaPraktikResource;
@@ -7,6 +8,7 @@
     use App\Filament\Resources\PesertaKerjaPraktiks\PesertaKerjaPraktikResource;
     use App\Filament\Resources\SiteSettings\SiteSettingResource;
     use App\Filament\Resources\TenagaKependidikans\TenagaKependidikanResource;
+    use App\Filament\Resources\Users\UserResource;
     use Filament\Support\Icons\Heroicon;
 
     $shortcuts = [
@@ -83,8 +85,8 @@
             'color' => '#be123c',
         ],
         [
-            'label' => 'Panduan KP & Skripsi',
-            'sub' => 'Alur & Ketentuan Akademik',
+            'label' => 'Panduan KP, Skripsi & Publikasi',
+            'sub' => 'KP, Skripsi & Jalur Publikasi',
             'href' => KerjaPraktikResource::getUrl(),
             'icon' => Heroicon::OutlinedBriefcase,
             'bg' => 'linear-gradient(145deg, #fef9c3 0%, #fef08a 100%)',
@@ -97,6 +99,14 @@
             'icon' => Heroicon::OutlinedClipboardDocumentList,
             'bg' => 'linear-gradient(145deg, #e0f2fe 0%, #bae6fd 100%)',
             'color' => '#0369a1',
+        ],
+        [
+            'label' => 'Dokumentasi Kerja Praktik',
+            'sub' => 'Foto & Video Kegiatan KP',
+            'href' => DokumentasiKerjaPraktikResource::getUrl(),
+            'icon' => Heroicon::OutlinedPhoto,
+            'bg' => 'linear-gradient(145deg, #d1fae5 0%, #a7f3d0 100%)',
+            'color' => '#047857',
         ],
         [
             'label' => 'Agenda Kegiatan',
@@ -131,6 +141,17 @@
             'color' => '#334155',
         ],
     ];
+
+    if (UserResource::canAccess()) {
+        $shortcuts[] = [
+            'label' => 'Pengguna & Role',
+            'sub' => 'Verifikasi Akun Mahasiswa',
+            'href' => UserResource::getUrl(),
+            'icon' => Heroicon::OutlinedUserGroup,
+            'bg' => 'linear-gradient(145deg, #fef3c7 0%, #fde68a 100%)',
+            'color' => '#b45309',
+        ];
+    }
 @endphp
 
 <x-filament-widgets::widget>

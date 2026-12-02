@@ -43,6 +43,25 @@ class UserResource extends Resource
         return $user !== null && $user->isSuperAdmin();
     }
 
+    public static function getNavigationBadge(): ?string
+    {
+        $pending = static::getModel()::query()
+            ->where('role', User::ROLE_MAHASISWA)
+            ->whereNull('is_verified')
+            ->count();
+
+        if ($pending <= 0) {
+            return null;
+        }
+
+        return (string) $pending;
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'warning';
+    }
+
     public static function form(Schema $schema): Schema
     {
         return UserForm::configure($schema);

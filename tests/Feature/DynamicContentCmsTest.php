@@ -68,6 +68,7 @@ use App\Filament\Resources\TenagaKependidikans\Pages\CreateTenagaKependidikan;
 use App\Filament\Resources\TenagaKependidikans\Pages\EditTenagaKependidikan;
 use App\Filament\Resources\TenagaKependidikans\Pages\ListTenagaKependidikans;
 use App\Filament\Resources\TenagaKependidikans\TenagaKependidikanResource;
+use App\Filament\Resources\Users\UserResource;
 use App\Filament\Widgets\AnalitikKontenWidget;
 use App\Filament\Widgets\KomposisiKontenWidget;
 use App\Filament\Widgets\PanduanCepatWidget;
@@ -631,8 +632,42 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Pintasan & Panduan Singkat')
             ->assertSee('Tambah Jadwal Sidang')
             ->assertSee(route('filament.admin.resources.defense-schedules.create'), false)
+            ->assertSee('Panduan KP, Skripsi &amp; Publikasi', false)
             ->assertSee('Peserta Kerja Praktik')
-            ->assertSee(route('filament.admin.resources.peserta-kerja-praktiks.index'), false);
+            ->assertSee(route('filament.admin.resources.peserta-kerja-praktiks.index'), false)
+            ->assertSee('Dokumentasi Kerja Praktik')
+            ->assertSee(route('filament.admin.resources.dokumentasi-kerja-praktiks.index'), false)
+            ->assertDontSee('Pengguna &amp; Role', false);
+
+        $this->assertSame('Panduan KP, Skripsi & Publikasi', KerjaPraktikResource::getNavigationLabel());
+        $this->assertSame(1, ArticleResource::getNavigationSort());
+
+        $baselinePending = User::query()
+            ->where('role', User::ROLE_MAHASISWA)
+            ->whereNull('is_verified')
+            ->count();
+
+        $pendingStudent = User::factory()->create([
+            'role' => User::ROLE_MAHASISWA,
+            'npm' => '217002999',
+            'is_verified' => null,
+        ]);
+        $superAdmin = User::factory()->create(['role' => User::ROLE_SUPER_ADMIN]);
+        $this->actingAs($superAdmin);
+
+        Livewire::test(PanduanCepatWidget::class)
+            ->assertOk()
+            ->assertSee('Pengguna &amp; Role', false)
+            ->assertSee(UserResource::getUrl(), false);
+        $this->assertSame((string) ($baselinePending + 1), UserResource::getNavigationBadge());
+
+        $pendingStudent->update(['is_verified' => true]);
+        $expectedRestoredBadge = $baselinePending > 0 ? (string) $baselinePending : null;
+        $this->assertSame($expectedRestoredBadge, UserResource::getNavigationBadge());
+
+        $pendingStudent->delete();
+        $superAdmin->delete();
+        $this->actingAs($user);
 
         Livewire::test(ProdiStatsWidget::class)
             ->assertOk()

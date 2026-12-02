@@ -17,7 +17,8 @@ class KerjaPraktikForm
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Konten Kerja Praktik & Alur Akademik')
+            Section::make('Konten KP, Skripsi & Kelulusan Jalur Publikasi')
+                ->description('Kelola panduan alur KP, skripsi, serta naskah akademik dan proses kelulusan jalur publikasi.')
                 ->schema([
                     TextInput::make('judul')
                         ->label('Judul Informasi / Panduan')
