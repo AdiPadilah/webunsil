@@ -1342,12 +1342,14 @@ class DynamicContentCmsTest extends TestCase
 
         $this->assertDatabaseMissing('dokumentasi_kerja_praktiks', ['id' => $dokKp->getKey()]);
 
+        $longCaption = str_repeat('Dokumentasi lapangan lengkap proyek jembatan dan jalan tol. ', 12);
         Livewire::test(CreateDokumentasiKerjaPraktik::class)
             ->fillForm([
                 'media_type' => 'video',
                 'angkatan' => '2023',
                 'judul' => 'Video Lapangan KP MP4',
                 'media_file' => UploadedFile::fake()->create('210mcr.mp4', 12000, 'video/mp4'),
+                'caption' => $longCaption,
                 'is_published' => true,
             ])
             ->call('create')
@@ -1360,6 +1362,8 @@ class DynamicContentCmsTest extends TestCase
             ->assertOk()
             ->assertSee('Video Dokumentasi Kerja Praktik')
             ->assertSee('Video Lapangan KP MP4')
+            ->assertSee(trim($longCaption))
+            ->assertDontSee('line-clamp-2', false)
             ->assertSee('<video', false);
         $dokKpVideo->delete();
 

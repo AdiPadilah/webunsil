@@ -101,19 +101,21 @@
                                      decoding="async">
                             </div>
                             @if (filled($photo->judul) || filled($photo->caption) || filled($angkatanValue))
-                                <div class="px-4 py-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                                    <div class="min-w-0">
-                                        @if (filled($photo->judul))
-                                            <p class="text-xs font-bold text-slate-800 truncate">{{ $photo->judul }}</p>
-                                        @endif
-                                        @if (filled($photo->caption))
-                                            <p class="text-xs text-slate-600 line-clamp-2">{{ $photo->caption }}</p>
-                                        @endif
-                                    </div>
-                                    @if (filled($angkatanValue))
-                                        <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-[#0B2A4A] border border-blue-200/80">
-                                            Angkatan {{ $angkatanValue }}
-                                        </span>
+                                <div class="px-4 py-3.5 border-t border-slate-100 space-y-1.5">
+                                    @if (filled($photo->judul) || filled($angkatanValue))
+                                        <div class="flex items-start justify-between gap-2">
+                                            @if (filled($photo->judul))
+                                                <p class="text-xs font-bold text-slate-800 leading-snug break-words">{{ $photo->judul }}</p>
+                                            @endif
+                                            @if (filled($angkatanValue))
+                                                <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-[#0B2A4A] border border-blue-200/80 ml-auto">
+                                                    Angkatan {{ $angkatanValue }}
+                                                </span>
+                                            @endif
+                                        </div>
+                                    @endif
+                                    @if (filled($photo->caption))
+                                        <p class="text-xs text-slate-600 leading-relaxed whitespace-pre-line break-words">{{ $photo->caption }}</p>
                                     @endif
                                 </div>
                             @endif
@@ -158,21 +160,25 @@
                                         </a>
                                     </div>
                                 @endif
-                                <div class="px-4 py-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                                    <div class="min-w-0">
-                                        @if (filled($video->judul))
-                                            <p class="text-xs font-semibold text-slate-800 truncate">{{ $video->judul }}</p>
+                                @if (filled($video->judul) || filled($video->caption) || filled($angkatanValue))
+                                    <div class="px-4 py-3.5 border-t border-slate-100 space-y-1.5">
+                                        @if (filled($video->judul) || filled($angkatanValue))
+                                            <div class="flex items-start justify-between gap-2">
+                                                @if (filled($video->judul))
+                                                    <p class="text-xs font-bold text-slate-800 leading-snug break-words">{{ $video->judul }}</p>
+                                                @endif
+                                                @if (filled($angkatanValue))
+                                                    <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80 ml-auto">
+                                                        Angkatan {{ $angkatanValue }}
+                                                    </span>
+                                                @endif
+                                            </div>
                                         @endif
                                         @if (filled($video->caption))
-                                            <p class="text-xs text-slate-500 line-clamp-2">{{ $video->caption }}</p>
+                                            <p class="text-xs text-slate-600 leading-relaxed whitespace-pre-line break-words">{{ $video->caption }}</p>
                                         @endif
                                     </div>
-                                    @if (filled($angkatanValue))
-                                        <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80">
-                                            Angkatan {{ $angkatanValue }}
-                                        </span>
-                                    @endif
-                                </div>
+                                @endif
                             </div>
                         @endforeach
                     </div>

@@ -59,9 +59,8 @@ class DokumentasiKerjaPraktikForm
                         ->visible(fn (Get $get): bool => $get('media_type') === 'video')
                         ->columnSpanFull(),
                     Textarea::make('caption')
-                        ->label('Keterangan Singkat (Opsional)')
-                        ->rows(2)
-                        ->maxLength(500)
+                        ->label('Keterangan / Deskripsi (Opsional)')
+                        ->rows(4)
                         ->columnSpanFull(),
                     Toggle::make('is_published')
                         ->label('Tampilkan di Halaman Dokumentasi KP?')
