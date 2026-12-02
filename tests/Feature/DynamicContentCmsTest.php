@@ -1471,8 +1471,8 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee(trim($longCaption))
             ->assertDontSee('line-clamp-2', false)
             ->assertSee('aspect-[9/16]', false)
-            ->assertSee('lg:col-span-8', false)
-            ->assertSee('sm:w-[230px]', false)
+            ->assertSee('lg:col-span-9', false)
+            ->assertSee('sm:w-[195px]', false)
             ->assertDontSee('aspect-video', false)
             ->assertSee('<video', false);
         $dokKpVideo->delete();

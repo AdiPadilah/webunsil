@@ -133,40 +133,40 @@
                         <div class="w-14 h-1 bg-amber-500 mx-auto mt-3 rounded-full"></div>
                     </div>
 
-                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 lg:p-10 divide-y divide-slate-200" id="kp-video-grid">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 lg:p-8 divide-y divide-slate-200" id="kp-video-grid">
                         @foreach ($videos as $video)
                             @php
                                 $angkatanValue = trim((string) ($video->angkatan ?? ''));
                                 $embedUrl = $video->youtube_embed_url;
                                 $videoSrc = $video->media_url;
                             @endphp
-                            <article class="kp-media-card kp-video-card py-8 lg:py-10 first:pt-0 last:pb-0"
+                            <article class="kp-media-card kp-video-card py-6 lg:py-7 first:pt-0 last:pb-0"
                                      data-angkatan="{{ $angkatanValue }}"
                                      data-search="{{ mb_strtolower(trim($video->judul . ' ' . $video->caption . ' ' . $angkatanValue)) }}">
-                                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                                    <div class="lg:col-span-8 flex flex-col items-start min-w-0 order-last lg:order-first">
+                                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+                                    <div class="lg:col-span-9 flex flex-col items-start min-w-0 order-last lg:order-first">
                                         @if (filled($angkatanValue))
-                                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0070BA] mb-2">
+                                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0070BA] mb-1.5">
                                                 <span>Video Kerja Praktik • Angkatan {{ $angkatanValue }}</span>
                                             </span>
                                         @else
-                                            <span class="text-xs font-semibold uppercase tracking-wider text-[#0070BA] mb-2">
+                                            <span class="text-xs font-semibold uppercase tracking-wider text-[#0070BA] mb-1.5">
                                                 Video Kerja Praktik
                                             </span>
                                         @endif
                                         @if (filled($video->judul))
-                                            <h4 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 font-heading leading-tight mb-4 break-words">
+                                            <h4 class="text-xl sm:text-2xl font-extrabold text-slate-900 font-heading leading-tight mb-3 break-words">
                                                 {{ $video->judul }}
                                             </h4>
                                         @endif
                                         @if (filled($video->caption))
-                                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed whitespace-pre-line break-words text-justify sm:text-left">
+                                            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed whitespace-pre-line break-words text-justify sm:text-left">
                                                 {{ $video->caption }}
                                             </p>
                                         @endif
                                     </div>
-                                    <div class="lg:col-span-4 order-first lg:order-last flex justify-center lg:justify-end">
-                                        <div class="w-[210px] sm:w-[230px] aspect-[9/16] rounded-[24px] overflow-hidden bg-slate-950 shadow-sm border border-slate-200/80">
+                                    <div class="lg:col-span-3 order-first lg:order-last flex justify-center lg:justify-end">
+                                        <div class="w-[175px] sm:w-[195px] aspect-[9/16] rounded-[20px] overflow-hidden bg-slate-950 shadow-sm border border-slate-200/80">
                                             @if ($videoSrc)
                                                 <video controls preload="metadata" playsinline class="w-full h-full bg-slate-950 object-contain">
                                                     <source src="{{ $videoSrc }}">
