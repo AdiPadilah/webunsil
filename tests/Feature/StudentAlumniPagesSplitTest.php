@@ -28,6 +28,8 @@ class StudentAlumniPagesSplitTest extends TestCase
             ->assertSee('https://unsil.ac.id/2026/10/23/himpunan-mahasiswa-sipil-universitas-siliwangi-perluas-wawasan-keteknikan-melalui-kunjungan-ilmiah-ke-bendungan-leuwikeris/', false)
             ->assertSee('https://unsil.ac.id/2026/10/20/seminar-nasional-science-2026-himpunan-mahasiswa-sipil-unsil-angkat-strategi-pembangunan-jalan-tol-berkelanjutan/', false)
             ->assertSee('https://unsil.ac.id/2026/10/20/himpunan-mahasiswa-sipil-ft-unsil-selenggarakan-babak-final-national-bridge-design-competition-dalam-ajang-bergengsi-science-2026/', false)
+            ->assertDontSee('Wadah Kepemimpinan')
+            ->assertDontSee('hms-unsil.jpg')
             ->assertDontSee('https://www.instagram.com/embed.js', false)
             ->assertDontSee('Program &amp; Kegiatan Utama', false)
             ->assertDontSee('SCIENCE UNSIL');
