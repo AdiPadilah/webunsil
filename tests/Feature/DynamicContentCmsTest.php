@@ -440,7 +440,11 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('M. Raka El Ghifari, Wisudawan Unsil Tasikmalaya Sukses Tembus Panggung Akademik Dunia')
             ->assertSee('Kabar Tasikmalaya')
             ->assertSee('kabartasikmalaya.pikiran-rakyat.com')
-            ->assertSee('https://kabartasikmalaya.pikiran-rakyat.com/kabar-tasikmalaya/pr-3259590696/m-raka-el-ghifari-wisudawan-unsil-tasikmalaya-sukses-tembus-panggung-akademik-dunia', false);
+            ->assertSee('https://kabartasikmalaya.pikiran-rakyat.com/kabar-tasikmalaya/pr-3259590696/m-raka-el-ghifari-wisudawan-unsil-tasikmalaya-sukses-tembus-panggung-akademik-dunia', false)
+            ->assertSee('PT Adhi Karya (Persero) Tbk.')
+            ->assertSee('10th World Water Forum 2024')
+            ->assertSee('https://unsil.ac.id/2026/10/20/himpunan-mahasiswa-sipil-ft-unsil-selenggarakan-babak-final-national-bridge-design-competition-dalam-ajang-bergengsi-science-2026/', false)
+            ->assertSee('https://unsil.ac.id/2023/11/09/tim-tirta-adhipermana-jurusan-teknik-sipil-universitas-siliwangi-menyabet-juara-1-national-paper-competition-npc-2023/', false);
 
         $this->get('/dosen')
             ->assertOk()
