@@ -74,8 +74,8 @@
             {{-- Video Dokumentasi Kegiatan HMS --}}
             <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm reveal">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <div class="lg:col-span-5 flex justify-center">
-                        <div class="w-full max-w-[340px] aspect-[9/16] rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 shadow-sm">
+                    <div class="lg:col-span-7">
+                        <div class="w-full aspect-video rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 shadow-sm">
                             <iframe src="https://www.instagram.com/reel/DKQwpd1ocAm/embed/"
                                     title="Video Kegiatan HMS FT UNSIL — Sipil Apresiasi Jembatan Balsa"
                                     class="w-full h-full border-0"
@@ -84,7 +84,7 @@
                                     allowfullscreen></iframe>
                         </div>
                     </div>
-                    <div class="lg:col-span-7 space-y-4">
+                    <div class="lg:col-span-5 space-y-4">
                         <span class="text-xs text-[#0070BA] font-semibold uppercase tracking-wider block">
                             Video Kegiatan • @hmsft_unsil
                         </span>

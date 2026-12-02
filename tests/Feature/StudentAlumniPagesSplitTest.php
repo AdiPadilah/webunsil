@@ -15,6 +15,7 @@ class StudentAlumniPagesSplitTest extends TestCase
             ->assertOk()
             ->assertSee('Himpunan Mahasiswa Sipil (HMS)')
             ->assertSee('Sipil Apresiasi Jembatan Balsa')
+            ->assertSee('aspect-video')
             ->assertSee('https://www.instagram.com/reel/DKQwpd1ocAm/embed/', false)
             ->assertDontSee('Program &amp; Kegiatan Utama', false)
             ->assertDontSee('SCIENCE UNSIL');
