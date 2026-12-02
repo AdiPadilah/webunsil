@@ -134,7 +134,7 @@ class DynamicContentCmsTest extends TestCase
         $this->assertSame(24, Penelitian::count());
         $this->assertSame(9, Pengabdian::count());
         $this->assertSame(25, Buku::count());
-        $this->assertSame(6, Prestasi::count());
+        $this->assertSame(7, Prestasi::count());
         $this->assertSame(24, Dosen::count());
         $this->assertSame(38, FacilityPhoto::count());
         $this->assertSame(5, Agenda::count());
@@ -433,7 +433,11 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Website UNSIL')
             ->assertSee('unsil.ac.id')
             ->assertSee('The International Journal of River Basin Management')
-            ->assertSee('https://unsil.ac.id/2025/08/22/muhammad-raka-el-ghifari-lulusan-teknik-sipil-unsil-taklukkan-dua-jurnal-internasional-bereputasi-scopus/', false);
+            ->assertSee('https://unsil.ac.id/2025/08/22/muhammad-raka-el-ghifari-lulusan-teknik-sipil-unsil-taklukkan-dua-jurnal-internasional-bereputasi-scopus/', false)
+            ->assertSee('M. Raka El Ghifari, Wisudawan Unsil Tasikmalaya Sukses Tembus Panggung Akademik Dunia')
+            ->assertSee('Kabar Tasikmalaya')
+            ->assertSee('kabartasikmalaya.pikiran-rakyat.com')
+            ->assertSee('https://kabartasikmalaya.pikiran-rakyat.com/kabar-tasikmalaya/pr-3259590696/m-raka-el-ghifari-wisudawan-unsil-tasikmalaya-sukses-tembus-panggung-akademik-dunia', false);
 
         $this->get('/dosen')
             ->assertOk()
