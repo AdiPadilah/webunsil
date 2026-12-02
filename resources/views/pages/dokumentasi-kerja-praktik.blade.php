@@ -133,18 +133,18 @@
                         <div class="w-14 h-1 bg-amber-500 mx-auto mt-3 rounded-full"></div>
                     </div>
 
-                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 lg:p-8 divide-y divide-slate-200" id="kp-video-grid">
+                    <div class="max-w-4xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 divide-y divide-slate-200" id="kp-video-grid">
                         @foreach ($videos as $video)
                             @php
                                 $angkatanValue = trim((string) ($video->angkatan ?? ''));
                                 $embedUrl = $video->youtube_embed_url;
                                 $videoSrc = $video->media_url;
                             @endphp
-                            <article class="kp-media-card kp-video-card py-6 lg:py-7 first:pt-0 last:pb-0"
+                            <article class="kp-media-card kp-video-card py-5 lg:py-6 first:pt-0 last:pb-0"
                                      data-angkatan="{{ $angkatanValue }}"
                                      data-search="{{ mb_strtolower(trim($video->judul . ' ' . $video->caption . ' ' . $angkatanValue)) }}">
-                                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-                                    <div class="lg:col-span-9 flex flex-col items-start min-w-0 order-last lg:order-first">
+                                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                                    <div class="lg:col-span-8 flex flex-col items-start min-w-0 order-last lg:order-first">
                                         @if (filled($angkatanValue))
                                             <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0070BA] mb-1.5">
                                                 <span>Video Kerja Praktik • Angkatan {{ $angkatanValue }}</span>
@@ -165,7 +165,7 @@
                                             </p>
                                         @endif
                                     </div>
-                                    <div class="lg:col-span-3 order-first lg:order-last flex justify-center lg:justify-end">
+                                    <div class="lg:col-span-4 order-first lg:order-last flex justify-center lg:justify-end">
                                         <div class="w-[175px] sm:w-[195px] aspect-[9/16] rounded-[20px] overflow-hidden bg-slate-950 shadow-sm border border-slate-200/80">
                                             @if ($videoSrc)
                                                 <video controls preload="metadata" playsinline class="w-full h-full bg-slate-950 object-contain">
