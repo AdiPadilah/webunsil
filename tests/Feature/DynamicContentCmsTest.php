@@ -60,6 +60,10 @@ use App\Filament\Resources\Prestasis\Pages\CreatePrestasi;
 use App\Filament\Resources\Prestasis\Pages\EditPrestasi;
 use App\Filament\Resources\Prestasis\Pages\ListPrestasis;
 use App\Filament\Resources\Prestasis\PrestasiResource;
+use App\Filament\Resources\ProsesPublikasis\Pages\CreateProsesPublikasi;
+use App\Filament\Resources\ProsesPublikasis\Pages\EditProsesPublikasi;
+use App\Filament\Resources\ProsesPublikasis\Pages\ListProsesPublikasis;
+use App\Filament\Resources\ProsesPublikasis\ProsesPublikasiResource;
 use App\Filament\Resources\SiteSettings\Pages\CreateSiteSetting;
 use App\Filament\Resources\SiteSettings\Pages\EditSiteSetting;
 use App\Filament\Resources\SiteSettings\Pages\ListSiteSettings;
@@ -88,6 +92,7 @@ use App\Models\Mitra;
 use App\Models\Penelitian;
 use App\Models\Pengabdian;
 use App\Models\Prestasi;
+use App\Models\ProsesPublikasi;
 use App\Models\SiteSetting;
 use App\Models\TenagaKependidikan;
 use App\Models\User;
@@ -1477,6 +1482,57 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('<video', false);
         $dokKpVideo->delete();
 
+        // 9c. Informasi Proses Publikasi - Create, Hide Unpublished, Read, Update, Delete
+        Livewire::test(CreateProsesPublikasi::class)
+            ->fillForm([
+                'nama_mahasiswa' => 'Rafi Pratama Putra',
+                'npm' => '217011045',
+                'judul_artikel' => 'Analisis Stabilitas Lereng Ruas Jalan Tasikmalaya-Garut',
+                'dosen_pembimbing_1' => 'Andhy Romdani, S.T., M.Eng., Ph.D.',
+                'dosen_pembimbing_2' => 'Galih Rahmat Jatnika, S.T., M.T.',
+                'dosen_penguji_1' => 'Dr. Ir. Yusep Ramdani, S.T., M.T., IPM., ASEAN Eng.',
+                'dosen_penguji_2' => 'Intan Nuriska Rachma, M.T.',
+                'nomor_surat' => '088/UN58.05/PP/2026',
+                'progres' => 'Under Review',
+                'status' => 'Diproses',
+                'is_published' => false,
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(ProsesPublikasiResource::getUrl('index'));
+
+        $prosesPublikasi = ProsesPublikasi::where('npm', '217011045')->firstOrFail();
+
+        $this->get('/informasi-proses-publikasi')
+            ->assertOk()
+            ->assertDontSee('Rafi Pratama Putra');
+
+        Livewire::test(EditProsesPublikasi::class, ['record' => $prosesPublikasi->getKey()])
+            ->fillForm([
+                'progres' => 'Accepted / LoA',
+                'status' => 'Selesai',
+                'is_published' => true,
+            ])
+            ->call('save')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(ProsesPublikasiResource::getUrl('index'));
+
+        $this->get('/informasi-proses-publikasi')
+            ->assertOk()
+            ->assertSee('Daftar Proses Publikasi Mahasiswa')
+            ->assertSee('Rafi Pratama Putra')
+            ->assertSee('217011045')
+            ->assertSee('Analisis Stabilitas Lereng Ruas Jalan Tasikmalaya-Garut')
+            ->assertSee('088/UN58.05/PP/2026')
+            ->assertSee('Accepted / LoA')
+            ->assertSee('Selesai');
+
+        Livewire::test(ListProsesPublikasis::class)
+            ->assertCanSeeTableRecords([$prosesPublikasi])
+            ->callTableAction('delete', $prosesPublikasi);
+
+        $this->assertDatabaseMissing('proses_publikasis', ['id' => $prosesPublikasi->getKey()]);
+
         // 10. Galeri Fasilitas - Create, Read, Preserve Seeded Image on Edit, Delete
         $this->seed(FacilityPhotoSeeder::class);
 
@@ -2248,7 +2304,6 @@ class DynamicContentCmsTest extends TestCase
         foreach ([
             '/alur-kelulusan-jalur-publikasi',
             '/naskah-akademik-kelulusan-jalur-publikasi',
-            '/informasi-proses-publikasi',
         ] as $publikasiPath) {
             $this->get($publikasiPath)
                 ->assertOk()
@@ -2256,5 +2311,24 @@ class DynamicContentCmsTest extends TestCase
                 ->assertSee('active-nav text-amber-400', false)
                 ->assertSee('Belum ada panduan atau ketentuan yang ditampilkan saat ini.');
         }
+
+        $this->get('/informasi-proses-publikasi')
+            ->assertOk()
+            ->assertSee('<span>Kelulusan Jalur Publikasi Nasional/International</span>', false)
+            ->assertSee('active-nav text-amber-400', false)
+            ->assertSeeInOrder([
+                'No',
+                'Nama',
+                'NPM',
+                'Judul Artikel',
+                'Dosen Pembimbing 1',
+                'Dosen Pembimbing 2',
+                'Dosen Penguji 1',
+                'Dosen Penguji 2',
+                'Nomor Surat',
+                'Progres',
+                'Status',
+            ])
+            ->assertSee('Belum ada data proses publikasi yang ditampilkan saat ini.');
     }
 }

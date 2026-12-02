@@ -1,0 +1,89 @@
+<?php
+
+namespace App\Filament\Resources\ProsesPublikasis\Schemas;
+
+use App\Models\Dosen;
+use App\Models\ProsesPublikasi;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
+
+class ProsesPublikasiForm
+{
+    public static function configure(Schema $schema): Schema
+    {
+        $lecturerSuggestions = fn (): array => Dosen::published()
+            ->orderBy('nama')
+            ->pluck('nama')
+            ->all();
+
+        return $schema->components([
+            Section::make('Data Mahasiswa & Artikel Publikasi')
+                ->description('Data ini langsung tampil di tabel halaman Informasi Proses Publikasi.')
+                ->schema([
+                    TextInput::make('nama_mahasiswa')
+                        ->label('Nama')
+                        ->required()
+                        ->maxLength(255),
+                    TextInput::make('npm')
+                        ->label('NPM')
+                        ->required()
+                        ->maxLength(50),
+                    Textarea::make('judul_artikel')
+                        ->label('Judul Artikel')
+                        ->rows(2)
+                        ->required()
+                        ->columnSpanFull(),
+                ])
+                ->columns(2),
+
+            Section::make('Dosen Pembimbing & Dosen Penguji')
+                ->schema([
+                    TextInput::make('dosen_pembimbing_1')
+                        ->label('Dosen Pembimbing 1')
+                        ->datalist($lecturerSuggestions)
+                        ->required()
+                        ->maxLength(255),
+                    TextInput::make('dosen_pembimbing_2')
+                        ->label('Dosen Pembimbing 2')
+                        ->datalist($lecturerSuggestions)
+                        ->maxLength(255),
+                    TextInput::make('dosen_penguji_1')
+                        ->label('Dosen Penguji 1')
+                        ->datalist($lecturerSuggestions)
+                        ->maxLength(255),
+                    TextInput::make('dosen_penguji_2')
+                        ->label('Dosen Penguji 2')
+                        ->datalist($lecturerSuggestions)
+                        ->maxLength(255),
+                ])
+                ->columns(2),
+
+            Section::make('Surat, Progres & Status')
+                ->schema([
+                    TextInput::make('nomor_surat')
+                        ->label('Nomor Surat')
+                        ->placeholder('Contoh: 124/UN58.05/PP/2026')
+                        ->maxLength(255),
+                    TextInput::make('progres')
+                        ->label('Progres')
+                        ->datalist(ProsesPublikasi::progresSuggestions())
+                        ->default('Pengajuan Judul')
+                        ->required()
+                        ->maxLength(255),
+                    Select::make('status')
+                        ->label('Status')
+                        ->options(ProsesPublikasi::statusOptions())
+                        ->default('Diproses')
+                        ->required(),
+                    Toggle::make('is_published')
+                        ->label('Tampilkan di Halaman Informasi Proses Publikasi?')
+                        ->default(true),
+                ])
+                ->columns(2),
+        ]);
+    }
+}

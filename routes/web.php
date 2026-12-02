@@ -452,10 +452,6 @@ foreach ([
         'title' => 'Naskah Akademik Kelulusan Jalur Publikasi',
         'meta' => 'Naskah akademik dan ketentuan kelulusan jalur publikasi nasional dan internasional Program Studi S-1 Teknik Sipil FT Universitas Siliwangi.',
     ],
-    'informasi-proses-publikasi' => [
-        'title' => 'Informasi Proses Publikasi',
-        'meta' => 'Informasi proses publikasi untuk kelulusan jalur publikasi nasional dan internasional Program Studi S-1 Teknik Sipil FT UNSIL.',
-    ],
 ] as $jalurPublikasiSlug => $jalurPublikasiMeta) {
     Route::get('/' . $jalurPublikasiSlug, function () use ($jalurPublikasiSlug, $jalurPublikasiMeta) {
         $items = \App\Models\KerjaPraktik::published()
@@ -474,6 +470,21 @@ foreach ([
         ]);
     })->name($jalurPublikasiSlug);
 }
+
+Route::get('/informasi-proses-publikasi', function () {
+    $items = \App\Models\KerjaPraktik::published()
+        ->where('halaman', 'informasi-proses-publikasi')
+        ->orderBy('urutan')
+        ->orderBy('id')
+        ->get();
+
+    $publikasiList = \App\Models\ProsesPublikasi::published()
+        ->orderBy('urutan')
+        ->orderBy('id')
+        ->get();
+
+    return view('pages.informasi-proses-publikasi', compact('items', 'publikasiList'));
+})->name('informasi-proses-publikasi');
 
 // 12. Portal Berita & Informasi
 Route::get('/berita', function () {
