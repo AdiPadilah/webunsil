@@ -133,53 +133,61 @@
                         <div class="w-14 h-1 bg-amber-500 mx-auto mt-3 rounded-full"></div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="kp-video-grid">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 lg:p-10 divide-y divide-slate-200" id="kp-video-grid">
                         @foreach ($videos as $video)
                             @php
                                 $angkatanValue = trim((string) ($video->angkatan ?? ''));
                                 $embedUrl = $video->youtube_embed_url;
                                 $videoSrc = $video->media_url;
                             @endphp
-                            <div class="kp-media-card kp-video-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm"
-                                 data-angkatan="{{ $angkatanValue }}"
-                                 data-search="{{ mb_strtolower(trim($video->judul . ' ' . $video->caption . ' ' . $angkatanValue)) }}">
-                                @if ($videoSrc)
-                                    <video controls preload="metadata" class="w-full aspect-[9/16] bg-slate-950 object-contain">
-                                        <source src="{{ $videoSrc }}">
-                                    </video>
-                                @elseif ($embedUrl)
-                                    <iframe src="{{ $embedUrl }}"
-                                            title="{{ $video->judul ?: 'Video Dokumentasi Kerja Praktik' }}"
-                                            class="w-full aspect-[9/16] bg-slate-950"
-                                            allowfullscreen
-                                            loading="lazy"></iframe>
-                                @elseif (filled($video->video_url))
-                                    <div class="aspect-[9/16] bg-slate-950 flex items-center justify-center p-6 text-center">
-                                        <a href="{{ $video->video_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-bold hover:bg-amber-300 transition">
-                                            <i class="fa-solid fa-play"></i> Buka Video Dokumentasi
-                                        </a>
-                                    </div>
-                                @endif
-                                @if (filled($video->judul) || filled($video->caption) || filled($angkatanValue))
-                                    <div class="px-4 py-3.5 border-t border-slate-100 space-y-1.5">
-                                        @if (filled($video->judul) || filled($angkatanValue))
-                                            <div class="flex items-start justify-between gap-2">
-                                                @if (filled($video->judul))
-                                                    <p class="text-xs font-bold text-slate-800 leading-snug break-words">{{ $video->judul }}</p>
-                                                @endif
-                                                @if (filled($angkatanValue))
-                                                    <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80 ml-auto">
-                                                        Angkatan {{ $angkatanValue }}
-                                                    </span>
-                                                @endif
-                                            </div>
+                            <article class="kp-media-card kp-video-card py-8 lg:py-10 first:pt-0 last:pb-0"
+                                     data-angkatan="{{ $angkatanValue }}"
+                                     data-search="{{ mb_strtolower(trim($video->judul . ' ' . $video->caption . ' ' . $angkatanValue)) }}">
+                                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                                    <div class="lg:col-span-8 flex flex-col items-start min-w-0 order-last lg:order-first">
+                                        @if (filled($angkatanValue))
+                                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0070BA] mb-2">
+                                                <span>Video Kerja Praktik • Angkatan {{ $angkatanValue }}</span>
+                                            </span>
+                                        @else
+                                            <span class="text-xs font-semibold uppercase tracking-wider text-[#0070BA] mb-2">
+                                                Video Kerja Praktik
+                                            </span>
+                                        @endif
+                                        @if (filled($video->judul))
+                                            <h4 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 font-heading leading-tight mb-4 break-words">
+                                                {{ $video->judul }}
+                                            </h4>
                                         @endif
                                         @if (filled($video->caption))
-                                            <p class="text-xs text-slate-600 leading-relaxed whitespace-pre-line break-words">{{ $video->caption }}</p>
+                                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed whitespace-pre-line break-words text-justify sm:text-left">
+                                                {{ $video->caption }}
+                                            </p>
                                         @endif
                                     </div>
-                                @endif
-                            </div>
+                                    <div class="lg:col-span-4 order-first lg:order-last flex justify-center lg:justify-end">
+                                        <div class="w-[210px] sm:w-[230px] aspect-[9/16] rounded-[24px] overflow-hidden bg-slate-950 shadow-sm border border-slate-200/80">
+                                            @if ($videoSrc)
+                                                <video controls preload="metadata" playsinline class="w-full h-full bg-slate-950 object-contain">
+                                                    <source src="{{ $videoSrc }}">
+                                                </video>
+                                            @elseif ($embedUrl)
+                                                <iframe src="{{ $embedUrl }}"
+                                                        title="{{ $video->judul ?: 'Video Dokumentasi Kerja Praktik' }}"
+                                                        class="w-full h-full bg-slate-950"
+                                                        allowfullscreen
+                                                        loading="lazy"></iframe>
+                                            @elseif (filled($video->video_url))
+                                                <div class="w-full h-full bg-slate-950 flex items-center justify-center p-6 text-center">
+                                                    <a href="{{ $video->video_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-bold hover:bg-amber-300 transition">
+                                                        <i class="fa-solid fa-play"></i> Buka Video Dokumentasi
+                                                    </a>
+                                                </div>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
                         @endforeach
                     </div>
                 </div>
