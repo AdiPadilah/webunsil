@@ -586,7 +586,7 @@
 
     
     <main class="flex-grow">
-        @if (Auth::guard('layanan')->check() && request()->is(...\App\Http\Middleware\AutoLogoutLayanan::PROTECTED_PATHS))
+        @if (Auth::guard('layanan')->check() && request()->is(...\App\Http\Middleware\AutoLogoutLayanan::protectedPaths()))
             @php
                 $layananStudent = Auth::guard('layanan')->user();
             @endphp

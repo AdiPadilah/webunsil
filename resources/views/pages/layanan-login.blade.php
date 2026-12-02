@@ -1,9 +1,15 @@
+@php
+    $targetPageTitle = \App\Http\Middleware\AutoLogoutLayanan::targetTitleFromUrl(session('layanan_intended'));
+    $loginPageTitle = $targetPageTitle ?? 'Layanan Terpadu Teknik Sipil';
+    $loginPageSubtitle = $targetPageTitle ? 'Teknik Sipil Universitas Siliwangi' : 'Universitas Siliwangi';
+    $loginHeadTitle = $targetPageTitle ?? 'Layanan Terpadu';
+@endphp
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masuk - Layanan Terpadu | Teknik Sipil UNSIL</title>
+    <title>Masuk - {{ $loginHeadTitle }} | Teknik Sipil UNSIL</title>
     <link rel="icon" href="{{ asset('images/logo-unsil.png') }}" type="image/png">
 
     <!-- Fonts -->
@@ -61,10 +67,10 @@
                  class="h-9 w-9 object-contain shrink-0">
             <div class="leading-tight text-left">
                 <div class="text-[0.95rem] font-bold text-slate-800 tracking-tight">
-                    Layanan Terpadu Teknik Sipil
+                    {{ $loginPageTitle }}
                 </div>
                 <div class="text-[0.75rem] font-medium text-slate-500">
-                    Universitas Siliwangi
+                    {{ $loginPageSubtitle }}
                 </div>
             </div>
         </div>

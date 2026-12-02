@@ -26,10 +26,11 @@ class EnsureLayananAuthenticated
             }
 
             $request->session()->put('layanan_intended', $request->fullUrl());
+            $targetTitle = AutoLogoutLayanan::PROTECTED_PAGES[trim($request->path(), '/')] ?? 'halaman akademik ini';
 
             return redirect()
                 ->route('layanan')
-                ->with('info', 'Silakan masuk menggunakan akun Layanan Terpadu untuk mengakses halaman Kerja Praktik dan Skripsi.');
+                ->with('info', "Silakan masuk untuk mengakses {$targetTitle}.");
         }
 
         return $next($request);

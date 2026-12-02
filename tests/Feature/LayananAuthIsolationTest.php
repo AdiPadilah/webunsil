@@ -123,22 +123,30 @@ class LayananAuthIsolationTest extends TestCase
     public function test_kp_and_skripsi_submenus_require_layanan_login_and_redirect_back(): void
     {
         $protectedRoutes = [
-            '/alur-pengurusan-kerja-praktik',
-            '/daftar-kerja-praktik',
-            '/dokumentasi-kerja-praktik',
-            '/alur-pengurusan-skripsi',
-            '/jadwal-sidang-skripsi',
-            '/seminar-proposal',
-            '/seminar-hasil',
-            '/sidang-akhir',
+            '/alur-pengurusan-kerja-praktik' => 'Alur Pengurusan Kerja Praktik',
+            '/daftar-kerja-praktik' => 'Daftar Kerja Praktik',
+            '/dokumentasi-kerja-praktik' => 'Dokumentasi Kerja Praktik',
+            '/alur-pengurusan-skripsi' => 'Alur Pengurusan Skripsi',
+            '/jadwal-sidang-skripsi' => 'Jadwal Sidang Skripsi',
+            '/seminar-proposal' => 'Seminar Proposal',
+            '/seminar-hasil' => 'Seminar Hasil',
+            '/sidang-akhir' => 'Sidang Akhir',
         ];
 
-        foreach ($protectedRoutes as $path) {
-            $this->get($path)->assertRedirect(route('layanan'));
+        foreach ($protectedRoutes as $path => $expectedTitle) {
+            $this->followingRedirects()
+                ->get($path)
+                ->assertOk()
+                ->assertSee($expectedTitle)
+                ->assertSee("Silakan masuk untuk mengakses {$expectedTitle}.")
+                ->assertDontSee('Layanan Terpadu Teknik Sipil');
         }
 
-        // Navigating away to home clears stale intended target so direct portal login goes to portalUrl.
+        // Navigating away to home clears stale intended target so direct portal login shows Layanan Terpadu.
         $this->get('/')->assertOk();
+        $this->get(route('layanan'))
+            ->assertOk()
+            ->assertSee('Layanan Terpadu Teknik Sipil');
 
         $mahasiswa = User::factory()->create([
             'name'        => 'Budi Santoso',
@@ -160,7 +168,7 @@ class LayananAuthIsolationTest extends TestCase
         ])->assertRedirect(url('/jadwal-sidang-skripsi'));
 
         // Session stays active while browsing across all protected KP & Skripsi pages.
-        foreach ($protectedRoutes as $path) {
+        foreach (array_keys($protectedRoutes) as $path) {
             $this->get($path)
                 ->assertOk()
                 ->assertSee('Budi Santoso')

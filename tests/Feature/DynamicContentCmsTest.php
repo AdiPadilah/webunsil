@@ -2199,7 +2199,7 @@ class DynamicContentCmsTest extends TestCase
         ]);
 
         foreach ($expectedPageHeadings as $path => $heading) {
-            if (in_array(ltrim($path, '/'), \App\Http\Middleware\AutoLogoutLayanan::PROTECTED_PATHS, true)) {
+            if (in_array(ltrim($path, '/'), \App\Http\Middleware\AutoLogoutLayanan::protectedPaths(), true)) {
                 $this->actingAs($layananStudent, 'layanan');
             }
 
