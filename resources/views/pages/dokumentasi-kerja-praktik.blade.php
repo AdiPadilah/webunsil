@@ -133,7 +133,7 @@
                         <div class="w-14 h-1 bg-amber-500 mx-auto mt-3 rounded-full"></div>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="kp-video-grid">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="kp-video-grid">
                         @foreach ($videos as $video)
                             @php
                                 $angkatanValue = trim((string) ($video->angkatan ?? ''));
@@ -144,17 +144,17 @@
                                  data-angkatan="{{ $angkatanValue }}"
                                  data-search="{{ mb_strtolower(trim($video->judul . ' ' . $video->caption . ' ' . $angkatanValue)) }}">
                                 @if ($videoSrc)
-                                    <video controls preload="metadata" class="w-full aspect-video bg-slate-900 object-cover">
+                                    <video controls preload="metadata" class="w-full aspect-[9/16] bg-slate-950 object-contain">
                                         <source src="{{ $videoSrc }}">
                                     </video>
                                 @elseif ($embedUrl)
                                     <iframe src="{{ $embedUrl }}"
                                             title="{{ $video->judul ?: 'Video Dokumentasi Kerja Praktik' }}"
-                                            class="w-full aspect-video bg-slate-900"
+                                            class="w-full aspect-[9/16] bg-slate-950"
                                             allowfullscreen
                                             loading="lazy"></iframe>
                                 @elseif (filled($video->video_url))
-                                    <div class="aspect-video bg-slate-900 flex items-center justify-center p-6 text-center">
+                                    <div class="aspect-[9/16] bg-slate-950 flex items-center justify-center p-6 text-center">
                                         <a href="{{ $video->video_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-bold hover:bg-amber-300 transition">
                                             <i class="fa-solid fa-play"></i> Buka Video Dokumentasi
                                         </a>
