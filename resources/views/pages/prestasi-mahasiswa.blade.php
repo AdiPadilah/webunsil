@@ -58,7 +58,7 @@
                             $sourceHost = $isExternalLink ? preg_replace('/^www\./', '', (string) parse_url($item->link_url, PHP_URL_HOST)) : null;
                             $sourceName = match (true) {
                                 str_contains((string) $sourceHost, 'radartasik.id') => 'Radar Tasik',
-                                str_contains((string) $sourceHost, 'unsil.ac.id') => 'UNSIL',
+                                str_contains((string) $sourceHost, 'unsil.ac.id') => 'Website UNSIL',
                                 default => $sourceHost,
                             };
                         @endphp

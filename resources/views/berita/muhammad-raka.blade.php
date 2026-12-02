@@ -55,10 +55,12 @@
                         <h3 class="text-lg font-bold text-slate-900 mt-6 mb-2">Dua Karya Ilmiah Bereputasi Scopus:</h3>
                         <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700">
                             <li>
-                                Penelitian pertama Raka berfokus pada bidang <strong>hidrodynamika pantai</strong>, mengkaji dampak perubahan iklim terhadap morfologi pesisir Jawa Barat — diterbitkan di jurnal internasional bergengsi terindeks Scopus.
+                                <strong>The International Journal of River Basin Management (Q2, Taylor &amp; Francis, United Kingdom):</strong><br>
+                                <em>“Integrating Hydrodynamic Modelling and Hazard Assessment to Mitigate Flood Risks in the Pemali River Basin, Central Java, Indonesia”</em>
                             </li>
                             <li>
-                                Penelitian keduanya melintasi batas disiplin ilmu, berkontribusi dalam bidang <strong>kedokteran klinis</strong> lewat artikel di jurnal Scopus mengenai analisis maraknya kasus batu empedu di wilayah Tasikmalaya, Jawa Barat.
+                                <strong>Journal of Civil Engineering Forum (Scopus &amp; Sinta 1, Universitas Gadjah Mada):</strong><br>
+                                <em>“The Effectiveness of Groin Modifications to Reduce the Impacts of Indian Ocean Dipole (IOD)-induced Port Siltation in Adapting to Climate Change”</em>
                             </li>
                         </ul>
 

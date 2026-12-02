@@ -428,7 +428,12 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Radar Tasik')
             ->assertSee('radartasik.id')
             ->assertSee('KIP Kuliah')
-            ->assertSee('https://radartasik.id/2025/10/26/fahmi-rahmat-amanulloh-mahasiswa-unsil-berhasil-terbitkan-tiga-jurnal-internasional/', false);
+            ->assertSee('https://radartasik.id/2025/10/26/fahmi-rahmat-amanulloh-mahasiswa-unsil-berhasil-terbitkan-tiga-jurnal-internasional/', false)
+            ->assertSee('Muhammad Raka El Ghifari: Lulusan Teknik Sipil Unsil Taklukkan Dua Jurnal Internasional Bereputasi Scopus')
+            ->assertSee('Website UNSIL')
+            ->assertSee('unsil.ac.id')
+            ->assertSee('The International Journal of River Basin Management')
+            ->assertSee('https://unsil.ac.id/2025/08/22/muhammad-raka-el-ghifari-lulusan-teknik-sipil-unsil-taklukkan-dua-jurnal-internasional-bereputasi-scopus/', false);
 
         $this->get('/dosen')
             ->assertOk()
