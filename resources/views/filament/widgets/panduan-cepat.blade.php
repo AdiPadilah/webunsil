@@ -79,7 +79,7 @@
         ],
         [
             'label' => 'Galeri Fasilitas',
-            'sub' => 'Kantin, KBK & Ruangan',
+            'sub' => 'Kantin, Seminar, Sidang & Lab',
             'href' => FacilityPhotoResource::getUrl(),
             'icon' => Heroicon::OutlinedPhoto,
             'bg' => 'linear-gradient(145deg, #ffe4e6 0%, #fecdd3 100%)',

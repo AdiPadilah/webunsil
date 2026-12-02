@@ -25,6 +25,11 @@ class ListKerjaPraktiks extends ListRecords
                 ->url(route('alur-pengurusan-skripsi'), shouldOpenInNewTab: true)
                 ->icon(Heroicon::OutlinedArrowTopRightOnSquare)
                 ->color('gray'),
+            Action::make('lihatJalurPublikasi')
+                ->label('Lihat Jalur Publikasi')
+                ->url(route('alur-kelulusan-jalur-publikasi'), shouldOpenInNewTab: true)
+                ->icon(Heroicon::OutlinedArrowTopRightOnSquare)
+                ->color('gray'),
             CreateAction::make(),
         ];
     }

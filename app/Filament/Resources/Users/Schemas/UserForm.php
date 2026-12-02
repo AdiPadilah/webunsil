@@ -37,14 +37,14 @@ class UserForm
                         ->unique(ignoreRecord: true)
                         ->maxLength(30)
                         ->nullable()
-                        ->helperText('NPM dapat digunakan mahasiswa untuk login ke layanan terpadu.'),
+                        ->helperText('NPM dipakai mahasiswa untuk login ke Layanan Terpadu, Kerja Praktik, dan Jadwal/Sidang Skripsi.'),
 
                     Select::make('role')
                         ->label('Role / Hak Akses')
                         ->options([
                             User::ROLE_SUPER_ADMIN => 'Super Admin (Akses Penuh Seluruh Sistem)',
                             User::ROLE_ADMIN => 'Admin Prodi (Kelola Berita, Dosen, Riset, Sidang)',
-                            User::ROLE_MAHASISWA => 'Mahasiswa (Akses Layanan Terpadu & Privat)',
+                            User::ROLE_MAHASISWA => 'Mahasiswa (Akses Layanan Terpadu, Kerja Praktik & Skripsi)',
                         ])
                         ->default(User::ROLE_MAHASISWA)
                         ->required(),
@@ -65,7 +65,7 @@ class UserForm
 
                     Toggle::make('is_verified')
                         ->label('Verifikasi Akun Mahasiswa')
-                        ->helperText('Aktifkan untuk mengizinkan mahasiswa login ke Layanan Terpadu. Kosongkan = menunggu, nonaktif = ditolak.')
+                        ->helperText('Aktifkan untuk mengizinkan mahasiswa login ke Layanan Terpadu, Kerja Praktik, dan Skripsi. Kosongkan = menunggu, nonaktif = ditolak.')
                         ->visible(fn (\Filament\Schemas\Components\Utilities\Get $get): bool => $get('role') === \App\Models\User::ROLE_MAHASISWA),
                 ])
                 ->columns(2),

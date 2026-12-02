@@ -700,6 +700,9 @@ class DynamicContentCmsTest extends TestCase
             ->assertDontSee('Pengguna &amp; Role', false);
 
         $this->assertSame('Panduan KP, Skripsi & Publikasi', KerjaPraktikResource::getNavigationLabel());
+        $this->assertContains('Ruang Seminar FT', DefenseSchedule::roomSuggestions());
+        $this->assertArrayNotHasKey('kerja-praktik', KerjaPraktik::halamanOptions());
+        $this->assertArrayNotHasKey('alur-kp-skripsi', KerjaPraktik::halamanOptions());
         $this->assertSame(1, ArticleResource::getNavigationSort());
 
         $baselinePending = User::query()
@@ -1335,6 +1338,7 @@ class DynamicContentCmsTest extends TestCase
         Livewire::test(ListKerjaPraktiks::class)
             ->assertSee('Lihat Alur KP')
             ->assertSee('Lihat Alur Skripsi')
+            ->assertSee('Lihat Jalur Publikasi')
             ->assertCanSeeTableRecords([$kp])
             ->callTableAction('delete', $kp);
 
@@ -1573,6 +1577,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Panggung Utama Aula FT');
 
         Livewire::test(ListFacilityPhotos::class)
+            ->assertSee('Lihat di Web')
             ->assertCanSeeTableRecords([$aulaPhoto])
             ->filterTable('facility_key', 'aula')
             ->assertCanSeeTableRecords([$aulaPhoto])
@@ -1706,6 +1711,7 @@ class DynamicContentCmsTest extends TestCase
         $this->get('/ikatan-alumni')->assertOk()->assertSee('Forum IKATSI UNSIL 2027');
 
         Livewire::test(ListKemahasiswaanItems::class)
+            ->assertSee('Lihat di Web')
             ->assertCanSeeTableRecords([$alumniItem])
             ->callTableAction('delete', $alumniItem);
 

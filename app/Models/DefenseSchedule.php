@@ -42,6 +42,7 @@ class DefenseSchedule extends Model
     public static function roomSuggestions(): array
     {
         return [
+            'Ruang Seminar FT',
             'Ruang Sidang FT',
             'Ruang Rapat FT',
             'Auditorium FT',
