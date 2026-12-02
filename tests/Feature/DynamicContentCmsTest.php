@@ -457,7 +457,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('images/jurnal/ocean_engineering.jpg', false)
             ->assertSee('images/jurnal/continental_shelf.jpg', false)
             ->assertSee('images/jurnal/coastal_conservation.png', false)
-            ->assertSee('images/jurnal/springer_marine_development.jpg', false)
+            ->assertSee('images/jurnal/marine_development.png', false)
             ->assertSee('images/jurnal/ocean_dynamics.jpg', false)
             ->assertSee('images/jurnal/hydrology_regional_studies.jpg', false)
             ->assertSee('images/jurnal/natural_hazards_research.jpg', false)

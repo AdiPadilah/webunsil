@@ -765,7 +765,7 @@
                                 ['judul' => 'Journal of Ocean Engineering', 'gambar' => 'images/jurnal/ocean_engineering.jpg'],
                                 ['judul' => 'Journal of Continental Shelf', 'gambar' => 'images/jurnal/continental_shelf.jpg'],
                                 ['judul' => 'Journal of Coastal Conservation', 'gambar' => 'images/jurnal/coastal_conservation.png'],
-                                ['judul' => 'Journal of Marine Development', 'gambar' => 'images/jurnal/springer_marine_development.jpg'],
+                                ['judul' => 'Journal of Marine Development', 'gambar' => 'images/jurnal/marine_development.png'],
                                 ['judul' => 'Journal of Ocean Dynamics', 'gambar' => 'images/jurnal/ocean_dynamics.jpg'],
                                 ['judul' => 'Journal of Hydrology: Regional Studies', 'gambar' => 'images/jurnal/hydrology_regional_studies.jpg'],
                                 ['judul' => 'Journal of Natural Hazards Research', 'gambar' => 'images/jurnal/natural_hazards_research.jpg'],
