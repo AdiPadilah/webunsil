@@ -54,6 +54,13 @@
                         @php
                             $metaText = $item->label_meta ?: collect([$item->tingkat, $item->tahun])->filter()->implode(' • ');
                             $fotoUrl = $item->foto_url;
+                            $isExternalLink = !empty($item->link_url) && str_starts_with((string) $item->link_url, 'http');
+                            $sourceHost = $isExternalLink ? preg_replace('/^www\./', '', (string) parse_url($item->link_url, PHP_URL_HOST)) : null;
+                            $sourceName = match (true) {
+                                str_contains((string) $sourceHost, 'radartasik.id') => 'Radar Tasik',
+                                str_contains((string) $sourceHost, 'unsil.ac.id') => 'UNSIL',
+                                default => $sourceHost,
+                            };
                         @endphp
                         <article class="prestasi-card py-12 lg:py-16 first:pt-0 reveal group" data-category="{{ $item->kategori }}">
                             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
@@ -77,11 +84,23 @@
                                         </p>
                                     @endif
                                     @if(!empty($item->link_url))
-                                        <a href="{{ $item->link_url }}"
-                                           @if(str_starts_with($item->link_url, 'http')) target="_blank" rel="noopener noreferrer" @endif
-                                           class="inline-flex items-center justify-center bg-[#0070BA] hover:bg-[#005a96] text-white font-semibold px-8 py-3 rounded-full text-sm shadow-sm hover:shadow transition">
-                                            Selengkapnya
-                                        </a>
+                                        <div class="flex flex-wrap items-center gap-3">
+                                            <a href="{{ $item->link_url }}"
+                                               @if($isExternalLink) target="_blank" rel="noopener noreferrer" @endif
+                                               class="inline-flex items-center justify-center gap-2 bg-[#0070BA] hover:bg-[#005a96] text-white font-semibold px-8 py-3 rounded-full text-sm shadow-sm hover:shadow transition">
+                                                <span>{{ $isExternalLink && !empty($sourceName) ? 'Baca di ' . $sourceName : 'Selengkapnya' }}</span>
+                                                @if($isExternalLink)
+                                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                                @endif
+                                            </a>
+                                            @if($isExternalLink && !empty($sourceName))
+                                                <a href="{{ $item->link_url }}" target="_blank" rel="noopener noreferrer"
+                                                   class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-[#0070BA] bg-slate-100 hover:bg-blue-50 px-3.5 py-2 rounded-full border border-slate-200 transition">
+                                                    <i class="fa-solid fa-newspaper text-[#0070BA]"></i>
+                                                    <span>Sumber: <strong class="text-slate-800">{{ $sourceName }}</strong> ({{ $sourceHost }})</span>
+                                                </a>
+                                            @endif
+                                        </div>
                                     @endif
                                 </div>
                                 <div class="lg:col-span-5 order-first lg:order-last">

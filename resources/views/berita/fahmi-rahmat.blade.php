@@ -26,13 +26,13 @@
                 <article class="lg:col-span-2">
                     <div class="mb-6">
                         <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-3">
-                            Prestasi &amp; Riset Internasional · 23 Oktober 2025 · Scopus Q1 &amp; SINTA
+                            Prestasi &amp; Riset Internasional · 26 Oktober 2025 · Scopus Q1 &amp; SINTA
                         </p>
                         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 font-heading leading-tight">
-                            “Mahasiswa Ajaib” dari UNSIL: Fahmi Rahmat Amanulloh Pecahkan Rekor Tembus 3 Jurnal Internasional dan 2 Nasional di Semester 7
+                            Fahmi Rahmat Amanulloh, Mahasiswa Unsil Berhasil Terbitkan Tiga Jurnal Internasional
                         </h1>
                         <p class="text-sm text-slate-500 mt-3">
-                            Ditulis oleh <strong class="text-slate-700">Humas UNSIL</strong> &bull; Sumber: <a href="https://unsil.ac.id/2025/10/23/mahasiswa-ajaib-dari-unsil-fahmi-rahmat-amanulloh-pecahkan-rekor-tembus-3-jurnal-internasional-dan-2-nasional-di-semester-7/" target="_blank" class="text-blue-700 font-semibold hover:underline">unsil.ac.id</a>
+                            Dilansir dari <strong class="text-slate-700">Radar Tasik</strong> (Fitriah Widayanti) &bull; Sumber Berita: <a href="https://radartasik.id/2025/10/26/fahmi-rahmat-amanulloh-mahasiswa-unsil-berhasil-terbitkan-tiga-jurnal-internasional/" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-semibold hover:underline">radartasik.id</a>
                         </p>
                     </div>
 

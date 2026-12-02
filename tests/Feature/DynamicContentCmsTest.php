@@ -422,7 +422,12 @@ class DynamicContentCmsTest extends TestCase
         $this->get('/prestasi-mahasiswa')
             ->assertOk()
             ->assertSee('Tirta Adhipermana')
-            ->assertSee('SCIENCE 2026');
+            ->assertSee('SCIENCE 2026')
+            ->assertSee('Fahmi Rahmat Amanulloh, Mahasiswa Unsil Berhasil Terbitkan Tiga Jurnal Internasional')
+            ->assertSee('Radar Tasik')
+            ->assertSee('radartasik.id')
+            ->assertSee('KIP Kuliah')
+            ->assertSee('https://radartasik.id/2025/10/26/fahmi-rahmat-amanulloh-mahasiswa-unsil-berhasil-terbitkan-tiga-jurnal-internasional/', false);
 
         $this->get('/dosen')
             ->assertOk()
