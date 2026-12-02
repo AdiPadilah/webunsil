@@ -695,6 +695,8 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee(route('filament.admin.resources.peserta-kerja-praktiks.index'), false)
             ->assertSee('Dokumentasi Kerja Praktik')
             ->assertSee(route('filament.admin.resources.dokumentasi-kerja-praktiks.index'), false)
+            ->assertSee('Informasi Proses Publikasi')
+            ->assertSee(route('filament.admin.resources.proses-publikasis.index'), false)
             ->assertDontSee('Pengguna &amp; Role', false);
 
         $this->assertSame('Panduan KP, Skripsi & Publikasi', KerjaPraktikResource::getNavigationLabel());

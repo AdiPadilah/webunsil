@@ -6,6 +6,7 @@
     use App\Filament\Resources\KerjaPraktiks\KerjaPraktikResource;
     use App\Filament\Resources\Mitras\MitraResource;
     use App\Filament\Resources\PesertaKerjaPraktiks\PesertaKerjaPraktikResource;
+    use App\Filament\Resources\ProsesPublikasis\ProsesPublikasiResource;
     use App\Filament\Resources\SiteSettings\SiteSettingResource;
     use App\Filament\Resources\TenagaKependidikans\TenagaKependidikanResource;
     use App\Filament\Resources\Users\UserResource;
@@ -107,6 +108,14 @@
             'icon' => Heroicon::OutlinedPhoto,
             'bg' => 'linear-gradient(145deg, #d1fae5 0%, #a7f3d0 100%)',
             'color' => '#047857',
+        ],
+        [
+            'label' => 'Informasi Proses Publikasi',
+            'sub' => 'Artikel, Pembimbing & Status',
+            'href' => ProsesPublikasiResource::getUrl(),
+            'icon' => Heroicon::OutlinedDocumentCheck,
+            'bg' => 'linear-gradient(145deg, #dbeafe 0%, #bfdbfe 100%)',
+            'color' => '#1d4ed8',
         ],
         [
             'label' => 'Agenda Kegiatan',
