@@ -216,9 +216,9 @@ class DynamicContentCmsTest extends TestCase
             'is_verified' => true,
         ]);
 
-        $this->get('/alur-pengurusan-kerja-praktik')->assertRedirect(route('layanan'));
-        $this->actingAs($layananStudent, 'layanan');
         $this->get('/alur-pengurusan-kerja-praktik')->assertOk();
+        $this->get('/daftar-kerja-praktik')->assertRedirect(route('layanan'));
+        $this->actingAs($layananStudent, 'layanan');
         $this->get('/daftar-kerja-praktik')
             ->assertOk()
             ->assertSee('Daftar Kerja Praktik')
@@ -1311,7 +1311,6 @@ class DynamicContentCmsTest extends TestCase
         $kp = KerjaPraktik::where('judul', 'Syarat Pengajuan Surat Pengantar Kerja Praktik')->firstOrFail();
         $this->assertSame('alur-kerja-praktik', $kp->halaman);
 
-        $this->actingAs($layananStudent, 'layanan');
         $this->get('/alur-pengurusan-kerja-praktik')
             ->assertOk()
             ->assertSee('Syarat Pengajuan Surat Pengantar Kerja Praktik')
@@ -1667,7 +1666,6 @@ class DynamicContentCmsTest extends TestCase
             ->assertRedirect(KerjaPraktikResource::getUrl('index'));
 
         $alurSkripsi = KerjaPraktik::where('judul', 'Tahap Pengajuan Judul Tugas Akhir')->firstOrFail();
-        $this->actingAs($layananStudent, 'layanan');
         $this->get('/alur-pengurusan-skripsi')->assertOk()->assertSee('Tahap Pengajuan Judul Tugas Akhir');
         $alurSkripsi->delete();
     }

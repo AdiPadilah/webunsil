@@ -393,7 +393,7 @@ Route::get('/kerja-praktik', function () {
     return view('pages.kerja-praktik', compact('items', 'pesertaList'));
 })->name('kerja-praktik');
 
-Route::middleware(\App\Http\Middleware\EnsureLayananAuthenticated::class)->group(function () use ($renderPanduanPage) {
+Route::middleware(\App\Http\Middleware\EnsureLayananAuthenticated::class)->group(function () {
     Route::get('/daftar-kerja-praktik', function () {
         $pesertaList = \App\Models\PesertaKerjaPraktik::published()
             ->orderBy('urutan')
@@ -405,12 +405,6 @@ Route::middleware(\App\Http\Middleware\EnsureLayananAuthenticated::class)->group
 
     Route::get('/dokumentasi-kerja-praktik', fn () => view('pages.dokumentasi-kerja-praktik'))
         ->name('dokumentasi-kerja-praktik');
-
-    Route::get('/alur-pengurusan-kerja-praktik', fn () => $renderPanduanPage('alur-kerja-praktik', 'pages.alur-pengurusan-kerja-praktik'))
-        ->name('alur-pengurusan-kerja-praktik');
-
-    Route::get('/alur-pengurusan-skripsi', fn () => $renderPanduanPage('alur-skripsi', 'pages.alur-pengurusan-skripsi'))
-        ->name('alur-pengurusan-skripsi');
 
     // 11b. Jadwal Sidang Skripsi
     Route::get('/jadwal-sidang-skripsi', function () {
@@ -439,6 +433,12 @@ Route::middleware(\App\Http\Middleware\EnsureLayananAuthenticated::class)->group
         return view('pages.sidang-akhir', compact('schedules'));
     })->name('sidang-akhir');
 });
+
+Route::get('/alur-pengurusan-kerja-praktik', fn () => $renderPanduanPage('alur-kerja-praktik', 'pages.alur-pengurusan-kerja-praktik'))
+    ->name('alur-pengurusan-kerja-praktik');
+
+Route::get('/alur-pengurusan-skripsi', fn () => $renderPanduanPage('alur-skripsi', 'pages.alur-pengurusan-skripsi'))
+    ->name('alur-pengurusan-skripsi');
 
 Route::get('/alur-pengurusan-kp-skripsi', fn () => $renderPanduanPage('alur-kp-skripsi', 'pages.alur-pengurusan-kp-skripsi'))
     ->name('alur-pengurusan-kp-skripsi');

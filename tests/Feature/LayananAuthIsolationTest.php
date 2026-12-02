@@ -122,11 +122,13 @@ class LayananAuthIsolationTest extends TestCase
 
     public function test_kp_and_skripsi_submenus_require_layanan_login_and_redirect_back(): void
     {
+        // Alur Pengurusan KP & Skripsi stay publicly accessible without login.
+        $this->get('/alur-pengurusan-kerja-praktik')->assertOk();
+        $this->get('/alur-pengurusan-skripsi')->assertOk();
+
         $protectedRoutes = [
-            '/alur-pengurusan-kerja-praktik' => 'Alur Pengurusan Kerja Praktik',
             '/daftar-kerja-praktik' => 'Daftar Kerja Praktik',
             '/dokumentasi-kerja-praktik' => 'Dokumentasi Kerja Praktik',
-            '/alur-pengurusan-skripsi' => 'Alur Pengurusan Skripsi',
             '/jadwal-sidang-skripsi' => 'Jadwal Sidang Skripsi',
             '/seminar-proposal' => 'Seminar Proposal',
             '/seminar-hasil' => 'Seminar Hasil',
@@ -180,11 +182,11 @@ class LayananAuthIsolationTest extends TestCase
         // Logging out from a protected page keeps that page's context on the login screen.
         $this->followingRedirects()
             ->post(route('layanan.logout'), [
-                'redirect_to' => url('/alur-pengurusan-skripsi'),
+                'redirect_to' => url('/jadwal-sidang-skripsi'),
             ])
             ->assertOk()
-            ->assertSee('Alur Pengurusan Skripsi')
-            ->assertSee('Anda telah keluar dari sesi Alur Pengurusan Skripsi.')
+            ->assertSee('Jadwal Sidang Skripsi')
+            ->assertSee('Anda telah keluar dari sesi Jadwal Sidang Skripsi.')
             ->assertDontSee('Layanan Terpadu Teknik Sipil');
 
         $this->assertGuest('layanan');
@@ -192,7 +194,7 @@ class LayananAuthIsolationTest extends TestCase
         $this->post(route('layanan.login'), [
             'login' => '217002111',
             'password' => 'rahasia123',
-        ])->assertRedirect(url('/alur-pengurusan-skripsi'));
+        ])->assertRedirect(url('/jadwal-sidang-skripsi'));
 
         // Leaving KP/Skripsi pages to a public route logs out only the layanan guard.
         $this->get('/')->assertOk();
