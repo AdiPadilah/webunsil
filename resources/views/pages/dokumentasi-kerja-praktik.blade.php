@@ -133,55 +133,54 @@
                         <div class="w-14 h-1 bg-amber-500 mx-auto mt-3 rounded-full"></div>
                     </div>
 
-                    <div class="divide-y divide-slate-200" id="kp-video-grid">
+                    <div class="max-w-5xl mx-auto space-y-6" id="kp-video-grid">
                         @foreach ($videos as $video)
                             @php
                                 $angkatanValue = trim((string) ($video->angkatan ?? ''));
                                 $embedUrl = $video->youtube_embed_url;
                                 $videoSrc = $video->media_url;
                             @endphp
-                            <article class="kp-media-card kp-video-card py-8 lg:py-10 first:pt-0 last:pb-0"
+                            <article class="kp-media-card kp-video-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 lg:p-8"
                                      data-angkatan="{{ $angkatanValue }}"
                                      data-search="{{ mb_strtolower(trim($video->judul . ' ' . $video->caption . ' ' . $angkatanValue)) }}">
-                                <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
-                                    <div class="w-[175px] sm:w-[195px] shrink-0 mx-auto lg:mx-0">
-                                        <div class="w-full aspect-[9/16] rounded-[24px] overflow-hidden bg-slate-950 shadow-sm border border-slate-200/80">
+                                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                                    <div class="lg:col-span-5">
+                                        <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-gradient-to-br from-[#0B2A4A] via-slate-900 to-slate-950 border border-slate-200/80 shadow-sm flex items-center justify-center">
                                             @if ($videoSrc)
-                                                <video controls preload="metadata" playsinline class="w-full h-full bg-slate-950 object-contain">
+                                                <video controls preload="metadata" playsinline class="h-full w-auto max-w-full aspect-[9/16] bg-slate-950 object-contain">
                                                     <source src="{{ $videoSrc }}">
                                                 </video>
                                             @elseif ($embedUrl)
                                                 <iframe src="{{ $embedUrl }}"
                                                         title="{{ $video->judul ?: 'Video Dokumentasi Kerja Praktik' }}"
-                                                        class="w-full h-full bg-slate-950"
+                                                        class="h-full w-auto max-w-full aspect-[9/16] bg-slate-950"
                                                         allowfullscreen
                                                         loading="lazy"></iframe>
                                             @elseif (filled($video->video_url))
-                                                <div class="w-full h-full bg-slate-950 flex items-center justify-center p-6 text-center">
-                                                    <a href="{{ $video->video_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-bold hover:bg-amber-300 transition">
-                                                        <i class="fa-solid fa-play"></i> Buka Video Dokumentasi
-                                                    </a>
-                                                </div>
+                                                <a href="{{ $video->video_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-bold hover:bg-amber-300 transition">
+                                                    <i class="fa-solid fa-play"></i> Buka Video Dokumentasi
+                                                </a>
                                             @endif
                                         </div>
                                     </div>
-                                    <div class="flex-1 min-w-0 max-w-2xl flex flex-col items-start">
-                                        @if (filled($angkatanValue))
-                                            <span class="text-xs font-semibold uppercase tracking-wider text-[#0070BA] mb-2">
-                                                Video Kerja Praktik • Angkatan {{ $angkatanValue }}
-                                            </span>
-                                        @else
-                                            <span class="text-xs font-semibold uppercase tracking-wider text-[#0070BA] mb-2">
+                                    <div class="lg:col-span-7 flex flex-col items-start min-w-0">
+                                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                                            <span class="text-xs font-semibold uppercase tracking-wider text-[#0070BA]">
                                                 Video Kerja Praktik
                                             </span>
-                                        @endif
+                                            @if (filled($angkatanValue))
+                                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80">
+                                                    Angkatan {{ $angkatanValue }}
+                                                </span>
+                                            @endif
+                                        </div>
                                         @if (filled($video->judul))
-                                            <h4 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-heading leading-tight mb-4 break-words">
+                                            <h4 class="text-xl sm:text-2xl font-extrabold text-[#0B2A4A] font-heading leading-snug mb-3 break-words">
                                                 {{ $video->judul }}
                                             </h4>
                                         @endif
                                         @if (filled($video->caption))
-                                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed whitespace-pre-line break-words text-justify sm:text-left">
+                                            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed whitespace-pre-line break-words text-justify sm:text-left">
                                                 {{ $video->caption }}
                                             </p>
                                         @endif
