@@ -159,6 +159,10 @@ class DynamicContentCmsTest extends TestCase
                 route('seminar-proposal'),
                 route('seminar-hasil'),
                 route('sidang-akhir'),
+                '<span>Kelulusan Jalur Publikasi Nasional/International</span>',
+                route('alur-kelulusan-jalur-publikasi'),
+                route('naskah-akademik-kelulusan-jalur-publikasi'),
+                route('informasi-proses-publikasi'),
             ], false)
             ->assertSeeInOrder([
                 route('penelitian'),
@@ -2016,6 +2020,9 @@ class DynamicContentCmsTest extends TestCase
             '/seminar-proposal' => 'Seminar Proposal',
             '/seminar-hasil' => 'Seminar Hasil',
             '/sidang-akhir' => 'Sidang Akhir',
+            '/alur-kelulusan-jalur-publikasi' => 'Alur Kelulusan Jalur Publikasi',
+            '/naskah-akademik-kelulusan-jalur-publikasi' => 'Naskah Akademik Kelulusan Jalur Publikasi',
+            '/informasi-proses-publikasi' => 'Informasi Proses Publikasi',
             '/fasilitas' => 'Fasilitas',
             '/laboratorium' => 'Laboratorium',
             '/kelas' => 'Ruang Kelas',
@@ -2081,5 +2088,17 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('videos/laboratorium/lab-struktur-overhead-crane.mp4', false)
             ->assertDontSee('Loading Frame KRS —', false)
             ->assertDontSee('Overhead Crane —', false);
+
+        foreach ([
+            '/alur-kelulusan-jalur-publikasi',
+            '/naskah-akademik-kelulusan-jalur-publikasi',
+            '/informasi-proses-publikasi',
+        ] as $publikasiPath) {
+            $this->get($publikasiPath)
+                ->assertOk()
+                ->assertSee('<span>Kelulusan Jalur Publikasi Nasional/International</span>', false)
+                ->assertSee('active-nav text-amber-400', false)
+                ->assertSee('Belum ada panduan atau ketentuan yang ditampilkan saat ini.');
+        }
     }
 }

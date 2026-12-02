@@ -393,6 +393,38 @@ Route::get('/alur-pengurusan-skripsi', fn () => $renderPanduanPage('alur-skripsi
 Route::get('/alur-pengurusan-kp-skripsi', fn () => $renderPanduanPage('alur-kp-skripsi', 'pages.alur-pengurusan-kp-skripsi'))
     ->name('alur-pengurusan-kp-skripsi');
 
+foreach ([
+    'alur-kelulusan-jalur-publikasi' => [
+        'title' => 'Alur Kelulusan Jalur Publikasi',
+        'meta' => 'Panduan alur kelulusan jalur publikasi nasional dan internasional Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi.',
+    ],
+    'naskah-akademik-kelulusan-jalur-publikasi' => [
+        'title' => 'Naskah Akademik Kelulusan Jalur Publikasi',
+        'meta' => 'Naskah akademik dan ketentuan kelulusan jalur publikasi nasional dan internasional Program Studi S-1 Teknik Sipil FT Universitas Siliwangi.',
+    ],
+    'informasi-proses-publikasi' => [
+        'title' => 'Informasi Proses Publikasi',
+        'meta' => 'Informasi proses publikasi untuk kelulusan jalur publikasi nasional dan internasional Program Studi S-1 Teknik Sipil FT UNSIL.',
+    ],
+] as $jalurPublikasiSlug => $jalurPublikasiMeta) {
+    Route::get('/' . $jalurPublikasiSlug, function () use ($jalurPublikasiSlug, $jalurPublikasiMeta) {
+        $items = \App\Models\KerjaPraktik::published()
+            ->where('halaman', $jalurPublikasiSlug)
+            ->orderBy('urutan')
+            ->orderBy('id')
+            ->get();
+
+        return view('pages.panduan-akademik', [
+            'items' => $items,
+            'halaman' => $jalurPublikasiSlug,
+            'pageTitle' => $jalurPublikasiMeta['title'],
+            'metaDescription' => $jalurPublikasiMeta['meta'],
+            'breadcrumbParent' => 'Kelulusan Jalur Publikasi Nasional/International',
+            'eyebrow' => 'Kelulusan Jalur Publikasi Nasional/International',
+        ]);
+    })->name($jalurPublikasiSlug);
+}
+
 // 11b. Jadwal Sidang Skripsi
 Route::get('/jadwal-sidang-skripsi', function () {
     $schedules = \App\Models\DefenseSchedule::orderBy('date_time', 'asc')->get();

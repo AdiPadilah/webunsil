@@ -30,6 +30,9 @@ class KerjaPraktik extends Model
         return [
             'alur-kerja-praktik' => 'Alur Pengurusan Kerja Praktik (/alur-pengurusan-kerja-praktik)',
             'alur-skripsi' => 'Alur Pengurusan Skripsi (/alur-pengurusan-skripsi)',
+            'alur-kelulusan-jalur-publikasi' => 'Alur Kelulusan Jalur Publikasi (/alur-kelulusan-jalur-publikasi)',
+            'naskah-akademik-kelulusan-jalur-publikasi' => 'Naskah Akademik Kelulusan Jalur Publikasi (/naskah-akademik-kelulusan-jalur-publikasi)',
+            'informasi-proses-publikasi' => 'Informasi Proses Publikasi (/informasi-proses-publikasi)',
             'kerja-praktik' => 'Kerja Praktik (Halaman Arsip /kerja-praktik)',
             'alur-kp-skripsi' => 'Alur KP & Skripsi (Halaman Arsip)',
         ];
