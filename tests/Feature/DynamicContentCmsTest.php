@@ -138,7 +138,7 @@ class DynamicContentCmsTest extends TestCase
         $this->assertSame(24, Dosen::count());
         $this->assertSame(38, FacilityPhoto::count());
         $this->assertSame(5, Agenda::count());
-        $this->assertSame(5, KemahasiswaanItem::count());
+        $this->assertSame(2, KemahasiswaanItem::count());
 
         $this->get('/')
             ->assertOk()
@@ -1569,12 +1569,12 @@ class DynamicContentCmsTest extends TestCase
 
         $this->assertDatabaseMissing('mitras', ['id' => $mitra->getKey()]);
 
-        // 14. HMS & Ikatan Alumni + Alur Skripsi via Panduan KP & Skripsi
+        // 14. Ikatan Alumni + Alur Skripsi via Panduan KP, Skripsi & Publikasi
         Livewire::test(CreateKemahasiswaanItem::class)
             ->fillForm([
-                'bagian' => 'hms',
-                'judul' => 'Civil Engineering Fair 2027',
-                'deskripsi' => 'Kompetisi maket dan seminar nasional HMS.',
+                'bagian' => 'alumni',
+                'judul' => 'Forum Alumni Teknik Sipil 2027',
+                'deskripsi' => 'Temu alumni dan sharing karier industri konstruksi.',
                 'ikon' => 'fa-solid fa-star',
                 'warna' => 'blue',
                 'is_published' => true,
@@ -1583,23 +1583,23 @@ class DynamicContentCmsTest extends TestCase
             ->assertHasNoFormErrors()
             ->assertRedirect(KemahasiswaanResource::getUrl('index'));
 
-        $hmsItem = KemahasiswaanItem::where('judul', 'Civil Engineering Fair 2027')->firstOrFail();
+        $alumniItem = KemahasiswaanItem::where('judul', 'Forum Alumni Teknik Sipil 2027')->firstOrFail();
 
-        $this->get('/himpunan-mahasiswa')->assertOk()->assertSee('Civil Engineering Fair 2027');
+        $this->get('/ikatan-alumni')->assertOk()->assertSee('Forum Alumni Teknik Sipil 2027');
 
-        Livewire::test(EditKemahasiswaanItem::class, ['record' => $hmsItem->getKey()])
-            ->fillForm(['judul' => 'Civil Fair UNSIL 2027'])
+        Livewire::test(EditKemahasiswaanItem::class, ['record' => $alumniItem->getKey()])
+            ->fillForm(['judul' => 'Forum IKATSI UNSIL 2027'])
             ->call('save')
             ->assertHasNoFormErrors()
             ->assertRedirect(KemahasiswaanResource::getUrl('index'));
 
-        $this->get('/himpunan-mahasiswa')->assertOk()->assertSee('Civil Fair UNSIL 2027');
+        $this->get('/ikatan-alumni')->assertOk()->assertSee('Forum IKATSI UNSIL 2027');
 
         Livewire::test(ListKemahasiswaanItems::class)
-            ->assertCanSeeTableRecords([$hmsItem])
-            ->callTableAction('delete', $hmsItem);
+            ->assertCanSeeTableRecords([$alumniItem])
+            ->callTableAction('delete', $alumniItem);
 
-        $this->assertDatabaseMissing('kemahasiswaan_items', ['id' => $hmsItem->getKey()]);
+        $this->assertDatabaseMissing('kemahasiswaan_items', ['id' => $alumniItem->getKey()]);
 
         Livewire::test(CreateKerjaPraktik::class)
             ->fillForm([

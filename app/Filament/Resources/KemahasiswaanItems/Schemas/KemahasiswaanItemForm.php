@@ -15,12 +15,12 @@ class KemahasiswaanItemForm
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Program Kemahasiswaan (HMS) & Ikatan Alumni')
+            Section::make('Program Ikatan Alumni (IKATSI)')
                 ->schema([
                     Select::make('bagian')
                         ->label('Halaman Tujuan')
                         ->options(KemahasiswaanItem::bagianOptions())
-                        ->default('hms')
+                        ->default('alumni')
                         ->required(),
                     TextInput::make('judul')
                         ->label('Judul Program / Kegiatan')

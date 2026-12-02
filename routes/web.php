@@ -335,9 +335,7 @@ Route::get('/mahasiswa-alumni', function () {
 })->name('mahasiswa-alumni');
 
 Route::get('/himpunan-mahasiswa', function () {
-    $items = \App\Models\KemahasiswaanItem::itemsFor('hms');
-
-    return view('pages.himpunan-mahasiswa', compact('items'));
+    return view('pages.himpunan-mahasiswa');
 })->name('himpunan-mahasiswa');
 
 Route::get('/ikatan-alumni', function () {

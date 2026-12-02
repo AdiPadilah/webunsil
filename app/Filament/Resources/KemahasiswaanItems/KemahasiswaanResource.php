@@ -21,11 +21,11 @@ class KemahasiswaanResource extends Resource
 
     protected static ?string $slug = 'kemahasiswaan-alumni';
 
-    protected static ?string $navigationLabel = 'HMS & Ikatan Alumni';
+    protected static ?string $navigationLabel = 'Ikatan Alumni (IKATSI)';
 
-    protected static ?string $modelLabel = 'Program Kemahasiswaan / Alumni';
+    protected static ?string $modelLabel = 'Program Ikatan Alumni';
 
-    protected static ?string $pluralModelLabel = 'HMS & Ikatan Alumni';
+    protected static ?string $pluralModelLabel = 'Program Ikatan Alumni';
 
     protected static string | UnitEnum | null $navigationGroup = 'Publikasi & Informasi';
 

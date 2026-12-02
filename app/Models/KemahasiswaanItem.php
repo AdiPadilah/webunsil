@@ -38,7 +38,6 @@ class KemahasiswaanItem extends Model
     public static function bagianOptions(): array
     {
         return [
-            'hms' => 'Himpunan Mahasiswa (HMS)',
             'alumni' => 'Ikatan Alumni (IKATSI)',
         ];
     }
@@ -96,39 +95,6 @@ class KemahasiswaanItem extends Model
     public static function defaultCatalog(): array
     {
         return [
-            [
-                'bagian' => 'hms',
-                'judul' => 'SCIENCE UNSIL',
-                'deskripsi' => 'Siliwangi Civil Engineering Creativity (SCIENCE) meliputi National Bridge Design Competition, Lomba Kuat Tekan Beton, Seminar Nasional, dan kunjungan ilmiah.',
-                'ikon' => 'fa-solid fa-bridge',
-                'warna' => 'blue',
-                'tautan_label' => 'Liputan Kompetisi SCIENCE',
-                'tautan_url' => '/berita/kompetisi-jembatan-nasional-science-2026',
-                'urutan' => 1,
-                'is_published' => true,
-            ],
-            [
-                'bagian' => 'hms',
-                'judul' => 'Kompetisi & PKM',
-                'deskripsi' => 'Keikutsertaan dan capaian finalis mahasiswa dalam Lomba Kuat Tekan Beton Nasional, Bridge Design Competition, serta Program Kreativitas Mahasiswa (PKM).',
-                'ikon' => 'fa-solid fa-medal',
-                'warna' => 'amber',
-                'tautan_label' => 'Daftar Prestasi Mahasiswa',
-                'tautan_url' => '/prestasi-mahasiswa',
-                'urutan' => 2,
-                'is_published' => true,
-            ],
-            [
-                'bagian' => 'hms',
-                'judul' => 'Kunjungan Ilmiah & Seminar',
-                'deskripsi' => 'Pembelajaran lapangan langsung pada proyek infrastruktur strategis seperti Bendungan Leuwikeris serta seminar nasional rekayasa sipil berkelanjutan.',
-                'ikon' => 'fa-solid fa-water',
-                'warna' => 'emerald',
-                'tautan_label' => 'Berita Kunjungan Leuwikeris',
-                'tautan_url' => '/berita/kunjungan-ilmiah-bendungan-leuwikeris',
-                'urutan' => 3,
-                'is_published' => true,
-            ],
             [
                 'bagian' => 'alumni',
                 'judul' => 'Tracer Study & Umpan Balik Pengguna',

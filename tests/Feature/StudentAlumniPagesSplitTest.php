@@ -14,7 +14,8 @@ class StudentAlumniPagesSplitTest extends TestCase
         $this->get('/himpunan-mahasiswa')
             ->assertOk()
             ->assertSee('Himpunan Mahasiswa Sipil (HMS)')
-            ->assertSee('SCIENCE UNSIL');
+            ->assertDontSee('Program &amp; Kegiatan Utama', false)
+            ->assertDontSee('SCIENCE UNSIL');
 
         $this->get('/ikatan-alumni')
             ->assertOk()

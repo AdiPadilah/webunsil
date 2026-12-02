@@ -125,7 +125,7 @@
             'color' => '#3730a3',
         ],
         [
-            'label' => 'HMS & Ikatan Alumni',
+            'label' => 'Ikatan Alumni (IKATSI)',
             'sub' => 'Program & Tracer Study',
             'href' => KemahasiswaanResource::getUrl(),
             'icon' => Heroicon::OutlinedUserGroup,

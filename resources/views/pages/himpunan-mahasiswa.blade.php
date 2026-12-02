@@ -6,7 +6,6 @@
 @section('content')
 @php
     $setting = $siteSetting ?? \App\Models\SiteSetting::current();
-    $items = $items ?? \App\Models\KemahasiswaanItem::itemsFor('hms');
 @endphp
 
     {{-- Hero Banner --}}
@@ -71,44 +70,6 @@
                     </div>
                 </div>
             </div>
-
-            {{-- Fokus Kegiatan HMS --}}
-            @if ($items->isNotEmpty())
-                <div class="reveal">
-                    <div class="mb-6">
-                        <h2 class="text-2xl font-bold text-[#0B2A4A] font-heading">Program &amp; Kegiatan Utama</h2>
-                        <p class="text-slate-600 text-sm mt-1">
-                            Rangkaian agenda tahunan mahasiswa Teknik Sipil Universitas Siliwangi dalam bidang akademik, keprofesian, dan pengabdian.
-                        </p>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        @foreach ($items as $item)
-                            <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm hover-lift flex flex-col justify-between">
-                                <div>
-                                    <div class="w-11 h-11 rounded-xl {{ $item->badgeClasses() }} flex items-center justify-center text-lg mb-4">
-                                        <i class="{{ $item->ikon ?: 'fa-solid fa-star' }}"></i>
-                                    </div>
-                                    <h3 class="text-base font-bold text-slate-900 font-heading">{{ $item->judul }}</h3>
-                                    @if (filled($item->deskripsi))
-                                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-                                            {{ $item->deskripsi }}
-                                        </p>
-                                    @endif
-                                </div>
-                                @if (filled($item->tautan_url))
-                                    <div class="mt-5 pt-4 border-t border-slate-100">
-                                        <a href="{{ $item->tautan_url }}" class="text-xs font-semibold text-[#0070BA] hover:underline inline-flex items-center gap-1.5">
-                                            <span>{{ $item->tautan_label ?: 'Selengkapnya' }}</span>
-                                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                                        </a>
-                                    </div>
-                                @endif
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
-            @endif
 
         </div>
     </section>
