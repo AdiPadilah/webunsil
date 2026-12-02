@@ -759,20 +759,23 @@
                             </div>
                         </div>
 
-                        <div class="space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                             @foreach([
-                                'Journal of Sea Research',
-                                'Journal of Ocean Engineering',
-                                'Journal of Continental Shelf',
-                                'Journal of Coastal Conservation',
-                                'Journal of Marine Development',
-                                'Journal of Ocean Dynamics',
-                                'Journal of Hydrology: Regional Studies',
-                                'Journal of Natural Hazards Research',
-                                'Journal of the Transactions on Maritime Science',
-                            ] as $journalName)
-                                <div class="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:border-blue-300 hover:bg-white transition-all duration-200">
-                                    <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">{{ $journalName }}</h4>
+                                ['judul' => 'Journal of Sea Research', 'gambar' => 'images/jurnal/sea_research.jpg'],
+                                ['judul' => 'Journal of Ocean Engineering', 'gambar' => 'images/jurnal/ocean_engineering.jpg'],
+                                ['judul' => 'Journal of Continental Shelf', 'gambar' => 'images/jurnal/continental_shelf.jpg'],
+                                ['judul' => 'Journal of Coastal Conservation', 'gambar' => 'images/jurnal/coastal_conservation.png'],
+                                ['judul' => 'Journal of Marine Development', 'gambar' => 'images/jurnal/springer_marine_development.jpg'],
+                                ['judul' => 'Journal of Ocean Dynamics', 'gambar' => 'images/jurnal/ocean_dynamics.jpg'],
+                                ['judul' => 'Journal of Hydrology: Regional Studies', 'gambar' => 'images/jurnal/hydrology_regional_studies.jpg'],
+                                ['judul' => 'Journal of Natural Hazards Research', 'gambar' => 'images/jurnal/natural_hazards_research.jpg'],
+                                ['judul' => 'Journal of the Transactions on Maritime Science', 'gambar' => 'images/jurnal/toms_maritime_science.jpg'],
+                            ] as $journalItem)
+                                <div class="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:border-blue-300 hover:bg-white hover:shadow-sm transition-all duration-200 flex items-center gap-3.5 group">
+                                    <div class="shrink-0 w-14 sm:w-16 aspect-[3/4] rounded-lg overflow-hidden border border-slate-200 bg-white shadow-xs">
+                                        <img loading="lazy" src="{{ asset($journalItem['gambar']) }}" alt="Sampul {{ $journalItem['judul'] }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                    </div>
+                                    <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0B2A4A] transition-colors">{{ $journalItem['judul'] }}</h4>
                                 </div>
                             @endforeach
                         </div>

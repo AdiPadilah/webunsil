@@ -31,6 +31,7 @@
     $hasPiagamImage = collect($penghargaanList)->contains(fn (array $item): bool => filled($item['gambar'] ?? null))
         || collect($pengalamanList)->contains(fn (array $item): bool => filled($item['gambar'] ?? null))
         || collect($pelatihanList)->contains(fn (array $item): bool => filled($item['gambar'] ?? null))
+        || collect($bagianTambahan)->contains(fn (array $custom): bool => collect($dosen->cleanList($custom['items'] ?? []))->contains(fn (array $item): bool => filled($item['gambar'] ?? ($item['cover'] ?? null))))
         || $publikasiList->contains(fn (array $item): bool => filled($item['gambar'] ?? null));
 
     $kbkThemes = [
@@ -1198,28 +1199,51 @@
                                         </div>
                                     </div>
 
-                                    <div class="space-y-3">
+                                    @php
+                                        $hasItemCover = collect($customItems)->contains(fn (array $item): bool => filled($item['gambar'] ?? ($item['cover'] ?? null)));
+                                        $compactCoverGrid = $hasItemCover && collect($customItems)->every(fn (array $item): bool => blank($item['deskripsi'] ?? null));
+                                    @endphp
+
+                                    <div class="{{ $compactCoverGrid ? 'grid grid-cols-1 sm:grid-cols-2 gap-3.5' : 'space-y-3' }}">
                                         @foreach($customItems as $item)
-                                            <div class="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:border-blue-300 hover:bg-white transition-all duration-200">
-                                                <div class="flex items-start justify-between gap-3 flex-wrap">
-                                                    <div>
-                                                        <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">{{ $item['judul'] ?? '' }}</h4>
-                                                        @if(filled($item['subjudul'] ?? null))
-                                                            <p class="text-xs font-medium text-[#0070BA] mt-0.5">{{ $item['subjudul'] }}</p>
+                                            @php
+                                                $itemCoverPath = $item['gambar'] ?? ($item['cover'] ?? null);
+                                                $itemCoverUrl = filled($itemCoverPath) ? \App\Models\Dosen::resolvePublicUrl($itemCoverPath) : null;
+                                                $itemTitle = $item['judul'] ?? '';
+                                            @endphp
+                                            <div class="{{ $compactCoverGrid ? 'p-3.5 flex items-center gap-3.5' : 'p-4 flex items-start gap-4' }} rounded-xl bg-slate-50/70 border border-slate-200/80 hover:border-blue-300 hover:bg-white hover:shadow-sm transition-all duration-200 group">
+                                                @if($itemCoverUrl)
+                                                    <button type="button"
+                                                            onclick="openPiagamModal(this)"
+                                                            data-src="{{ $itemCoverUrl }}"
+                                                            data-title="{{ $itemTitle }}"
+                                                            data-meta="{{ $custom['judul'] ?? 'Cover Jurnal' }}"
+                                                            aria-label="Perbesar sampul {{ $itemTitle }}"
+                                                            class="shrink-0 w-14 sm:w-16 aspect-[3/4] rounded-lg overflow-hidden border border-slate-200 bg-white shadow-xs cursor-zoom-in">
+                                                        <img loading="lazy" src="{{ $itemCoverUrl }}" alt="Sampul {{ $itemTitle }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                                    </button>
+                                                @endif
+                                                <div class="flex-1 min-w-0">
+                                                    <div class="flex items-start justify-between gap-3 flex-wrap">
+                                                        <div class="min-w-0">
+                                                            <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0B2A4A] transition-colors">{{ $itemTitle }}</h4>
+                                                            @if(filled($item['subjudul'] ?? null))
+                                                                <p class="text-xs font-medium text-[#0070BA] mt-0.5">{{ $item['subjudul'] }}</p>
+                                                            @endif
+                                                        </div>
+                                                        @if(filled($item['tahun'] ?? null))
+                                                            <span class="text-[11px] font-bold text-slate-500 bg-white px-2.5 py-0.5 rounded-md border border-slate-200 font-mono shrink-0">{{ $item['tahun'] }}</span>
                                                         @endif
                                                     </div>
-                                                    @if(filled($item['tahun'] ?? null))
-                                                        <span class="text-[11px] font-bold text-slate-500 bg-white px-2.5 py-0.5 rounded-md border border-slate-200 font-mono shrink-0">{{ $item['tahun'] }}</span>
+                                                    @if(filled($item['deskripsi'] ?? null))
+                                                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">{{ $item['deskripsi'] }}</p>
+                                                    @endif
+                                                    @if(filled($item['url'] ?? null))
+                                                        <a href="{{ $item['url'] }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#0070BA] hover:underline mt-2">
+                                                            Lihat Tautan <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                                                        </a>
                                                     @endif
                                                 </div>
-                                                @if(filled($item['deskripsi'] ?? null))
-                                                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">{{ $item['deskripsi'] }}</p>
-                                                @endif
-                                                @if(filled($item['url'] ?? null))
-                                                    <a href="{{ $item['url'] }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#0070BA] hover:underline mt-2">
-                                                        Lihat Tautan <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
-                                                    </a>
-                                                @endif
                                             </div>
                                         @endforeach
                                     </div>

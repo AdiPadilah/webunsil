@@ -452,7 +452,16 @@ class DynamicContentCmsTest extends TestCase
                 'Pengabdian pada Masyarakat',
                 'Pendampingan UMKM Kerajinan Tangan Tasikmalaya',
                 'Optimalisasi Pekarangan Rumah dengan Kebun Gizi',
-            ]);
+            ])
+            ->assertSee('images/jurnal/sea_research.jpg', false)
+            ->assertSee('images/jurnal/ocean_engineering.jpg', false)
+            ->assertSee('images/jurnal/continental_shelf.jpg', false)
+            ->assertSee('images/jurnal/coastal_conservation.png', false)
+            ->assertSee('images/jurnal/springer_marine_development.jpg', false)
+            ->assertSee('images/jurnal/ocean_dynamics.jpg', false)
+            ->assertSee('images/jurnal/hydrology_regional_studies.jpg', false)
+            ->assertSee('images/jurnal/natural_hazards_research.jpg', false)
+            ->assertSee('images/jurnal/toms_maritime_science.jpg', false);
 
         $this->get('/dosen/sri-wanto')
             ->assertOk()

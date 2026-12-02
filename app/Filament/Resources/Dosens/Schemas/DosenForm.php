@@ -675,6 +675,12 @@ class DosenForm
                                         TextInput::make('url')
                                             ->label('Tautan URL (Opsional)')
                                             ->url(),
+                                        FileUpload::make('gambar')
+                                            ->label('Sampul / Gambar (Opsional)')
+                                            ->image()
+                                            ->disk('public')
+                                            ->directory('jurnal-covers')
+                                            ->columnSpanFull(),
                                     ])
                                     ->columns(3)
                                     ->defaultItems(0)
