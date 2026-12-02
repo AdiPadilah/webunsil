@@ -423,6 +423,7 @@ class DynamicContentCmsTest extends TestCase
         $this->get('/prestasi-mahasiswa')
             ->assertOk()
             ->assertSee('Tirta Adhipermana')
+            ->assertSee('https://unsil.ac.id/2023/11/09/tim-tirta-adhipermana-jurusan-teknik-sipil-universitas-siliwangi-menyabet-juara-1-national-paper-competition-npc-2023/', false)
             ->assertSee('SCIENCE 2026')
             ->assertSee('Fahmi Rahmat Amanulloh, Mahasiswa Unsil Berhasil Terbitkan Tiga Jurnal Internasional')
             ->assertSee('Radar Tasik')

@@ -85,15 +85,15 @@ class PrestasiSeeder extends Seeder
             ],
             [
                 'judul' => 'Tim “Tirta Adhipermana” Juara 1 National Paper Competition 2023',
-                'mahasiswa' => 'Ria (Ketua), Farhan, Alfarozi (Pembimbing: Andhy Romdani, Ph.D.)',
+                'mahasiswa' => 'Ria (Ketua), Farhan, Alfarozi (Pembimbing: Andhy Romdani, S.T., M.Eng., Ph.D.)',
                 'kategori' => 'lomba',
-                'label_meta' => 'Kompetisi Nasional • 26 Oktober 2023',
+                'label_meta' => 'Website Resmi UNSIL • 9 November 2023',
                 'tingkat' => 'Juara 1 Nasional',
                 'tahun' => 2023,
-                'penyelenggara' => 'The 4th AISCE - Universitas Syiah Kuala Banda Aceh',
-                'deskripsi' => 'Tim delegasi mahasiswa Jurusan Teknik Sipil Universitas Siliwangi yang beranggotakan Ria (Ketua), Farhan, dan Alfarozi di bawah bimbingan Andhy Romdani, Ph.D. sukses meraih Juara 1 pada ajang The 4th Aceh International Symposium on Civil Engineering (AISCE 2023) di Universitas Syiah Kuala Banda Aceh. Karya inovatif aplikasi sumur artesis untuk penanganan krisis air pasca-bencana gempa berhasil menyisihkan 81 tim dari berbagai perguruan tinggi terkemuka se-Indonesia.',
+                'penyelenggara' => 'The 4th AISCE – HMS Universitas Syiah Kuala, Aceh • Sumber: Website Resmi UNSIL',
+                'deskripsi' => 'Dilansir dari unsil.ac.id (09/11/2023), tim “Tirta Adhipermana” Jurusan Teknik Sipil Universitas Siliwangi yang beranggotakan Ria (Ketua), Farhan, dan Alfarozi di bawah bimbingan Andhy Romdani, S.T., M.Eng., Ph.D. meraih Juara 1 National Paper Competition (NPC) pada The 4th Aceh International Symposium on Civil Engineering (AISCE 2023), 25–26 Oktober 2023. Mengusung topik “Aplikasi Sumur Artesis Inovatif sebagai Solusi Krisis Air Bersih Pasca-Bencana Gempa Bumi dan Strategi Perwujudan Sustainable Development Goals (SDGs)”, tim ini menyisihkan 81 peserta dari berbagai perguruan tinggi se-Indonesia.',
                 'foto' => 'images/unsil-tirta-adhipermana-npc.jpeg',
-                'link_url' => '/berita/tim-tirta-adhipermana-juara-1-national-paper-competition-2023',
+                'link_url' => 'https://unsil.ac.id/2023/11/09/tim-tirta-adhipermana-jurusan-teknik-sipil-universitas-siliwangi-menyabet-juara-1-national-paper-competition-npc-2023/',
             ],
         ];
 
