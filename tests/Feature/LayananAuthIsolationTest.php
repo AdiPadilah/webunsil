@@ -177,6 +177,23 @@ class LayananAuthIsolationTest extends TestCase
 
         $this->assertAuthenticatedAs($mahasiswa, 'layanan');
 
+        // Logging out from a protected page keeps that page's context on the login screen.
+        $this->followingRedirects()
+            ->post(route('layanan.logout'), [
+                'redirect_to' => url('/alur-pengurusan-skripsi'),
+            ])
+            ->assertOk()
+            ->assertSee('Alur Pengurusan Skripsi')
+            ->assertSee('Anda telah keluar dari sesi Alur Pengurusan Skripsi.')
+            ->assertDontSee('Layanan Terpadu Teknik Sipil');
+
+        $this->assertGuest('layanan');
+
+        $this->post(route('layanan.login'), [
+            'login' => '217002111',
+            'password' => 'rahasia123',
+        ])->assertRedirect(url('/alur-pengurusan-skripsi'));
+
         // Leaving KP/Skripsi pages to a public route logs out only the layanan guard.
         $this->get('/')->assertOk();
         $this->assertGuest('layanan');

@@ -607,6 +607,7 @@
                         </a>
                         <form action="{{ route('layanan.logout') }}" method="POST" class="inline">
                             @csrf
+                            <input type="hidden" name="redirect_to" value="{{ url()->current() }}">
                             <button type="submit" class="px-2.5 py-1 rounded-md bg-white border border-slate-200 hover:border-rose-300 hover:text-rose-600 font-semibold transition">
                                 Keluar
                             </button>

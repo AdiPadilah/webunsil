@@ -225,6 +225,19 @@ Route::post('/layanan/login', function (\Illuminate\Http\Request $request) {
 
 Route::post('/layanan/logout', function (\Illuminate\Http\Request $request) {
     \Illuminate\Support\Facades\Auth::guard('layanan')->logout();
+
+    $sourceUrl = $request->input('redirect_to') ?: $request->headers->get('referer');
+    $sourceSlug = is_string($sourceUrl) ? trim((string) parse_url($sourceUrl, PHP_URL_PATH), '/') : '';
+    $targetTitle = \App\Http\Middleware\AutoLogoutLayanan::PROTECTED_PAGES[$sourceSlug] ?? null;
+
+    if ($targetTitle !== null) {
+        $request->session()->put('layanan_intended', $request->getSchemeAndHttpHost() . '/' . $sourceSlug);
+
+        return redirect()
+            ->route('layanan')
+            ->with('info', "Anda telah keluar dari sesi {$targetTitle}.");
+    }
+
     $request->session()->forget('layanan_intended');
 
     return redirect()->route('layanan')->with('info', 'Anda telah keluar dari sesi Layanan Terpadu.');
