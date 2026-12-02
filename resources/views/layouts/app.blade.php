@@ -586,6 +586,35 @@
 
     
     <main class="flex-grow">
+        @if (Auth::guard('layanan')->check() && request()->is(...\App\Http\Middleware\AutoLogoutLayanan::PROTECTED_PATHS))
+            @php
+                $layananStudent = Auth::guard('layanan')->user();
+            @endphp
+            <div class="bg-sky-50 border-b border-sky-200/80 text-slate-700 text-xs">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center gap-1.5 font-semibold text-[#0B2A4A]">
+                            <i class="fa-solid fa-user-check text-sky-600"></i>
+                            <span class="truncate">{{ $layananStudent->name }}</span>
+                        </span>
+                        @if ($layananStudent->npm)
+                            <span class="font-mono text-[11px] text-slate-500">&bull; NPM {{ $layananStudent->npm }}</span>
+                        @endif
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <a href="{{ route('layanan') }}" class="font-medium text-sky-700 hover:text-sky-900 transition">
+                            Portal Layanan
+                        </a>
+                        <form action="{{ route('layanan.logout') }}" method="POST" class="inline">
+                            @csrf
+                            <button type="submit" class="px-2.5 py-1 rounded-md bg-white border border-slate-200 hover:border-rose-300 hover:text-rose-600 font-semibold transition">
+                                Keluar
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        @endif
         @yield('content')
     </main>
 

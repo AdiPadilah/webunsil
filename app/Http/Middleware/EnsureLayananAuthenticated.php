@@ -1,0 +1,37 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpFoundation\Response;
+
+class EnsureLayananAuthenticated
+{
+    public function handle(Request $request, Closure $next): Response
+    {
+        $guard = Auth::guard('layanan');
+        $user = $guard->user();
+
+        if (
+            ! $guard->check()
+            || ! $user
+            || ! $user->is_active
+            || ($user->isMahasiswa() && ! $user->isVerified())
+            || $user->isAdmin()
+        ) {
+            if ($guard->check()) {
+                $guard->logout();
+            }
+
+            $request->session()->put('layanan_intended', $request->fullUrl());
+
+            return redirect()
+                ->route('layanan')
+                ->with('info', 'Silakan masuk menggunakan akun Layanan Terpadu untuk mengakses halaman Kerja Praktik dan Skripsi.');
+        }
+
+        return $next($request);
+    }
+}

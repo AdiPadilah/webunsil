@@ -119,4 +119,83 @@ class LayananAuthIsolationTest extends TestCase
 
         $this->assertGuest('layanan');
     }
+
+    public function test_kp_and_skripsi_submenus_require_layanan_login_and_redirect_back(): void
+    {
+        $protectedRoutes = [
+            '/alur-pengurusan-kerja-praktik',
+            '/daftar-kerja-praktik',
+            '/dokumentasi-kerja-praktik',
+            '/alur-pengurusan-skripsi',
+            '/jadwal-sidang-skripsi',
+            '/seminar-proposal',
+            '/seminar-hasil',
+            '/sidang-akhir',
+        ];
+
+        foreach ($protectedRoutes as $path) {
+            $this->get($path)->assertRedirect(route('layanan'));
+        }
+
+        // Navigating away to home clears stale intended target so direct portal login goes to portalUrl.
+        $this->get('/')->assertOk();
+
+        $mahasiswa = User::factory()->create([
+            'name'        => 'Budi Santoso',
+            'npm'         => '217002111',
+            'email'       => 'budi@student.unsil.ac.id',
+            'role'        => User::ROLE_MAHASISWA,
+            'password'    => 'rahasia123',
+            'is_active'   => true,
+            'is_verified' => true,
+        ]);
+
+        // Request a protected page as guest, then log in with the Layanan Terpadu account.
+        $this->get('/jadwal-sidang-skripsi')
+            ->assertRedirect(route('layanan'));
+
+        $this->post(route('layanan.login'), [
+            'login' => '217002111',
+            'password' => 'rahasia123',
+        ])->assertRedirect(url('/jadwal-sidang-skripsi'));
+
+        // Session stays active while browsing across all protected KP & Skripsi pages.
+        foreach ($protectedRoutes as $path) {
+            $this->get($path)
+                ->assertOk()
+                ->assertSee('Budi Santoso')
+                ->assertSee('NPM 217002111');
+        }
+
+        $this->assertAuthenticatedAs($mahasiswa, 'layanan');
+
+        // Leaving KP/Skripsi pages to a public route logs out only the layanan guard.
+        $this->get('/')->assertOk();
+        $this->assertGuest('layanan');
+    }
+
+    public function test_unverified_inactive_or_admin_accounts_cannot_bypass_kp_or_skripsi_guard(): void
+    {
+        $unverified = User::factory()->create([
+            'npm' => '217002112',
+            'role' => User::ROLE_MAHASISWA,
+            'is_active' => true,
+            'is_verified' => false,
+        ]);
+
+        $admin = User::factory()->create([
+            'role' => User::ROLE_ADMIN,
+            'is_active' => true,
+        ]);
+
+        $this->actingAs($unverified, 'layanan')
+            ->get('/daftar-kerja-praktik')
+            ->assertRedirect(route('layanan'));
+        $this->assertGuest('layanan');
+
+        $this->actingAs($admin, 'layanan')
+            ->get('/seminar-proposal')
+            ->assertRedirect(route('layanan'));
+        $this->assertGuest('layanan');
+    }
 }

@@ -214,12 +214,18 @@ Route::post('/layanan/login', function (\Illuminate\Http\Request $request) {
     \Illuminate\Support\Facades\Auth::guard('layanan')->login($user, (bool) $request->boolean('remember'));
     $request->session()->regenerate();
 
+    $intendedUrl = $request->session()->pull('layanan_intended');
+    if (is_string($intendedUrl) && str_starts_with($intendedUrl, $request->getSchemeAndHttpHost() . '/')) {
+        return redirect()->to($intendedUrl);
+    }
+
     // Langsung redirect ke tautan Tugas Akhir dari Pengaturan Website Admin
     return redirect()->away(\App\Models\SiteSetting::current()->portalUrl());
 })->name('layanan.login')->middleware('throttle:10,1');
 
-Route::post('/layanan/logout', function () {
+Route::post('/layanan/logout', function (\Illuminate\Http\Request $request) {
     \Illuminate\Support\Facades\Auth::guard('layanan')->logout();
+    $request->session()->forget('layanan_intended');
 
     return redirect()->route('layanan')->with('info', 'Anda telah keluar dari sesi Layanan Terpadu.');
 })->name('layanan.logout');
@@ -374,23 +380,52 @@ Route::get('/kerja-praktik', function () {
     return view('pages.kerja-praktik', compact('items', 'pesertaList'));
 })->name('kerja-praktik');
 
-Route::get('/daftar-kerja-praktik', function () {
-    $pesertaList = \App\Models\PesertaKerjaPraktik::published()
-        ->orderBy('urutan')
-        ->orderBy('id')
-        ->get();
+Route::middleware(\App\Http\Middleware\EnsureLayananAuthenticated::class)->group(function () use ($renderPanduanPage) {
+    Route::get('/daftar-kerja-praktik', function () {
+        $pesertaList = \App\Models\PesertaKerjaPraktik::published()
+            ->orderBy('urutan')
+            ->orderBy('id')
+            ->get();
 
-    return view('pages.daftar-kerja-praktik', compact('pesertaList'));
-})->name('daftar-kerja-praktik');
+        return view('pages.daftar-kerja-praktik', compact('pesertaList'));
+    })->name('daftar-kerja-praktik');
 
-Route::get('/dokumentasi-kerja-praktik', fn () => view('pages.dokumentasi-kerja-praktik'))
-    ->name('dokumentasi-kerja-praktik');
+    Route::get('/dokumentasi-kerja-praktik', fn () => view('pages.dokumentasi-kerja-praktik'))
+        ->name('dokumentasi-kerja-praktik');
 
-Route::get('/alur-pengurusan-kerja-praktik', fn () => $renderPanduanPage('alur-kerja-praktik', 'pages.alur-pengurusan-kerja-praktik'))
-    ->name('alur-pengurusan-kerja-praktik');
+    Route::get('/alur-pengurusan-kerja-praktik', fn () => $renderPanduanPage('alur-kerja-praktik', 'pages.alur-pengurusan-kerja-praktik'))
+        ->name('alur-pengurusan-kerja-praktik');
 
-Route::get('/alur-pengurusan-skripsi', fn () => $renderPanduanPage('alur-skripsi', 'pages.alur-pengurusan-skripsi'))
-    ->name('alur-pengurusan-skripsi');
+    Route::get('/alur-pengurusan-skripsi', fn () => $renderPanduanPage('alur-skripsi', 'pages.alur-pengurusan-skripsi'))
+        ->name('alur-pengurusan-skripsi');
+
+    // 11b. Jadwal Sidang Skripsi
+    Route::get('/jadwal-sidang-skripsi', function () {
+        $schedules = \App\Models\DefenseSchedule::orderBy('date_time', 'asc')->get();
+        return view('pages.jadwal-sidang-skripsi', compact('schedules'));
+    })->name('jadwal-sidang-skripsi');
+
+    // 11c. Seminar Proposal
+    Route::get('/seminar-proposal', function () {
+        $schedules = \App\Models\DefenseSchedule::where('type', 'Seminar Proposal')
+            ->orderBy('date_time', 'asc')->get();
+        return view('pages.seminar-proposal', compact('schedules'));
+    })->name('seminar-proposal');
+
+    // 11d. Seminar Hasil
+    Route::get('/seminar-hasil', function () {
+        $schedules = \App\Models\DefenseSchedule::where('type', 'Seminar Hasil')
+            ->orderBy('date_time', 'asc')->get();
+        return view('pages.seminar-hasil', compact('schedules'));
+    })->name('seminar-hasil');
+
+    // 11e. Sidang Akhir
+    Route::get('/sidang-akhir', function () {
+        $schedules = \App\Models\DefenseSchedule::where('type', 'Sidang Akhir Skripsi')
+            ->orderBy('date_time', 'asc')->get();
+        return view('pages.sidang-akhir', compact('schedules'));
+    })->name('sidang-akhir');
+});
 
 Route::get('/alur-pengurusan-kp-skripsi', fn () => $renderPanduanPage('alur-kp-skripsi', 'pages.alur-pengurusan-kp-skripsi'))
     ->name('alur-pengurusan-kp-skripsi');
@@ -426,33 +461,6 @@ foreach ([
         ]);
     })->name($jalurPublikasiSlug);
 }
-
-// 11b. Jadwal Sidang Skripsi
-Route::get('/jadwal-sidang-skripsi', function () {
-    $schedules = \App\Models\DefenseSchedule::orderBy('date_time', 'asc')->get();
-    return view('pages.jadwal-sidang-skripsi', compact('schedules'));
-})->name('jadwal-sidang-skripsi');
-
-// 11c. Seminar Proposal
-Route::get('/seminar-proposal', function () {
-    $schedules = \App\Models\DefenseSchedule::where('type', 'Seminar Proposal')
-        ->orderBy('date_time', 'asc')->get();
-    return view('pages.seminar-proposal', compact('schedules'));
-})->name('seminar-proposal');
-
-// 11d. Seminar Hasil
-Route::get('/seminar-hasil', function () {
-    $schedules = \App\Models\DefenseSchedule::where('type', 'Seminar Hasil')
-        ->orderBy('date_time', 'asc')->get();
-    return view('pages.seminar-hasil', compact('schedules'));
-})->name('seminar-hasil');
-
-// 11e. Sidang Akhir
-Route::get('/sidang-akhir', function () {
-    $schedules = \App\Models\DefenseSchedule::where('type', 'Sidang Akhir Skripsi')
-        ->orderBy('date_time', 'asc')->get();
-    return view('pages.sidang-akhir', compact('schedules'));
-})->name('sidang-akhir');
 
 // 12. Portal Berita & Informasi
 Route::get('/berita', function () {

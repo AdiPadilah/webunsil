@@ -209,6 +209,15 @@ class DynamicContentCmsTest extends TestCase
                 'Waktu Pelaksanaan',
                 'Status',
             ]);
+        $layananStudent = User::factory()->create([
+            'npm' => '217002901',
+            'role' => User::ROLE_MAHASISWA,
+            'is_active' => true,
+            'is_verified' => true,
+        ]);
+
+        $this->get('/alur-pengurusan-kerja-praktik')->assertRedirect(route('layanan'));
+        $this->actingAs($layananStudent, 'layanan');
         $this->get('/alur-pengurusan-kerja-praktik')->assertOk();
         $this->get('/daftar-kerja-praktik')
             ->assertOk()
@@ -348,6 +357,7 @@ class DynamicContentCmsTest extends TestCase
         $this->get('/tenaga-kependidikan')
             ->assertOk()
             ->assertSee('Tenaga');
+        $this->actingAs($layananStudent, 'layanan');
         $this->get('/seminar-proposal')->assertOk();
         $this->get('/seminar-hasil')->assertOk();
         $this->get('/sidang-akhir')->assertOk();
@@ -969,6 +979,15 @@ class DynamicContentCmsTest extends TestCase
 
         $schedule = DefenseSchedule::where('student_id', '217011001')->firstOrFail();
 
+        $layananStudent = User::factory()->create([
+            'npm' => '217002902',
+            'role' => User::ROLE_MAHASISWA,
+            'is_active' => true,
+            'is_verified' => true,
+        ]);
+
+        $this->actingAs($layananStudent, 'layanan');
+
         $this->get('/jadwal-sidang-skripsi')
             ->assertOk()
             ->assertSee('Rafi Pratama')
@@ -991,6 +1010,8 @@ class DynamicContentCmsTest extends TestCase
             ->call('save')
             ->assertHasNoFormErrors()
             ->assertRedirect(DefenseScheduleResource::getUrl('index'));
+
+        $this->actingAs($layananStudent, 'layanan');
 
         $this->get('/jadwal-sidang-skripsi')
             ->assertOk()
@@ -1290,6 +1311,7 @@ class DynamicContentCmsTest extends TestCase
         $kp = KerjaPraktik::where('judul', 'Syarat Pengajuan Surat Pengantar Kerja Praktik')->firstOrFail();
         $this->assertSame('alur-kerja-praktik', $kp->halaman);
 
+        $this->actingAs($layananStudent, 'layanan');
         $this->get('/alur-pengurusan-kerja-praktik')
             ->assertOk()
             ->assertSee('Syarat Pengajuan Surat Pengantar Kerja Praktik')
@@ -1355,6 +1377,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Berlangsung')
             ->assertDontSee('Mahasiswa Draft KP');
 
+        $this->actingAs($layananStudent, 'layanan');
         $this->get('/daftar-kerja-praktik')
             ->assertOk()
             ->assertSee('Rizky Pratama Putra')
@@ -1643,6 +1666,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertRedirect(KerjaPraktikResource::getUrl('index'));
 
         $alurSkripsi = KerjaPraktik::where('judul', 'Tahap Pengajuan Judul Tugas Akhir')->firstOrFail();
+        $this->actingAs($layananStudent, 'layanan');
         $this->get('/alur-pengurusan-skripsi')->assertOk()->assertSee('Tahap Pengajuan Judul Tugas Akhir');
         $alurSkripsi->delete();
     }
@@ -2167,7 +2191,18 @@ class DynamicContentCmsTest extends TestCase
             '/ikatan-alumni' => 'Ikatan Alumni',
         ];
 
+        $layananStudent = User::factory()->create([
+            'npm' => '217002903',
+            'role' => User::ROLE_MAHASISWA,
+            'is_active' => true,
+            'is_verified' => true,
+        ]);
+
         foreach ($expectedPageHeadings as $path => $heading) {
+            if (in_array(ltrim($path, '/'), \App\Http\Middleware\AutoLogoutLayanan::PROTECTED_PATHS, true)) {
+                $this->actingAs($layananStudent, 'layanan');
+            }
+
             $html = $this->get($path)->assertOk()->getContent();
             $this->assertSame(1, preg_match('/<h1\b[^>]*>(.*?)<\/h1>/is', $html, $match), "Missing <h1> on {$path}");
             $renderedH1 = html_entity_decode(trim(preg_replace('/\s+/', ' ', strip_tags($match[1]))), ENT_QUOTES);
