@@ -69,20 +69,20 @@
                 @endif
 
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left text-xs sm:text-sm">
-                        <thead class="bg-slate-50 text-slate-700 font-bold uppercase text-[11px] border-b border-slate-200">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-50 text-slate-700 font-bold uppercase text-[10px] tracking-wide border-b border-slate-200">
                             <tr>
-                                <th scope="col" class="p-4 text-center w-12">No</th>
-                                <th scope="col" class="p-4 min-w-[160px]">Nama</th>
-                                <th scope="col" class="p-4 whitespace-nowrap">NPM</th>
-                                <th scope="col" class="p-4 min-w-[240px]">Judul Artikel</th>
-                                <th scope="col" class="p-4 min-w-[170px]">Dosen Pembimbing 1</th>
-                                <th scope="col" class="p-4 min-w-[170px]">Dosen Pembimbing 2</th>
-                                <th scope="col" class="p-4 min-w-[170px]">Dosen Penguji 1</th>
-                                <th scope="col" class="p-4 min-w-[170px]">Dosen Penguji 2</th>
-                                <th scope="col" class="p-4 whitespace-nowrap">Nomor Surat</th>
-                                <th scope="col" class="p-4 whitespace-nowrap">Progres</th>
-                                <th scope="col" class="p-4 text-center whitespace-nowrap">Status</th>
+                                <th scope="col" class="px-2.5 py-3.5 text-center w-10">No</th>
+                                <th scope="col" class="px-3 py-3.5">Nama</th>
+                                <th scope="col" class="px-3 py-3.5 whitespace-nowrap">NPM</th>
+                                <th scope="col" class="px-3 py-3.5">Judul Artikel</th>
+                                <th scope="col" class="px-3 py-3.5">Dosen Pembimbing 1</th>
+                                <th scope="col" class="px-3 py-3.5">Dosen Pembimbing 2</th>
+                                <th scope="col" class="px-3 py-3.5">Dosen Penguji 1</th>
+                                <th scope="col" class="px-3 py-3.5">Dosen Penguji 2</th>
+                                <th scope="col" class="px-3 py-3.5 whitespace-nowrap">Nomor Surat</th>
+                                <th scope="col" class="px-3 py-3.5 whitespace-nowrap">Progres</th>
+                                <th scope="col" class="px-3 py-3.5 text-center whitespace-nowrap">Status</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100">
@@ -100,22 +100,22 @@
                                         $item->progres,
                                         $item->status,
                                     ])) }}">
-                                    <td class="p-4 text-center font-semibold text-slate-600 tabular-nums publikasi-row-number">{{ $loop->iteration }}</td>
-                                    <td class="p-4 font-bold text-slate-900">{{ $item->nama_mahasiswa }}</td>
-                                    <td class="p-4 font-mono text-xs text-slate-700 whitespace-nowrap">{{ $item->npm }}</td>
-                                    <td class="p-4 font-medium text-slate-800 leading-snug">{{ $item->judul_artikel }}</td>
-                                    <td class="p-4 text-slate-700">{{ $item->dosen_pembimbing_1 }}</td>
-                                    <td class="p-4 text-slate-700">{{ $item->dosen_pembimbing_2 ?: '-' }}</td>
-                                    <td class="p-4 text-slate-700">{{ $item->dosen_penguji_1 ?: '-' }}</td>
-                                    <td class="p-4 text-slate-700">{{ $item->dosen_penguji_2 ?: '-' }}</td>
-                                    <td class="p-4 font-mono text-xs text-slate-700 whitespace-nowrap">{{ $item->nomor_surat ?: '-' }}</td>
-                                    <td class="p-4 whitespace-nowrap">
-                                        <span class="inline-block px-2.5 py-1 rounded-md text-xs font-medium bg-blue-50 text-[#0B2A4A] border border-blue-200/70">
+                                    <td class="px-2.5 py-3 text-center font-semibold text-slate-600 tabular-nums publikasi-row-number">{{ $loop->iteration }}</td>
+                                    <td class="px-3 py-3 font-bold text-slate-900">{{ $item->nama_mahasiswa }}</td>
+                                    <td class="px-3 py-3 font-mono text-[11px] text-slate-700 whitespace-nowrap">{{ $item->npm }}</td>
+                                    <td class="px-3 py-3 font-medium text-slate-800 leading-snug max-w-[220px]">{{ $item->judul_artikel }}</td>
+                                    <td class="px-3 py-3 text-slate-700">{{ $item->dosen_pembimbing_1 }}</td>
+                                    <td class="px-3 py-3 text-slate-700">{{ $item->dosen_pembimbing_2 ?: '-' }}</td>
+                                    <td class="px-3 py-3 text-slate-700">{{ $item->dosen_penguji_1 ?: '-' }}</td>
+                                    <td class="px-3 py-3 text-slate-700">{{ $item->dosen_penguji_2 ?: '-' }}</td>
+                                    <td class="px-3 py-3 font-mono text-[11px] text-slate-700 whitespace-nowrap">{{ $item->nomor_surat ?: '-' }}</td>
+                                    <td class="px-3 py-3 whitespace-nowrap">
+                                        <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-medium bg-blue-50 text-[#0B2A4A] border border-blue-200/70">
                                             {{ $item->progres }}
                                         </span>
                                     </td>
-                                    <td class="p-4 text-center whitespace-nowrap">
-                                        <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold {{ $item->status_badge_class }}">
+                                    <td class="px-3 py-3 text-center whitespace-nowrap">
+                                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold {{ $item->status_badge_class }}">
                                             {{ $item->status ?? 'Diproses' }}
                                         </span>
                                     </td>
