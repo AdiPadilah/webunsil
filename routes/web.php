@@ -262,7 +262,11 @@ Route::get('/ruang-rapat', function () {
     return view('pages.ruang-rapat');
 })->name('ruang-rapat');
 
-// 8g. Turunan Fasilitas: Ruang Sidang
+// 8g. Turunan Fasilitas: Ruang Seminar & Ruang Sidang
+Route::get('/ruang-seminar', function () {
+    return view('pages.ruang-seminar');
+})->name('ruang-seminar');
+
 Route::get('/ruang-sidang', function () {
     return view('pages.ruang-sidang');
 })->name('ruang-sidang');

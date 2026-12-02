@@ -123,6 +123,36 @@
                     </div>
                 </div>
 
+                {{-- Ruang Seminar --}}
+                <div id="ruang-seminar" class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm group hover:shadow-md transition-shadow hover-lift">
+                    @php
+                        $ruangSeminarCover = \App\Models\FacilityPhoto::galleryFor('ruang-seminar')->first()?->image_url;
+                    @endphp
+                    <a href="{{ route('ruang-seminar') }}" class="block h-48 overflow-hidden bg-slate-100">
+                        @if($ruangSeminarCover)
+                            <img loading="lazy" src="{{ $ruangSeminarCover }}" alt="Ruang Seminar Teknik Sipil"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        @else
+                            <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#0B2A4A] to-[#133E6C]">
+                                <i class="fa-solid fa-chalkboard-user text-5xl text-amber-400/70" aria-hidden="true"></i>
+                            </div>
+                        @endif
+                    </a>
+
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-slate-900 leading-tight group-hover:text-[#0070BA] transition">
+                            <a href="{{ route('ruang-seminar') }}">Ruang Seminar</a>
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-2">
+                            Ruang presentasi dan seminar akademik Program Studi S-1 Teknik Sipil untuk seminar keilmuan, kuliah tamu, dan pemaparan karya ilmiah.
+                        </p>
+                        <a href="{{ route('ruang-seminar') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0070BA] hover:underline mt-4">
+                            <span>Lihat Detail Ruang Seminar</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
                 {{-- 5. Ruang Sidang --}}
                 <div id="ruang-sidang" class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm group hover:shadow-md transition-shadow hover-lift">
                     <a href="{{ route('ruang-sidang') }}" class="block h-48 overflow-hidden bg-slate-100">

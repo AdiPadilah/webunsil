@@ -175,6 +175,12 @@ class DynamicContentCmsTest extends TestCase
                 '<span>Karya Dosen</span>',
                 route('buku'),
                 route('publikasi'),
+            ], false)
+            ->assertSeeInOrder([
+                route('auditorium'),
+                route('ruang-seminar'),
+                route('ruang-sidang'),
+                route('ruang-rapat'),
             ], false);
 
         $this->get('/karya-dosen')->assertNotFound();
@@ -2141,6 +2147,7 @@ class DynamicContentCmsTest extends TestCase
             '/kelas' => 'Ruang Kelas',
             '/aula' => 'Ruang Aula',
             '/auditorium' => 'Ruang Auditorium',
+            '/ruang-seminar' => 'Ruang Seminar',
             '/ruang-sidang' => 'Ruang Sidang',
             '/ruang-rapat' => 'Ruang Rapat',
             '/ruang-konsentrasi-keahlian' => 'Konsentrasi Bidang Keahlian (KBK)',

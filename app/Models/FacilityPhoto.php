@@ -46,6 +46,7 @@ class FacilityPhoto extends Model
             'ruang-rapat' => 'Ruang Rapat',
             'aula' => 'Ruang Aula',
             'auditorium' => 'Ruang Auditorium',
+            'ruang-seminar' => 'Ruang Seminar',
             'laboratorium' => 'Laboratorium',
         ];
     }
