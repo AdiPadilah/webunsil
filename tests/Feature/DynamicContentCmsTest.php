@@ -424,6 +424,8 @@ class DynamicContentCmsTest extends TestCase
             ->assertOk()
             ->assertSee('Tirta Adhipermana')
             ->assertSee('https://unsil.ac.id/2023/11/09/tim-tirta-adhipermana-jurusan-teknik-sipil-universitas-siliwangi-menyabet-juara-1-national-paper-competition-npc-2023/', false)
+            ->assertSee('Kolaborasi Riset Teknik Sipil UNSIL dalam Penanganan Sedimentasi Segara Anakan')
+            ->assertSee('https://unsil.ac.id/2024/03/22/pelantikan-pengurus-hathi-cabang-banjar-periode-2024-2027-dan-fgd-penanganan-sedimentasi-segara-anakan-dalam-rangka-hari-air-dunia-ke-32-kerjasama-bbws-citanduy-dengan-jurusan-teknik-sipil-unsil/', false)
             ->assertSee('SCIENCE 2026')
             ->assertSee('Fahmi Rahmat Amanulloh, Mahasiswa Unsil Berhasil Terbitkan Tiga Jurnal Internasional')
             ->assertSee('Radar Tasik')

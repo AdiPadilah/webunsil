@@ -32,7 +32,7 @@
                             Pelantikan Pengurus HATHI Cabang Banjar &amp; FGD Penanganan Sedimentasi Segara Anakan bersama Jurusan Teknik Sipil UNSIL
                         </h1>
                         <p class="text-sm text-slate-500 mt-3">
-                            Ditulis oleh <strong class="text-slate-700">Humas UNSIL</strong> &bull; Sumber: <a href="https://unsil.ac.id/2024/03/22/" target="_blank" class="text-blue-700 font-semibold hover:underline">unsil.ac.id</a>
+                            Ditulis oleh <strong class="text-slate-700">Humas UNSIL</strong> &bull; Sumber: <a href="https://unsil.ac.id/2024/03/22/pelantikan-pengurus-hathi-cabang-banjar-periode-2024-2027-dan-fgd-penanganan-sedimentasi-segara-anakan-dalam-rangka-hari-air-dunia-ke-32-kerjasama-bbws-citanduy-dengan-jurusan-teknik-sipil-unsil/" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-semibold hover:underline">unsil.ac.id</a>
                         </p>
                     </div>
 
