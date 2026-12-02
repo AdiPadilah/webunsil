@@ -109,6 +109,90 @@
                 </div>
             </div>
 
+            {{-- Aktivitas Resmi HMS (Sumber Website UNSIL) --}}
+            @php
+                $hmsActivities = [
+                    [
+                        'date' => '23 Oktober 2026',
+                        'tag' => 'Kunjungan Ilmiah • SCIENCE 2026',
+                        'title' => 'Himpunan Mahasiswa Sipil Universitas Siliwangi Perluas Wawasan Keteknikan melalui Kunjungan Ilmiah ke Bendungan Leuwikeris',
+                        'summary' => 'HMS UNSIL melaksanakan kunjungan ilmiah ke Bendungan Leuwikeris (22/10/2026) bersama jajaran dosen Teknik Sipil dan Unit Pengelola Bendungan (UPB) Leuwikeris untuk mempelajari konstruksi, instrumentasi, pemantauan deformasi, rembesan, serta bangunan pelimpah.',
+                        'image' => 'images/unsil-kunjungan-leuwikeris.jpeg',
+                        'url' => 'https://unsil.ac.id/2026/10/23/himpunan-mahasiswa-sipil-universitas-siliwangi-perluas-wawasan-keteknikan-melalui-kunjungan-ilmiah-ke-bendungan-leuwikeris/',
+                    ],
+                    [
+                        'date' => '20 Oktober 2026',
+                        'tag' => 'Seminar Nasional • SCIENCE 2026',
+                        'title' => 'Seminar Nasional SCIENCE 2026 Himpunan Mahasiswa Sipil UNSIL Angkat Strategi Pembangunan Jalan Tol Berkelanjutan',
+                        'summary' => 'HMS FT UNSIL menggelar Seminar Nasional bertema “Sustainable Strategies for Toll Road Construction and Planning” di Auditorium Rektorat UNSIL bersama pimpinan fakultas/prodi dan narasumber PT Adhi Karya (Persero) Tbk.',
+                        'image' => 'images/unsil-seminar-jalan-tol.jpeg',
+                        'url' => 'https://unsil.ac.id/2026/10/20/seminar-nasional-science-2026-himpunan-mahasiswa-sipil-unsil-angkat-strategi-pembangunan-jalan-tol-berkelanjutan/',
+                    ],
+                    [
+                        'date' => '20 Oktober 2026',
+                        'tag' => 'Kompetisi Nasional • SCIENCE 2026',
+                        'title' => 'Himpunan Mahasiswa Sipil FT-Unsil Selenggarakan Babak Final National Bridge Design Competition dalam Ajang Bergengsi SCIENCE 2026',
+                        'summary' => 'HMS FT UNSIL menggelar babak final National Bridge Design Competition di Aula Gedung Teknik Sipil UNSIL (19/10/2026) yang mempertemukan tim finalis perancang jembatan dari UNDIP dan UNTIDAR bersama dewan juri dosen Teknik Sipil UNSIL.',
+                        'image' => 'images/unsil-final-bridge-competition.jpeg',
+                        'url' => 'https://unsil.ac.id/2026/10/20/himpunan-mahasiswa-sipil-ft-unsil-selenggarakan-babak-final-national-bridge-design-competition-dalam-ajang-bergengsi-science-2026/',
+                    ],
+                ];
+            @endphp
+
+            <div class="space-y-6 reveal">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                    <div>
+                        <span class="text-xs text-[#0070BA] font-semibold uppercase tracking-wider block">
+                            Liputan Resmi unsil.ac.id
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-[#0B2A4A] font-heading mt-1">
+                            Aktivitas Himpunan Mahasiswa Sipil
+                        </h2>
+                    </div>
+                    <span class="text-xs text-slate-500 inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-newspaper text-[#0070BA]"></i>
+                        Sumber Berita: Website Resmi UNSIL (unsil.ac.id)
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    @foreach($hmsActivities as $activity)
+                        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col group hover:shadow-md transition">
+                            <div class="aspect-[16/10] bg-slate-100 overflow-hidden relative">
+                                <img loading="lazy"
+                                     src="{{ asset($activity['image']) }}"
+                                     alt="{{ $activity['title'] }}"
+                                     class="w-full h-full object-cover object-[center_30%] group-hover:scale-105 transition-transform duration-500">
+                                <span class="absolute top-3 left-3 bg-[#0B2A4A]/90 backdrop-blur-sm text-white text-[11px] font-semibold px-3 py-1 rounded-full">
+                                    {{ $activity['date'] }}
+                                </span>
+                            </div>
+                            <div class="p-6 flex flex-col flex-1">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0070BA] mb-2">
+                                    {{ $activity['tag'] }}
+                                </span>
+                                <h3 class="text-base sm:text-lg font-bold text-[#0B2A4A] font-heading leading-snug mb-3">
+                                    {{ $activity['title'] }}
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5 flex-1">
+                                    {{ $activity['summary'] }}
+                                </p>
+                                <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                                    <a href="{{ $activity['url'] }}"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="inline-flex items-center gap-2 text-xs font-semibold text-[#0070BA] hover:text-[#005a96] hover:underline">
+                                        <span>Baca di Website UNSIL</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                    </a>
+                                    <span class="text-[11px] text-slate-400">unsil.ac.id</span>
+                                </div>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            </div>
+
         </div>
     </section>
 
