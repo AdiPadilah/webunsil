@@ -36,14 +36,20 @@ class DokumentasiKerjaPraktikForm
                         ->label('Judul Kegiatan / Media (Opsional)')
                         ->columnSpanFull(),
                     FileUpload::make('media_file')
-                        ->label(fn (Get $get): string => $get('media_type') === 'video' ? 'Upload Video (MP4 / WebM / MOV)' : 'Upload Foto Dokumentasi')
+                        ->label(fn (Get $get): string => $get('media_type') === 'video' ? 'Upload Video (MP4 / WebM / MOV)' : 'Upload Foto / Video Dokumentasi')
                         ->disk('public')
                         ->directory('dokumentasi-kp')
-                        ->acceptedFileTypes(fn (Get $get): array => $get('media_type') === 'video'
-                            ? ['video/mp4', 'video/webm', 'video/quicktime']
-                            : ['image/jpeg', 'image/png', 'image/webp', 'image/gif'])
-                        ->maxSize(51200)
-                        ->helperText('Foto: JPG/PNG/WebP. Video: MP4/WebM/MOV (maks. 50 MB), atau isi tautan video di bawah.')
+                        ->acceptedFileTypes([
+                            'image/jpeg',
+                            'image/png',
+                            'image/webp',
+                            'image/gif',
+                            'video/mp4',
+                            'video/webm',
+                            'video/quicktime',
+                        ])
+                        ->maxSize(40960)
+                        ->helperText('Foto: JPG/PNG/WebP. Video: MP4/WebM/MOV (maks. 40 MB), atau isi tautan video di bawah.')
                         ->dehydrated(fn (mixed $state, ?DokumentasiKerjaPraktik $record): bool => filled($state) || $record === null)
                         ->columnSpanFull(),
                     TextInput::make('video_url')

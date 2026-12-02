@@ -1333,6 +1333,27 @@ class DynamicContentCmsTest extends TestCase
 
         $this->assertDatabaseMissing('dokumentasi_kerja_praktiks', ['id' => $dokKp->getKey()]);
 
+        Livewire::test(CreateDokumentasiKerjaPraktik::class)
+            ->fillForm([
+                'media_type' => 'video',
+                'angkatan' => '2023',
+                'judul' => 'Video Lapangan KP MP4',
+                'media_file' => UploadedFile::fake()->create('210mcr.mp4', 12000, 'video/mp4'),
+                'is_published' => true,
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(DokumentasiKerjaPraktikResource::getUrl('index'));
+
+        $dokKpVideo = DokumentasiKerjaPraktik::where('judul', 'Video Lapangan KP MP4')->firstOrFail();
+        $this->assertSame('video', $dokKpVideo->media_type);
+        $this->get('/dokumentasi-kerja-praktik')
+            ->assertOk()
+            ->assertSee('Video Dokumentasi Kerja Praktik')
+            ->assertSee('Video Lapangan KP MP4')
+            ->assertSee('<video', false);
+        $dokKpVideo->delete();
+
         // 10. Galeri Fasilitas - Create, Read, Preserve Seeded Image on Edit, Delete
         $this->seed(FacilityPhotoSeeder::class);
 

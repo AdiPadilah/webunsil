@@ -43,6 +43,22 @@ class DokumentasiKerjaPraktik extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+        static::saving(function (self $record): void {
+            if (filled($record->media_file)) {
+                $ext = strtolower(pathinfo((string) $record->media_file, PATHINFO_EXTENSION));
+                if (in_array($ext, ['mp4', 'webm', 'mov', 'm4v', 'avi'], true)) {
+                    $record->media_type = 'video';
+                } elseif (in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true)) {
+                    $record->media_type = 'foto';
+                }
+            } elseif (filled($record->video_url)) {
+                $record->media_type = 'video';
+            }
+        });
+    }
+
     public function getMediaUrlAttribute(): ?string
     {
         return static::resolvePublicUrl($this->media_file);
