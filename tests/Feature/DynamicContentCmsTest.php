@@ -134,7 +134,7 @@ class DynamicContentCmsTest extends TestCase
         $this->assertSame(24, Penelitian::count());
         $this->assertSame(9, Pengabdian::count());
         $this->assertSame(25, Buku::count());
-        $this->assertSame(7, Prestasi::count());
+        $this->assertSame(8, Prestasi::count());
         $this->assertSame(24, Dosen::count());
         $this->assertSame(38, FacilityPhoto::count());
         $this->assertSame(5, Agenda::count());
@@ -444,7 +444,9 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('PT Adhi Karya (Persero) Tbk.')
             ->assertSee('10th World Water Forum 2024')
             ->assertSee('https://unsil.ac.id/2026/10/20/himpunan-mahasiswa-sipil-ft-unsil-selenggarakan-babak-final-national-bridge-design-competition-dalam-ajang-bergengsi-science-2026/', false)
-            ->assertSee('https://unsil.ac.id/2023/11/09/tim-tirta-adhipermana-jurusan-teknik-sipil-universitas-siliwangi-menyabet-juara-1-national-paper-competition-npc-2023/', false);
+            ->assertSee('https://unsil.ac.id/2023/11/09/tim-tirta-adhipermana-jurusan-teknik-sipil-universitas-siliwangi-menyabet-juara-1-national-paper-competition-npc-2023/', false)
+            ->assertSee('Firman Abdurrohman')
+            ->assertSee('https://unsil.ac.id/2018/05/17/program-kreatifitas-mahasiswa-pkm-jalur-sutra-bulak-laut/', false);
 
         $this->get('/dosen')
             ->assertOk()

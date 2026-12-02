@@ -95,6 +95,18 @@ class PrestasiSeeder extends Seeder
                 'foto' => 'images/unsil-tirta-adhipermana-npc.jpeg',
                 'link_url' => 'https://unsil.ac.id/2023/11/09/tim-tirta-adhipermana-jurusan-teknik-sipil-universitas-siliwangi-menyabet-juara-1-national-paper-competition-npc-2023/',
             ],
+            [
+                'judul' => 'Program Kreativitas Mahasiswa (PKM) Teknik Sipil: “Jalur Sutra Bulak Laut”',
+                'mahasiswa' => 'Firman Abdurrohman & Tim (Pembimbing: Andhy Romdani, S.T., M.Eng.)',
+                'kategori' => 'lomba',
+                'label_meta' => 'Website Resmi UNSIL • 17 Mei 2018',
+                'tingkat' => 'Pendanaan Nasional Ristekdikti',
+                'tahun' => 2018,
+                'penyelenggara' => 'Ristekdikti • Program Studi Teknik Sipil FT UNSIL • Sumber: Website Resmi UNSIL',
+                'deskripsi' => 'Dilansir dari unsil.ac.id (17/05/2018), tim Program Kreativitas Mahasiswa (PKM) Pengabdian kepada Masyarakat Program Studi Teknik Sipil FT UNSIL yang diketuai Firman Abdurrohman bersama dosen pembina Andhy Romdani, S.T., M.Eng. berhasil lolos pendanaan nasional Ristekdikti 2018 ke jajaran tim nasional perguruan tinggi terpilih melalui program pemberdayaan masyarakat festival kuliner hasil laut di Bulak Laut, Pangandaran (12–13/05/2018).',
+                'foto' => 'images/unsil-pkm-bulak-laut-2018.jpg',
+                'link_url' => 'https://unsil.ac.id/2018/05/17/program-kreatifitas-mahasiswa-pkm-jalur-sutra-bulak-laut/',
+            ],
         ];
 
         foreach (array_reverse($items) as $row) {
