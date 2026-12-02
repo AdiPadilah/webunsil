@@ -43,9 +43,11 @@
                 <button type="button" onclick="filterPrestasi('publikasi')" class="filter-btn px-4 py-2 rounded-full text-xs font-medium transition bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200" data-cat="publikasi">
                     Publikasi &amp; Riset
                 </button>
-                <button type="button" onclick="filterPrestasi('jembatan')" class="filter-btn px-4 py-2 rounded-full text-xs font-medium transition bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200" data-cat="jembatan">
-                    Rancang Jembatan
-                </button>
+                @if($prestasis->where('kategori', 'jembatan')->isNotEmpty())
+                    <button type="button" onclick="filterPrestasi('jembatan')" class="filter-btn px-4 py-2 rounded-full text-xs font-medium transition bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200" data-cat="jembatan">
+                        Rancang Jembatan
+                    </button>
+                @endif
             </div>
 
             @if($prestasis->isNotEmpty())
