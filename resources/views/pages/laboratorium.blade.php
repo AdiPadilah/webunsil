@@ -26,7 +26,7 @@
             'foto' => 'images/laboratorium/lab-sda-flume-1.jpg',
             'fallback' => 'images/laboratorium/lab-sda-panel.jpg',
             'tools' => [
-                ['judul' => 'Saluran Terbuka (Flume) Armfield', 'gambar' => 'images/laboratorium/alat-flume-armfield.jpg', 'landscape' => true],
+                ['judul' => 'Saluran Terbuka (Flume) Armfield', 'gambar' => 'images/laboratorium/alat-flume-armfield.jpg'],
             ],
         ],
         [
