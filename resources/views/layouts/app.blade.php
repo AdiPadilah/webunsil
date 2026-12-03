@@ -365,7 +365,7 @@
 
                     
                     <div class="relative dropdown">
-                        <a href="{{ route('tentang-kami') }}" id="nav-tentang" class="nav-link px-2 py-1.5 hover:text-amber-400 hover:bg-unsil-navhover rounded-lg flex items-center space-x-1 transition whitespace-nowrap {{ request()->routeIs('tentang-kami', 'visi-misi', 'sejarah', 'dosen', 'tenaga-kependidikan') ? 'active-nav text-amber-400' : '' }}">
+                        <a href="{{ route('tentang-kami') }}" id="nav-tentang" class="nav-link px-2 py-1.5 hover:text-amber-400 hover:bg-unsil-navhover rounded-lg flex items-center space-x-1 transition whitespace-nowrap {{ request()->routeIs('tentang-kami', 'visi-misi', 'sejarah', 'dosen', 'tenaga-kependidikan', 'tenaga-kependidikan.show') ? 'active-nav text-amber-400' : '' }}">
                             <span>Tentang Kami</span>
                             <i class="fa-solid fa-chevron-down text-[8px] text-slate-400 ml-0.5"></i>
                         </a>
@@ -373,7 +373,7 @@
                             <a href="{{ route('visi-misi') }}" class="nav-link block px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('visi-misi') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">Visi &amp; Misi</a>
                             <a href="{{ route('sejarah') }}" class="nav-link block px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('sejarah') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">Sejarah Program Studi</a>
                             <a href="{{ route('dosen') }}" class="nav-link block px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('dosen') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">Dosen</a>
-                            <a href="{{ route('tenaga-kependidikan') }}" class="nav-link block px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('tenaga-kependidikan') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">Tenaga Kependidikan</a>
+                            <a href="{{ route('tenaga-kependidikan') }}" class="nav-link block px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('tenaga-kependidikan', 'tenaga-kependidikan.show') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">Tenaga Kependidikan</a>
                         </div>
                     </div>
 
@@ -524,11 +524,11 @@
 
         
         <div id="mobile-menu" class="hidden lg:hidden bg-slate-900 border-b border-slate-800 px-6 pt-3 pb-6 space-y-2 text-sm text-slate-200">
-            <a href="{{ route('tentang-kami') }}" class="nav-link block py-2 hover:text-amber-400 border-b border-slate-800 {{ request()->routeIs('tentang-kami', 'visi-misi', 'sejarah', 'dosen', 'tenaga-kependidikan') ? 'text-amber-400 font-bold' : '' }}">Tentang Kami</a>
+            <a href="{{ route('tentang-kami') }}" class="nav-link block py-2 hover:text-amber-400 border-b border-slate-800 {{ request()->routeIs('tentang-kami', 'visi-misi', 'sejarah', 'dosen', 'tenaga-kependidikan', 'tenaga-kependidikan.show') ? 'text-amber-400 font-bold' : '' }}">Tentang Kami</a>
             <a href="{{ route('visi-misi') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('visi-misi') ? 'text-amber-400 font-bold' : '' }}">&mdash; Visi &amp; Misi</a>
             <a href="{{ route('sejarah') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('sejarah') ? 'text-amber-400 font-bold' : '' }}">&mdash; Sejarah Program Studi</a>
             <a href="{{ route('dosen') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('dosen') ? 'text-amber-400 font-bold' : '' }}">&mdash; Dosen</a>
-            <a href="{{ route('tenaga-kependidikan') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('tenaga-kependidikan') ? 'text-amber-400 font-bold' : '' }}">&mdash; Tenaga Kependidikan</a>
+            <a href="{{ route('tenaga-kependidikan') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('tenaga-kependidikan', 'tenaga-kependidikan.show') ? 'text-amber-400 font-bold' : '' }}">&mdash; Tenaga Kependidikan</a>
 
             <span class="block py-2 border-b border-slate-800 cursor-default select-none {{ request()->routeIs('kurikulum', 'layanan', 'kerja-praktik', 'daftar-kerja-praktik', 'dokumentasi-kerja-praktik', 'alur-pengurusan-kp-skripsi', 'alur-pengurusan-kerja-praktik', 'alur-pengurusan-skripsi', 'jadwal-sidang-skripsi', 'seminar-proposal', 'seminar-hasil', 'sidang-akhir', 'alur-kelulusan-jalur-publikasi', 'naskah-akademik-kelulusan-jalur-publikasi', 'informasi-proses-publikasi') ? 'text-amber-400 font-bold' : '' }}">Akademik</span>
             <a href="{{ route('kurikulum') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('kurikulum') ? 'text-amber-400 font-bold' : '' }}">&mdash; Kurikulum</a>

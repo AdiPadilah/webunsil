@@ -6,14 +6,12 @@
 @section('content')
 @php
     $tendiks = $tendiks ?? \App\Models\TenagaKependidikan::published()->orderBy('urutan')->orderBy('id')->get();
+    $bidangCounts = $tendiks->countBy('bidang');
 @endphp
 
     {{-- Hero Banner --}}
-    <section class="bg-gradient-to-r from-[#0B2A4A] via-[#0e355c] to-[#133E6C] text-white py-12 md:py-16 relative overflow-hidden border-b border-blue-950">
-        <div class="absolute inset-0 opacity-10 bg-repeat pointer-events-none mix-blend-screen"
-             style="background-image: url('{{ asset('images/corak-busur-white.png') }}'); background-size: 200px auto;"></div>
-        
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section class="bg-[#0B2A4A] text-white py-12 md:py-16 border-b border-blue-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <nav class="flex items-center gap-2 text-xs text-amber-400 mb-3 font-medium flex-wrap">
                 <a href="{{ route('home') }}" class="hover:underline flex items-center gap-1.5 text-slate-300 hover:text-amber-400 transition"><i class="fa-solid fa-house text-[10px]"></i> Beranda</a>
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
@@ -24,65 +22,74 @@
             <p class="text-[#0070BA] font-medium text-xs">
                 Layanan Administrasi, Laboratorium &amp; Dukungan Akademik
             </p>
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black font-heading tracking-tight text-white mt-1">
-                Tenaga <span class="text-amber-400">Kependidikan</span>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white mt-1">
+                Tenaga Kependidikan
             </h1>
         </div>
     </section>
 
-    <section class="py-16 md:py-24 bg-slate-50 min-h-[45vh]">
+    {{-- Main Content Section (Selaras Layout Halaman Dosen) --}}
+    <section class="py-12 sm:py-14 bg-slate-50 min-h-screen">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            {{-- Tab Filter Bidang Layanan --}}
+            <div class="mb-12 overflow-x-auto scrollbar-hide">
+                <div class="flex items-center gap-1 p-1.5 bg-slate-100/90 rounded-xl border shadow-inner min-w-max mx-auto w-fit">
+                    <button type="button" onclick="filterTendikBidang('all', this)" class="tendik-tab-btn whitespace-nowrap px-2.5 py-1 rounded-lg font-bold text-[11px] uppercase tracking-wide transition-all duration-200 shadow-md bg-[#0B2A4A] text-amber-400 border border-amber-400/40">
+                        Semua Tendik ({{ $tendiks->count() }})
+                    </button>
+                    @foreach(\App\Models\TenagaKependidikan::bidangOptions() as $bidangKey => $bidangName)
+                        <button type="button" onclick="filterTendikBidang('{{ $bidangKey }}', this)" class="tendik-tab-btn whitespace-nowrap px-2.5 py-1 rounded-lg font-bold text-[11px] uppercase tracking-wide transition-all duration-200 bg-white hover:bg-blue-50 text-slate-700 hover:text-[#0B2A4A] border">
+                            {{ $bidangName }} ({{ $bidangCounts->get($bidangKey, 0) }})
+                        </button>
+                    @endforeach
+                </div>
+            </div>
+
             @if ($tendiks->isNotEmpty())
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-7">
+                <div id="tendik-grid" class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-7 mb-14">
                     @foreach ($tendiks as $tendik)
-                        <div class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col">
-                            <div class="aspect-square overflow-hidden bg-slate-100 flex items-center justify-center">
-                                @if ($tendik->foto_url)
-                                    <img loading="lazy" src="{{ $tendik->foto_url }}"
+                        @php
+                            $profileUrl = $tendik->profile_url;
+                            $fotoUrl = $tendik->foto_url;
+                        @endphp
+                        <a href="{{ $profileUrl ?? '#' }}"
+                           class="tendik-item bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col group cursor-pointer border border-transparent hover:border-[#0070BA]/40 relative"
+                           data-bidang="{{ $tendik->bidang }}">
+                            <div class="aspect-square overflow-hidden bg-slate-100 relative">
+                                @if ($fotoUrl)
+                                    <img loading="lazy" src="{{ $fotoUrl }}"
                                          alt="{{ $tendik->nama }}"
-                                         class="w-full h-full object-cover object-top"
-                                         loading="lazy">
+                                         class="w-full h-full object-cover object-top pointer-events-none group-hover:scale-105 transition-transform duration-300">
                                 @else
-                                    <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#0B2A4A]/5 to-[#0070BA]/10 text-[#0B2A4A]/30">
+                                    <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#0B2A4A]/5 to-[#0070BA]/10 text-[#0B2A4A]/35 group-hover:scale-105 transition-transform duration-300">
                                         <i class="fa-solid fa-user-tie text-5xl"></i>
                                     </div>
                                 @endif
+                                <span class="absolute top-2 right-2 bg-[#0B2A4A]/80 backdrop-blur-sm text-amber-400 text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 shadow-sm opacity-90 group-hover:opacity-100">
+                                    <i class="fa-solid fa-address-card text-[9px]"></i> Profil
+                                </span>
                             </div>
 
                             <div class="p-4 flex-1 flex flex-col items-center text-center justify-between">
                                 <div class="w-full">
-                                    <span class="inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0B2A4A] mb-2 uppercase tracking-wide">
+                                    <span class="inline-block text-[10px] font-medium px-2 py-0.5 rounded-sm mb-2 {{ $tendik->badge_class }} tracking-wide uppercase opacity-90">
                                         {{ $tendik->bidang_label }}
                                     </span>
-                                    <h3 class="font-bold text-slate-900 text-sm leading-snug">
+                                    <h3 class="font-semibold text-slate-800 text-sm leading-snug group-hover:text-[#0070BA] transition line-clamp-2">
                                         {{ $tendik->nama }}
                                     </h3>
-                                    <p class="text-xs text-slate-600 mt-1">
+                                    <p class="text-xs text-slate-500 mt-1 line-clamp-2">
                                         {{ $tendik->jabatan }}
                                     </p>
-                                    @if (filled($tendik->nip))
-                                        <p class="text-[11px] text-slate-400 font-mono mt-1.5">
-                                            NIP/NITK: {{ $tendik->nip }}
-                                        </p>
-                                    @endif
                                 </div>
 
-                                @if (filled($tendik->email) || filled($tendik->telepon))
-                                    <div class="mt-3 pt-2.5 border-t border-slate-100 w-full space-y-1 text-[11px] text-slate-500">
-                                        @if (filled($tendik->email))
-                                            <a href="mailto:{{ $tendik->email }}" class="block hover:text-[#0070BA] truncate">
-                                                <i class="fa-regular fa-envelope mr-1"></i>{{ $tendik->email }}
-                                            </a>
-                                        @endif
-                                        @if (filled($tendik->telepon))
-                                            <p class="truncate">
-                                                <i class="fa-solid fa-phone mr-1"></i>{{ $tendik->telepon }}
-                                            </p>
-                                        @endif
-                                    </div>
-                                @endif
+                                <div class="mt-3 pt-2.5 border-t border-slate-100 w-full flex items-center justify-center gap-1.5 text-xs font-semibold text-[#0070BA] group-hover:text-[#0B2A4A] transition">
+                                    <span>Lihat Biodata Lengkap</span>
+                                    <i class="fa-solid fa-arrow-right text-[10px] transform group-hover:translate-x-1 transition-transform"></i>
+                                </div>
                             </div>
-                        </div>
+                        </a>
                     @endforeach
                 </div>
             @else
@@ -94,4 +101,28 @@
         </div>
     </section>
 
+    @push('styles')
+    <style>
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+    @endpush
+
+    @push('scripts')
+    <script>
+        function filterTendikBidang(category, btn) {
+            document.querySelectorAll('.tendik-tab-btn').forEach(function (b) {
+                b.classList.remove('bg-[#0B2A4A]', 'text-amber-400', 'border-amber-400/40', 'shadow-md');
+                b.classList.add('bg-white', 'text-slate-700', 'hover:bg-blue-50', 'hover:text-[#0B2A4A]');
+            });
+            btn.classList.remove('bg-white', 'text-slate-700', 'hover:bg-blue-50', 'hover:text-[#0B2A4A]');
+            btn.classList.add('bg-[#0B2A4A]', 'text-amber-400', 'border-amber-400/40', 'shadow-md');
+
+            document.querySelectorAll('.tendik-item').forEach(function (item) {
+                const match = category === 'all' || item.dataset.bidang === category;
+                item.style.display = match ? '' : 'none';
+            });
+        }
+    </script>
+    @endpush
 @endsection

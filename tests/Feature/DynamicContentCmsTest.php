@@ -361,7 +361,29 @@ class DynamicContentCmsTest extends TestCase
             ], false);
         $this->get('/tenaga-kependidikan')
             ->assertOk()
-            ->assertSee('Tenaga');
+            ->assertSee('Tenaga Kependidikan')
+            ->assertSee('Semua Tendik (2)')
+            ->assertSee('Tazkiatunafs Sholihah, S.T.')
+            ->assertSee('Pranata Laboratorium Pendidikan Ahli Pertama')
+            ->assertSee('Cucu Saepudin')
+            ->assertSee(route('tenaga-kependidikan.show', 'tazkiatunafs-sholihah'), false)
+            ->assertSee(route('tenaga-kependidikan.show', 'cucu-saepudin'), false);
+
+        $this->get('/tenaga-kependidikan/tazkiatunafs-sholihah')
+            ->assertOk()
+            ->assertSee('Tazkiatunafs Sholihah, S.T.')
+            ->assertSee('199807272025062013')
+            ->assertSee('Bandingan Analisis Gagal Lahan Pada Daerah Irigasi Cimulu')
+            ->assertSee('Proyek Bendungan Leuwikeris Paket 4');
+
+        $this->get('/tenaga-kependidikan/cucu-saepudin')
+            ->assertOk()
+            ->assertSee('Cucu Saepudin')
+            ->assertSee('cucusaepudin28@gmail.com')
+            ->assertSee('Campuran beton mutu tinggi 55 MPa dengan bahan tambah Sikamen')
+            ->assertSee('Gedung Asrama (5 Lantai) Pesantren Al-Idrisiyyah Cisayong')
+            ->assertDontSee('3206271907880005')
+            ->assertDontSee('Pacihayan');
         $this->actingAs($layananStudent, 'layanan');
         $this->get('/seminar-proposal')->assertOk();
         $this->get('/seminar-hasil')->assertOk();

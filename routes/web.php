@@ -65,6 +65,16 @@ Route::get('/tenaga-kependidikan', function () {
     return view('pages.tenaga-kependidikan', compact('tendiks'));
 })->name('tenaga-kependidikan');
 
+Route::get('/tenaga-kependidikan/{slug}', function (string $slug) {
+    $tendik = \App\Models\TenagaKependidikan::where('slug', $slug)->first();
+
+    if (! $tendik || ! $tendik->is_published) {
+        abort(404);
+    }
+
+    return view('pages.tenaga-kependidikan-detail', compact('tendik'));
+})->name('tenaga-kependidikan.show');
+
 // Profil Dosen Khusus & Dinamis (terhubung penuh ke Admin Dosen, Buku, Penelitian & Pengabdian)
 $renderDosenProfile = function (string $dosenSlug, ?string $routeName = null, bool $requireDb = false) {
     $dosen = \App\Models\Dosen::where('slug', $dosenSlug)
