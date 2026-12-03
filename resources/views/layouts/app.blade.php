@@ -469,9 +469,8 @@
                             </a>
 
                             {{-- Turunan 4: Jurnal (link langsung ke portal OJS Akselerasi) --}}
-                            <a href="https://jurnal.unsil.ac.id/index.php/akselerasi/id" target="_blank" rel="noopener noreferrer" class="nav-link flex items-center justify-between px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap">
-                                <span>Jurnal</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-slate-400"></i>
+                            <a href="https://jurnal.unsil.ac.id/index.php/akselerasi/id" target="_blank" rel="noopener noreferrer" class="nav-link block px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap">
+                                Jurnal
                             </a>
 
                         </div>
