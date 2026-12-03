@@ -91,7 +91,7 @@ class TenagaKependidikanSeeder extends Seeder
                         'deskripsi' => 'Pelaksanaan kerja praktik lapangan pada Proyek Strategis Nasional Bendungan Leuwikeris Paket 4.',
                     ],
                 ],
-                'urutan' => 1,
+                'urutan' => 2,
                 'is_published' => true,
             ],
             [
@@ -341,7 +341,7 @@ class TenagaKependidikanSeeder extends Seeder
                         'deskripsi' => 'Perencanaan bangunan gedung Islamic Center Kecamatan Singaparna di komplek perkantoran Bupati Kab. Tasikmalaya.',
                     ],
                 ],
-                'urutan' => 2,
+                'urutan' => 1,
                 'is_published' => true,
             ],
         ];

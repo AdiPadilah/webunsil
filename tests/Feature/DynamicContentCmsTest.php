@@ -368,6 +368,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Pranata Laboratorium Pendidikan Ahli Pertama')
             ->assertSee('Cucu Saepudin')
             ->assertSee('Laboran Teknik Sipil')
+            ->assertSeeInOrder(['Cucu Saepudin', 'Tazkiatunafs Sholihah, S.T.'])
             ->assertSee('images/tendik/tazkiatunafs-sholihah.jpg', false)
             ->assertSee(route('tenaga-kependidikan.show', 'tazkiatunafs-sholihah'), false)
             ->assertSee(route('tenaga-kependidikan.show', 'cucu-saepudin'), false);
