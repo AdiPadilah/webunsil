@@ -34,16 +34,22 @@ return new class extends Migration
         ]));
         $dosen->save();
 
+        $coverSource = public_path('images/buku/drainase-perkotaan.jpg');
+        $coverTarget = 'buku-covers/drainase-perkotaan.jpg';
+        if (is_file($coverSource) && ! Storage::disk('public')->exists($coverTarget)) {
+            Storage::disk('public')->put($coverTarget, file_get_contents($coverSource));
+        }
+
         $books = [
             [
                 'judul' => 'Drainase Perkotaan',
-                'penulis' => 'Intan Nuriskha Rachma, S.T., M.T.',
+                'penulis' => 'Intan Nuriskha Rachma, Effy Hidayaty, Muh. Taufik Iqbal, Muji Listyo Widodo, Miskar Maini, Ahmad Syapawi, Erni Yuniarti, Tera Melya Patrice Sihombing, Anna Rosytha, Eris Nur Dirman',
                 'penulis_route' => 'dosen.intan-nuriskha',
                 'kategori' => 'non-fiksi',
                 'label' => 'Buku Referensi',
                 'tahun' => 2026,
                 'isbn' => '978-634-7526-35-9',
-                'cover' => null,
+                'cover' => is_file($coverSource) ? $coverTarget : null,
                 'is_published' => true,
             ],
             [
