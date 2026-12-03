@@ -36,7 +36,7 @@
             'foto' => 'images/laboratorium/lab-geoteknik-triaxial.jpg',
             'fallback' => 'images/laboratorium/lab-geoteknik-ruang.jpg',
             'tools' => [
-                ['judul' => 'Perangkat Uji Triaxial & Panel Kontrol', 'gambar' => 'images/laboratorium/alat-triaxial-geoteknik.jpg', 'landscape' => true],
+                ['judul' => 'Perangkat Uji Triaxial & Panel Kontrol', 'gambar' => 'images/laboratorium/alat-triaxial-geoteknik.jpg'],
                 ['judul' => 'Alat Uji Sondir Hidrolik (CPT)', 'gambar' => 'images/laboratorium/alat-sondir-hidrolik.jpg'],
             ],
         ],
@@ -133,7 +133,6 @@
                                             @php
                                                 $toolFile = public_path($tool['gambar']);
                                                 $toolSrc = asset($tool['gambar']) . (is_file($toolFile) ? '?v=' . filemtime($toolFile) : '');
-                                                $isLandscapeTool = (bool) ($tool['landscape'] ?? false);
                                             @endphp
                                             <button type="button"
                                                     onclick="openLabToolModal(this)"
@@ -142,7 +141,7 @@
                                                     data-title="{{ $tool['judul'] }}"
                                                     data-lab="{{ $lab['nama'] }}"
                                                     aria-label="Perbesar foto {{ $tool['judul'] }}"
-                                                    class="{{ $isLandscapeTool ? 'w-36 sm:w-40' : 'w-[88px] sm:w-24' }} flex flex-col rounded-lg border border-slate-200 bg-white hover:border-[#0070BA]/70 hover:shadow-sm p-1 text-left transition-all duration-200 cursor-zoom-in group focus:outline-none focus:ring-2 focus:ring-[#0070BA]">
+                                                    class="w-[88px] sm:w-24 flex flex-col rounded-lg border border-slate-200 bg-white hover:border-[#0070BA]/70 hover:shadow-sm p-1 text-left transition-all duration-200 cursor-zoom-in group focus:outline-none focus:ring-2 focus:ring-[#0070BA]">
                                                 <div class="relative h-[70px] sm:h-[76px] w-full rounded overflow-hidden bg-slate-100/75 flex items-center justify-center shrink-0">
                                                     <img loading="lazy" decoding="async"
                                                          src="{{ $toolSrc }}"
