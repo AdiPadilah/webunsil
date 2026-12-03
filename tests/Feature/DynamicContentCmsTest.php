@@ -148,7 +148,7 @@ class DynamicContentCmsTest extends TestCase
         $this->assertSame(1, SiteSetting::count());
         $this->assertSame(24, Penelitian::count());
         $this->assertSame(9, Pengabdian::count());
-        $this->assertSame(25, Buku::count());
+        $this->assertSame(28, Buku::count());
         $this->assertSame(5, Prestasi::count());
         $this->assertSame(24, Dosen::count());
         $this->assertSame(38, FacilityPhoto::count());
@@ -459,8 +459,14 @@ class DynamicContentCmsTest extends TestCase
 
         $this->get('/buku')
             ->assertOk()
-            ->assertSee('Buku Referensi &amp; Monograf (21)', false)
+            ->assertSee('Buku Referensi &amp; Monograf (24)', false)
             ->assertSee('Fiksi / Sastra (4)')
+            ->assertSee('Drainase Perkotaan')
+            ->assertSee('978-634-7526-35-9')
+            ->assertSee('Mekanika Bahan')
+            ->assertSee('978-634-7214-53-9')
+            ->assertSee('Teknologi Beton')
+            ->assertSee('978-634-7905-78-9')
             ->assertSee('Dasar-Dasar Survey dan Pemetaan')
             ->assertSee('978-634-7214-92-8')
             ->assertSee('/storage/buku-covers/dasar-dasar-survey-dan-pemetaan.jpg', false)
@@ -666,6 +672,26 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Sandra Melly, Iranita Haryono, Ely Mulyati, Dyah Setyawati, Andi Ibrahim Yunus, Hidayanto, Eddy Jajang Jaya Atmaja, Ulmardi')
             ->assertDontSee('Ir. Eddy Jajang Jaya Atmaja')
             ->assertDontSee('PENGALMAN KERJA');
+
+        $this->get('/dosen/intan-nuriskha')
+            ->assertOk()
+            ->assertSee('Intan Nuriskha Rachma, S.T., M.T.')
+            ->assertSee('Asisten Ahli')
+            ->assertSee('NUPTK: 5941771672230312')
+            ->assertSee('Institut Teknologi Bandung (ITB)')
+            ->assertSee('Universitas Pendidikan Indonesia (UPI)')
+            ->assertSee('Fiako Engineering')
+            ->assertSee('Institut Teknologi Garut')
+            ->assertSee('Desain Elemen Struktur Baja')
+            ->assertSee('5D BIM Application Basic Level Cubicost TBQ')
+            ->assertSee('Pengaruh Variasi Ketinggian Tekanan Beton Segar Terhadap Ketahanan Formwork pada Struktur Pile Cap Jembatan')
+            ->assertSee('10.37058/aks.v6i2.14036')
+            ->assertSee('Inovasi Alat Press Batako Semi Manual untuk Meningkatkan Produktivitas dan Kualitas Produk di PD. Sinar Beton')
+            ->assertSee('Drainase Perkotaan')
+            ->assertSee('Mekanika Bahan')
+            ->assertSee('Teknologi Beton')
+            ->assertSee('Transportasi Perkerasan Jalan')
+            ->assertDontSee('Intitut Teknologi Garut');
     }
 
     public function test_unpublished_records_stay_hidden_and_filament_pages_render(): void
