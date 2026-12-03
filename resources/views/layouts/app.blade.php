@@ -445,7 +445,7 @@
                         </div>
                     </div>
                     
-                    {{-- Riset dan Kolaborasi (Dropdown: Penelitian, Pengabdian, Kolaborasi) --}}
+                    {{-- Riset dan Kolaborasi (Dropdown: Penelitian, Pengabdian, Kolaborasi, Jurnal) --}}
                     <div class="relative dropdown">
                         <span id="nav-riset" class="nav-link px-2 py-1.5 hover:text-amber-400 hover:bg-unsil-navhover rounded-lg flex items-center space-x-1 transition whitespace-nowrap cursor-default select-none {{ request()->routeIs('penelitian', 'pengabdian', 'kolaborasi') ? 'active-nav text-amber-400' : '' }}" aria-haspopup="true" tabindex="0">
                             <span>Riset dan Kolaborasi</span>
@@ -466,6 +466,12 @@
                             {{-- Turunan 3: Kolaborasi --}}
                             <a href="{{ route('kolaborasi') }}" class="nav-link block px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('kolaborasi') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">
                                 Kolaborasi
+                            </a>
+
+                            {{-- Turunan 4: Jurnal (link langsung ke portal OJS Akselerasi) --}}
+                            <a href="https://jurnal.unsil.ac.id/index.php/akselerasi/id" target="_blank" rel="noopener noreferrer" class="nav-link flex items-center justify-between px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap">
+                                <span>Jurnal</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-slate-400"></i>
                             </a>
 
                         </div>
@@ -563,6 +569,7 @@
             <a href="{{ route('penelitian') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('penelitian') ? 'text-amber-400 font-bold' : '' }}">&mdash; Penelitian</a>
             <a href="{{ route('pengabdian') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('pengabdian') ? 'text-amber-400 font-bold' : '' }}">&mdash; Pengabdian</a>
             <a href="{{ route('kolaborasi') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('kolaborasi') ? 'text-amber-400 font-bold' : '' }}">&mdash; Kolaborasi</a>
+            <a href="https://jurnal.unsil.ac.id/index.php/akselerasi/id" target="_blank" rel="noopener noreferrer" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs">&mdash; Jurnal</a>
             <span class="block py-2 border-b border-slate-800 cursor-default select-none {{ request()->routeIs('buku', 'publikasi') ? 'text-amber-400 font-bold' : '' }}">Karya Dosen</span>
             <a href="{{ route('buku') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('buku') ? 'text-amber-400 font-bold' : '' }}">&mdash; Buku</a>
             <a href="{{ route('publikasi') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('publikasi') ? 'text-amber-400 font-bold' : '' }}">&mdash; Publikasi</a>

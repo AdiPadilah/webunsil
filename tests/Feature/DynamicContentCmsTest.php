@@ -174,6 +174,7 @@ class DynamicContentCmsTest extends TestCase
                 route('penelitian'),
                 route('pengabdian'),
                 route('kolaborasi'),
+                'https://jurnal.unsil.ac.id/index.php/akselerasi/id',
             ], false)
             ->assertDontSee('/karya-dosen', false)
             ->assertSeeInOrder([
