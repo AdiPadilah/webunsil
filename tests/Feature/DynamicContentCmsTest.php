@@ -369,6 +369,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Cucu Saepudin')
             ->assertSee('Laboran Teknik Sipil')
             ->assertSeeInOrder(['Cucu Saepudin', 'Tazkiatunafs Sholihah, S.T.'])
+            ->assertSee('images/tendik/cucu-saepudin.jpg', false)
             ->assertSee('images/tendik/tazkiatunafs-sholihah.jpg', false)
             ->assertSee(route('tenaga-kependidikan.show', 'tazkiatunafs-sholihah'), false)
             ->assertSee(route('tenaga-kependidikan.show', 'cucu-saepudin'), false);
@@ -385,6 +386,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertOk()
             ->assertSee('Cucu Saepudin')
             ->assertSee('Laboran Teknik Sipil')
+            ->assertSee('images/tendik/cucu-saepudin.jpg', false)
             ->assertSee('cucusaepudin28@gmail.com')
             ->assertSee('Campuran beton mutu tinggi 55 MPa dengan bahan tambah Sikamen')
             ->assertSee('Gedung Asrama (5 Lantai) Pesantren Al-Idrisiyyah Cisayong')

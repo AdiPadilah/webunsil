@@ -103,7 +103,7 @@ class TenagaKependidikanSeeder extends Seeder
                 'homebase' => 'Program Studi S-1 Teknik Sipil • Fakultas Teknik Universitas Siliwangi',
                 'email' => 'cucusaepudin28@gmail.com',
                 'telepon' => '(0265) 330634',
-                'foto' => null,
+                'foto' => 'images/tendik/cucu-saepudin.jpg',
                 'biografi' => 'Tenaga Kependidikan (Laboran) pada Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi (Jl. Mugarsari, Kec. Tamansari, Kota Tasikmalaya). Alumni S-1 Teknik Sipil Universitas Siliwangi (2006–2012) yang memiliki rekam jejak luas sejak tahun 2007 dalam perencanaan struktur bangunan gedung, jembatan, jaringan irigasi, breakwater pelabuhan, investigasi tanah lapangan (Sondir & SPT), serta manajemen proyek konstruksi industri dan bangunan bertingkat.',
                 'keahlian' => [
                     'Investigasi Tanah (Uji Sondir & SPT)',
