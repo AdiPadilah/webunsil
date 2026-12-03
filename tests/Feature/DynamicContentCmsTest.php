@@ -1405,7 +1405,7 @@ class DynamicContentCmsTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('Lihat 5 Laboratorium');
+            ->assertSee('Lihat 6 Laboratorium');
 
         // 9. Panduan KP & Skripsi - Create (default ke Alur Pengurusan Kerja Praktik), Read, Hide Unpublished, Update, Delete
         KerjaPraktik::create([
@@ -2393,6 +2393,9 @@ class DynamicContentCmsTest extends TestCase
 
         $this->get('/laboratorium')
             ->assertOk()
+            ->assertSee('6 Unit Laboratorium Teknik Sipil UNSIL')
+            ->assertSee('Laboratorium Komputasi')
+            ->assertSee('images/laboratorium/lab-komputasi.jpg', false)
             ->assertSee('Galeri Laboratorium')
             ->assertSee('mesin uji UTM VTS')
             ->assertSee('saluran terbuka (flume) Armfield')

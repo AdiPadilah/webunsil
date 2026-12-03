@@ -58,6 +58,14 @@
             'fallback' => 'images/workshop-obe.jpg',
             'tools' => [],
         ],
+        [
+            'id' => 'lab-komputasi',
+            'nama' => 'Laboratorium Komputasi',
+            'deskripsi' => 'Pusat praktikum komputasi teknik sipil dan rekayasa digital yang dilengkapi deretan komputer workstation, layar proyektor, serta ruangan berpenyejuk udara di Kampus 2 Mugarsari. Mendukung pembelajaran pemodelan struktur (SAP2000, ETABS), perancangan CAD dan Building Information Modeling (BIM), serta simulasi numerik ketekniksipilan.',
+            'foto' => 'images/laboratorium/lab-komputasi.jpg',
+            'fallback' => 'images/laboratorium/lab-mrk-bim-kelas.jpg',
+            'tools' => [],
+        ],
     ];
 @endphp
 
@@ -93,19 +101,18 @@
                     Fasilitas Praktikum &amp; Riset Terpadu
                 </p>
                 <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 font-heading tracking-tight">
-                    5 Unit Laboratorium Teknik Sipil UNSIL
+                    6 Unit Laboratorium Teknik Sipil UNSIL
                 </h2>
                 <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
                     Setiap laboratorium dikelola oleh dosen pembina dan pranata laboratorium bersertifikat untuk menjamin keselamatan kerja, akurasi data uji, serta kesesuaian dengan standar industri konstruksi nasional.
                 </p>
             </div>
 
-            {{-- Daftar Laboratorium: Alternating Editorial Rows --}}
+            {{-- Daftar Laboratorium: Foto Kiri, Deskripsi & Alat Kanan --}}
             <div class="space-y-10 lg:space-y-14 border-t border-slate-200 pt-10 sm:pt-12">
-                @foreach ($labs as $index => $lab)
-                    @php $isReversed = $index % 2 === 1; @endphp
+                @foreach ($labs as $lab)
                     <article id="{{ $lab['id'] }}" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-                        <div class="lg:col-span-5 {{ $isReversed ? 'lg:order-2' : '' }}">
+                        <div class="lg:col-span-5">
                             <div class="relative max-w-[420px] mx-auto lg:mx-0 rounded-2xl overflow-hidden shadow-sm border border-slate-200 aspect-[16/10] bg-slate-900 group">
                                 <img loading="lazy" src="{{ asset($lab['foto']) }}"
                                      alt="{{ $lab['nama'] }} FT UNSIL"
@@ -114,7 +121,7 @@
                             </div>
                         </div>
 
-                        <div class="lg:col-span-7 {{ $isReversed ? 'lg:order-1' : '' }}">
+                        <div class="lg:col-span-7">
                             <h3 class="text-xl sm:text-2xl font-bold font-heading text-slate-900 tracking-tight leading-snug mb-2">
                                 {{ $lab['nama'] }}
                             </h3>
