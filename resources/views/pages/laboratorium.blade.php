@@ -123,12 +123,12 @@
                             </p>
 
                             @if (! empty($lab['tools']))
-                                <div class="mt-4 pt-3.5 border-t border-slate-100">
-                                    <p class="text-[11px] font-bold uppercase tracking-wider text-[#0070BA] mb-2.5 flex items-center gap-1.5">
-                                        <i class="fa-solid fa-toolbox text-[10px]" aria-hidden="true"></i>
+                                <div class="mt-3 pt-3 border-t border-slate-100">
+                                    <p class="text-[10px] font-bold uppercase tracking-wider text-[#0070BA] mb-2 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-toolbox text-[9px]" aria-hidden="true"></i>
                                         Alat Laboratorium <span class="font-normal normal-case text-slate-400">(klik untuk perbesar)</span>
                                     </p>
-                                    <div class="flex flex-wrap gap-2.5">
+                                    <div class="flex flex-wrap gap-2">
                                         @foreach ($lab['tools'] as $tool)
                                             <button type="button"
                                                     onclick="openLabToolModal(this)"
@@ -137,17 +137,17 @@
                                                     data-title="{{ $tool['judul'] }}"
                                                     data-lab="{{ $lab['nama'] }}"
                                                     aria-label="Perbesar foto {{ $tool['judul'] }}"
-                                                    class="w-[calc(50%-0.3125rem)] sm:w-28 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[#0070BA]/70 hover:shadow-md p-1.5 text-left transition-all duration-200 cursor-zoom-in group focus:outline-none focus:ring-2 focus:ring-[#0070BA]">
-                                                <div class="relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-white border border-slate-100 flex items-center justify-center">
+                                                    class="w-20 rounded-lg border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[#0070BA]/70 hover:shadow-sm p-1 text-left transition-all duration-200 cursor-zoom-in group focus:outline-none focus:ring-2 focus:ring-[#0070BA]">
+                                                <div class="relative aspect-[4/3] w-full rounded-md overflow-hidden bg-white border border-slate-100 flex items-center justify-center">
                                                     <img loading="lazy" decoding="async"
                                                          src="{{ asset($tool['gambar']) }}"
                                                          alt="{{ $tool['judul'] }}"
                                                          class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300">
-                                                    <span class="absolute bottom-1 right-1 w-5 h-5 rounded-md bg-[#0B2A4A]/80 text-white group-hover:text-amber-400 flex items-center justify-center text-[9px] shadow-xs transition-colors" aria-hidden="true">
+                                                    <span class="absolute bottom-0.5 right-0.5 w-4 h-4 rounded bg-[#0B2A4A]/80 text-white group-hover:text-amber-400 flex items-center justify-center text-[8px] shadow-2xs transition-colors" aria-hidden="true">
                                                         <i class="fa-solid fa-magnifying-glass-plus"></i>
                                                     </span>
                                                 </div>
-                                                <span class="mt-1.5 px-0.5 text-[11px] font-semibold text-slate-700 group-hover:text-[#0B2A4A] leading-snug line-clamp-2 block">
+                                                <span class="mt-1 px-0.5 text-[10px] font-semibold text-slate-700 group-hover:text-[#0B2A4A] leading-tight line-clamp-2 block">
                                                     {{ $tool['judul'] }}
                                                 </span>
                                             </button>
