@@ -4,6 +4,62 @@
 @section('meta_description', 'Fasilitas laboratorium kejuruan Program Studi S-1 Teknik Sipil FT Universitas Siliwangi Kampus 2 Mugarsari.')
 
 @section('content')
+@php
+    $labs = [
+        [
+            'id' => 'lab-struktur',
+            'nama' => 'Laboratorium Rekayasa Struktur dan Bahan',
+            'deskripsi' => 'Pusat praktikum mekanika bahan serta pengujian kekuatan beton, baja tulangan, dan agregat sesuai standar SNI di Kampus 2 Mugarsari. Dilengkapi mesin uji UTM VTS, mesin kuat tekan beton, portal Loading Frame KRS, serta overhead crane untuk pengujian beban komponen struktur.',
+            'foto' => 'images/laboratorium/lab-struktur-utm-2.jpg',
+            'fallback' => 'images/lab-civil.jpg',
+            'tools' => [
+                ['judul' => 'Mesin Uji UTM VTS', 'gambar' => 'images/laboratorium/alat-utm-vts.jpg'],
+                ['judul' => 'Mesin Kuat Tekan & Lentur VTS', 'gambar' => 'images/laboratorium/alat-kuat-tekan-vts.jpg'],
+                ['judul' => 'Portal Loading Frame KRS & Crane', 'gambar' => 'images/laboratorium/alat-loading-frame-krs.jpg'],
+                ['judul' => 'Ultrasonic Cleaner', 'gambar' => 'images/laboratorium/alat-ultrasonic-cleaner.jpg'],
+            ],
+        ],
+        [
+            'id' => 'lab-sda',
+            'nama' => 'Laboratorium Rekayasa Sumber Daya Air',
+            'deskripsi' => 'Fasilitas praktikum hidraulika, hidrologi terapan, dan aliran fluida untuk kajian sistem irigasi, drainase, serta pengendalian banjir di Kampus 2 Mugarsari. Dilengkapi saluran terbuka (flume) Armfield beserta panel kendali aliran dan kontrol gelombang.',
+            'foto' => 'images/laboratorium/lab-sda-flume-1.jpg',
+            'fallback' => 'images/laboratorium/lab-sda-panel.jpg',
+            'tools' => [
+                ['judul' => 'Saluran Terbuka (Flume) Armfield', 'gambar' => 'images/laboratorium/alat-flume-armfield.jpg'],
+            ],
+        ],
+        [
+            'id' => 'lab-geoteknik',
+            'nama' => 'Laboratorium Rekayasa Geoteknik',
+            'deskripsi' => 'Ruang pengujian mekanika tanah untuk mengetahui sifat fisis, kuat geser, daya dukung fondasi, serta kestabilan lereng di Kampus 2 Mugarsari. Mendukung praktikum mahasiswa dan penelitian geoteknik terapan melalui pengujian Triaxial, uji sondir, serta penyelidikan karakteristik tanah lapangan.',
+            'foto' => 'images/laboratorium/lab-geoteknik-triaxial.jpg',
+            'fallback' => 'images/laboratorium/lab-geoteknik-ruang.jpg',
+            'tools' => [
+                ['judul' => 'Perangkat Uji Triaxial & Panel Kontrol', 'gambar' => 'images/laboratorium/alat-triaxial-geoteknik.jpg'],
+                ['judul' => 'Alat Uji Sondir Hidrolik (CPT)', 'gambar' => 'images/laboratorium/alat-sondir-hidrolik.jpg'],
+            ],
+        ],
+        [
+            'id' => 'lab-transportasi',
+            'nama' => 'Laboratorium Rekayasa Transportasi dan Jalan Raya',
+            'deskripsi' => 'Pusat praktikum pengujian bahan perkerasan jalan raya, campuran aspal, dan analisis rekayasa lalu lintas di Kampus 2 Mugarsari. Memfasilitasi pengujian mutu perkerasan seperti Marshall Test, survei lalu lintas, serta kajian kinerja geometrik jalan dan transportasi berkelanjutan.',
+            'foto' => 'images/unsil-seminar-jalan-tol.jpeg',
+            'fallback' => 'images/gedung-unsil.jpg',
+            'tools' => [
+                ['judul' => 'Mesin Core Drill Perkerasan Jalan', 'gambar' => 'images/laboratorium/alat-core-drill.jpg'],
+            ],
+        ],
+        [
+            'id' => 'lab-mrk',
+            'nama' => 'Laboratorium Manajemen Rekayasa Konstruksi',
+            'deskripsi' => 'Sarana praktikum manajemen proyek konstruksi, penjadwalan kerja, estimasi anggaran biaya (RAB), dan penerapan K3 konstruksi di Kampus 2 Mugarsari. Terintegrasi dengan studio komputasi berfasilitas smart display untuk perancangan CAD, analisis struktur digital, serta Building Information Modeling (BIM).',
+            'foto' => 'images/laboratorium/lab-mrk-bim-kelas.jpg',
+            'fallback' => 'images/workshop-obe.jpg',
+            'tools' => [],
+        ],
+    ];
+@endphp
 
     {{-- Hero Banner --}}
     <section class="bg-gradient-to-r from-[#0B2A4A] via-[#0e355c] to-[#133E6C] text-white py-12 md:py-16 relative overflow-hidden border-b border-blue-950">
@@ -46,107 +102,62 @@
 
             {{-- Daftar Laboratorium: Alternating Editorial Rows --}}
             <div class="space-y-16 lg:space-y-24 border-t border-slate-200 pt-12 sm:pt-16">
-
-                {{-- 01. Lab Rekayasa Struktur dan Bahan (Foto Kiri, Teks Kanan) --}}
-                <article id="lab-struktur" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                    <div class="lg:col-span-6">
-                        <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 aspect-[16/10] bg-slate-900 group">
-                            <img loading="lazy" src="{{ asset('images/laboratorium/lab-struktur-utm-2.jpg') }}"
-                                 alt="Laboratorium Rekayasa Struktur dan Bahan FT UNSIL"
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                                 onerror="this.src='{{ asset('images/lab-civil.jpg') }}'">
+                @foreach ($labs as $index => $lab)
+                    @php $isReversed = $index % 2 === 1; @endphp
+                    <article id="{{ $lab['id'] }}" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                        <div class="lg:col-span-6 {{ $isReversed ? 'lg:order-2' : '' }}">
+                            <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 aspect-[16/10] bg-slate-900 group">
+                                <img loading="lazy" src="{{ asset($lab['foto']) }}"
+                                     alt="{{ $lab['nama'] }} FT UNSIL"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                     onerror="this.src='{{ asset($lab['fallback']) }}'">
+                            </div>
                         </div>
-                    </div>
-                    <div class="lg:col-span-6">
-                        <h3 class="text-2xl sm:text-3xl font-bold font-heading text-slate-900 tracking-tight leading-tight mb-3">
-                            Laboratorium Rekayasa Struktur dan Bahan
-                        </h3>
-                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                            Pusat praktikum mekanika bahan serta pengujian kekuatan beton, baja tulangan, dan agregat sesuai standar SNI di Kampus 2 Mugarsari. Dilengkapi mesin uji UTM VTS, mesin kuat tekan beton, portal Loading Frame KRS, serta overhead crane untuk pengujian beban komponen struktur.
-                        </p>
-                    </div>
-                </article>
 
-                {{-- 02. Lab Rekayasa Sumber Daya Air (Teks Kiri, Foto Kanan) --}}
-                <article id="lab-sda" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                    <div class="lg:col-span-6 lg:order-2">
-                        <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 aspect-[16/10] bg-slate-900 group">
-                            <img loading="lazy" src="{{ asset('images/laboratorium/lab-sda-flume-1.jpg') }}"
-                                 alt="Laboratorium Rekayasa Sumber Daya Air FT UNSIL"
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                                 onerror="this.src='{{ asset('images/laboratorium/lab-sda-panel.jpg') }}'">
+                        <div class="lg:col-span-6 {{ $isReversed ? 'lg:order-1' : '' }}">
+                            <h3 class="text-2xl sm:text-3xl font-bold font-heading text-slate-900 tracking-tight leading-tight mb-3">
+                                {{ $lab['nama'] }}
+                            </h3>
+                            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                                {{ $lab['deskripsi'] }}
+                            </p>
+
+                            @if (! empty($lab['tools']))
+                                <div class="mt-4 pt-3.5 border-t border-slate-100">
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-[#0070BA] mb-2.5 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-toolbox text-[10px]" aria-hidden="true"></i>
+                                        Alat Laboratorium <span class="font-normal normal-case text-slate-400">(klik untuk perbesar)</span>
+                                    </p>
+                                    <div class="flex flex-wrap gap-2.5">
+                                        @foreach ($lab['tools'] as $tool)
+                                            <button type="button"
+                                                    onclick="openLabToolModal(this)"
+                                                    data-lab-tool
+                                                    data-src="{{ asset($tool['gambar']) }}"
+                                                    data-title="{{ $tool['judul'] }}"
+                                                    data-lab="{{ $lab['nama'] }}"
+                                                    aria-label="Perbesar foto {{ $tool['judul'] }}"
+                                                    class="w-[calc(50%-0.3125rem)] sm:w-28 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[#0070BA]/70 hover:shadow-md p-1.5 text-left transition-all duration-200 cursor-zoom-in group focus:outline-none focus:ring-2 focus:ring-[#0070BA]">
+                                                <div class="relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-white border border-slate-100 flex items-center justify-center">
+                                                    <img loading="lazy" decoding="async"
+                                                         src="{{ asset($tool['gambar']) }}"
+                                                         alt="{{ $tool['judul'] }}"
+                                                         class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300">
+                                                    <span class="absolute bottom-1 right-1 w-5 h-5 rounded-md bg-[#0B2A4A]/80 text-white group-hover:text-amber-400 flex items-center justify-center text-[9px] shadow-xs transition-colors" aria-hidden="true">
+                                                        <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                                    </span>
+                                                </div>
+                                                <span class="mt-1.5 px-0.5 text-[11px] font-semibold text-slate-700 group-hover:text-[#0B2A4A] leading-snug line-clamp-2 block">
+                                                    {{ $tool['judul'] }}
+                                                </span>
+                                            </button>
+                                        @endforeach
+                                    </div>
+                                </div>
+                            @endif
                         </div>
-                    </div>
-                    <div class="lg:col-span-6 lg:order-1">
-                        <h3 class="text-2xl sm:text-3xl font-bold font-heading text-slate-900 tracking-tight leading-tight mb-3">
-                            Laboratorium Rekayasa Sumber Daya Air
-                        </h3>
-                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                            Fasilitas praktikum hidraulika, hidrologi terapan, dan aliran fluida untuk kajian sistem irigasi, drainase, serta pengendalian banjir di Kampus 2 Mugarsari. Dilengkapi saluran terbuka (flume) Armfield beserta panel kendali aliran dan kontrol gelombang.
-                        </p>
-                    </div>
-                </article>
-
-                {{-- 03. Lab Rekayasa Geoteknik (Foto Kiri, Teks Kanan) --}}
-                <article id="lab-geoteknik" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                    <div class="lg:col-span-6">
-                        <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 aspect-[16/10] bg-slate-900 group">
-                            <img loading="lazy" src="{{ asset('images/laboratorium/lab-geoteknik-triaxial.jpg') }}"
-                                 alt="Laboratorium Rekayasa Geoteknik FT UNSIL"
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                                 onerror="this.src='{{ asset('images/laboratorium/lab-geoteknik-ruang.jpg') }}'">
-                        </div>
-                    </div>
-                    <div class="lg:col-span-6">
-                        <h3 class="text-2xl sm:text-3xl font-bold font-heading text-slate-900 tracking-tight leading-tight mb-3">
-                            Laboratorium Rekayasa Geoteknik
-                        </h3>
-                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                            Ruang pengujian mekanika tanah untuk mengetahui sifat fisis, kuat geser, daya dukung fondasi, serta kestabilan lereng di Kampus 2 Mugarsari. Mendukung praktikum mahasiswa dan penelitian geoteknik terapan melalui pengujian Triaxial, uji sondir, serta penyelidikan karakteristik tanah lapangan.
-                        </p>
-                    </div>
-                </article>
-
-                {{-- 04. Lab Rekayasa Transportasi dan Jalan Raya (Teks Kiri, Foto Kanan) --}}
-                <article id="lab-transportasi" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                    <div class="lg:col-span-6 lg:order-2">
-                        <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 aspect-[16/10] bg-slate-900 group">
-                            <img loading="lazy" src="{{ asset('images/unsil-seminar-jalan-tol.jpeg') }}"
-                                 alt="Laboratorium Rekayasa Transportasi dan Jalan Raya FT UNSIL"
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                                 onerror="this.src='{{ asset('images/gedung-unsil.jpg') }}'">
-                        </div>
-                    </div>
-                    <div class="lg:col-span-6 lg:order-1">
-                        <h3 class="text-2xl sm:text-3xl font-bold font-heading text-slate-900 tracking-tight leading-tight mb-3">
-                            Laboratorium Rekayasa Transportasi dan Jalan Raya
-                        </h3>
-                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                            Pusat praktikum pengujian bahan perkerasan jalan raya, campuran aspal, dan analisis rekayasa lalu lintas di Kampus 2 Mugarsari. Memfasilitasi pengujian mutu perkerasan seperti Marshall Test, survei lalu lintas, serta kajian kinerja geometrik jalan dan transportasi berkelanjutan.
-                        </p>
-                    </div>
-                </article>
-
-                {{-- 05. Lab Manajemen Rekayasa Konstruksi (Foto Kiri, Teks Kanan) --}}
-                <article id="lab-mrk" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                    <div class="lg:col-span-6">
-                        <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 aspect-[16/10] bg-slate-900 group">
-                            <img loading="lazy" src="{{ asset('images/laboratorium/lab-mrk-bim-kelas.jpg') }}"
-                                 alt="Laboratorium Manajemen Rekayasa Konstruksi FT UNSIL"
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                                 onerror="this.src='{{ asset('images/workshop-obe.jpg') }}'">
-                        </div>
-                    </div>
-                    <div class="lg:col-span-6">
-                        <h3 class="text-2xl sm:text-3xl font-bold font-heading text-slate-900 tracking-tight leading-tight mb-3">
-                            Laboratorium Manajemen Rekayasa Konstruksi
-                        </h3>
-                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                            Sarana praktikum manajemen proyek konstruksi, penjadwalan kerja, estimasi anggaran biaya (RAB), dan penerapan K3 konstruksi di Kampus 2 Mugarsari. Terintegrasi dengan studio komputasi berfasilitas smart display untuk perancangan CAD, analisis struktur digital, serta Building Information Modeling (BIM).
-                        </p>
-                    </div>
-                </article>
-
+                    </article>
+                @endforeach
             </div>
 
             @include('pages._facility-gallery', [
@@ -185,5 +196,100 @@
 
         </div>
     </section>
+
+    {{-- Modal Lightbox Perbesar Alat Laboratorium --}}
+    <div id="lab-tool-modal"
+         class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/90 p-4 sm:p-6 backdrop-blur-xs"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="lab-tool-modal-title"
+         onclick="if (event.target === this) closeLabToolModal()">
+        <div class="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-slate-100 bg-slate-50">
+                <div class="min-w-0">
+                    <p id="lab-tool-modal-lab" class="text-[11px] font-bold uppercase tracking-wider text-[#0070BA] truncate"></p>
+                    <h4 id="lab-tool-modal-title" class="text-sm sm:text-base font-bold text-slate-900 truncate"></h4>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button"
+                            onclick="stepLabToolModal(-1)"
+                            aria-label="Alat sebelumnya"
+                            class="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center transition">
+                        <i class="fa-solid fa-chevron-left text-xs"></i>
+                    </button>
+                    <button type="button"
+                            onclick="stepLabToolModal(1)"
+                            aria-label="Alat berikutnya"
+                            class="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center transition">
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                    <button type="button"
+                            onclick="closeLabToolModal()"
+                            aria-label="Tutup tampilan perbesar"
+                            class="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center transition ml-1">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="bg-slate-900 p-3 sm:p-5 flex items-center justify-center">
+                <img id="lab-tool-modal-img" src="" alt="" class="max-h-[75vh] max-w-full w-auto mx-auto rounded-lg object-contain">
+            </div>
+        </div>
+    </div>
+
+    @push('scripts')
+    <script>
+        (function () {
+            const modal = document.getElementById('lab-tool-modal');
+            const imgEl = document.getElementById('lab-tool-modal-img');
+            const titleEl = document.getElementById('lab-tool-modal-title');
+            const labEl = document.getElementById('lab-tool-modal-lab');
+            const triggers = Array.from(document.querySelectorAll('[data-lab-tool]'));
+            let activeIndex = -1;
+
+            function renderModal(idx) {
+                const btn = triggers[idx];
+                if (!modal || !btn) return;
+                activeIndex = idx;
+                imgEl.src = btn.dataset.src || '';
+                imgEl.alt = btn.dataset.title || '';
+                titleEl.textContent = btn.dataset.title || '';
+                labEl.textContent = btn.dataset.lab || 'Laboratorium Teknik Sipil UNSIL';
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+
+            window.openLabToolModal = function (btn) {
+                const idx = triggers.indexOf(btn);
+                renderModal(idx >= 0 ? idx : 0);
+            };
+
+            window.stepLabToolModal = function (delta) {
+                if (!triggers.length || activeIndex < 0) return;
+                const next = (activeIndex + delta + triggers.length) % triggers.length;
+                renderModal(next);
+            };
+
+            window.closeLabToolModal = function () {
+                if (!modal) return;
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            };
+
+            document.addEventListener('keydown', function (e) {
+                if (!modal || modal.classList.contains('hidden')) return;
+                if (e.key === 'Escape') {
+                    window.closeLabToolModal();
+                } else if (e.key === 'ArrowLeft') {
+                    window.stepLabToolModal(-1);
+                } else if (e.key === 'ArrowRight') {
+                    window.stepLabToolModal(1);
+                }
+            });
+        })();
+    </script>
+    @endpush
 
 @endsection

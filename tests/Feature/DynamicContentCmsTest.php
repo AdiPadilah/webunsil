@@ -2407,6 +2407,16 @@ class DynamicContentCmsTest extends TestCase
             ->assertDontSee('images/laboratorium/lab-mrk-bim-revit.jpg', false)
             ->assertSee('videos/laboratorium/lab-struktur-loading-frame.mp4', false)
             ->assertSee('videos/laboratorium/lab-struktur-overhead-crane.mp4', false)
+            ->assertSee('images/laboratorium/alat-utm-vts.jpg', false)
+            ->assertSee('images/laboratorium/alat-kuat-tekan-vts.jpg', false)
+            ->assertSee('images/laboratorium/alat-loading-frame-krs.jpg', false)
+            ->assertSee('images/laboratorium/alat-ultrasonic-cleaner.jpg', false)
+            ->assertSee('images/laboratorium/alat-flume-armfield.jpg', false)
+            ->assertSee('images/laboratorium/alat-triaxial-geoteknik.jpg', false)
+            ->assertSee('images/laboratorium/alat-sondir-hidrolik.jpg', false)
+            ->assertSee('images/laboratorium/alat-core-drill.jpg', false)
+            ->assertSee('openLabToolModal(this)', false)
+            ->assertSee('id="lab-tool-modal"', false)
             ->assertDontSee('Loading Frame KRS —', false)
             ->assertDontSee('Overhead Crane —', false);
 
