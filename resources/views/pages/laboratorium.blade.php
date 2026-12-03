@@ -101,12 +101,12 @@
             </div>
 
             {{-- Daftar Laboratorium: Alternating Editorial Rows --}}
-            <div class="space-y-16 lg:space-y-24 border-t border-slate-200 pt-12 sm:pt-16">
+            <div class="space-y-10 lg:space-y-14 border-t border-slate-200 pt-10 sm:pt-12">
                 @foreach ($labs as $index => $lab)
                     @php $isReversed = $index % 2 === 1; @endphp
-                    <article id="{{ $lab['id'] }}" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                        <div class="lg:col-span-6 {{ $isReversed ? 'lg:order-2' : '' }}">
-                            <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200 aspect-[16/10] bg-slate-900 group">
+                    <article id="{{ $lab['id'] }}" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+                        <div class="lg:col-span-4 {{ $isReversed ? 'lg:order-2' : '' }}">
+                            <div class="relative max-w-sm mx-auto lg:max-w-none rounded-2xl overflow-hidden shadow-sm border border-slate-200 aspect-[16/10] bg-slate-900 group">
                                 <img loading="lazy" src="{{ asset($lab['foto']) }}"
                                      alt="{{ $lab['nama'] }} FT UNSIL"
                                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
@@ -114,7 +114,7 @@
                             </div>
                         </div>
 
-                        <div class="lg:col-span-6 {{ $isReversed ? 'lg:order-1' : '' }}">
+                        <div class="lg:col-span-8 {{ $isReversed ? 'lg:order-1' : '' }}">
                             <h3 class="text-2xl sm:text-3xl font-bold font-heading text-slate-900 tracking-tight leading-tight mb-3">
                                 {{ $lab['nama'] }}
                             </h3>
