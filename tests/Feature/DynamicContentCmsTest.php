@@ -1164,6 +1164,18 @@ class DynamicContentCmsTest extends TestCase
         $this->get('/dosen')->assertOk()->assertSee('Dr. Ir. Budi Santoso, M.T.');
         $this->get('/dosen/budi-santoso')->assertOk()->assertSee('Dr. Ir. Budi Santoso, M.T.');
 
+        $dosen->update([
+            'pengalaman_kerja' => [
+                ['tag' => 'Proyek A', 'deskripsi' => 'Ringkas.', 'gambar' => 'images/event-1.jpg'],
+                ['tag' => 'Proyek B', 'deskripsi' => 'Deskripsi lebih panjang untuk memverifikasi posisi foto tetap rata bawah.', 'gambar' => 'images/event-1.jpg'],
+            ],
+        ]);
+        $this->get('/dosen/budi-santoso')
+            ->assertOk()
+            ->assertSee('grid grid-cols-1 sm:grid-cols-3 gap-3 items-stretch', false)
+            ->assertSee('flex flex-col justify-between gap-3', false)
+            ->assertSee('object-cover object-top', false);
+
         Livewire::test(ListDosens::class)
             ->assertCanSeeTableRecords([$dosen])
             ->callTableAction('delete', $dosen);

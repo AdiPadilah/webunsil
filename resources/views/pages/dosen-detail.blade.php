@@ -671,7 +671,7 @@
                                         @endforeach
                                     </div>
                                 @else
-                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-stretch">
                                         @foreach($pengalamanList as $expIdx => $exp)
                                             @php
                                                 $expBg = match($expIdx % 3) {
@@ -685,12 +685,14 @@
                                                     default => 'fa-chalkboard-user',
                                                 };
                                             @endphp
-                                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 hover:border-slate-300 transition flex flex-col">
-                                                <div class="w-7 h-7 rounded-lg {{ $expBg }} flex items-center justify-center text-xs mb-2">
-                                                    <i class="fa-solid {{ $expIcon }}"></i>
+                                            <div class="h-full p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 hover:border-slate-300 transition flex flex-col justify-between gap-3">
+                                                <div>
+                                                    <div class="w-7 h-7 rounded-lg {{ $expBg }} flex items-center justify-center text-xs mb-2">
+                                                        <i class="fa-solid {{ $expIcon }}"></i>
+                                                    </div>
+                                                    <span class="font-bold text-slate-900 block text-xs">{{ $exp['tag'] ?? ($exp['jabatan'] ?? '') }}</span>
+                                                    <p class="text-slate-500 mt-1 text-[11px] leading-relaxed">{{ $exp['deskripsi'] ?? ($exp['instansi'] ?? '') }}</p>
                                                 </div>
-                                                <span class="font-bold text-slate-900 block text-xs">{{ $exp['tag'] ?? ($exp['jabatan'] ?? '') }}</span>
-                                                <p class="text-slate-500 mt-1 text-[11px] leading-relaxed">{{ $exp['deskripsi'] ?? ($exp['instansi'] ?? '') }}</p>
                                                 @if(filled($exp['gambar'] ?? null))
                                                     @php $expImgUrl = \App\Models\Dosen::resolvePublicUrl($exp['gambar']); @endphp
                                                     <button type="button"
@@ -699,11 +701,11 @@
                                                             data-title="{{ $exp['jabatan'] ?? $exp['tag'] ?? 'Dokumentasi Proyek' }}"
                                                             data-meta="{{ $exp['instansi'] ?? 'Dokumentasi Pengalaman' }}"
                                                             aria-label="Perbesar dokumentasi {{ $exp['jabatan'] ?? $exp['tag'] ?? 'proyek' }}"
-                                                            class="mt-2.5 relative aspect-[16/10] w-full rounded-lg overflow-hidden border border-slate-200 cursor-zoom-in group/thumb">
+                                                            class="relative aspect-[16/10] w-full rounded-lg overflow-hidden border border-slate-200 bg-white cursor-zoom-in group/thumb">
                                                         <img src="{{ $expImgUrl }}"
                                                              alt="Dokumentasi {{ $exp['jabatan'] ?? $exp['tag'] ?? 'Proyek' }}"
                                                              loading="lazy"
-                                                             class="w-full h-full object-cover group-hover/thumb:scale-105 transition-transform duration-300">
+                                                             class="w-full h-full object-cover object-top group-hover/thumb:scale-105 transition-transform duration-300">
                                                         <span class="absolute bottom-1.5 right-1.5 bg-[#0B2A4A]/80 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-0.5 rounded-md inline-flex items-center gap-1">
                                                             <i class="fa-solid fa-magnifying-glass-plus text-[9px] text-amber-400"></i> Foto
                                                         </span>
