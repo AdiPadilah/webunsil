@@ -26,7 +26,7 @@
             'foto' => 'images/laboratorium/lab-sda-flume-1.jpg',
             'fallback' => 'images/laboratorium/lab-sda-panel.jpg',
             'tools' => [
-                ['judul' => 'Saluran Terbuka (Flume) Armfield', 'gambar' => 'images/laboratorium/alat-flume-armfield.jpg'],
+                ['judul' => 'Saluran Terbuka (Flume) Armfield', 'gambar' => 'images/laboratorium/alat-flume-armfield.jpg', 'landscape' => true],
             ],
         ],
         [
@@ -36,7 +36,7 @@
             'foto' => 'images/laboratorium/lab-geoteknik-triaxial.jpg',
             'fallback' => 'images/laboratorium/lab-geoteknik-ruang.jpg',
             'tools' => [
-                ['judul' => 'Perangkat Uji Triaxial & Panel Kontrol', 'gambar' => 'images/laboratorium/alat-triaxial-geoteknik.jpg'],
+                ['judul' => 'Perangkat Uji Triaxial & Panel Kontrol', 'gambar' => 'images/laboratorium/alat-triaxial-geoteknik.jpg', 'landscape' => true],
                 ['judul' => 'Alat Uji Sondir Hidrolik (CPT)', 'gambar' => 'images/laboratorium/alat-sondir-hidrolik.jpg'],
             ],
         ],
@@ -128,11 +128,12 @@
                                         <i class="fa-solid fa-toolbox text-[8px]" aria-hidden="true"></i>
                                         Alat Laboratorium <span class="font-normal normal-case text-slate-400">(klik perbesar)</span>
                                     </p>
-                                    <div class="flex flex-wrap gap-2">
+                                    <div class="flex flex-wrap items-stretch gap-2">
                                         @foreach ($lab['tools'] as $tool)
                                             @php
                                                 $toolFile = public_path($tool['gambar']);
                                                 $toolSrc = asset($tool['gambar']) . (is_file($toolFile) ? '?v=' . filemtime($toolFile) : '');
+                                                $isLandscapeTool = (bool) ($tool['landscape'] ?? false);
                                             @endphp
                                             <button type="button"
                                                     onclick="openLabToolModal(this)"
@@ -141,8 +142,8 @@
                                                     data-title="{{ $tool['judul'] }}"
                                                     data-lab="{{ $lab['nama'] }}"
                                                     aria-label="Perbesar foto {{ $tool['judul'] }}"
-                                                    class="w-[88px] sm:w-24 rounded-lg border border-slate-200 bg-white hover:border-[#0070BA]/70 hover:shadow-sm p-1 text-left transition-all duration-200 cursor-zoom-in group focus:outline-none focus:ring-2 focus:ring-[#0070BA]">
-                                                <div class="relative aspect-[5/4] w-full rounded overflow-hidden bg-slate-100/75 flex items-center justify-center">
+                                                    class="{{ $isLandscapeTool ? 'w-36 sm:w-40' : 'w-[88px] sm:w-24' }} flex flex-col rounded-lg border border-slate-200 bg-white hover:border-[#0070BA]/70 hover:shadow-sm p-1 text-left transition-all duration-200 cursor-zoom-in group focus:outline-none focus:ring-2 focus:ring-[#0070BA]">
+                                                <div class="relative h-[70px] sm:h-[76px] w-full rounded overflow-hidden bg-slate-100/75 flex items-center justify-center shrink-0">
                                                     <img loading="lazy" decoding="async"
                                                          src="{{ $toolSrc }}"
                                                          alt="{{ $tool['judul'] }}"
