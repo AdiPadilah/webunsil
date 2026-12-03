@@ -34,73 +34,54 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
 
             {{-- Video Dokumentasi Kegiatan HMS --}}
-            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm reveal">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <div class="lg:col-span-7">
-                        <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-900">
-                            <video controls
-                                   preload="metadata"
-                                   playsinline
-                                   poster="{{ asset('images/hms-jembatan-balsa-poster.jpg') }}"
-                                   class="w-full aspect-video bg-slate-900 object-contain">
-                                <source src="{{ asset('videos/hms/sipil-apresiasi-jembatan-balsa.mp4') }}" type="video/mp4">
-                            </video>
+            @foreach(($hmsVideos ?? collect()) as $video)
+                <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm reveal">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7">
+                            <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-900">
+                                @if($video->video_url)
+                                    <video controls
+                                           preload="metadata"
+                                           playsinline
+                                           @if($video->gambar_url) poster="{{ $video->gambar_url }}" @endif
+                                           class="w-full aspect-video bg-slate-900 object-contain">
+                                        <source src="{{ $video->video_url }}" type="video/mp4">
+                                    </video>
+                                @elseif($video->gambar_url)
+                                    <img loading="lazy" src="{{ $video->gambar_url }}" alt="{{ $video->judul }}" class="w-full aspect-video object-cover">
+                                @endif
+                            </div>
                         </div>
-                    </div>
-                    <div class="lg:col-span-5 space-y-4">
-                        <span class="text-xs text-[#0070BA] font-semibold uppercase tracking-wider block">
-                            Video Kegiatan • @hmsft_unsil
-                        </span>
-                        <h3 class="text-2xl sm:text-3xl font-bold text-[#0B2A4A] font-heading">
-                            Sipil Apresiasi Jembatan Balsa
-                        </h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Dokumentasi kegiatan Prakaderisasi Utama oleh Departemen Pengembangan Sumber Daya Mahasiswa (PSDM) HMS FT-UNSIL bersama Angkatan 2024. Mahasiswa merancang dan merakit model jembatan berbahan kayu balsa untuk menguji konsep struktur, gaya, kestabilan, ketelitian, dan efisiensi material.
-                        </p>
-                        <div class="pt-2">
-                            <a href="https://www.instagram.com/reel/DKQwpd1ocAm/"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0070BA] hover:bg-[#005a96] text-white text-xs font-semibold transition shadow-sm">
-                                <i class="fa-brands fa-instagram text-sm text-amber-300"></i>
-                                <span>Tonton di Instagram (@hmsft_unsil)</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                            </a>
+                        <div class="lg:col-span-5 space-y-4">
+                            @if(filled($video->tag))
+                                <span class="text-xs text-[#0070BA] font-semibold uppercase tracking-wider block">
+                                    {{ $video->tag }}
+                                </span>
+                            @endif
+                            <h3 class="text-2xl sm:text-3xl font-bold text-[#0B2A4A] font-heading">
+                                {{ $video->judul }}
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                {{ $video->ringkasan }}
+                            </p>
+                            @if(filled($video->tautan_url))
+                                <div class="pt-2">
+                                    <a href="{{ $video->tautan_url }}"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0070BA] hover:bg-[#005a96] text-white text-xs font-semibold transition shadow-sm">
+                                        <i class="fa-brands fa-instagram text-sm text-amber-300"></i>
+                                        <span>{{ $video->tautan_label ?: 'Lihat Tautan Terkait' }}</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                    </a>
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </div>
-            </div>
+            @endforeach
 
-            {{-- Aktivitas Resmi HMS (Sumber Website UNSIL) --}}
-            @php
-                $hmsActivities = [
-                    [
-                        'date' => '23 Oktober 2026',
-                        'tag' => 'Kunjungan Ilmiah • SCIENCE 2026',
-                        'title' => 'Himpunan Mahasiswa Sipil Universitas Siliwangi Perluas Wawasan Keteknikan melalui Kunjungan Ilmiah ke Bendungan Leuwikeris',
-                        'summary' => 'HMS UNSIL yang dipimpin Ketua HMS Muhammad Naufal Alwan dan Ketua Pelaksana Restu Ramadhan bersama empat dosen Teknik Sipil meninjau Bendungan Leuwikeris (22/10/2026) bersama Kepala UPB Soni Senjaya Efendi, S.T., M.T. guna mempelajari konstruksi, instrumentasi, deformasi, rembesan, dan bangunan pelimpah.',
-                        'image' => 'images/unsil-kunjungan-leuwikeris.jpeg',
-                        'url' => 'https://unsil.ac.id/2026/10/23/himpunan-mahasiswa-sipil-universitas-siliwangi-perluas-wawasan-keteknikan-melalui-kunjungan-ilmiah-ke-bendungan-leuwikeris/',
-                    ],
-                    [
-                        'date' => '20 Oktober 2026',
-                        'tag' => 'Seminar Nasional • SCIENCE 2026',
-                        'title' => 'Seminar Nasional SCIENCE 2026 Himpunan Mahasiswa Sipil UNSIL Angkat Strategi Pembangunan Jalan Tol Berkelanjutan',
-                        'summary' => 'Digelar di Auditorium Rektorat UNSIL (20/10/2026) dengan tema “Sustainable Strategies for Toll Road Construction and Planning”, menghadirkan Wakil Dekan I Dr. Ir. Yusep Ramdani, Kaprodi Andhy Romdani, Ph.D., dan narasumber Ir. Darmawan Adi Susanto, S.T., M.T., IPU, ASEAN Eng. dari PT Adhi Karya (Persero) Tbk.',
-                        'image' => 'images/unsil-seminar-jalan-tol.jpeg',
-                        'url' => 'https://unsil.ac.id/2026/10/20/seminar-nasional-science-2026-himpunan-mahasiswa-sipil-unsil-angkat-strategi-pembangunan-jalan-tol-berkelanjutan/',
-                    ],
-                    [
-                        'date' => '20 Oktober 2026',
-                        'tag' => 'Kompetisi Nasional • SCIENCE 2026',
-                        'title' => 'Himpunan Mahasiswa Sipil FT-Unsil Selenggarakan Babak Final National Bridge Design Competition dalam Ajang Bergengsi SCIENCE 2026',
-                        'summary' => 'Berlangsung di Aula Gedung Teknik Sipil UNSIL (19/10/2026) bersama juri dosen Teknik Sipil UNSIL, babak final kompetisi rancang jembatan nasional ini menobatkan Tim Joetata (UNDIP) sebagai Juara 1, Tim Eljatar Closingan (UNTIDAR) Juara 2, dan Tim Circle Zenith (UNDIP) Juara 3.',
-                        'image' => 'images/unsil-final-bridge-competition.jpeg',
-                        'url' => 'https://unsil.ac.id/2026/10/20/himpunan-mahasiswa-sipil-ft-unsil-selenggarakan-babak-final-national-bridge-design-competition-dalam-ajang-bergengsi-science-2026/',
-                    ],
-                ];
-            @endphp
-
+            {{-- Aktivitas Resmi HMS --}}
             <div class="bg-white rounded-2xl p-6 sm:p-10 lg:p-12 border border-slate-200 shadow-sm space-y-10 reveal">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-6 border-b border-slate-200">
                     <div>
@@ -121,52 +102,64 @@
                     </a>
                 </div>
 
-                <div class="divide-y divide-slate-200">
-                    @foreach($hmsActivities as $activity)
-                        <article class="py-10 lg:py-12 first:pt-0 last:pb-0 group">
-                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-                                <div class="lg:col-span-7 flex flex-col items-start">
-                                    <span class="text-xs font-semibold uppercase tracking-wider text-[#0070BA] mb-2">
-                                        {{ $activity['tag'] }} • {{ $activity['date'] }}
-                                    </span>
-                                    <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 font-heading leading-tight mb-4">
-                                        {{ $activity['title'] }}
-                                    </h3>
-                                    <p class="text-xs sm:text-sm font-medium text-slate-500 mb-3">
-                                        Himpunan Mahasiswa Sipil (HMS) FT UNSIL • Sumber: Website Resmi UNSIL
-                                    </p>
-                                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6 text-justify sm:text-left">
-                                        {{ $activity['summary'] }}
-                                    </p>
-                                    <div class="flex flex-wrap items-center gap-3">
-                                        <a href="{{ $activity['url'] }}"
-                                           target="_blank"
-                                           rel="noopener noreferrer"
-                                           class="inline-flex items-center justify-center gap-2 bg-[#0070BA] hover:bg-[#005a96] text-white font-semibold px-8 py-3 rounded-full text-sm shadow-sm hover:shadow transition">
-                                            <span>Baca di Website UNSIL</span>
-                                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                                        </a>
-                                        <a href="{{ $activity['url'] }}"
-                                           target="_blank"
-                                           rel="noopener noreferrer"
-                                           class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-[#0070BA] bg-slate-100 hover:bg-blue-50 px-3.5 py-2 rounded-full border border-slate-200 transition">
-                                            <i class="fa-solid fa-newspaper text-[#0070BA]"></i>
-                                            <span>Sumber: <strong class="text-slate-800">Website UNSIL</strong> (unsil.ac.id)</span>
-                                        </a>
+                @if(($hmsActivities ?? collect())->isNotEmpty())
+                    <div class="divide-y divide-slate-200">
+                        @foreach($hmsActivities as $activity)
+                            <article class="py-10 lg:py-12 first:pt-0 last:pb-0 group">
+                                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+                                    <div class="lg:col-span-7 flex flex-col items-start">
+                                        @if(filled($activity->tag) || filled($activity->tanggal_label))
+                                            <span class="text-xs font-semibold uppercase tracking-wider text-[#0070BA] mb-2">
+                                                {{ collect([$activity->tag, $activity->tanggal_label])->filter()->implode(' • ') }}
+                                            </span>
+                                        @endif
+                                        <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 font-heading leading-tight mb-4">
+                                            {{ $activity->judul }}
+                                        </h3>
+                                        <p class="text-xs sm:text-sm font-medium text-slate-500 mb-3">
+                                            Himpunan Mahasiswa Sipil (HMS) FT UNSIL • Sumber: Website Resmi UNSIL
+                                        </p>
+                                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6 text-justify sm:text-left">
+                                            {{ $activity->ringkasan }}
+                                        </p>
+                                        @if(filled($activity->tautan_url))
+                                            <div class="flex flex-wrap items-center gap-3">
+                                                <a href="{{ $activity->tautan_url }}"
+                                                   target="_blank"
+                                                   rel="noopener noreferrer"
+                                                   class="inline-flex items-center justify-center gap-2 bg-[#0070BA] hover:bg-[#005a96] text-white font-semibold px-8 py-3 rounded-full text-sm shadow-sm hover:shadow transition">
+                                                    <span>{{ $activity->tautan_label ?: 'Baca di Website UNSIL' }}</span>
+                                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                                </a>
+                                                <a href="{{ $activity->tautan_url }}"
+                                                   target="_blank"
+                                                   rel="noopener noreferrer"
+                                                   class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-[#0070BA] bg-slate-100 hover:bg-blue-50 px-3.5 py-2 rounded-full border border-slate-200 transition">
+                                                    <i class="fa-solid fa-newspaper text-[#0070BA]"></i>
+                                                    <span>Sumber: <strong class="text-slate-800">Website UNSIL</strong> (unsil.ac.id)</span>
+                                                </a>
+                                            </div>
+                                        @endif
+                                    </div>
+                                    <div class="lg:col-span-5 order-first lg:order-last">
+                                        @if($activity->gambar_url)
+                                            <div class="w-full aspect-[4/3] rounded-[28px] overflow-hidden bg-slate-100 shadow-sm">
+                                                <img loading="lazy"
+                                                     src="{{ $activity->gambar_url }}"
+                                                     alt="{{ $activity->judul }}"
+                                                     class="w-full h-full object-cover object-[center_30%] group-hover:scale-105 transition-transform duration-500">
+                                            </div>
+                                        @endif
                                     </div>
                                 </div>
-                                <div class="lg:col-span-5 order-first lg:order-last">
-                                    <div class="w-full aspect-[4/3] rounded-[28px] overflow-hidden bg-slate-100 shadow-sm">
-                                        <img loading="lazy"
-                                             src="{{ asset($activity['image']) }}"
-                                             alt="{{ $activity['title'] }}"
-                                             class="w-full h-full object-cover object-[center_30%] group-hover:scale-105 transition-transform duration-500">
-                                    </div>
-                                </div>
-                            </div>
-                        </article>
-                    @endforeach
-                </div>
+                            </article>
+                        @endforeach
+                    </div>
+                @else
+                    <p class="text-sm text-slate-500 text-center py-8">
+                        Belum ada aktivitas Himpunan Mahasiswa Sipil (HMS) yang ditampilkan saat ini.
+                    </p>
+                @endif
             </div>
 
         </div>

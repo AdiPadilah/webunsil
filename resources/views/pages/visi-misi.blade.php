@@ -4,6 +4,10 @@
 @section('meta_description', 'Visi 2030 dan Misi Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi (UNSIL) Tasikmalaya.')
 
 @section('content')
+@php
+    $setting = $setting ?? \App\Models\SiteSetting::current();
+    $misiList = $setting->misiItems();
+@endphp
     
     <section class="bg-[#0B2A4A] text-white py-12 md:py-16 border-b border-blue-950">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -37,11 +41,11 @@
                         </div>
 
                         <blockquote class="text-slate-800 text-base sm:text-lg leading-relaxed italic bg-amber-50/70 p-5 rounded-lg border-l-4 border-amber-500 my-4">
-                            "Menjadi pusat keunggulan dalam pengembangan ilmu Teknik Sipil yang berwawasan kebangsaan, berkarakter wirausaha, dan inovatif di tingkat nasional pada tahun 2030."
+                            {{ $setting->visiTeks() }}
                         </blockquote>
 
                         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-4">
-                            Visi ini mencerminkan tekad Program Studi Teknik Sipil FT UNSIL untuk melahirkan insinyur berdaya saing tinggi yang tidak hanya mahir dalam perencanaan dan pelaksanaan konstruksi, tetapi juga berintegritas dan siap berwirausaha secara mandiri.
+                            {{ $setting->visiDeskripsi() }}
                         </p>
                     </div>
                 </div>
@@ -55,34 +59,15 @@
                         </div>
 
                         <ol class="space-y-4">
-                            <li class="flex items-start space-x-3.5">
-                                <span class="flex-shrink-0 w-6 h-6 rounded bg-[#0B2A4A] text-white text-xs font-bold flex items-center justify-center mt-0.5">1</span>
-                                <div>
-                                    <h4 class="text-sm font-semibold text-slate-900">Pendidikan &amp; Pengajaran Berkualitas</h4>
-                                    <p class="text-xs text-slate-600 leading-relaxed mt-0.5">Menyelenggarakan pendidikan dan pembelajaran yang mampu menghasilkan lulusan yang unggul, berwawasan kebangsaan, berjiwa wirausaha dan berinovasi teknologi di bidang Teknik Sipil.</p>
-                                </div>
-                            </li>
-                            <li class="flex items-start space-x-3.5">
-                                <span class="flex-shrink-0 w-6 h-6 rounded bg-[#0B2A4A] text-white text-xs font-bold flex items-center justify-center mt-0.5">2</span>
-                                <div>
-                                    <h4 class="text-sm font-semibold text-slate-900">Riset &amp; Inovasi Teknologi</h4>
-                                    <p class="text-xs text-slate-600 leading-relaxed mt-0.5">Melaksanakan penelitian yang berkualitas, inovatif, dan berdaya saing global untuk menjawab tantangan infrastruktur berkelanjutan.</p>
-                                </div>
-                            </li>
-                            <li class="flex items-start space-x-3.5">
-                                <span class="flex-shrink-0 w-6 h-6 rounded bg-[#0B2A4A] text-white text-xs font-bold flex items-center justify-center mt-0.5">3</span>
-                                <div>
-                                    <h4 class="text-sm font-semibold text-slate-900">Pengabdian Kepada Masyarakat (PKM)</h4>
-                                    <p class="text-xs text-slate-600 leading-relaxed mt-0.5">Melaksanakan pengabdian kepada masyarakat untuk penerapan dan hilirisasi inovasi teknologi di bidang Teknik Sipil demi kemaslahatan publik.</p>
-                                </div>
-                            </li>
-                            <li class="flex items-start space-x-3.5">
-                                <span class="flex-shrink-0 w-6 h-6 rounded bg-[#0B2A4A] text-white text-xs font-bold flex items-center justify-center mt-0.5">4</span>
-                                <div>
-                                    <h4 class="text-sm font-semibold text-slate-900">Kemitraan &amp; Kolaborasi Strategis</h4>
-                                    <p class="text-xs text-slate-600 leading-relaxed mt-0.5">Menyelenggarakan kerja sama yang produktif dan berkelanjutan di tingkat lokal, nasional, dan internasional dengan industri, asosiasi profesi, dan lembaga riset.</p>
-                                </div>
-                            </li>
+                            @foreach($misiList as $index => $misi)
+                                <li class="flex items-start space-x-3.5">
+                                    <span class="flex-shrink-0 w-6 h-6 rounded bg-[#0B2A4A] text-white text-xs font-bold flex items-center justify-center mt-0.5">{{ $index + 1 }}</span>
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-slate-900">{{ $misi['judul'] ?? '' }}</h4>
+                                        <p class="text-xs text-slate-600 leading-relaxed mt-0.5">{{ $misi['deskripsi'] ?? '' }}</p>
+                                    </div>
+                                </li>
+                            @endforeach
                         </ol>
                     </div>
                 </div>

@@ -32,10 +32,18 @@ use App\Filament\Resources\FacilityPhotos\FacilityPhotoResource;
 use App\Filament\Resources\FacilityPhotos\Pages\CreateFacilityPhoto;
 use App\Filament\Resources\FacilityPhotos\Pages\EditFacilityPhoto;
 use App\Filament\Resources\FacilityPhotos\Pages\ListFacilityPhotos;
+use App\Filament\Resources\HmsActivities\HmsActivityResource;
+use App\Filament\Resources\HmsActivities\Pages\CreateHmsActivity;
+use App\Filament\Resources\HmsActivities\Pages\EditHmsActivity;
+use App\Filament\Resources\HmsActivities\Pages\ListHmsActivities;
 use App\Filament\Resources\KerjaPraktiks\KerjaPraktikResource;
 use App\Filament\Resources\KerjaPraktiks\Pages\CreateKerjaPraktik;
 use App\Filament\Resources\KerjaPraktiks\Pages\EditKerjaPraktik;
 use App\Filament\Resources\KerjaPraktiks\Pages\ListKerjaPraktiks;
+use App\Filament\Resources\KurikulumItems\KurikulumItemResource;
+use App\Filament\Resources\KurikulumItems\Pages\CreateKurikulumItem;
+use App\Filament\Resources\KurikulumItems\Pages\EditKurikulumItem;
+use App\Filament\Resources\KurikulumItems\Pages\ListKurikulumItems;
 use App\Filament\Resources\PesertaKerjaPraktiks\Pages\CreatePesertaKerjaPraktik;
 use App\Filament\Resources\PesertaKerjaPraktiks\Pages\EditPesertaKerjaPraktik;
 use App\Filament\Resources\PesertaKerjaPraktiks\Pages\ListPesertaKerjaPraktiks;
@@ -85,8 +93,10 @@ use App\Models\DefenseSchedule;
 use App\Models\DokumentasiKerjaPraktik;
 use App\Models\Dosen;
 use App\Models\FacilityPhoto;
+use App\Models\HmsActivity;
 use App\Models\KemahasiswaanItem;
 use App\Models\KerjaPraktik;
+use App\Models\KurikulumItem;
 use App\Models\PesertaKerjaPraktik;
 use App\Models\Mitra;
 use App\Models\Penelitian;
@@ -746,6 +756,10 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee(route('filament.admin.resources.dokumentasi-kerja-praktiks.index'), false)
             ->assertSee('Informasi Proses Publikasi')
             ->assertSee(route('filament.admin.resources.proses-publikasis.index'), false)
+            ->assertSee('Himpunan Mahasiswa (HMS)')
+            ->assertSee(route('filament.admin.resources.hms-activities.index'), false)
+            ->assertSee('Kurikulum &amp; KBK', false)
+            ->assertSee(route('filament.admin.resources.kurikulum-items.index'), false)
             ->assertDontSee('Pengguna &amp; Role', false);
 
         $this->assertSame('Panduan KP, Skripsi & Publikasi', KerjaPraktikResource::getNavigationLabel());
@@ -2399,5 +2413,135 @@ class DynamicContentCmsTest extends TestCase
                 'Status',
             ])
             ->assertSee('Belum ada data proses publikasi yang ditampilkan saat ini.');
+    }
+
+    public function test_remaining_pages_kurikulum_hms_visi_misi_sejarah_crud(): void
+    {
+        Storage::fake('public');
+
+        $admin = User::factory()->create([
+            'role' => User::ROLE_ADMIN,
+            'is_active' => true,
+            'is_verified' => true,
+        ]);
+        $this->actingAs($admin);
+        app()->setLocale('id');
+
+        // 1. Default seeded Kurikulum & HMS records render cleanly
+        $this->assertCount(5, KurikulumItem::all());
+        $this->assertCount(4, HmsActivity::all());
+
+        $this->get('/kurikulum')
+            ->assertOk()
+            ->assertSee('Struktur')
+            ->assertSee('Manajemen Rekayasa Konstruksi');
+
+        // Create KurikulumItem (unpublished first)
+        Livewire::test(CreateKurikulumItem::class)
+            ->assertOk()
+            ->fillForm([
+                'judul' => 'Rekayasa Infrastruktur Hijau',
+                'ikon' => 'fa-solid fa-layer-group',
+                'warna' => 'emerald',
+                'deskripsi' => 'Fokus infrastruktur berkelanjutan rendah karbon.',
+                'keahlian_ringkas' => 'LCA • Green Building',
+                'urutan' => 6,
+                'is_published' => false,
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(KurikulumItemResource::getUrl('index'));
+
+        $kurikulum = KurikulumItem::where('judul', 'Rekayasa Infrastruktur Hijau')->firstOrFail();
+        $this->get('/kurikulum')->assertOk()->assertDontSee('Rekayasa Infrastruktur Hijau');
+
+        // Edit & publish KurikulumItem
+        Livewire::test(EditKurikulumItem::class, ['record' => $kurikulum->getKey()])
+            ->assertOk()
+            ->fillForm([
+                'judul' => 'Rekayasa Infrastruktur Hijau UNSIL',
+                'is_published' => true,
+            ])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->get('/kurikulum')
+            ->assertOk()
+            ->assertSee('Rekayasa Infrastruktur Hijau UNSIL')
+            ->assertSee('LCA • Green Building');
+
+        Livewire::test(ListKurikulumItems::class)
+            ->assertOk()
+            ->assertCanSeeTableRecords([$kurikulum])
+            ->callTableAction('delete', $kurikulum);
+
+        $this->assertDatabaseMissing('kurikulum_items', ['id' => $kurikulum->id]);
+
+        // 2. Himpunan Mahasiswa (HMS) CRUD
+        Livewire::test(CreateHmsActivity::class)
+            ->assertOk()
+            ->fillForm([
+                'jenis' => HmsActivity::JENIS_AKTIVITAS,
+                'judul' => 'Kuliah Tamu Teknologi Beton Mutu Tinggi HMS',
+                'tag' => 'Kuliah Tamu • HMS 2026',
+                'tanggal_label' => '15 November 2026',
+                'ringkasan' => 'Seminar mahasiswa HMS bersama praktisi konstruksi nasional.',
+                'tautan_label' => 'Baca di Website UNSIL',
+                'tautan_url' => 'https://unsil.ac.id/kuliah-tamu-hms',
+                'urutan' => 10,
+                'is_published' => false,
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(HmsActivityResource::getUrl('index'));
+
+        $hms = HmsActivity::where('judul', 'Kuliah Tamu Teknologi Beton Mutu Tinggi HMS')->firstOrFail();
+        $this->get('/himpunan-mahasiswa')->assertOk()->assertDontSee('Kuliah Tamu Teknologi Beton Mutu Tinggi HMS');
+
+        Livewire::test(EditHmsActivity::class, ['record' => $hms->getKey()])
+            ->assertOk()
+            ->fillForm([
+                'judul' => 'Kuliah Tamu Beton Mutu Tinggi HMS UNSIL',
+                'is_published' => true,
+            ])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->get('/himpunan-mahasiswa')
+            ->assertOk()
+            ->assertSee('Kuliah Tamu Beton Mutu Tinggi HMS UNSIL')
+            ->assertSee('https://unsil.ac.id/kuliah-tamu-hms', false);
+
+        Livewire::test(ListHmsActivities::class)
+            ->assertOk()
+            ->assertCanSeeTableRecords([$hms])
+            ->callTableAction('delete', $hms);
+
+        $this->assertDatabaseMissing('hms_activities', ['id' => $hms->id]);
+
+        // 3. Visi, Misi & Sejarah CRUD via SiteSetting singleton
+        $setting = SiteSetting::firstOrCreate([], SiteSetting::defaults());
+
+        Livewire::test(EditSiteSetting::class, ['record' => $setting->getKey()])
+            ->assertOk()
+            ->fillForm([
+                'visi_teks' => '"Menjadi program studi unggulan infrastruktur berkelanjutan tahun 2030."',
+                'visi_deskripsi' => 'Penjelasan visi terbaru dari admin panel.',
+                'sejarah_kutipan' => '"Kutipan SK YUS No. 05/Kep/I-1/YUS/1984 terverifikasi."',
+                'sejarah_narasi' => "Paragraf pembuka sejarah terbaru Teknik Sipil UNSIL.\n\nParagraf lanjutan era Kampus 2 Mugarsari.",
+            ])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->get('/visi-misi')
+            ->assertOk()
+            ->assertSee('Menjadi program studi unggulan infrastruktur berkelanjutan tahun 2030.')
+            ->assertSee('Penjelasan visi terbaru dari admin panel.');
+
+        $this->get('/sejarah')
+            ->assertOk()
+            ->assertSee('Kutipan SK YUS No. 05/Kep/I-1/YUS/1984 terverifikasi.')
+            ->assertSee('Paragraf pembuka sejarah terbaru Teknik Sipil UNSIL.')
+            ->assertSee('Paragraf lanjutan era Kampus 2 Mugarsari.');
     }
 }

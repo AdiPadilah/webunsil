@@ -38,12 +38,16 @@ Route::get('/tentang-kami', function () {
 
 // 3. Visi & Misi
 Route::get('/visi-misi', function () {
-    return view('pages.visi-misi');
+    $setting = \App\Models\SiteSetting::current();
+
+    return view('pages.visi-misi', compact('setting'));
 })->name('visi-misi');
 
 // 3. Sejarah Program Studi
 Route::get('/sejarah', function () {
-    return view('pages.sejarah');
+    $setting = \App\Models\SiteSetting::current();
+
+    return view('pages.sejarah', compact('setting'));
 })->name('sejarah');
 
 // 4. Dosen & Tenaga Pengajar
@@ -145,7 +149,12 @@ Route::get('/akademik', function () {
 
 // 6. Kurikulum & Pembelajaran
 Route::get('/kurikulum', function () {
-    return view('pages.kurikulum');
+    $kurikulumItems = \App\Models\KurikulumItem::published()
+        ->orderBy('urutan')
+        ->orderBy('id')
+        ->get();
+
+    return view('pages.kurikulum', compact('kurikulumItems'));
 })->name('kurikulum');
 
 // Prestasi Mahasiswa
@@ -369,7 +378,19 @@ Route::get('/mahasiswa-alumni', function () {
 })->name('mahasiswa-alumni');
 
 Route::get('/himpunan-mahasiswa', function () {
-    return view('pages.himpunan-mahasiswa');
+    $hmsVideos = \App\Models\HmsActivity::published()
+        ->video()
+        ->orderBy('urutan')
+        ->orderBy('id')
+        ->get();
+
+    $hmsActivities = \App\Models\HmsActivity::published()
+        ->aktivitas()
+        ->orderBy('urutan')
+        ->orderBy('id')
+        ->get();
+
+    return view('pages.himpunan-mahasiswa', compact('hmsVideos', 'hmsActivities'));
 })->name('himpunan-mahasiswa');
 
 Route::get('/ikatan-alumni', function () {

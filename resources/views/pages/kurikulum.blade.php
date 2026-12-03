@@ -36,87 +36,41 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
-                
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl mb-4">
-                            <i class="fa-solid fa-building"></i>
+            @if(($kurikulumItems ?? collect())->isNotEmpty())
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+                    @foreach($kurikulumItems as $item)
+                        @php $theme = $item->themeClasses(); @endphp
+                        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 rounded-xl {{ $theme['badge'] }} flex items-center justify-center text-xl mb-4">
+                                    <i class="{{ $item->ikon ?: 'fa-solid fa-building' }}"></i>
+                                </div>
+                                <h3 class="text-base font-bold text-slate-900 mb-2">{{ $item->judul }}</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    {{ $item->deskripsi }}
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-100 space-y-2">
+                                @if(filled($item->keahlian_ringkas))
+                                    <div class="text-[11px] {{ $theme['accent'] }} font-semibold flex items-center gap-1">
+                                        <i class="fa-solid fa-check text-[10px]"></i> {{ $item->keahlian_ringkas }}
+                                    </div>
+                                @endif
+                                @if($item->lampiran_url)
+                                    <a href="{{ $item->lampiran_url }}" target="_blank" rel="noopener noreferrer"
+                                       class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 hover:text-blue-700 transition">
+                                        <i class="fa-solid fa-file-pdf text-rose-600"></i> Unduh Silabus / RPS
+                                    </a>
+                                @endif
+                            </div>
                         </div>
-                        <h3 class="text-base font-bold text-slate-900 mb-2">Struktur</h3>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            Analisis struktur gedung tahan gempa, beton bertulang dan prategang, jembatan baja, mekanika bahan, serta inovasi material konstruksi masa depan.
-                        </p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-blue-700 font-semibold flex items-center gap-1">
-                        <i class="fa-solid fa-check text-[10px]"></i> SAP2000 &bull; ETABS &bull; SNI Gempa
-                    </div>
+                    @endforeach
                 </div>
-
-                
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center text-xl mb-4">
-                            <i class="fa-solid fa-water"></i>
-                        </div>
-                        <h3 class="text-base font-bold text-slate-900 mb-2">Sumber Daya Air</h3>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            Hidrologi terapan, sistem drainase ramah lingkungan, rekayasa bendungan, saluran irigasi pertanian, pemodelan hidraulik sungai, dan mitigasi banjir.
-                        </p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-cyan-700 font-semibold flex items-center gap-1">
-                        <i class="fa-solid fa-check text-[10px]"></i> HEC-RAS &bull; Saluran Terbuka
-                    </div>
+            @else
+                <div class="bg-white rounded-2xl p-8 text-center text-sm text-slate-500 border border-slate-200">
+                    Belum ada bidang keahlian kurikulum yang ditampilkan saat ini.
                 </div>
-
-                
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-4">
-                            <i class="fa-solid fa-mountain"></i>
-                        </div>
-                        <h3 class="text-base font-bold text-slate-900 mb-2">Geoteknik</h3>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            Mekanika tanah, kestabilan lereng, perkuatan tanah lunak, daya dukung pondasi dangkal dan dalam, serta mitigasi bencana geologi dan tanah longsor.
-                        </p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-amber-700 font-semibold flex items-center gap-1">
-                        <i class="fa-solid fa-check text-[10px]"></i> Uji Sondir &bull; Geoteknik Terapan
-                    </div>
-                </div>
-
-                
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-4">
-                            <i class="fa-solid fa-road"></i>
-                        </div>
-                        <h3 class="text-base font-bold text-slate-900 mb-2">Transportasi</h3>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            Perencanaan geometrik jalan raya, teknologi perkerasan aspal dan kaku, manajemen rekayasa lalu lintas perkotaan, serta sistem transportasi berkelanjutan.
-                        </p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-emerald-700 font-semibold flex items-center gap-1">
-                        <i class="fa-solid fa-check text-[10px]"></i> Marshall Test &bull; Survei Lalin
-                    </div>
-                </div>
-
-                
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition flex flex-col justify-between">
-                    <div>
-                        <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl mb-4">
-                            <i class="fa-solid fa-helmet-safety"></i>
-                        </div>
-                        <h3 class="text-base font-bold text-slate-900 mb-2">Manajemen Rekayasa Konstruksi</h3>
-                        <p class="text-xs text-slate-600 leading-relaxed">
-                            Perencanaan dan penjadwalan proyek, estimasi anggaran biaya (RAB), manajemen mutu dan risiko K3 konstruksi, metode pelaksanaan lapangan, serta Building Information Modelling (BIM).
-                        </p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-blue-700 font-semibold flex items-center gap-1">
-                        <i class="fa-solid fa-check text-[10px]"></i> MS Project &bull; RAB &bull; BIM
-                    </div>
-                </div>
-            </div>
+            @endif
 
         </div>
     </section>

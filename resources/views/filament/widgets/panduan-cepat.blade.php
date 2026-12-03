@@ -2,8 +2,10 @@
     use App\Filament\Resources\Agendas\AgendaResource;
     use App\Filament\Resources\DokumentasiKerjaPraktiks\DokumentasiKerjaPraktikResource;
     use App\Filament\Resources\FacilityPhotos\FacilityPhotoResource;
+    use App\Filament\Resources\HmsActivities\HmsActivityResource;
     use App\Filament\Resources\KemahasiswaanItems\KemahasiswaanResource;
     use App\Filament\Resources\KerjaPraktiks\KerjaPraktikResource;
+    use App\Filament\Resources\KurikulumItems\KurikulumItemResource;
     use App\Filament\Resources\Mitras\MitraResource;
     use App\Filament\Resources\PesertaKerjaPraktiks\PesertaKerjaPraktikResource;
     use App\Filament\Resources\ProsesPublikasis\ProsesPublikasiResource;
@@ -142,8 +144,24 @@
             'color' => '#0f766e',
         ],
         [
+            'label' => 'Himpunan Mahasiswa (HMS)',
+            'sub' => 'Video & Aktivitas SCIENCE',
+            'href' => HmsActivityResource::getUrl(),
+            'icon' => Heroicon::OutlinedMegaphone,
+            'bg' => 'linear-gradient(145deg, #dbeafe 0%, #bfdbfe 100%)',
+            'color' => '#1d4ed8',
+        ],
+        [
+            'label' => 'Kurikulum & KBK',
+            'sub' => 'Bidang Keahlian Akademik',
+            'href' => KurikulumItemResource::getUrl(),
+            'icon' => Heroicon::OutlinedAcademicCap,
+            'bg' => 'linear-gradient(145deg, #ede9fe 0%, #ddd6fe 100%)',
+            'color' => '#6d28d9',
+        ],
+        [
             'label' => 'Statistik & Info Prodi',
-            'sub' => 'Akreditasi, Kaprodi & Portal',
+            'sub' => 'Visi Misi, Sejarah & Portal',
             'href' => SiteSettingResource::getUrl(),
             'icon' => Heroicon::OutlinedAdjustmentsHorizontal,
             'bg' => 'linear-gradient(145deg, #f1f5f9 0%, #e2e8f0 100%)',
