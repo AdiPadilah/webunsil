@@ -127,6 +127,7 @@ foreach ([
     'ridha-al-mustafa',
     'gary-raya-prima',
     'raden-roro-dita',
+    'indrajathie-aziz',
 ] as $dosenSlug) {
     $routeName = 'dosen.' . $dosenSlug;
 

@@ -112,6 +112,7 @@ class Dosen extends Model
             'dosen.shanti-astri-noviani' => 'Shanti Astri Noviani, S.Pd., M.T.',
             'dosen.muhamad-anugerah' => 'Muhamad Anugerah Ramadhan, S.T., M.T.',
             'dosen.ridha-al-mustafa' => 'Ir. M. Ridha Al Mustafa, S.T., M.T.',
+            'dosen.indrajathie-aziz' => 'Indrajathie Aziz, S.T., M.T.',
         ];
 
         try {

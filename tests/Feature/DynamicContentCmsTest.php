@@ -522,7 +522,25 @@ class DynamicContentCmsTest extends TestCase
         $this->get('/dosen')
             ->assertOk()
             ->assertSee('Andhy Romdani')
-            ->assertSee('Rekayasa Sumber Daya Air (6)');
+            ->assertSee('Rekayasa Sumber Daya Air (6)')
+            ->assertSee(route('dosen.indrajathie-aziz'), false);
+
+        $this->get('/dosen/indrajathie-aziz')
+            ->assertOk()
+            ->assertSee('Indrajathie Aziz, S.T., M.T.')
+            ->assertSee('indrajathieaziz@gmail.com')
+            ->assertSee('+62 812-2156-8181')
+            ->assertSee('https://www.linkedin.com/in/indrajathie', false)
+            ->assertSee('Institut Teknologi Nasional (ITENAS) Bandung')
+            ->assertSee('Institut Teknologi Bandung (ITB)')
+            ->assertSee('Evaluasi Tarif Angkutan Umum Perkotaan (Angkot) Studi Kasus: Kota Bandung')
+            ->assertSee('Aria Jasa Reksatama')
+            ->assertSee('Karya Alam Selaras Consultant')
+            ->assertSee('Program Kota Tanpa Kumuh (KOTAKU)')
+            ->assertSee('Manajemen Konstruksi')
+            ->assertSee('Akselerasi Jurnal Ilmiah Teknik Sipil')
+            ->assertSee('Jurnal SOLMA')
+            ->assertSee('SMK Negeri 2 Kota Tasikmalaya');
 
         $this->get('/dosen/andhy-romdani')
             ->assertOk()
