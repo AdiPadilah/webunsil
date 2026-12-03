@@ -14,8 +14,8 @@
             'fallback' => 'images/lab-civil.jpg',
             'tools' => [
                 ['judul' => 'Mesin Uji UTM VTS', 'gambar' => 'images/laboratorium/alat-utm-vts.jpg'],
-                ['judul' => 'Mesin Kuat Tekan & Lentur VTS', 'gambar' => 'images/laboratorium/alat-kuat-tekan-vts.jpg'],
-                ['judul' => 'Portal Loading Frame KRS & Crane', 'gambar' => 'images/laboratorium/alat-loading-frame-krs.jpg'],
+                ['judul' => 'Kuat Tekan & Lentur VTS', 'gambar' => 'images/laboratorium/alat-kuat-tekan-vts.jpg'],
+                ['judul' => 'Loading Frame KRS & Crane', 'gambar' => 'images/laboratorium/alat-loading-frame-krs.jpg'],
                 ['judul' => 'Ultrasonic Cleaner', 'gambar' => 'images/laboratorium/alat-ultrasonic-cleaner.jpg'],
             ],
         ],
@@ -105,8 +105,8 @@
                 @foreach ($labs as $index => $lab)
                     @php $isReversed = $index % 2 === 1; @endphp
                     <article id="{{ $lab['id'] }}" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-                        <div class="lg:col-span-4 {{ $isReversed ? 'lg:order-2' : '' }}">
-                            <div class="relative max-w-sm mx-auto lg:max-w-none rounded-2xl overflow-hidden shadow-sm border border-slate-200 aspect-[16/10] bg-slate-900 group">
+                        <div class="lg:col-span-5 {{ $isReversed ? 'lg:order-2' : '' }}">
+                            <div class="relative max-w-[420px] mx-auto lg:mx-0 rounded-2xl overflow-hidden shadow-sm border border-slate-200 aspect-[16/10] bg-slate-900 group">
                                 <img loading="lazy" src="{{ asset($lab['foto']) }}"
                                      alt="{{ $lab['nama'] }} FT UNSIL"
                                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
@@ -114,40 +114,44 @@
                             </div>
                         </div>
 
-                        <div class="lg:col-span-8 {{ $isReversed ? 'lg:order-1' : '' }}">
-                            <h3 class="text-2xl sm:text-3xl font-bold font-heading text-slate-900 tracking-tight leading-tight mb-3">
+                        <div class="lg:col-span-7 {{ $isReversed ? 'lg:order-1' : '' }}">
+                            <h3 class="text-xl sm:text-2xl font-bold font-heading text-slate-900 tracking-tight leading-snug mb-2">
                                 {{ $lab['nama'] }}
                             </h3>
-                            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                            <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
                                 {{ $lab['deskripsi'] }}
                             </p>
 
                             @if (! empty($lab['tools']))
-                                <div class="mt-3 pt-3 border-t border-slate-100">
-                                    <p class="text-[10px] font-bold uppercase tracking-wider text-[#0070BA] mb-2 flex items-center gap-1.5">
-                                        <i class="fa-solid fa-toolbox text-[9px]" aria-hidden="true"></i>
-                                        Alat Laboratorium <span class="font-normal normal-case text-slate-400">(klik untuk perbesar)</span>
+                                <div class="mt-2.5 pt-2.5 border-t border-slate-100">
+                                    <p class="text-[9px] font-bold uppercase tracking-wider text-[#0070BA] mb-1.5 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-toolbox text-[8px]" aria-hidden="true"></i>
+                                        Alat Laboratorium <span class="font-normal normal-case text-slate-400">(klik perbesar)</span>
                                     </p>
                                     <div class="flex flex-wrap gap-2">
                                         @foreach ($lab['tools'] as $tool)
+                                            @php
+                                                $toolFile = public_path($tool['gambar']);
+                                                $toolSrc = asset($tool['gambar']) . (is_file($toolFile) ? '?v=' . filemtime($toolFile) : '');
+                                            @endphp
                                             <button type="button"
                                                     onclick="openLabToolModal(this)"
                                                     data-lab-tool
-                                                    data-src="{{ asset($tool['gambar']) }}"
+                                                    data-src="{{ $toolSrc }}"
                                                     data-title="{{ $tool['judul'] }}"
                                                     data-lab="{{ $lab['nama'] }}"
                                                     aria-label="Perbesar foto {{ $tool['judul'] }}"
-                                                    class="w-20 rounded-lg border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[#0070BA]/70 hover:shadow-sm p-1 text-left transition-all duration-200 cursor-zoom-in group focus:outline-none focus:ring-2 focus:ring-[#0070BA]">
-                                                <div class="relative aspect-[4/3] w-full rounded-md overflow-hidden bg-white border border-slate-100 flex items-center justify-center">
+                                                    class="w-[88px] sm:w-24 rounded-lg border border-slate-200 bg-white hover:border-[#0070BA]/70 hover:shadow-sm p-1 text-left transition-all duration-200 cursor-zoom-in group focus:outline-none focus:ring-2 focus:ring-[#0070BA]">
+                                                <div class="relative aspect-[5/4] w-full rounded overflow-hidden bg-slate-100/75 flex items-center justify-center">
                                                     <img loading="lazy" decoding="async"
-                                                         src="{{ asset($tool['gambar']) }}"
+                                                         src="{{ $toolSrc }}"
                                                          alt="{{ $tool['judul'] }}"
                                                          class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300">
                                                     <span class="absolute bottom-0.5 right-0.5 w-4 h-4 rounded bg-[#0B2A4A]/80 text-white group-hover:text-amber-400 flex items-center justify-center text-[8px] shadow-2xs transition-colors" aria-hidden="true">
                                                         <i class="fa-solid fa-magnifying-glass-plus"></i>
                                                     </span>
                                                 </div>
-                                                <span class="mt-1 px-0.5 text-[10px] font-semibold text-slate-700 group-hover:text-[#0B2A4A] leading-tight line-clamp-2 block">
+                                                <span class="mt-1 px-0.5 text-[9px] font-semibold text-slate-700 group-hover:text-[#0B2A4A] leading-[1.2] line-clamp-2 block">
                                                     {{ $tool['judul'] }}
                                                 </span>
                                             </button>
