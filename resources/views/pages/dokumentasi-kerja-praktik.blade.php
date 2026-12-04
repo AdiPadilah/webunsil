@@ -144,12 +144,12 @@
                                     ->filter(static fn (string $line): bool => $line !== '')
                                     ->values();
                             @endphp
-                            <article class="kp-media-card kp-video-card max-w-4xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5"
+                            <article class="kp-media-card kp-video-card max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5"
                                      data-angkatan="{{ $angkatanValue }}"
                                      data-search="{{ mb_strtolower(trim($video->judul . ' ' . $video->caption . ' ' . $angkatanValue)) }}">
-                                <div class="grid grid-cols-1 lg:grid-cols-10 gap-5 lg:gap-6 items-stretch">
-                                    <div class="lg:col-span-3 flex items-stretch justify-center">
-                                        <div class="w-full max-w-[220px] sm:max-w-[240px] lg:max-w-none aspect-[9/16] lg:aspect-auto lg:h-full lg:min-h-[280px] rounded-xl overflow-hidden bg-slate-950 border border-slate-200/80 shadow-sm flex items-center justify-center">
+                                <div class="flex flex-col lg:flex-row gap-4 lg:gap-5 items-stretch">
+                                    <div class="w-[155px] shrink-0 mx-auto lg:mx-0 flex items-stretch justify-center">
+                                        <div class="w-full aspect-[9/16] lg:h-full rounded-xl overflow-hidden bg-slate-950 border border-slate-200/80 shadow-sm flex items-center justify-center">
                                             @if ($videoSrc)
                                                 <video controls preload="metadata" playsinline class="w-full h-full object-cover bg-slate-950">
                                                     <source src="{{ $videoSrc }}">
@@ -161,33 +161,33 @@
                                                         allowfullscreen
                                                         loading="lazy"></iframe>
                                             @elseif (filled($video->video_url))
-                                                <a href="{{ $video->video_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-bold hover:bg-amber-300 transition">
-                                                    <i class="fa-solid fa-play"></i> Buka Video Dokumentasi
+                                                <a href="{{ $video->video_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-400 text-slate-950 text-[11px] font-bold hover:bg-amber-300 transition text-center">
+                                                    <i class="fa-solid fa-play"></i> Buka Video
                                                 </a>
                                             @endif
                                         </div>
                                     </div>
-                                    <div class="lg:col-span-7 flex flex-col justify-center items-start min-w-0">
-                                        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                                    <div class="lg:col-span-7 flex-1 flex flex-col justify-center items-start min-w-0">
+                                        <div class="flex flex-wrap items-center gap-2 mb-1">
                                             <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0070BA]">
                                                 Video Kerja Praktik
                                             </span>
                                             @if (filled($angkatanValue))
-                                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80">
+                                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80">
                                                     Angkatan {{ $angkatanValue }}
                                                 </span>
                                             @endif
                                         </div>
                                         @if (filled($video->judul))
-                                            <h4 class="text-lg sm:text-xl font-extrabold text-[#0B2A4A] font-heading leading-snug mb-2.5 break-words">
+                                            <h4 class="text-base sm:text-lg font-extrabold text-[#0B2A4A] font-heading leading-snug mb-2 break-words">
                                                 {{ $video->judul }}
                                             </h4>
                                         @endif
                                         @if ($captionParagraphs->isNotEmpty())
-                                            <div class="space-y-1.5 text-xs sm:text-[13px] leading-snug text-slate-600 break-words w-full">
+                                            <div class="space-y-1 text-xs leading-relaxed text-slate-600 break-words w-full">
                                                 @foreach ($captionParagraphs as $paragraph)
                                                     @if (str_starts_with($paragraph, '#'))
-                                                        <p class="text-[11px] font-medium text-[#0070BA]/85 pt-1">{{ $paragraph }}</p>
+                                                        <p class="text-[11px] font-medium text-[#0070BA]/85 pt-0.5">{{ $paragraph }}</p>
                                                     @else
                                                         <p>{{ $paragraph }}</p>
                                                     @endif
