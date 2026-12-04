@@ -573,6 +573,8 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Andhy Romdani, S.T., M.Eng., Ph.D.')
             ->assertSee('Lulusan Terbaik Program Pascasarjana Fakultas Teknik')
             ->assertDontSee('Lulusan Terbaik Program Pascasarjana Teknik')
+            ->assertDontSee('Bidang Keairan & Kelautan')
+            ->assertDontSee('Dasar Rekayasa & Analisis Ilmiah')
             ->assertSee('Manajemen Sungai dan Banjir')
             ->assertSee('6 Hero dan Ancaman Bom di Borobudur')
             ->assertSee('/storage/dosen/andhy-romdani.jpg', false)

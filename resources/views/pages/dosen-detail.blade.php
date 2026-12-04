@@ -950,9 +950,11 @@
                                     @foreach($pengajaranList as $teach)
                                         @php $courses = $dosen->cleanList($teach['mata_kuliah'] ?? []); @endphp
                                         <div class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80">
-                                            <span class="inline-block text-[11px] font-bold text-[#0070BA] bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-100 font-mono mb-2.5">
-                                                {{ $teach['semester'] ?? '' }}
-                                            </span>
+                                            @if(filled($teach['semester'] ?? null))
+                                                <span class="inline-block text-[11px] font-bold text-[#0070BA] bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-100 font-mono mb-2.5">
+                                                    {{ $teach['semester'] }}
+                                                </span>
+                                            @endif
                                             <ul class="space-y-1 text-xs text-slate-700 list-disc pl-4">
                                                 @foreach($courses as $mk)
                                                     <li>{{ $mk }}</li>

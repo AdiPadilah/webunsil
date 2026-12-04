@@ -332,7 +332,7 @@ class DosenBiodataSeeder
                 ],
                 'pengajaran' => [
                     [
-                        'semester' => 'Bidang Keairan & Kelautan',
+                        'semester' => null,
                         'mata_kuliah' => [
                             'Mekanika Fluida',
                             'Hidraulika',
@@ -341,12 +341,12 @@ class DosenBiodataSeeder
                             'Perencanaan Bendungan',
                             'Pengembangan Sumber Daya Air',
                             'Teknik Pantai',
-                            'Perencanaan Pelabuhan',
                         ],
                     ],
                     [
-                        'semester' => 'Dasar Rekayasa & Analisis Ilmiah',
+                        'semester' => null,
                         'mata_kuliah' => [
+                            'Perencanaan Pelabuhan',
                             'Fisika Teknik',
                             'Analisis Numerik',
                             'Statistika dan Probabilitas',
