@@ -96,7 +96,7 @@
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                                 </div>
                                 <div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">
-                                    Dosen Teknik Sipil UNSIL selaku Penguji Eksternal bersama kandidat doktor usai sesi seminar hasil disertasi.
+                                    Dosen Teknik Sipil UNSIL selaku Penguji Eksternal (Andhy Romdani, S.T., M.Eng., Ph.D.) bersama kandidat doktor (Promovendus Sri Wanto, S.T., M.T.) usai sesi seminar hasil disertasi.
                                 </div>
                             </div>
 
@@ -120,7 +120,7 @@
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                                 </div>
                                 <div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">
-                                    Penguji Eksternal dari UNSIL sedang menelaah naskah disertasi sebelum sesi pertanyaan dimulai.
+                                    Penguji Eksternal dari UNSIL (Andhy Romdani, S.T., M.Eng., Ph.D.) sedang menelaah naskah disertasi sebelum sesi pertanyaan dimulai.
                                 </div>
                             </div>
 

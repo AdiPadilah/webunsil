@@ -758,6 +758,11 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('HATTI (Himpunan Ahli Teknik Tanah Indonesia)')
             ->assertSee('ADAKSI (Aliansi Dosen ASN Kemendiktisaintek Seluruh Indonesia)');
 
+        $this->get('/berita/dosen-penguji-eksternal-seminar-hasil-disertasi-uns-2026')
+            ->assertOk()
+            ->assertSee('Dosen Teknik Sipil UNSIL selaku Penguji Eksternal (Andhy Romdani, S.T., M.Eng., Ph.D.) bersama kandidat doktor (Promovendus Sri Wanto, S.T., M.T.) usai sesi seminar hasil disertasi.')
+            ->assertSee('Penguji Eksternal dari UNSIL (Andhy Romdani, S.T., M.Eng., Ph.D.) sedang menelaah naskah disertasi sebelum sesi pertanyaan dimulai.');
+
         $this->get('/dosen/empung')
             ->assertOk()
             ->assertSee('Dr. Ir. Empung, S.T., M.T.')
