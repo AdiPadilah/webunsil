@@ -1867,6 +1867,9 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Perjanjian Kerja Sama (PKS) antara FT UNSIL dan FT UNS')
             ->assertSee('images/kolaborasi/pks-ft-unsil-ft-uns/foto-1.jpg')
             ->assertSee('images/kolaborasi/pks-ft-unsil-ft-uns/foto-7.jpg')
+            ->assertSee('Implementasi PKS antara FT UNSIL dan FT UNS: Penguji Eksternal untuk Sidang Akhir Program S3 UNS (Promovendus Sri Wanto)')
+            ->assertSee('images/kolaborasi/implementasi-pks-sidang-s3-uns/foto-1.jpg')
+            ->assertSee('images/kolaborasi/implementasi-pks-sidang-s3-uns/foto-5.jpg')
             ->assertSee('openKolaborasiModal(this)', false);
 
         Livewire::test(EditMitra::class, ['record' => $mitra->getKey()])

@@ -131,6 +131,45 @@ class Mitra extends Model
         ];
     }
 
+    /**
+     * @return array<string, mixed>
+     */
+    public static function defaultSidangS3UnsSeedData(): array
+    {
+        return [
+            'nama' => 'Implementasi PKS antara FT UNSIL dan FT UNS: Penguji Eksternal untuk Sidang Akhir Program S3 UNS (Promovendus Sri Wanto)',
+            'kategori' => 'akademik',
+            'logo' => null,
+            'galeri' => [
+                [
+                    'gambar' => 'images/kolaborasi/implementasi-pks-sidang-s3-uns/foto-1.jpg',
+                    'caption' => 'Promovendus Sri Wanto, S.T., M.T. memaparkan disertasi di hadapan dewan penguji Program Studi Pascasarjana Teknik Sipil FT UNS.',
+                ],
+                [
+                    'gambar' => 'images/kolaborasi/implementasi-pks-sidang-s3-uns/foto-2.jpg',
+                    'caption' => 'Foto bersama Promovendus Sri Wanto dengan tim promotor, ko-promotor, penguji internal, dan penguji eksternal dari FT UNSIL.',
+                ],
+                [
+                    'gambar' => 'images/kolaborasi/implementasi-pks-sidang-s3-uns/foto-3.jpg',
+                    'caption' => 'Sesi dokumentasi bersama jajaran dewan penguji Sidang Akhir Program Doktor (S-3) Teknik Sipil FT UNS.',
+                ],
+                [
+                    'gambar' => 'images/kolaborasi/implementasi-pks-sidang-s3-uns/foto-4.jpg',
+                    'caption' => 'Penguji Eksternal dari FT UNSIL Andhy Romdani, S.T., M.Eng., Ph.D. bersama Promovendus Sri Wanto, S.T., M.T. usai sidang.',
+                ],
+                [
+                    'gambar' => 'images/kolaborasi/implementasi-pks-sidang-s3-uns/foto-5.jpg',
+                    'caption' => 'Andhy Romdani, S.T., M.Eng., Ph.D. bertugas sebagai Penguji Eksternal pada Sidang Akhir Program S-3 Teknik Sipil FT UNS.',
+                ],
+            ],
+            'deskripsi' => 'Implementasi Perjanjian Kerja Sama (PKS) antara Fakultas Teknik Universitas Siliwangi (FT UNSIL) dan Fakultas Teknik Universitas Sebelas Maret (FT UNS) melalui penugasan dosen Teknik Sipil UNSIL sebagai Penguji Eksternal pada Sidang Akhir Program Doktor (S-3) Pascasarjana Teknik Sipil FT UNS bagi Promovendus Sri Wanto, S.T., M.T.',
+            'periode' => '29 Oktober 2026',
+            'tautan_url' => null,
+            'urutan' => 2,
+            'is_published' => true,
+        ];
+    }
+
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('is_published', true);

@@ -94,7 +94,7 @@
                                                 <img loading="lazy"
                                                      src="{{ $photo['url'] }}"
                                                      alt="{{ $photo['caption'] }}"
-                                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
                                                      decoding="async">
                                             </div>
                                             <div class="px-3.5 py-2.5 bg-white border-t border-slate-100 flex-1 flex items-start justify-between gap-2 w-full">
