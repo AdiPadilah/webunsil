@@ -720,6 +720,18 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('12th HATTI National Council Meeting and 27th Annual National Conference on Geotechnical Engineering')
             ->assertSee('HATTI (Himpunan Ahli Teknik Tanah Indonesia)')
             ->assertSee('ADAKSI (Aliansi Dosen ASN Kemendiktisaintek Seluruh Indonesia)');
+
+        $this->get('/dosen/empung')
+            ->assertOk()
+            ->assertSee('Dr. Ir. Empung, S.T., M.T.')
+            ->assertSee('Ketua Senat Fakultas Teknik')
+            ->assertSee('Rekayasa Sumber Daya Air')
+            ->assertSee('Analisis Dinamika Fluida')
+            ->assertSee('Operasi Multifungsi Waduk dalam Skala Harian pada Sistem Multi Reservoir')
+            ->assertSee('Analisis Parameter Tanah Lempung di Tasikmalaya terhadap Nilai CBR Subgrade dan Tebal Perkerasan di Atasnya')
+            ->assertSee('Analisis Dinamika Fluida Turbin Jenis Savonius 3 Bilah pada Bangunan Oscillation Water Column (OWC)')
+            ->assertSee('Pelatihan Tatalaksana Bangunan Tahan Gempa bagi Warga Pesantren Al-Khoeriyah dan Pesantren Bahrul Ulum Kota Tasikmalaya, Jawa Barat')
+            ->assertSee('Pemali River Basin');
     }
 
     public function test_unpublished_records_stay_hidden_and_filament_pages_render(): void
