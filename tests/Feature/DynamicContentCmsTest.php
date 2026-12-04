@@ -736,6 +736,24 @@ class DynamicContentCmsTest extends TestCase
         $this->get('/dosen')
             ->assertOk()
             ->assertSee('bg-rose-600/95 text-white', false);
+
+        foreach ([
+            '/dosen/pengki-irawan' => ['Ir. Pengki Irawan, S.TP., M.Si.', 'SINTA ID: 6020818', 'Upper Citanduy Basin'],
+            '/dosen/novia-komala-sari' => ['Novia Komala Sari, S.Pd., M.T.', 'SINTA ID: 6790786', 'Cikunten II'],
+            '/dosen/nina-herlina' => ['Ir. Nina Herlina, Dra., M.T.', 'SINTA ID: 6032197', 'Simpang Padayungan'],
+            '/dosen/herianto' => ['Herianto, S.T., M.T.', 'SINTA ID: 6840263', 'Runway Bandar Udara Wiriadinata'],
+            '/dosen/hendra' => ['Ir. Hendra, S.T., M.Sc.', 'SINTA ID: 6667533', 'Road Geometrics'],
+            '/dosen/yusep-ramdani' => ['Dr. Ir. Yusep Ramdani, S.T., M.T.', 'SINTA ID: 6683035', 'Wakil Dekan I Bidang Akademik'],
+            '/dosen/rosi-nursani' => ['Rosi Nursani, S.T., M.T.', 'SINTA ID: 6110837', 'dinding geser'],
+            '/dosen/syarif-al-huseiny' => ['Mohammad Syarif Al-Huseiny, S.T., M.T.', 'SINTA ID: 6111104', 'Serat Fiber'],
+            '/dosen/iman-handiman' => ['Dr. Ir. Iman Handiman, S.T., M.T.', 'SINTA ID: 6790000', 'Metode Broms'],
+            '/dosen/fitriana-sarifah' => ['Ir. Fitriana Sarifah, S.T., M.T.', 'SINTA ID: 6820872', 'Controlled Modulus Columns'],
+        ] as $url => $expectations) {
+            $resp = $this->get($url)->assertOk();
+            foreach ($expectations as $text) {
+                $resp->assertSee($text);
+            }
+        }
     }
 
     public function test_unpublished_records_stay_hidden_and_filament_pages_render(): void
