@@ -134,10 +134,6 @@ class Mitra extends Model
                     'caption' => 'Promovendus Sri Wanto, S.T., M.T. memaparkan disertasi di hadapan dewan penguji Program Studi Pascasarjana Teknik Sipil FT UNS.',
                 ],
                 [
-                    'gambar' => 'images/kolaborasi/implementasi-pks-sidang-s3-uns/foto-2.jpg',
-                    'caption' => 'Foto bersama Promovendus Sri Wanto dengan tim promotor, ko-promotor, penguji internal, dan penguji eksternal dari FT UNSIL.',
-                ],
-                [
                     'gambar' => 'images/kolaborasi/implementasi-pks-sidang-s3-uns/foto-3.jpg',
                     'caption' => 'Sesi dokumentasi bersama jajaran dewan penguji Sidang Akhir Program Doktor (S-3) Teknik Sipil FT UNS.',
                 ],
