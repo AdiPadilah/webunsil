@@ -139,47 +139,35 @@
                                 $angkatanValue = trim((string) ($video->angkatan ?? ''));
                                 $embedUrl = $video->youtube_embed_url;
                                 $videoSrc = $video->media_url;
+                                $isLandscape = $video->isLandscapeVideo();
                                 $isPaddedLandscape = $video->isPaddedLandscapeVideo();
                                 $captionParagraphs = collect(preg_split("/\r?\n+/", trim((string) ($video->caption ?? ''))) ?: [])
                                     ->map(static fn (string $line): string => trim($line))
                                     ->filter(static fn (string $line): bool => $line !== '')
                                     ->values();
                             @endphp
-                            <article class="kp-media-card kp-video-card max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5"
+                            <article class="kp-media-card kp-video-card max-w-4xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5"
                                      data-angkatan="{{ $angkatanValue }}"
                                      data-search="{{ mb_strtolower(trim($video->judul . ' ' . $video->caption . ' ' . $angkatanValue)) }}">
-                                <div class="flex flex-col lg:flex-row gap-4 lg:gap-5 items-center">
-                                    <div class="kp-video-col w-full sm:w-[300px] lg:w-[320px] shrink-0 mx-auto lg:mx-0 flex items-center justify-center">
-                                        <div class="kp-video-box relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-slate-950 border border-slate-200/80 shadow-sm flex items-center justify-center">
+                                <div class="flex flex-col lg:flex-row gap-5 items-center lg:items-start">
+                                    <div class="w-[280px] shrink-0 mx-auto lg:mx-0 flex items-center justify-center">
+                                        <div class="w-[280px] {{ $isLandscape ? 'aspect-[16/9]' : 'h-[350px]' }} rounded-xl overflow-hidden bg-slate-950 border border-slate-200/80 shadow-sm flex items-center justify-center">
                                             @if ($videoSrc)
-                                                @if (! $isPaddedLandscape)
-                                                    <div class="absolute inset-0 bg-gradient-to-br from-[#0B2A4A] via-slate-900 to-slate-950 pointer-events-none" aria-hidden="true"></div>
-                                                    <video muted
-                                                           loop
-                                                           playsinline
-                                                           preload="metadata"
-                                                           aria-hidden="true"
-                                                           data-kp-backdrop
-                                                           class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none opacity-85"
-                                                           style="filter: blur(20px); transform: scale(1.2);">
-                                                        <source src="{{ $videoSrc }}">
-                                                    </video>
-                                                @endif
                                                 <video controls
                                                        preload="metadata"
                                                        playsinline
-                                                       data-kp-main
-                                                       class="relative z-10 w-full h-full {{ $isPaddedLandscape ? 'object-cover' : 'object-contain' }}">
+                                                       @if (! $isLandscape) style="object-position: top center;" @endif
+                                                       class="w-full h-full {{ ! $isLandscape ? 'object-cover object-top' : ($isPaddedLandscape ? 'object-cover object-center' : 'object-contain') }} bg-slate-950">
                                                     <source src="{{ $videoSrc }}">
                                                 </video>
                                             @elseif ($embedUrl)
                                                 <iframe src="{{ $embedUrl }}"
                                                         title="{{ $video->judul ?: 'Video Dokumentasi Kerja Praktik' }}"
-                                                        class="relative z-10 w-full h-full bg-slate-950"
+                                                        class="w-full h-full bg-slate-950"
                                                         allowfullscreen
                                                         loading="lazy"></iframe>
                                             @elseif (filled($video->video_url))
-                                                <a href="{{ $video->video_url }}" target="_blank" rel="noopener noreferrer" class="relative z-10 inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-400 text-slate-950 text-[11px] font-bold hover:bg-amber-300 transition text-center">
+                                                <a href="{{ $video->video_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-400 text-slate-950 text-[11px] font-bold hover:bg-amber-300 transition text-center">
                                                     <i class="fa-solid fa-play"></i> Buka Video
                                                 </a>
                                             @endif
@@ -227,26 +215,6 @@
     </section>
 
     <script>
-        document.querySelectorAll('.kp-video-box').forEach((box) => {
-            const main = box.querySelector('[data-kp-main]');
-            const backdrop = box.querySelector('[data-kp-backdrop]');
-            if (!main || !backdrop) {
-                return;
-            }
-
-            main.addEventListener('play', () => {
-                backdrop.currentTime = main.currentTime;
-                backdrop.play().catch(() => {});
-            });
-            main.addEventListener('pause', () => backdrop.pause());
-            main.addEventListener('seeked', () => {
-                backdrop.currentTime = main.currentTime;
-            });
-            main.addEventListener('ratechange', () => {
-                backdrop.playbackRate = main.playbackRate;
-            });
-        });
-
         let activeKpAngkatan = 'all';
 
         function setKpMediaAngkatan(angkatan, btn) {
