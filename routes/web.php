@@ -24,7 +24,10 @@ Route::get('/', function () {
         ->take(3)
         ->get();
 
-    return view('pages.home', compact('articles', 'agendaTerdekat'));
+    $homeLabCount = \App\Models\Laboratorium::published()->count();
+    $homeLabs = \App\Models\Laboratorium::featuredHome()->take(3)->get();
+
+    return view('pages.home', compact('articles', 'agendaTerdekat', 'homeLabs', 'homeLabCount'));
 })->name('home');
 
 // 2. Tentang Kami (Hub Page sesuai layout ITS)
@@ -273,7 +276,12 @@ Route::get('/fasilitas', function () {
 
 // 8a. Turunan Fasilitas: Laboratorium
 Route::get('/laboratorium', function () {
-    return view('pages.laboratorium');
+    $labs = \App\Models\Laboratorium::published()
+        ->orderBy('urutan')
+        ->orderBy('id')
+        ->get();
+
+    return view('pages.laboratorium', compact('labs'));
 })->name('laboratorium');
 
 // 8b. Turunan Fasilitas: Kelas

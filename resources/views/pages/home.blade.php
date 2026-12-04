@@ -11,6 +11,8 @@
     @php
         $setting = $siteSetting ?? \App\Models\SiteSetting::current();
         $sambutanParagraphs = collect(preg_split('/\R{2,}/', trim((string) $setting->kaprodi_sambutan)))->filter();
+        $homeLabs = $homeLabs ?? \App\Models\Laboratorium::featuredHome()->take(3)->get();
+        $homeLabCount = $homeLabCount ?? \App\Models\Laboratorium::published()->count();
     @endphp
     
     <section id="beranda" class="hero-banner relative min-h-[560px] lg:min-h-[640px] flex items-center py-20 lg:py-28 border-b border-slate-800 overflow-hidden">
@@ -250,65 +252,30 @@
                                     Fasilitas Laboratorium
                                 </h2>
                             </div>
-                            <a href="{{ route('fasilitas') }}" class="text-xs font-semibold text-[#0070BA] hover:underline self-start sm:self-auto">
-                                Lihat 6 Laboratorium →
+                            <a href="{{ route('laboratorium') }}" class="text-xs font-semibold text-[#0070BA] hover:underline self-start sm:self-auto">
+                                Lihat {{ $homeLabCount }} Laboratorium →
                             </a>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                            
-                            <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-slate-200 bg-white group reveal reveal-delay-1">
-                                <div class="h-44 overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/lab-civil.jpg') }}" alt="Laboratorium Bahan Konstruksi" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ asset('images/event-1.jpg') }}'">
-                                </div>
-                                <div class="p-4">
-                                    <h3 class="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0070BA] transition-colors">
-                                        Lab. Teknologi Bahan Konstruksi
-                                    </h3>
-                                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
-                                        Uji mutu kuat tekan beton, tarik baja tulangan, agregat, dan material konstruksi.
-                                    </p>
-                                    <a href="{{ route('fasilitas') }}" class="inline-block text-xs font-semibold text-[#0070BA] hover:underline mt-3">
-                                        Selengkapnya →
+                            @foreach ($homeLabs as $index => $lab)
+                                <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-slate-200 bg-white group reveal reveal-delay-{{ $index + 1 }}">
+                                    <a href="{{ route('laboratorium') }}#{{ $lab->slug }}" class="block h-44 overflow-hidden bg-slate-100">
+                                        <img src="{{ $lab->foto_url }}" alt="{{ $lab->nama }}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ $lab->fallback_url }}'">
                                     </a>
+                                    <div class="p-4">
+                                        <h3 class="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0070BA] transition-colors">
+                                            {{ $lab->nama }}
+                                        </h3>
+                                        <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
+                                            {{ $lab->deskripsi }}
+                                        </p>
+                                        <a href="{{ route('laboratorium') }}#{{ $lab->slug }}" class="inline-block text-xs font-semibold text-[#0070BA] hover:underline mt-3">
+                                            Selengkapnya →
+                                        </a>
+                                    </div>
                                 </div>
-                            </div>
-
-                            
-                            <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-slate-200 bg-white group reveal reveal-delay-2">
-                                <div class="h-44 overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/unsil-kunjungan-leuwikeris.jpeg') }}" alt="Laboratorium Mekanika Tanah" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ asset('images/unsil-campus-hd.jpg') }}'">
-                                </div>
-                                <div class="p-4">
-                                    <h3 class="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0070BA] transition-colors">
-                                        Lab. Mekanika Tanah & Geoteknik
-                                    </h3>
-                                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
-                                        Penyelidikan tanah lapangan, analisis daya dukung fondasi, dan kestabilan lereng.
-                                    </p>
-                                    <a href="{{ route('fasilitas') }}" class="inline-block text-xs font-semibold text-[#0070BA] hover:underline mt-3">
-                                        Selengkapnya →
-                                    </a>
-                                </div>
-                            </div>
-
-                            
-                            <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-slate-200 bg-white group reveal reveal-delay-3">
-                                <div class="h-44 overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/gedung-unsil.jpg') }}" alt="Studio Komputasi dan BIM" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ asset('images/event-3.jpg') }}'">
-                                </div>
-                                <div class="p-4">
-                                    <h3 class="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0070BA] transition-colors">
-                                        Studio Komputasi & BIM
-                                    </h3>
-                                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
-                                        Pemodelan struktur SAP2000, ETABS, perancangan CAD, dan Building Information Modeling.
-                                    </p>
-                                    <a href="{{ route('fasilitas') }}" class="inline-block text-xs font-semibold text-[#0070BA] hover:underline mt-3">
-                                        Selengkapnya →
-                                    </a>
-                                </div>
-                            </div>
+                            @endforeach
                         </div>
                     </div>
 

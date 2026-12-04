@@ -113,6 +113,7 @@ class FacilityPhoto extends Model
                 ['title' => 'Auditorium FT UNSIL 4', 'image' => 'images/auditorium-4.jpg'],
                 ['title' => 'Auditorium FT UNSIL 5', 'image' => 'images/auditorium-5.jpg'],
             ],
+            'ruang-seminar' => [],
             'laboratorium' => [
                 ['title' => 'Lab Rekayasa Struktur & Bahan: Mesin Uji UTM VTS', 'image' => 'images/laboratorium/lab-struktur-utm-2.jpg'],
                 ['title' => 'Lab Rekayasa Struktur & Bahan: Uji Material & Konsol PC', 'image' => 'images/laboratorium/lab-struktur-utm-1.jpg'],

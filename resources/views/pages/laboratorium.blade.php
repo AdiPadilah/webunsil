@@ -5,68 +5,10 @@
 
 @section('content')
 @php
-    $labs = [
-        [
-            'id' => 'lab-struktur',
-            'nama' => 'Laboratorium Rekayasa Struktur dan Bahan',
-            'deskripsi' => 'Pusat praktikum mekanika bahan serta pengujian kekuatan beton, baja tulangan, dan agregat sesuai standar SNI di Kampus 2 Mugarsari. Dilengkapi mesin uji UTM VTS, mesin kuat tekan beton, portal Loading Frame KRS, serta overhead crane untuk pengujian beban komponen struktur.',
-            'foto' => 'images/laboratorium/lab-struktur-utm-2.jpg',
-            'fallback' => 'images/lab-civil.jpg',
-            'tools' => [
-                ['judul' => 'Mesin Uji UTM VTS', 'gambar' => 'images/laboratorium/alat-utm-vts.jpg'],
-                ['judul' => 'Kuat Tekan & Lentur VTS', 'gambar' => 'images/laboratorium/alat-kuat-tekan-vts.jpg'],
-                ['judul' => 'Loading Frame KRS & Crane', 'gambar' => 'images/laboratorium/alat-loading-frame-krs.jpg'],
-                ['judul' => 'Ultrasonic Cleaner', 'gambar' => 'images/laboratorium/alat-ultrasonic-cleaner.jpg'],
-            ],
-        ],
-        [
-            'id' => 'lab-sda',
-            'nama' => 'Laboratorium Rekayasa Sumber Daya Air',
-            'deskripsi' => 'Fasilitas praktikum hidraulika, hidrologi terapan, dan aliran fluida untuk kajian sistem irigasi, drainase, serta pengendalian banjir di Kampus 2 Mugarsari. Dilengkapi saluran terbuka (flume) Armfield beserta panel kendali aliran dan kontrol gelombang.',
-            'foto' => 'images/laboratorium/lab-sda-flume-1.jpg',
-            'fallback' => 'images/laboratorium/lab-sda-panel.jpg',
-            'tools' => [
-                ['judul' => 'Saluran Terbuka (Flume) Armfield', 'gambar' => 'images/laboratorium/alat-flume-armfield.jpg'],
-            ],
-        ],
-        [
-            'id' => 'lab-geoteknik',
-            'nama' => 'Laboratorium Rekayasa Geoteknik',
-            'deskripsi' => 'Ruang pengujian mekanika tanah untuk mengetahui sifat fisis, kuat geser, daya dukung fondasi, serta kestabilan lereng di Kampus 2 Mugarsari. Mendukung praktikum mahasiswa dan penelitian geoteknik terapan melalui pengujian Triaxial, uji sondir, serta penyelidikan karakteristik tanah lapangan.',
-            'foto' => 'images/laboratorium/lab-geoteknik-triaxial.jpg',
-            'fallback' => 'images/laboratorium/lab-geoteknik-ruang.jpg',
-            'tools' => [
-                ['judul' => 'Perangkat Uji Triaxial & Panel Kontrol', 'gambar' => 'images/laboratorium/alat-triaxial-geoteknik.jpg'],
-                ['judul' => 'Alat Uji Sondir Hidrolik (CPT)', 'gambar' => 'images/laboratorium/alat-sondir-hidrolik.jpg'],
-            ],
-        ],
-        [
-            'id' => 'lab-transportasi',
-            'nama' => 'Laboratorium Rekayasa Transportasi dan Jalan Raya',
-            'deskripsi' => 'Pusat praktikum pengujian bahan perkerasan jalan raya, campuran aspal, dan analisis rekayasa lalu lintas di Kampus 2 Mugarsari. Memfasilitasi pengujian mutu perkerasan seperti Marshall Test, survei lalu lintas, serta kajian kinerja geometrik jalan dan transportasi berkelanjutan.',
-            'foto' => 'images/unsil-seminar-jalan-tol.jpeg',
-            'fallback' => 'images/gedung-unsil.jpg',
-            'tools' => [
-                ['judul' => 'Mesin Core Drill Perkerasan Jalan', 'gambar' => 'images/laboratorium/alat-core-drill.jpg'],
-            ],
-        ],
-        [
-            'id' => 'lab-mrk',
-            'nama' => 'Laboratorium Manajemen Rekayasa Konstruksi',
-            'deskripsi' => 'Sarana praktikum manajemen proyek konstruksi, penjadwalan kerja, estimasi anggaran biaya (RAB), dan penerapan K3 konstruksi di Kampus 2 Mugarsari. Terintegrasi dengan studio komputasi berfasilitas smart display untuk perancangan CAD, analisis struktur digital, serta Building Information Modeling (BIM).',
-            'foto' => 'images/laboratorium/lab-mrk-bim-kelas.jpg',
-            'fallback' => 'images/workshop-obe.jpg',
-            'tools' => [],
-        ],
-        [
-            'id' => 'lab-komputasi',
-            'nama' => 'Laboratorium Komputasi',
-            'deskripsi' => 'Pusat praktikum komputasi teknik sipil dan rekayasa digital yang dilengkapi deretan komputer workstation, layar proyektor, serta ruangan berpenyejuk udara di Kampus 2 Mugarsari. Mendukung pembelajaran pemodelan struktur (SAP2000, ETABS), perancangan CAD dan Building Information Modeling (BIM), serta simulasi numerik ketekniksipilan.',
-            'foto' => 'images/laboratorium/lab-komputasi.jpg',
-            'fallback' => 'images/laboratorium/lab-mrk-bim-kelas.jpg',
-            'tools' => [],
-        ],
-    ];
+    $labs = $labs ?? \App\Models\Laboratorium::published()
+        ->orderBy('urutan')
+        ->orderBy('id')
+        ->get();
 @endphp
 
     {{-- Hero Banner --}}
@@ -101,7 +43,7 @@
                     Fasilitas Praktikum &amp; Riset Terpadu
                 </p>
                 <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 font-heading tracking-tight">
-                    6 Unit Laboratorium Teknik Sipil UNSIL
+                    {{ $labs->count() }} Unit Laboratorium Teknik Sipil UNSIL
                 </h2>
                 <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
                     Setiap laboratorium dikelola oleh dosen pembina dan pranata laboratorium bersertifikat untuk menjamin keselamatan kerja, akurasi data uji, serta kesesuaian dengan standar industri konstruksi nasional.
@@ -111,47 +53,44 @@
             {{-- Daftar Laboratorium: Foto Kiri, Deskripsi & Alat Kanan --}}
             <div class="space-y-10 lg:space-y-14 border-t border-slate-200 pt-10 sm:pt-12">
                 @foreach ($labs as $lab)
-                    <article id="{{ $lab['id'] }}" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+                    @php $labTools = $lab->resolvedTools(); @endphp
+                    <article id="{{ $lab->slug }}" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
                         <div class="lg:col-span-5">
                             <div class="relative max-w-[420px] mx-auto lg:mx-0 rounded-2xl overflow-hidden shadow-sm border border-slate-200 aspect-[16/10] bg-slate-900 group">
-                                <img loading="lazy" src="{{ asset($lab['foto']) }}"
-                                     alt="{{ $lab['nama'] }} FT UNSIL"
+                                <img loading="lazy" src="{{ $lab->foto_url }}"
+                                     alt="{{ $lab->nama }} FT UNSIL"
                                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                                     onerror="this.src='{{ asset($lab['fallback']) }}'">
+                                     onerror="this.src='{{ $lab->fallback_url }}'">
                             </div>
                         </div>
 
                         <div class="lg:col-span-7">
                             <h3 class="text-xl sm:text-2xl font-bold font-heading text-slate-900 tracking-tight leading-snug mb-2">
-                                {{ $lab['nama'] }}
+                                {{ $lab->nama }}
                             </h3>
                             <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
-                                {{ $lab['deskripsi'] }}
+                                {{ $lab->deskripsi }}
                             </p>
 
-                            @if (! empty($lab['tools']))
+                            @if (! empty($labTools))
                                 <div class="mt-2.5 pt-2.5 border-t border-slate-100">
                                     <p class="text-[9px] font-bold uppercase tracking-wider text-[#0070BA] mb-1.5 flex items-center gap-1.5">
                                         <i class="fa-solid fa-toolbox text-[8px]" aria-hidden="true"></i>
                                         Alat Laboratorium <span class="font-normal normal-case text-slate-400">(klik perbesar)</span>
                                     </p>
                                     <div class="flex flex-wrap items-stretch gap-2">
-                                        @foreach ($lab['tools'] as $tool)
-                                            @php
-                                                $toolFile = public_path($tool['gambar']);
-                                                $toolSrc = asset($tool['gambar']) . (is_file($toolFile) ? '?v=' . filemtime($toolFile) : '');
-                                            @endphp
+                                        @foreach ($labTools as $tool)
                                             <button type="button"
                                                     onclick="openLabToolModal(this)"
                                                     data-lab-tool
-                                                    data-src="{{ $toolSrc }}"
+                                                    data-src="{{ $tool['src'] }}"
                                                     data-title="{{ $tool['judul'] }}"
-                                                    data-lab="{{ $lab['nama'] }}"
+                                                    data-lab="{{ $lab->nama }}"
                                                     aria-label="Perbesar foto {{ $tool['judul'] }}"
                                                     class="w-[88px] sm:w-24 flex flex-col rounded-lg border border-slate-200 bg-white hover:border-[#0070BA]/70 hover:shadow-sm p-1 text-left transition-all duration-200 cursor-zoom-in group focus:outline-none focus:ring-2 focus:ring-[#0070BA]">
                                                 <div class="relative h-[70px] sm:h-[76px] w-full rounded overflow-hidden bg-slate-100/75 flex items-center justify-center shrink-0">
                                                     <img loading="lazy" decoding="async"
-                                                         src="{{ $toolSrc }}"
+                                                         src="{{ $tool['src'] }}"
                                                          alt="{{ $tool['judul'] }}"
                                                          class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300">
                                                     <span class="absolute bottom-0.5 right-0.5 w-4 h-4 rounded bg-[#0B2A4A]/80 text-white group-hover:text-amber-400 flex items-center justify-center text-[8px] shadow-2xs transition-colors" aria-hidden="true">

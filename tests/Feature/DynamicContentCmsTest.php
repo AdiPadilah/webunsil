@@ -44,6 +44,10 @@ use App\Filament\Resources\KurikulumItems\KurikulumItemResource;
 use App\Filament\Resources\KurikulumItems\Pages\CreateKurikulumItem;
 use App\Filament\Resources\KurikulumItems\Pages\EditKurikulumItem;
 use App\Filament\Resources\KurikulumItems\Pages\ListKurikulumItems;
+use App\Filament\Resources\Laboratoriums\LaboratoriumResource;
+use App\Filament\Resources\Laboratoriums\Pages\CreateLaboratorium;
+use App\Filament\Resources\Laboratoriums\Pages\EditLaboratorium;
+use App\Filament\Resources\Laboratoriums\Pages\ListLaboratoriums;
 use App\Filament\Resources\PesertaKerjaPraktiks\Pages\CreatePesertaKerjaPraktik;
 use App\Filament\Resources\PesertaKerjaPraktiks\Pages\EditPesertaKerjaPraktik;
 use App\Filament\Resources\PesertaKerjaPraktiks\Pages\ListPesertaKerjaPraktiks;
@@ -97,6 +101,7 @@ use App\Models\HmsActivity;
 use App\Models\KemahasiswaanItem;
 use App\Models\KerjaPraktik;
 use App\Models\KurikulumItem;
+use App\Models\Laboratorium;
 use App\Models\PesertaKerjaPraktik;
 use App\Models\Mitra;
 use App\Models\Penelitian;
@@ -867,6 +872,8 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee(route('filament.admin.resources.hms-activities.index'), false)
             ->assertSee('Kurikulum &amp; KBK', false)
             ->assertSee(route('filament.admin.resources.kurikulum-items.index'), false)
+            ->assertSee('Laboratorium &amp; Alat Lab', false)
+            ->assertSee(route('filament.admin.resources.laboratoriums.index'), false)
             ->assertDontSee('Pengguna &amp; Role', false);
 
         $this->assertSame('Panduan KP, Skripsi & Publikasi', KerjaPraktikResource::getNavigationLabel());
@@ -2685,5 +2692,90 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Kutipan SK YUS No. 05/Kep/I-1/YUS/1984 terverifikasi.')
             ->assertSee('Paragraf pembuka sejarah terbaru Teknik Sipil UNSIL.')
             ->assertSee('Paragraf lanjutan era Kampus 2 Mugarsari.');
+    }
+
+    public function test_laboratorium_crud_and_home_preview_sync(): void
+    {
+        Storage::fake('public');
+
+        $admin = User::factory()->create([
+            'role' => User::ROLE_ADMIN,
+            'is_active' => true,
+            'is_verified' => true,
+        ]);
+        $this->actingAs($admin);
+        app()->setLocale('id');
+
+        $this->assertSame(6, Laboratorium::count());
+        $this->assertCount(0, FacilityPhoto::galleryFor('ruang-seminar'));
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Lihat 6 Laboratorium →')
+            ->assertSee('Laboratorium Komputasi')
+            ->assertSee('images/laboratorium/lab-komputasi.jpg')
+            ->assertDontSee('images/gedung-unsil.jpg');
+
+        $this->get('/laboratorium')
+            ->assertOk()
+            ->assertSee('6 Unit Laboratorium Teknik Sipil UNSIL')
+            ->assertSee('images/laboratorium/lab-struktur-utm-2.jpg')
+            ->assertSee('images/laboratorium/alat-utm-vts.jpg')
+            ->assertSee('images/laboratorium/alat-core-drill.jpg')
+            ->assertSee('openLabToolModal(this)', false);
+
+        Livewire::test(CreateLaboratorium::class)
+            ->assertOk()
+            ->fillForm([
+                'nama' => 'Laboratorium Material Lanjut',
+                'slug' => 'lab-material-lanjut',
+                'deskripsi' => 'Unit uji material komposit dan struktur inovatif.',
+                'urutan' => 7,
+                'tampil_beranda' => false,
+                'is_published' => false,
+                'alat_uji' => [
+                    [
+                        'judul' => 'Alat Uji Geser Komposit',
+                        'gambar' => [UploadedFile::fake()->image('alat-geser.jpg')],
+                    ],
+                ],
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(LaboratoriumResource::getUrl('index'));
+
+        $lab = Laboratorium::where('slug', 'lab-material-lanjut')->firstOrFail();
+
+        $this->get('/laboratorium')
+            ->assertOk()
+            ->assertSee('6 Unit Laboratorium Teknik Sipil UNSIL')
+            ->assertDontSee('Laboratorium Material Lanjut');
+
+        Livewire::test(EditLaboratorium::class, ['record' => $lab->getKey()])
+            ->assertOk()
+            ->fillForm([
+                'is_published' => true,
+                'tampil_beranda' => true,
+            ])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->get('/laboratorium')
+            ->assertOk()
+            ->assertSee('7 Unit Laboratorium Teknik Sipil UNSIL')
+            ->assertSee('Laboratorium Material Lanjut')
+            ->assertSee('Alat Uji Geser Komposit')
+            ->assertSee('openLabToolModal(this)', false);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Lihat 7 Laboratorium →');
+
+        Livewire::test(ListLaboratoriums::class)
+            ->assertOk()
+            ->assertCanSeeTableRecords([$lab])
+            ->callTableAction('delete', $lab);
+
+        $this->assertDatabaseMissing('laboratoriums', ['id' => $lab->id]);
     }
 }

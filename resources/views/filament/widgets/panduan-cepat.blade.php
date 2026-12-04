@@ -6,6 +6,7 @@
     use App\Filament\Resources\KemahasiswaanItems\KemahasiswaanResource;
     use App\Filament\Resources\KerjaPraktiks\KerjaPraktikResource;
     use App\Filament\Resources\KurikulumItems\KurikulumItemResource;
+    use App\Filament\Resources\Laboratoriums\LaboratoriumResource;
     use App\Filament\Resources\Mitras\MitraResource;
     use App\Filament\Resources\PesertaKerjaPraktiks\PesertaKerjaPraktikResource;
     use App\Filament\Resources\ProsesPublikasis\ProsesPublikasiResource;
@@ -158,6 +159,14 @@
             'icon' => Heroicon::OutlinedAcademicCap,
             'bg' => 'linear-gradient(145deg, #ede9fe 0%, #ddd6fe 100%)',
             'color' => '#6d28d9',
+        ],
+        [
+            'label' => 'Laboratorium & Alat Lab',
+            'sub' => 'Profil Lab & Alat Uji',
+            'href' => LaboratoriumResource::getUrl(),
+            'icon' => Heroicon::OutlinedWrenchScrewdriver,
+            'bg' => 'linear-gradient(145deg, #e0f2fe 0%, #bae6fd 100%)',
+            'color' => '#0369a1',
         ],
         [
             'label' => 'Statistik & Info Prodi',

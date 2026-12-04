@@ -34,6 +34,7 @@ class DatabaseSeeder extends Seeder
             DosenSeeder::class,
             TenagaKependidikanSeeder::class,
             FacilityPhotoSeeder::class,
+            LaboratoriumSeeder::class,
             AgendaSeeder::class,
             KemahasiswaanItemSeeder::class,
             KurikulumItemSeeder::class,
