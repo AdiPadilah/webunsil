@@ -133,19 +133,23 @@
                         <div class="w-14 h-1 bg-amber-500 mx-auto mt-3 rounded-full"></div>
                     </div>
 
-                    <div class="max-w-5xl mx-auto space-y-6" id="kp-video-grid">
+                    <div class="max-w-5xl mx-auto space-y-5" id="kp-video-grid">
                         @foreach ($videos as $video)
                             @php
                                 $angkatanValue = trim((string) ($video->angkatan ?? ''));
                                 $embedUrl = $video->youtube_embed_url;
                                 $videoSrc = $video->media_url;
+                                $captionParagraphs = collect(preg_split("/\r?\n+/", trim((string) ($video->caption ?? ''))) ?: [])
+                                    ->map(static fn (string $line): string => trim($line))
+                                    ->filter(static fn (string $line): bool => $line !== '')
+                                    ->values();
                             @endphp
-                            <article class="kp-media-card kp-video-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 lg:p-8"
+                            <article class="kp-media-card kp-video-card max-w-4xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5"
                                      data-angkatan="{{ $angkatanValue }}"
                                      data-search="{{ mb_strtolower(trim($video->judul . ' ' . $video->caption . ' ' . $angkatanValue)) }}">
-                                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-                                    <div class="lg:col-span-5 flex items-stretch justify-center">
-                                        <div class="w-full max-w-[280px] sm:max-w-[300px] aspect-[9/16] lg:aspect-auto lg:h-full lg:min-h-[440px] rounded-2xl overflow-hidden bg-slate-950 border border-slate-200/80 shadow-sm flex items-center justify-center">
+                                <div class="grid grid-cols-1 lg:grid-cols-10 gap-5 lg:gap-6 items-stretch">
+                                    <div class="lg:col-span-3 flex items-stretch justify-center">
+                                        <div class="w-full max-w-[220px] sm:max-w-[240px] lg:max-w-none aspect-[9/16] lg:aspect-auto lg:h-full lg:min-h-[280px] rounded-xl overflow-hidden bg-slate-950 border border-slate-200/80 shadow-sm flex items-center justify-center">
                                             @if ($videoSrc)
                                                 <video controls preload="metadata" playsinline class="w-full h-full object-cover bg-slate-950">
                                                     <source src="{{ $videoSrc }}">
@@ -164,8 +168,8 @@
                                         </div>
                                     </div>
                                     <div class="lg:col-span-7 flex flex-col justify-center items-start min-w-0">
-                                        <div class="flex flex-wrap items-center gap-2 mb-2">
-                                            <span class="text-xs font-semibold uppercase tracking-wider text-[#0070BA]">
+                                        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                                            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#0070BA]">
                                                 Video Kerja Praktik
                                             </span>
                                             @if (filled($angkatanValue))
@@ -175,14 +179,20 @@
                                             @endif
                                         </div>
                                         @if (filled($video->judul))
-                                            <h4 class="text-xl sm:text-2xl font-extrabold text-[#0B2A4A] font-heading leading-snug mb-3 break-words">
+                                            <h4 class="text-lg sm:text-xl font-extrabold text-[#0B2A4A] font-heading leading-snug mb-2.5 break-words">
                                                 {{ $video->judul }}
                                             </h4>
                                         @endif
-                                        @if (filled($video->caption))
-                                            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed whitespace-pre-line break-words text-justify sm:text-left">
-                                                {{ $video->caption }}
-                                            </p>
+                                        @if ($captionParagraphs->isNotEmpty())
+                                            <div class="space-y-1.5 text-xs sm:text-[13px] leading-snug text-slate-600 break-words w-full">
+                                                @foreach ($captionParagraphs as $paragraph)
+                                                    @if (str_starts_with($paragraph, '#'))
+                                                        <p class="text-[11px] font-medium text-[#0070BA]/85 pt-1">{{ $paragraph }}</p>
+                                                    @else
+                                                        <p>{{ $paragraph }}</p>
+                                                    @endif
+                                                @endforeach
+                                            </div>
                                         @endif
                                     </div>
                                 </div>
