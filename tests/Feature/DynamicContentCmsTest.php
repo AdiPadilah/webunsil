@@ -505,6 +505,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertDontSee('Babak Final National Bridge Design Competition dalam Ajang Bergengsi SCIENCE 2026')
             ->assertDontSee('Seminar Nasional SCIENCE 2026 Himpunan Mahasiswa Sipil UNSIL Angkat Strategi Pembangunan Jalan Tol Berkelanjutan')
             ->assertSee('Fahmi Rahmat Amanulloh, Mahasiswa Unsil Berhasil Terbitkan Tiga Jurnal Internasional')
+            ->assertSee('object-[center_65%]', false)
             ->assertSee('Radar Tasik')
             ->assertSee('radartasik.id')
             ->assertSee('KIP Kuliah')

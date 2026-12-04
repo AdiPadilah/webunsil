@@ -56,6 +56,12 @@
                         @php
                             $metaText = $item->label_meta ?: collect([$item->tingkat, $item->tahun])->filter()->implode(' • ');
                             $fotoUrl = $item->foto_url;
+                            if (!empty($fotoUrl)) {
+                                $fotoRelPath = ltrim((string) parse_url($fotoUrl, PHP_URL_PATH), '/');
+                                if ($fotoRelPath !== '' && is_file(public_path($fotoRelPath))) {
+                                    $fotoUrl .= '?v=' . filemtime(public_path($fotoRelPath));
+                                }
+                            }
                             $isExternalLink = !empty($item->link_url) && str_starts_with((string) $item->link_url, 'http');
                             $sourceHost = $isExternalLink ? preg_replace('/^www\./', '', (string) parse_url($item->link_url, PHP_URL_HOST)) : null;
                             $sourceName = match (true) {
@@ -109,7 +115,7 @@
                                 <div class="lg:col-span-5 order-first lg:order-last">
                                     <div class="w-full aspect-[4/3] rounded-[28px] overflow-hidden bg-slate-100 shadow-sm">
                                         @if(!empty($fotoUrl))
-                                            <img loading="lazy" src="{{ $fotoUrl }}" alt="{{ $item->judul }}" class="w-full h-full object-cover object-[center_30%] group-hover:scale-105 transition-transform duration-500">
+                                            <img loading="lazy" src="{{ $fotoUrl }}" alt="{{ $item->judul }}" class="w-full h-full object-cover object-[center_65%] group-hover:scale-105 transition-transform duration-500">
                                         @else
                                             <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#0B2A4A] to-[#133E6C]">
                                                 <i class="fa-solid fa-trophy text-5xl text-amber-400/50" aria-hidden="true"></i>
