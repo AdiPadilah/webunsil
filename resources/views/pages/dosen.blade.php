@@ -60,7 +60,7 @@
                                      alt="{{ $dosen->nama }}"
                                      class="w-full h-full object-cover object-top pointer-events-none group-hover:scale-105 transition-transform duration-300"
                                      loading="lazy">
-                                <span class="absolute top-2 right-2 bg-[#0B2A4A]/80 backdrop-blur-sm text-amber-400 text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 shadow-sm opacity-90 group-hover:opacity-100">
+                                <span class="absolute top-2 right-2 {{ $dosen->is_biodata_sementara ? 'bg-rose-600/95 text-white' : 'bg-[#0B2A4A]/80 text-amber-400' }} backdrop-blur-sm text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 shadow-sm opacity-90 group-hover:opacity-100">
                                     <i class="fa-solid fa-address-card text-[9px]"></i> Profil
                                 </span>
                             </div>

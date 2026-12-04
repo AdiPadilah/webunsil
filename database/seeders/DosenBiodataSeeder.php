@@ -2425,6 +2425,7 @@ class DosenBiodataSeeder
                 'meta_description' => 'Biodata dan profil akademik Dr. Ir. Empung, S.T., M.T. — Dosen Program Studi S-1 Teknik Sipil FT Universitas Siliwangi, bidang Rekayasa Sumber Daya Air, Hidrologi, dan Hidraulika.',
                 'sinkron_penelitian' => true,
                 'sinkron_pengabdian' => true,
+                'is_biodata_sementara' => true,
                 'fokus_label_style' => 'cyan',
                 'ringkasan_statistik' => [
                     ['nilai' => '__PUBS_COUNT__', 'label' => 'Penelitian & Publikasi', 'warna' => 'blue'],

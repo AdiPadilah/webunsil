@@ -116,8 +116,11 @@ class DosenForm
                             ->helperText('Saat PDF atau DOCX diunggah, form biodata otomatis terisi sesuai CV agar tinggal direvisi sebelum disimpan.'),
                         Toggle::make('is_published')
                             ->label('Tampilkan di Halaman Dosen?')
-                            ->default(true)
-                            ->columnSpanFull(),
+                            ->default(true),
+                        Toggle::make('is_biodata_sementara')
+                            ->label('Biodata Sementara (Ikon Profil Merah)?')
+                            ->helperText('Aktifkan jika biodata belum final agar lencana Profil di direktori dosen berwarna merah.')
+                            ->default(false),
                     ])
                     ->columns(2),
 

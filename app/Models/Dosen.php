@@ -244,6 +244,7 @@ class Dosen extends Model
             'sinkron_penelitian' => 'boolean',
             'sinkron_pengabdian' => 'boolean',
             'is_published' => 'boolean',
+            'is_biodata_sementara' => 'boolean',
             'urutan' => 'integer',
         ];
     }

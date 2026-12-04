@@ -732,6 +732,10 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Analisis Dinamika Fluida Turbin Jenis Savonius 3 Bilah pada Bangunan Oscillation Water Column (OWC)')
             ->assertSee('Pelatihan Tatalaksana Bangunan Tahan Gempa bagi Warga Pesantren Al-Khoeriyah dan Pesantren Bahrul Ulum Kota Tasikmalaya, Jawa Barat')
             ->assertSee('Pemali River Basin');
+
+        $this->get('/dosen')
+            ->assertOk()
+            ->assertSee('bg-rose-600/95 text-white', false);
     }
 
     public function test_unpublished_records_stay_hidden_and_filament_pages_render(): void
