@@ -143,17 +143,17 @@
                             <article class="kp-media-card kp-video-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 lg:p-8"
                                      data-angkatan="{{ $angkatanValue }}"
                                      data-search="{{ mb_strtolower(trim($video->judul . ' ' . $video->caption . ' ' . $angkatanValue)) }}">
-                                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-                                    <div class="lg:col-span-5">
-                                        <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-gradient-to-br from-[#0B2A4A] via-slate-900 to-slate-950 border border-slate-200/80 shadow-sm flex items-center justify-center">
+                                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+                                    <div class="lg:col-span-5 flex items-stretch justify-center">
+                                        <div class="w-full max-w-[280px] sm:max-w-[300px] aspect-[9/16] lg:aspect-auto lg:h-full lg:min-h-[440px] rounded-2xl overflow-hidden bg-slate-950 border border-slate-200/80 shadow-sm flex items-center justify-center">
                                             @if ($videoSrc)
-                                                <video controls preload="metadata" playsinline class="h-full w-auto max-w-full aspect-[9/16] bg-slate-950 object-contain">
+                                                <video controls preload="metadata" playsinline class="w-full h-full object-cover bg-slate-950">
                                                     <source src="{{ $videoSrc }}">
                                                 </video>
                                             @elseif ($embedUrl)
                                                 <iframe src="{{ $embedUrl }}"
                                                         title="{{ $video->judul ?: 'Video Dokumentasi Kerja Praktik' }}"
-                                                        class="h-full w-auto max-w-full aspect-[9/16] bg-slate-950"
+                                                        class="w-full h-full bg-slate-950"
                                                         allowfullscreen
                                                         loading="lazy"></iframe>
                                             @elseif (filled($video->video_url))
@@ -163,7 +163,7 @@
                                             @endif
                                         </div>
                                     </div>
-                                    <div class="lg:col-span-7 flex flex-col items-start min-w-0">
+                                    <div class="lg:col-span-7 flex flex-col justify-center items-start min-w-0">
                                         <div class="flex flex-wrap items-center gap-2 mb-2">
                                             <span class="text-xs font-semibold uppercase tracking-wider text-[#0070BA]">
                                                 Video Kerja Praktik
