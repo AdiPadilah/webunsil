@@ -28,10 +28,7 @@
             @elseif ($variant === 'showcase')
                 <div data-facility-showcase
                      data-initial-index="{{ $initialShowcaseIdx }}"
-                     class="relative">
-                    <div class="hidden sm:block absolute inset-y-0 left-0 w-10 lg:w-16 bg-gradient-to-r from-white via-white/55 to-transparent pointer-events-none z-30"></div>
-                    <div class="hidden sm:block absolute inset-y-0 right-0 w-10 lg:w-16 bg-gradient-to-l from-white via-white/55 to-transparent pointer-events-none z-30"></div>
-
+                     class="relative overflow-hidden">
                     <div data-gallery-track
                          role="region"
                          tabindex="0"
@@ -205,8 +202,8 @@
                                                     ? 1.18 - 0.32 * Math.pow(t, 0.85)
                                                     : 0.86 - 0.10 * (t - 1);
                                                 const opacity = t <= 1
-                                                    ? 1 - 0.20 * t
-                                                    : 0.80 - 0.24 * (t - 1);
+                                                    ? 1 - 0.06 * t
+                                                    : 0.94 - 0.08 * (t - 1);
                                                 card.style.transform = 'scale(' + scale.toFixed(3) + ')';
                                                 card.style.opacity = opacity.toFixed(3);
                                                 card.style.zIndex = dist < stride * 0.45 ? '20' : (dist < stride * 1.35 ? '10' : '1');
