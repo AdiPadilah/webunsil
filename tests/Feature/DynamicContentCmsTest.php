@@ -701,6 +701,25 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Teknologi Beton')
             ->assertSee('Transportasi Perkerasan Jalan')
             ->assertDontSee('Intitut Teknologi Garut');
+
+        $this->get('/dosen/zakwan-gusnadi')
+            ->assertOk()
+            ->assertSee('Zakwan Gusnadi, S.T., M.T.')
+            ->assertSee('Lektor')
+            ->assertSee('NUPTK: 3145774675130183')
+            ->assertSee('zakwangusnadi@unsil.ac.id')
+            ->assertSee('081312080440')
+            ->assertSee('Universitas Katolik Parahyangan (UNPAR)')
+            ->assertSee('Universitas Pendidikan Indonesia (UPI)')
+            ->assertSee('SMA N 3 Kaur')
+            ->assertSee('PT. Global Solusi Konsultan (GSK)')
+            ->assertSee('CV. Geotrust')
+            ->assertSee('Desain Fondasi Dalam')
+            ->assertSee('Sertifikasi Dosen (Serdos)')
+            ->assertSee('Flood Mapping Using Res-Q And Machine Learning On Imbalanced Data')
+            ->assertSee('12th HATTI National Council Meeting and 27th Annual National Conference on Geotechnical Engineering')
+            ->assertSee('HATTI (Himpunan Ahli Teknik Tanah Indonesia)')
+            ->assertSee('ADAKSI (Aliansi Dosen ASN Kemendiktisaintek Seluruh Indonesia)');
     }
 
     public function test_unpublished_records_stay_hidden_and_filament_pages_render(): void
