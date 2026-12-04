@@ -2328,13 +2328,20 @@ class DynamicContentCmsTest extends TestCase
             asset('videos/kp/kp-angkatan-2023-3.mp4'),
             DokumentasiKerjaPraktik::resolvePublicUrl('dokumentasi-kp/kp-angkatan-2023-3.mp4')
         );
+        $this->assertSame(
+            asset('videos/kp/kp-kelompok-21-flat-mandiri-juanda.mp4'),
+            DokumentasiKerjaPraktik::resolvePublicUrl('dokumentasi-kp/kp-kelompok-21-flat-mandiri-juanda.mp4')
+        );
 
         $portraitKp = new DokumentasiKerjaPraktik(['media_file' => 'dokumentasi-kp/kp-angkatan-2023-2.mp4']);
         $landscapeKp = new DokumentasiKerjaPraktik(['media_file' => 'dokumentasi-kp/kp-angkatan-2023-3.mp4']);
+        $kelompok21Kp = new DokumentasiKerjaPraktik(['media_file' => 'dokumentasi-kp/kp-kelompok-21-flat-mandiri-juanda.mp4']);
         $this->assertTrue($portraitKp->isLandscapeVideo());
         $this->assertTrue($portraitKp->isPaddedLandscapeVideo());
         $this->assertTrue($landscapeKp->isLandscapeVideo());
         $this->assertFalse($landscapeKp->isPaddedLandscapeVideo());
+        $this->assertTrue($kelompok21Kp->isLandscapeVideo());
+        $this->assertFalse($kelompok21Kp->isPaddedLandscapeVideo());
 
         $this->get('/storage/dosen/hidayanto.jpg')->assertOk();
         $this->get('/storage/buku-covers/dasar-dasar-survey-dan-pemetaan.jpg')->assertOk();
