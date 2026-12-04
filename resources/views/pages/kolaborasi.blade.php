@@ -83,7 +83,7 @@
                                     @endif
                                 </div>
 
-                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 {{ count($gallery) === 4 ? 'lg:grid-cols-2' : 'lg:grid-cols-3' }} gap-4">
                                     @foreach ($gallery as $photo)
                                         <button type="button"
                                                 onclick="openKolaborasiModal(this)"

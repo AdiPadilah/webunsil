@@ -99,20 +99,8 @@ class Mitra extends Model
                     'caption' => 'Delegasi Prodi Teknik Sipil FT UNSIL tiba di Fakultas Teknik Universitas Sebelas Maret (UNS), Surakarta.',
                 ],
                 [
-                    'gambar' => 'images/kolaborasi/pks-ft-unsil-ft-uns/foto-2.jpg',
-                    'caption' => 'Pembukaan agenda Penandatanganan Perjanjian Kerja Sama (PKS) antara FT UNS dan FT UNSIL.',
-                ],
-                [
-                    'gambar' => 'images/kolaborasi/pks-ft-unsil-ft-uns/foto-3.jpg',
-                    'caption' => 'Penandatanganan dan penelaahan dokumen Perjanjian Kerja Sama (PKS) antara FT UNSIL dan FT UNS.',
-                ],
-                [
                     'gambar' => 'images/kolaborasi/pks-ft-unsil-ft-uns/foto-4.jpg',
-                    'caption' => 'Rapat koordinasi kerja sama akademik dan riset bersama pimpinan Fakultas Teknik UNS.',
-                ],
-                [
-                    'gambar' => 'images/kolaborasi/pks-ft-unsil-ft-uns/foto-5.jpg',
-                    'caption' => 'Kunjungan delegasi FT UNSIL ke fasilitas Ruang Iklim dan laboratorium di Fakultas Teknik UNS.',
+                    'caption' => 'Rapat koordinasi dan penandatanganan Perjanjian Kerja Sama (PKS) antara FT UNS dan FT UNSIL.',
                 ],
                 [
                     'gambar' => 'images/kolaborasi/pks-ft-unsil-ft-uns/foto-6.jpg',
