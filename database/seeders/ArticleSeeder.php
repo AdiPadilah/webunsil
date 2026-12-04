@@ -72,16 +72,7 @@ class ArticleSeeder extends Seeder
                 'published_at' => Carbon::parse('2026-10-12 09:00:00'),
                 'is_published' => true,
             ],
-            [
-                'title' => 'Dosen Teknik Sipil UNSIL Terpilih Ikuti Workshop Penulisan Artikel Jurnal Internasional Q1 (PASTI-Q1) 2026 di Bogor',
-                'slug' => 'workshop-penulisan-artikel-jurnal-internasional-q1-pasti-2026',
-                'category' => 'Berita',
-                'thumbnail' => 'images/workshop-jurnal-q1/foto-2.jpg',
-                'excerpt' => 'Delegasi dosen Teknik Sipil UNSIL mengikuti pendampingan intensif penulisan naskah ilmiah bereputasi global pada program PASTI-Q1 Kemendiktisaintek.',
-                'content' => '<p>Dosen sekaligus Ketua Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi (UNSIL), <strong>Andhy Romdani, S.T., M.Eng., Ph.D.</strong>, berhasil lolos seleksi nasional dan terpilih sebagai peserta dalam kegiatan bergengsi <strong>Workshop Penulisan Artikel Submit to Journal International Q1 (PASTI-Q1) Tahun 2026</strong> yang diselenggarakan di Bogor pada 29 September hingga 2 Oktober 2026.</p><p>Kegiatan ini diinisiasi secara resmi oleh <strong>Direktorat Bina Talenta Penelitian dan Pengembangan, Direktorat Jenderal Riset dan Pengembangan, Kementerian Pendidikan Tinggi, Sains, dan Teknologi (Kemendiktisaintek)</strong> yang bekerja sama dengan <strong>Universitas Pakuan</strong> sebagai mitra pelaksana.</p><p>Program PASTI-Q1 merupakan program akselerasi nasional yang dirancang khusus untuk membina dan mendampingi para akademisi terpilih dari berbagai perguruan tinggi di Indonesia agar mampu menembus publikasi naskah ilmiah pada jurnal internasional bereputasi kuartil tertinggi (Scopus Q1).</p><p>Selama empat hari pelaksanaan intensif, para peserta mendapatkan pendampingan tatap muka (mentoring) langsung dari para editor jurnal internasional ternama dan pakar publikasi global. Materi yang diberikan mencakup teknik penyusunan manuskrip berstandar tinggi, penguatan state-of-the-art dan novelty riset, strategi visualisasi data keteknikan, hingga kiat merespons telaah reviewer (peer review response) secara tepat.</p><p>Keikutsertaan perwakilan dosen Program Studi Teknik Sipil UNSIL dalam forum ini diharapkan dapat memacu peningkatan iklim publikasi ilmiah internasional bereputasi tinggi di lingkungan Fakultas Teknik UNSIL, serta menjadi motivasi bagi dosen muda dan mahasiswa untuk terus berkontribusi dalam riset rekayasa sipil berdaya saing global.</p><div class="mt-10 pt-8 border-t border-slate-200"><div class="mb-5"><h3 class="text-lg sm:text-xl font-bold text-slate-900 font-heading flex items-center gap-2"><i class="fa-solid fa-images text-blue-600"></i> Dokumentasi Kegiatan</h3><p class="text-xs text-slate-500 mt-1">Dokumentasi kegiatan Workshop PASTI-Q1 Tahun 2026 di Bogor:</p></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition"><div class="aspect-[4/3] overflow-hidden bg-slate-100"><img src="/images/workshop-jurnal-q1/foto-1.jpg" alt="Andhy Romdani di depan banner Workshop PASTI-Q1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"></div><div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">Andhy Romdani, S.T., M.Eng., Ph.D. (Dosen &amp; Ketua Prodi Teknik Sipil FT UNSIL) saat registrasi peserta Workshop PASTI-Q1 di Bogor.</div></div><div class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition"><div class="aspect-[4/3] overflow-hidden bg-slate-100"><img src="/images/workshop-jurnal-q1/foto-2.jpg" alt="Foto bersama peserta Workshop PASTI-Q1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"></div><div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">Sesi foto bersama seluruh peneliti dan dosen peserta pendampingan artikel jurnal internasional kuartil Q1 di panggung ballroom acara.</div></div></div></div>',
-                'published_at' => Carbon::parse('2026-10-02 09:00:00'),
-                'is_published' => true,
-            ],
+            static::pastiQ1ArticleData(),
             [
                 'title' => 'Kuliah Tamu Building Information Modelling (BIM) untuk Infrastruktur Modern',
                 'slug' => 'kuliah-tamu-bim-infrastruktur-modern',
@@ -171,5 +162,86 @@ class ArticleSeeder extends Seeder
 
             Article::updateOrCreate(['slug' => $data['slug']], $data);
         }
+    }
+
+    /**
+     * @return array<int, array{src: string, alt: string, caption: string}>
+     */
+    public static function pastiQ1Photos(): array
+    {
+        return [
+            [
+                'src' => '/images/workshop-jurnal-q1/foto-1.jpg',
+                'alt' => 'Andhy Romdani di depan banner Workshop PASTI-Q1 2026',
+                'caption' => 'Andhy Romdani, S.T., M.Eng., Ph.D. (Dosen & Ketua Prodi Teknik Sipil FT UNSIL) saat registrasi peserta Workshop PASTI-Q1 di Bogor.',
+            ],
+            [
+                'src' => '/images/workshop-jurnal-q1/foto-2.jpg',
+                'alt' => 'Foto bersama peserta Workshop PASTI-Q1 2026 di ballroom',
+                'caption' => 'Sesi foto bersama peserta dan pendamping penulisan artikel jurnal internasional kuartil Q1 di panggung ballroom acara.',
+            ],
+            [
+                'src' => '/images/workshop-jurnal-q1/foto-3.jpg',
+                'alt' => 'Sesi mentoring dan telaah manuskrip bersama kelompok PASTI-Q1',
+                'caption' => 'Sesi pendampingan tatap muka dan telaah manuskrip ilmiah bersama mentor dan peserta kelompok Workshop PASTI-Q1.',
+            ],
+            [
+                'src' => '/images/workshop-jurnal-q1/foto-4.jpg',
+                'alt' => 'Gedung Universitas Pakuan Bogor lokasi Workshop PASTI-Q1 2026',
+                'caption' => 'Kampus Universitas Pakuan, Bogor sebagai mitra pelaksana Workshop PASTI-Q1 Kemendiktisaintek Tahun 2026.',
+            ],
+            [
+                'src' => '/images/workshop-jurnal-q1/foto-5.jpg',
+                'alt' => 'Suasana ruang ballroom penyusunan manuskrip PASTI-Q1 hari kedua',
+                'caption' => 'Suasana diskusi dan penyusunan naskah artikel ilmiah bereputasi Scopus Q1 di ballroom pelaksanaan kegiatan.',
+            ],
+            [
+                'src' => '/images/workshop-jurnal-q1/foto-6.jpg',
+                'alt' => 'Peserta Workshop PASTI-Q1 bekerja dalam kelompok meja',
+                'caption' => 'Peserta melakukan penyuntingan struktur artikel, metodologi, dan penguatan novelty riset di meja kelompok.',
+            ],
+            [
+                'src' => '/images/workshop-jurnal-q1/foto-7.jpg',
+                'alt' => 'Pendampingan penulisan artikel Submit to Journal International Q1',
+                'caption' => 'Sesi konsultasi intensif strategi publikasi jurnal kuartil Q1 dan penyusunan respons reviewer bersama tim mentor.',
+            ],
+            [
+                'src' => '/images/workshop-jurnal-q1/foto-8.jpg',
+                'alt' => 'Peserta fokus menyelesaikan draf artikel jurnal internasional Q1',
+                'caption' => 'Peserta Workshop PASTI-Q1 fokus menyempurnakan draf manuskrip siap kirim ke jurnal internasional bereputasi Q1.',
+            ],
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function pastiQ1ArticleData(): array
+    {
+        $photos = static::pastiQ1Photos();
+
+        $galleryHtml = implode('', array_map(static function (array $photo): string {
+            $src = htmlspecialchars($photo['src'], ENT_QUOTES, 'UTF-8');
+            $alt = htmlspecialchars($photo['alt'], ENT_QUOTES, 'UTF-8');
+            $caption = htmlspecialchars($photo['caption'], ENT_QUOTES, 'UTF-8');
+
+            return '<div class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition">'
+                . '<div class="aspect-[4/3] overflow-hidden bg-slate-100">'
+                . '<img src="' . $src . '" alt="' . $alt . '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">'
+                . '</div>'
+                . '<div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">' . $caption . '</div>'
+                . '</div>';
+        }, $photos));
+
+        return [
+            'title' => 'Workshop Penulisan Artikel Submit to Journal International Q1 (PASTI-Q1) Tahun 2026, Universitas Pakuan, Bogor, 29 September - 2 Oktober 2026',
+            'slug' => 'workshop-penulisan-artikel-jurnal-internasional-q1-pasti-2026',
+            'category' => 'Berita',
+            'thumbnail' => 'images/workshop-jurnal-q1/foto-2.jpg',
+            'excerpt' => 'Delegasi dosen Teknik Sipil UNSIL mengikuti pendampingan intensif penulisan naskah ilmiah bereputasi global pada program PASTI-Q1 Kemendiktisaintek di Universitas Pakuan, Bogor.',
+            'content' => '<p>Dosen sekaligus Ketua Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi (UNSIL), <strong>Andhy Romdani, S.T., M.Eng., Ph.D.</strong>, berhasil lolos seleksi nasional dan terpilih sebagai peserta dalam kegiatan bergengsi <strong>Workshop Penulisan Artikel Submit to Journal International Q1 (PASTI-Q1) Tahun 2026</strong> yang diselenggarakan di Universitas Pakuan, Bogor pada 29 September hingga 2 Oktober 2026.</p><p>Kegiatan ini diinisiasi secara resmi oleh <strong>Direktorat Bina Talenta Penelitian dan Pengembangan, Direktorat Jenderal Riset dan Pengembangan, Kementerian Pendidikan Tinggi, Sains, dan Teknologi (Kemendiktisaintek)</strong> yang bekerja sama dengan <strong>Universitas Pakuan</strong> sebagai mitra pelaksana.</p><p>Program PASTI-Q1 merupakan program akselerasi nasional yang dirancang khusus untuk membina dan mendampingi para akademisi terpilih dari berbagai perguruan tinggi di Indonesia agar mampu menembus publikasi naskah ilmiah pada jurnal internasional bereputasi kuartil tertinggi (Scopus Q1).</p><p>Selama empat hari pelaksanaan intensif, para peserta mendapatkan pendampingan tatap muka (mentoring) langsung dari para editor jurnal internasional ternama dan pakar publikasi global. Materi yang diberikan mencakup teknik penyusunan manuskrip berstandar tinggi, penguatan state-of-the-art dan novelty riset, strategi visualisasi data keteknikan, hingga kiat merespons telaah reviewer (peer review response) secara tepat.</p><p>Keikutsertaan perwakilan dosen Program Studi Teknik Sipil UNSIL dalam forum ini diharapkan dapat memacu peningkatan iklim publikasi ilmiah internasional bereputasi tinggi di lingkungan Fakultas Teknik UNSIL, serta menjadi motivasi bagi dosen muda dan mahasiswa untuk terus berkontribusi dalam riset rekayasa sipil berdaya saing global.</p><div class="mt-10 pt-8 border-t border-slate-200"><div class="mb-5"><h3 class="text-lg sm:text-xl font-bold text-slate-900 font-heading flex items-center gap-2"><i class="fa-solid fa-images text-blue-600"></i> Dokumentasi Kegiatan</h3><p class="text-xs text-slate-500 mt-1">Dokumentasi kegiatan Workshop PASTI-Q1 Tahun 2026 di Universitas Pakuan, Bogor (29 September - 2 Oktober 2026):</p></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-4">' . $galleryHtml . '</div></div>',
+            'published_at' => Carbon::parse('2026-10-02 09:00:00'),
+            'is_published' => true,
+        ];
     }
 }

@@ -31,7 +31,7 @@
                             Publikasi &amp; Riset &bull; 29 September &ndash; 2 Oktober 2026 &bull; Bogor
                         </p>
                         <h1 class="text-2xl sm:text-3xl font-black text-slate-900 font-heading leading-tight">
-                            Dosen Teknik Sipil UNSIL Terpilih Mengikuti Workshop Penulisan Artikel Submit to Journal International Q1 (PASTI-Q1) Tahun 2026 di Bogor
+                            Workshop Penulisan Artikel Submit to Journal International Q1 (PASTI-Q1) Tahun 2026, Universitas Pakuan, Bogor, 29 September - 2 Oktober 2026
                         </h1>
                         <p class="text-sm text-slate-500 mt-3">
                             Ditulis oleh <strong class="text-slate-700">Humas Program Studi Teknik Sipil UNSIL</strong>
@@ -83,31 +83,18 @@
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            
-                            {{-- Foto 1 --}}
-                            <div class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition">
-                                <div class="aspect-[4/3] overflow-hidden bg-slate-100">
-                                    <img loading="lazy" src="{{ asset('images/workshop-jurnal-q1/foto-1.jpg') }}"
-                                         alt="Andhy Romdani, S.T., M.Eng., Ph.D. di depan banner Workshop PASTI-Q1"
-                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            @foreach (\Database\Seeders\ArticleSeeder::pastiQ1Photos() as $photo)
+                                <div class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition">
+                                    <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+                                        <img loading="lazy" src="{{ asset(ltrim($photo['src'], '/')) }}"
+                                             alt="{{ $photo['alt'] }}"
+                                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                    </div>
+                                    <div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">
+                                        {{ $photo['caption'] }}
+                                    </div>
                                 </div>
-                                <div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">
-                                    Andhy Romdani, S.T., M.Eng., Ph.D. (Dosen &amp; Ketua Prodi Teknik Sipil FT UNSIL) saat registrasi peserta Workshop PASTI-Q1 di Bogor.
-                                </div>
-                            </div>
-
-                            {{-- Foto 2 --}}
-                            <div class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition">
-                                <div class="aspect-[4/3] overflow-hidden bg-slate-100">
-                                    <img loading="lazy" src="{{ asset('images/workshop-jurnal-q1/foto-2.jpg') }}"
-                                         alt="Foto bersama peserta dan narasumber Workshop PASTI-Q1 di depan panggung utama"
-                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                                </div>
-                                <div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">
-                                    Sesi foto bersama seluruh peneliti dan dosen peserta pendampingan artikel jurnal internasional kuartil Q1 di panggung ballroom acara.
-                                </div>
-                            </div>
-
+                            @endforeach
                         </div>
                     </div>
 

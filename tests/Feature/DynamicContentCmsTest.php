@@ -209,12 +209,25 @@ class DynamicContentCmsTest extends TestCase
         $beritaPage1 = $this->get('/berita')->assertOk();
         $beritaPage1->assertDontSee('Berita Sebelumnya');
         $beritaPage1->assertSee('Workshop Penguatan Kurikulum Teknik Sipil Berbasis Outcome-Based Education (OBE)');
+        $beritaPage1->assertSee('Workshop Penulisan Artikel Submit to Journal International Q1 (PASTI-Q1) Tahun 2026, Universitas Pakuan, Bogor, 29 September - 2 Oktober 2026');
         $beritaPage1->assertDontSee('Tim Tirta Adhipermana Teknik Sipil UNSIL Menyabet Juara 1');
         $this->assertSame(8, substr_count($beritaPage1->getContent(), '<article class="bg-white rounded-xl'));
 
         $beritaPage2 = $this->get('/berita?page=2')->assertOk();
         $beritaPage2->assertSee('Tim Tirta Adhipermana Teknik Sipil UNSIL Menyabet Juara 1');
         $this->assertSame(6, substr_count($beritaPage2->getContent(), '<article class="bg-white rounded-xl'));
+
+        $this->get('/berita/detail/workshop-penulisan-artikel-jurnal-internasional-q1-pasti-2026')
+            ->assertOk()
+            ->assertSee('images/workshop-jurnal-q1/foto-1.jpg')
+            ->assertSee('images/workshop-jurnal-q1/foto-3.jpg')
+            ->assertSee('images/workshop-jurnal-q1/foto-8.jpg');
+
+        $this->get('/berita/workshop-penulisan-artikel-jurnal-internasional-q1-pasti-2026')
+            ->assertOk()
+            ->assertSee('Workshop Penulisan Artikel Submit to Journal International Q1 (PASTI-Q1) Tahun 2026, Universitas Pakuan, Bogor, 29 September - 2 Oktober 2026')
+            ->assertSee('images/workshop-jurnal-q1/foto-3.jpg')
+            ->assertSee('images/workshop-jurnal-q1/foto-8.jpg');
         $this->get('/publikasi')->assertOk();
         $this->get('/kerja-praktik')
             ->assertOk()
