@@ -1861,7 +1861,13 @@ class DynamicContentCmsTest extends TestCase
 
         $mitra = Mitra::where('nama', 'PT Adhi Karya (Persero) Tbk')->firstOrFail();
 
-        $this->get('/kolaborasi')->assertOk()->assertSee('PT Adhi Karya (Persero) Tbk');
+        $this->get('/kolaborasi')
+            ->assertOk()
+            ->assertSee('PT Adhi Karya (Persero) Tbk')
+            ->assertSee('Perjanjian Kerja Sama (PKS) antara FT UNSIL dan FT UNS')
+            ->assertSee('images/kolaborasi/pks-ft-unsil-ft-uns/foto-1.jpg')
+            ->assertSee('images/kolaborasi/pks-ft-unsil-ft-uns/foto-7.jpg')
+            ->assertSee('openKolaborasiModal(this)', false);
 
         Livewire::test(EditMitra::class, ['record' => $mitra->getKey()])
             ->fillForm(['periode' => '2026 – 2031'])
