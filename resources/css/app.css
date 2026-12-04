@@ -129,3 +129,37 @@
     color: #0f172a;
     font-weight: 700;
 }
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.facility-showcase-track {
+    scroll-behavior: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .facility-showcase-track[data-smooth="true"] {
+        scroll-behavior: smooth;
+    }
+}
+
+.facility-showcase-card {
+    will-change: transform, opacity;
+    transition: box-shadow 0.28s ease, border-color 0.28s ease;
+}
+.facility-showcase-card[data-active="true"] {
+    border-color: rgba(0, 112, 186, 0.35);
+    box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.16), 0 6px 14px -4px rgba(15, 23, 42, 0.08);
+    cursor: zoom-in;
+}
+@media (prefers-reduced-motion: reduce) {
+    .facility-showcase-card {
+        transform: none !important;
+        opacity: 1 !important;
+        transition: none !important;
+    }
+}

@@ -176,6 +176,7 @@
                 'heading' => 'Galeri Laboratorium',
                 'columns' => 3,
                 'inline' => true,
+                'variant' => 'showcase',
             ])
 
             {{-- Video Dokumentasi Laboratorium --}}

@@ -2517,6 +2517,9 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('images/laboratorium/alat-core-drill.jpg', false)
             ->assertSee('openLabToolModal(this)', false)
             ->assertSee('id="lab-tool-modal"', false)
+            ->assertSee('data-facility-showcase', false)
+            ->assertSee('data-gallery-track', false)
+            ->assertSee('id="facility-gallery-modal"', false)
             ->assertDontSee('Loading Frame KRS —', false)
             ->assertDontSee('Overhead Crane —', false);
 
