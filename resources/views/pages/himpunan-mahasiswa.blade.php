@@ -113,7 +113,7 @@
                                                 {{ collect([$activity->tag, $activity->tanggal_label])->filter()->implode(' • ') }}
                                             </span>
                                         @endif
-                                        <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 font-heading leading-tight mb-4">
+                                        <h3 class="text-lg sm:text-xl lg:text-2xl font-bold text-slate-900 font-heading leading-snug mb-3">
                                             {{ $activity->judul }}
                                         </h3>
                                         <p class="text-xs sm:text-sm font-medium text-slate-500 mb-3">
