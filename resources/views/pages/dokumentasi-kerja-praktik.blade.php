@@ -148,10 +148,14 @@
                                      data-angkatan="{{ $angkatanValue }}"
                                      data-search="{{ mb_strtolower(trim($video->judul . ' ' . $video->caption . ' ' . $angkatanValue)) }}">
                                 <div class="flex flex-col lg:flex-row gap-4 lg:gap-5 items-stretch">
-                                    <div class="w-[155px] shrink-0 mx-auto lg:mx-0 flex items-stretch justify-center">
-                                        <div class="w-full aspect-[9/16] lg:h-full rounded-xl overflow-hidden bg-slate-950 border border-slate-200/80 shadow-sm flex items-center justify-center">
+                                    <div class="kp-video-col w-[155px] shrink-0 mx-auto lg:mx-0 flex items-stretch justify-center">
+                                        <div class="kp-video-box w-full aspect-[9/16] lg:h-full rounded-xl overflow-hidden bg-slate-950 border border-slate-200/80 shadow-sm flex items-center justify-center">
                                             @if ($videoSrc)
-                                                <video controls preload="metadata" playsinline class="w-full h-full object-cover bg-slate-950">
+                                                <video controls
+                                                       preload="metadata"
+                                                       playsinline
+                                                       onloadedmetadata="if (this.videoWidth > this.videoHeight) { const col = this.closest('.kp-video-col'); const box = this.closest('.kp-video-box'); if (col && box) { col.style.width = '280px'; box.style.aspectRatio = '16 / 9'; box.classList.remove('aspect-[9/16]', 'lg:h-full'); this.classList.remove('object-cover'); this.classList.add('object-contain'); } }"
+                                                       class="w-full h-full object-cover bg-slate-950">
                                                     <source src="{{ $videoSrc }}">
                                                 </video>
                                             @elseif ($embedUrl)

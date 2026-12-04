@@ -2239,6 +2239,14 @@ class DynamicContentCmsTest extends TestCase
             asset('images/koordinator-prodi.jpg'),
             SiteSetting::resolvePublicUrl('settings/koordinator-prodi.jpg')
         );
+        $this->assertSame(
+            asset('videos/kp/kp-angkatan-2023-2.mp4'),
+            DokumentasiKerjaPraktik::resolvePublicUrl('dokumentasi-kp/kp-angkatan-2023-2.mp4')
+        );
+        $this->assertSame(
+            asset('videos/kp/kp-angkatan-2023-3.mp4'),
+            DokumentasiKerjaPraktik::resolvePublicUrl('dokumentasi-kp/kp-angkatan-2023-3.mp4')
+        );
 
         $this->get('/storage/dosen/hidayanto.jpg')->assertOk();
         $this->get('/storage/buku-covers/dasar-dasar-survey-dan-pemetaan.jpg')->assertOk();

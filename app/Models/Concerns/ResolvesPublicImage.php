@@ -62,6 +62,7 @@ trait ResolvesPublicImage
             'penghargaan/' => 'images/penghargaan/',
             'settings/' => 'images/',
             'prestasi/' => 'images/',
+            'dokumentasi-kp/' => 'videos/kp/',
         ] as $prefix => $targetPrefix) {
             if (str_starts_with($cleanPath, $prefix)) {
                 $candidates[] = $targetPrefix . substr($cleanPath, strlen($prefix));
