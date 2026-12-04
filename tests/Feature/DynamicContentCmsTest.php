@@ -2335,6 +2335,10 @@ class DynamicContentCmsTest extends TestCase
             SiteSetting::resolvePublicUrl('settings/koordinator-prodi.jpg')
         );
         $this->assertSame(
+            asset('videos/kp/kp-angkatan-2023-1.mp4'),
+            DokumentasiKerjaPraktik::resolvePublicUrl('dokumentasi-kp/kp-angkatan-2023-1.mp4')
+        );
+        $this->assertSame(
             asset('videos/kp/kp-angkatan-2023-2.mp4'),
             DokumentasiKerjaPraktik::resolvePublicUrl('dokumentasi-kp/kp-angkatan-2023-2.mp4')
         );
@@ -2347,9 +2351,12 @@ class DynamicContentCmsTest extends TestCase
             DokumentasiKerjaPraktik::resolvePublicUrl('dokumentasi-kp/kp-kelompok-21-flat-mandiri-juanda.mp4')
         );
 
+        $reel1Kp = new DokumentasiKerjaPraktik(['media_file' => 'dokumentasi-kp/kp-angkatan-2023-1.mp4']);
         $portraitKp = new DokumentasiKerjaPraktik(['media_file' => 'dokumentasi-kp/kp-angkatan-2023-2.mp4']);
         $landscapeKp = new DokumentasiKerjaPraktik(['media_file' => 'dokumentasi-kp/kp-angkatan-2023-3.mp4']);
         $kelompok21Kp = new DokumentasiKerjaPraktik(['media_file' => 'dokumentasi-kp/kp-kelompok-21-flat-mandiri-juanda.mp4']);
+        $this->assertFalse($reel1Kp->isLandscapeVideo());
+        $this->assertSame(['width' => 720, 'height' => 1280], $reel1Kp->videoDimensions());
         $this->assertTrue($portraitKp->isLandscapeVideo());
         $this->assertTrue($portraitKp->isPaddedLandscapeVideo());
         $this->assertTrue($landscapeKp->isLandscapeVideo());
