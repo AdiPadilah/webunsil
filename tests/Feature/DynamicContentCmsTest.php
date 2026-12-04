@@ -576,6 +576,22 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('6 Hero dan Ancaman Bom di Borobudur')
             ->assertSee('/storage/dosen/andhy-romdani.jpg', false)
             ->assertSeeInOrder([
+                'Penghargaan & Rekognisi Kehormatan',
+                'Mata Kuliah yang Diampu',
+                'Mekanika Fluida',
+                'Hidraulika',
+                'Irigasi dan Bangunan Air',
+                'Rekayasa Sungai',
+                'Perencanaan Bendungan',
+                'Pengembangan Sumber Daya Air',
+                'Teknik Pantai',
+                'Perencanaan Pelabuhan',
+                'Fisika Teknik',
+                'Analisis Numerik',
+                'Statistika dan Probabilitas',
+                'Rekayasa Lingkungan',
+                'Penulisan Ilmiah',
+                'Pengalaman Praktis & Industri',
                 'Konferensi Internasional',
                 'International Reviewer',
                 'Journal of Sea Research',

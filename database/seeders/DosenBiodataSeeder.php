@@ -330,10 +330,36 @@ class DosenBiodataSeeder
                         ],
                     ],
                 ],
+                'pengajaran' => [
+                    [
+                        'semester' => 'Bidang Keairan & Kelautan',
+                        'mata_kuliah' => [
+                            'Mekanika Fluida',
+                            'Hidraulika',
+                            'Irigasi dan Bangunan Air',
+                            'Rekayasa Sungai',
+                            'Perencanaan Bendungan',
+                            'Pengembangan Sumber Daya Air',
+                            'Teknik Pantai',
+                            'Perencanaan Pelabuhan',
+                        ],
+                    ],
+                    [
+                        'semester' => 'Dasar Rekayasa & Analisis Ilmiah',
+                        'mata_kuliah' => [
+                            'Fisika Teknik',
+                            'Analisis Numerik',
+                            'Statistika dan Probabilitas',
+                            'Rekayasa Lingkungan',
+                            'Penulisan Ilmiah',
+                        ],
+                    ],
+                ],
                 'urutan_bagian' => [
                     ['key' => 'biografi', 'judul' => 'Biografi & Profil Akademik', 'subjudul' => 'Ringkasan perjalanan akademik dan dedikasi profesional', 'tampil' => true],
                     ['key' => 'pendidikan', 'judul' => 'Pendidikan & Rekognisi', 'subjudul' => 'Kualifikasi gelar akademik S1–S3 dan predikat lulusan terbaik', 'tampil' => true],
                     ['key' => 'penghargaan', 'judul' => 'Penghargaan & Rekognisi Kehormatan', 'subjudul' => 'Prestasi akademik internasional dan piagam penghargaan penerbit', 'tampil' => true],
+                    ['key' => 'pengajaran', 'judul' => 'Mata Kuliah yang Diampu', 'subjudul' => 'Daftar mata kuliah bidang keairan, pantai, serta dasar rekayasa sipil yang diampu', 'tampil' => true],
                     ['key' => 'pengalaman', 'judul' => 'Pengalaman Praktis & Industri', 'subjudul' => 'Rekam jejak kepemimpinan akademik, kontraktor BUMN, dan media literasi', 'tampil' => true],
                     ['key' => 'buku', 'judul' => 'Koleksi Karya Buku', 'subjudul' => 'Koleksi buku referensi, monograf keteknik-sipilan, dan sastra fiksi ber-ISBN', 'tampil' => true],
                     ['key' => 'publikasi', 'judul' => 'Publikasi Jurnal Internasional', 'subjudul' => 'Artikel ilmiah peer-reviewed bereputasi global (ASCE, Elsevier, Taylor & Francis)', 'tampil' => true],
