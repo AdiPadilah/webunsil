@@ -139,6 +139,8 @@
                                 $angkatanValue = trim((string) ($video->angkatan ?? ''));
                                 $embedUrl = $video->youtube_embed_url;
                                 $videoSrc = $video->media_url;
+                                $isLandscape = $video->isLandscapeVideo();
+                                $videoFitClass = ($isLandscape && ! $video->isPaddedLandscapeVideo()) ? 'object-contain' : 'object-cover';
                                 $captionParagraphs = collect(preg_split("/\r?\n+/", trim((string) ($video->caption ?? ''))) ?: [])
                                     ->map(static fn (string $line): string => trim($line))
                                     ->filter(static fn (string $line): bool => $line !== '')
@@ -147,15 +149,14 @@
                             <article class="kp-media-card kp-video-card max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5"
                                      data-angkatan="{{ $angkatanValue }}"
                                      data-search="{{ mb_strtolower(trim($video->judul . ' ' . $video->caption . ' ' . $angkatanValue)) }}">
-                                <div class="flex flex-col lg:flex-row gap-4 lg:gap-5 items-stretch">
-                                    <div class="kp-video-col w-[155px] shrink-0 mx-auto lg:mx-0 flex items-stretch justify-center">
-                                        <div class="kp-video-box w-full aspect-[9/16] lg:h-full rounded-xl overflow-hidden bg-slate-950 border border-slate-200/80 shadow-sm flex items-center justify-center">
+                                <div class="flex flex-col lg:flex-row gap-4 lg:gap-5 {{ $isLandscape ? 'items-center' : 'items-stretch' }}">
+                                    <div class="kp-video-col {{ $isLandscape ? 'w-full sm:w-[290px] lg:w-[300px]' : 'w-[155px]' }} shrink-0 mx-auto lg:mx-0 flex items-stretch justify-center">
+                                        <div class="kp-video-box w-full {{ $isLandscape ? 'aspect-[16/9]' : 'aspect-[9/16] lg:h-full' }} rounded-xl overflow-hidden bg-slate-950 border border-slate-200/80 shadow-sm flex items-center justify-center">
                                             @if ($videoSrc)
                                                 <video controls
                                                        preload="metadata"
                                                        playsinline
-                                                       onloadedmetadata="if (this.videoWidth > this.videoHeight) { const col = this.closest('.kp-video-col'); const box = this.closest('.kp-video-box'); if (col && box) { col.style.width = '280px'; box.style.aspectRatio = '16 / 9'; box.classList.remove('aspect-[9/16]', 'lg:h-full'); this.classList.remove('object-cover'); this.classList.add('object-contain'); } }"
-                                                       class="w-full h-full object-cover bg-slate-950">
+                                                       class="w-full h-full {{ $videoFitClass }} bg-slate-950">
                                                     <source src="{{ $videoSrc }}">
                                                 </video>
                                             @elseif ($embedUrl)
