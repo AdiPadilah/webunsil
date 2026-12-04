@@ -33,22 +33,29 @@
                 @if ($documentedMitras->isNotEmpty())
                     <div class="space-y-8">
                         @foreach ($documentedMitras as $mitra)
-                            @php($gallery = $mitra->resolvedGallery())
-                            <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
-                                <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 border-b border-slate-100 pb-5">
-                                    <div class="flex items-start gap-4">
+                            @php
+                                $gallery = $mitra->resolvedGallery();
+                                $galleryGridClass = match (count($gallery)) {
+                                    4 => 'grid-cols-2 lg:grid-cols-4',
+                                    5 => 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5',
+                                    default => 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4',
+                                };
+                            @endphp
+                            <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+                                <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 border-b border-slate-100 pb-4">
+                                    <div class="flex items-start gap-3.5">
                                         @if ($mitra->logo_url)
-                                            <div class="w-14 h-14 rounded-xl bg-slate-50 border border-slate-200 p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
+                                            <div class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200 p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
                                                 <img loading="lazy" src="{{ $mitra->logo_url }}" alt="{{ $mitra->nama }}" class="max-w-full max-h-full object-contain">
                                             </div>
                                         @else
-                                            <div class="w-12 h-12 rounded-xl bg-blue-50 text-[#0070BA] flex items-center justify-center text-lg shrink-0">
+                                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-[#0070BA] flex items-center justify-center text-base shrink-0">
                                                 <i class="fa-solid fa-handshake"></i>
                                             </div>
                                         @endif
 
                                         <div>
-                                            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                                            <div class="flex flex-wrap items-center gap-2 mb-1">
                                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-[#0B2A4A]">
                                                     {{ $mitra->kategori_label }}
                                                 </span>
@@ -61,11 +68,11 @@
                                                     {{ count($gallery) }} Foto Dokumentasi
                                                 </span>
                                             </div>
-                                            <h2 class="text-xl sm:text-2xl font-bold text-[#0B2A4A] font-heading leading-snug">
+                                            <h2 class="text-lg sm:text-xl font-bold text-[#0B2A4A] font-heading leading-snug">
                                                 {{ $mitra->nama }}
                                             </h2>
                                             @if (filled($mitra->deskripsi))
-                                                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed max-w-3xl">
+                                                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed max-w-3xl">
                                                     {{ $mitra->deskripsi }}
                                                 </p>
                                             @endif
@@ -83,7 +90,7 @@
                                     @endif
                                 </div>
 
-                                <div class="grid grid-cols-1 sm:grid-cols-2 {{ count($gallery) === 4 ? 'lg:grid-cols-2' : 'lg:grid-cols-3' }} gap-4">
+                                <div class="grid {{ $galleryGridClass }} gap-3.5">
                                     @foreach ($gallery as $photo)
                                         <button type="button"
                                                 onclick="openKolaborasiModal(this)"
@@ -94,12 +101,12 @@
                                                 <img loading="lazy"
                                                      src="{{ $photo['url'] }}"
                                                      alt="{{ $photo['caption'] }}"
-                                                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                                                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                                                      decoding="async">
                                             </div>
-                                            <div class="px-3.5 py-2.5 bg-white border-t border-slate-100 flex-1 flex items-start justify-between gap-2 w-full">
-                                                <p class="text-xs text-slate-700 leading-relaxed">{{ $photo['caption'] }}</p>
-                                                <i class="fa-solid fa-magnifying-glass-plus text-[11px] text-slate-400 group-hover:text-[#0070BA] mt-0.5 shrink-0 transition"></i>
+                                            <div class="px-3 py-2 bg-white border-t border-slate-100 flex-1 flex items-start justify-between gap-2 w-full">
+                                                <p class="text-[11px] text-slate-700 leading-snug line-clamp-2">{{ $photo['caption'] }}</p>
+                                                <i class="fa-solid fa-magnifying-glass-plus text-[10px] text-slate-400 group-hover:text-[#0070BA] mt-0.5 shrink-0 transition"></i>
                                             </div>
                                         </button>
                                     @endforeach
