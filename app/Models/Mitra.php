@@ -76,7 +76,7 @@ class Mitra extends Model
 
                 return [
                     'url' => $url,
-                    'caption' => $caption !== '' ? $caption : ($this->nama . ' — Foto ' . ($index + 1)),
+                    'caption' => $caption,
                 ];
             })
             ->filter()
@@ -96,19 +96,19 @@ class Mitra extends Model
             'galeri' => [
                 [
                     'gambar' => 'images/kolaborasi/pks-ft-unsil-ft-uns/foto-1.jpg',
-                    'caption' => 'Delegasi Prodi Teknik Sipil FT UNSIL tiba di Fakultas Teknik Universitas Sebelas Maret (UNS), Surakarta.',
+                    'caption' => '',
                 ],
                 [
                     'gambar' => 'images/kolaborasi/pks-ft-unsil-ft-uns/foto-4.jpg',
-                    'caption' => 'Rapat koordinasi dan penandatanganan Perjanjian Kerja Sama (PKS) antara FT UNS dan FT UNSIL.',
+                    'caption' => '',
                 ],
                 [
                     'gambar' => 'images/kolaborasi/pks-ft-unsil-ft-uns/foto-6.jpg',
-                    'caption' => 'Peninjauan peralatan pengujian material dan struktur di laboratorium Fakultas Teknik UNS.',
+                    'caption' => '',
                 ],
                 [
                     'gambar' => 'images/kolaborasi/pks-ft-unsil-ft-uns/foto-7.jpg',
-                    'caption' => 'Diskusi teknis dan kunjungan bengkel laboratorium bersama sivitas akademika Fakultas Teknik UNS.',
+                    'caption' => '',
                 ],
             ],
             'deskripsi' => 'Penandatanganan Perjanjian Kerja Sama (PKS) serta kunjungan fasilitas laboratorium dan kolaborasi riset antara Fakultas Teknik Universitas Siliwangi (FT UNSIL) dan Fakultas Teknik Universitas Sebelas Maret (FT UNS), Surakarta.',
@@ -131,19 +131,19 @@ class Mitra extends Model
             'galeri' => [
                 [
                     'gambar' => 'images/kolaborasi/implementasi-pks-sidang-s3-uns/foto-1.jpg',
-                    'caption' => 'Promovendus Sri Wanto, S.T., M.T. memaparkan disertasi di hadapan dewan penguji Program Studi Pascasarjana Teknik Sipil FT UNS.',
+                    'caption' => '',
                 ],
                 [
                     'gambar' => 'images/kolaborasi/implementasi-pks-sidang-s3-uns/foto-3.jpg',
-                    'caption' => 'Sesi dokumentasi bersama jajaran dewan penguji Sidang Akhir Program Doktor (S-3) Teknik Sipil FT UNS.',
+                    'caption' => '',
                 ],
                 [
                     'gambar' => 'images/kolaborasi/implementasi-pks-sidang-s3-uns/foto-4.jpg',
-                    'caption' => 'Penguji Eksternal dari FT UNSIL Andhy Romdani, S.T., M.Eng., Ph.D. bersama Promovendus Sri Wanto, S.T., M.T. usai sidang.',
+                    'caption' => '',
                 ],
                 [
                     'gambar' => 'images/kolaborasi/implementasi-pks-sidang-s3-uns/foto-5.jpg',
-                    'caption' => 'Andhy Romdani, S.T., M.Eng., Ph.D. bertugas sebagai Penguji Eksternal pada Sidang Akhir Program S-3 Teknik Sipil FT UNS.',
+                    'caption' => '',
                 ],
             ],
             'deskripsi' => 'Implementasi Perjanjian Kerja Sama (PKS) antara Fakultas Teknik Universitas Siliwangi (FT UNSIL) dan Fakultas Teknik Universitas Sebelas Maret (FT UNS) melalui penugasan dosen Teknik Sipil UNSIL sebagai Penguji Eksternal pada Sidang Akhir Program Doktor (S-3) Pascasarjana Teknik Sipil FT UNS bagi Promovendus Sri Wanto, S.T., M.T.',

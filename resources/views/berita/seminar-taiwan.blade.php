@@ -122,11 +122,8 @@
                             <div class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition">
                                 <div class="aspect-[4/3] overflow-hidden bg-slate-100">
                                     <img loading="lazy" src="{{ asset('images/seminar-taiwan/seminar-taiwan-auditorium.jpg') }}"
-                                         alt="Suasana Auditorium FT UNSIL Seminar Internasional"
+                                         alt="Dokumentasi Seminar Internasional di Auditorium FT UNSIL"
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                                </div>
-                                <div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">
-                                    Suasana auditorium dipadati mahasiswa Teknik Sipil UNSIL saat pembukaan seminar internasional.
                                 </div>
                             </div>
 
@@ -134,11 +131,8 @@
                             <div class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition">
                                 <div class="aspect-[4/3] overflow-hidden bg-slate-100">
                                     <img loading="lazy" src="{{ asset('images/seminar-taiwan/seminar-taiwan-presentasi.jpg') }}"
-                                         alt="Pemaparan Materi Seminar Internasional oleh Narasumber"
+                                         alt="Dokumentasi Seminar Internasional di Auditorium FT UNSIL"
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                                </div>
-                                <div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">
-                                    Pemaparan materi <em>"Discovering Taiwan"</em> oleh Yanuar Haryanto, Ph.D. di panggung utama auditorium.
                                 </div>
                             </div>
 
@@ -146,11 +140,8 @@
                             <div class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition">
                                 <div class="aspect-[4/3] overflow-hidden bg-slate-100">
                                     <img loading="lazy" src="{{ asset('images/seminar-taiwan/seminar-taiwan-tanya-jawab-1.jpg') }}"
-                                         alt="Sesi Tanya Jawab Mahasiswa Teknik Sipil UNSIL"
+                                         alt="Dokumentasi Seminar Internasional di Auditorium FT UNSIL"
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                                </div>
-                                <div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">
-                                    Antusiasme mahasiswa Teknik Sipil UNSIL dalam sesi tanya jawab interaktif seputar peluang beasiswa.
                                 </div>
                             </div>
 
@@ -158,11 +149,8 @@
                             <div class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition">
                                 <div class="aspect-[4/3] overflow-hidden bg-slate-100">
                                     <img loading="lazy" src="{{ asset('images/seminar-taiwan/seminar-taiwan-tanya-jawab-2.jpg') }}"
-                                         alt="Peserta Mahasiswa dalam Sesi Diskusi"
+                                         alt="Dokumentasi Seminar Internasional di Auditorium FT UNSIL"
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                                </div>
-                                <div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">
-                                    Peserta seminar menyimak penjelasan mendalam mengenai tantangan riset dan kehidupan akademik di Taiwan.
                                 </div>
                             </div>
 
@@ -170,11 +158,8 @@
                             <div class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition sm:col-span-2">
                                 <div class="aspect-[16/9] overflow-hidden bg-slate-100">
                                     <img loading="lazy" src="{{ asset('images/seminar-taiwan/seminar-taiwan-sesi-daring.jpg') }}"
-                                         alt="Sesi Telekonferensi Daring Interaktif"
+                                         alt="Dokumentasi Seminar Internasional di Auditorium FT UNSIL"
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                                </div>
-                                <div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">
-                                    Sesi koneksi telekonferensi daring interaktif yang ditampilkan melalui layar panggung auditorium.
                                 </div>
                             </div>
 
@@ -182,11 +167,8 @@
                             <div class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition sm:col-span-2">
                                 <div class="aspect-[16/9] overflow-hidden bg-slate-100">
                                     <img loading="lazy" src="{{ asset('images/seminar-taiwan/seminar-taiwan-banner-layar.jpg') }}"
-                                         alt="Banner layar Seminar Internasional Bridging Futures UNSIL"
+                                         alt="Dokumentasi Seminar Internasional di Auditorium FT UNSIL"
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                                </div>
-                                <div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">
-                                    Layar backdrop Seminar Internasional "Bridging Futures" menampilkan narasumber Yanuar Haryanto, Ph.D. (NCKU Taiwan), testimoni M. Raka El Ghifari, S.T. (penerima beasiswa S2 NCKU), dan moderator Intan Nursikha Rahma, M.— di Auditorium Fakultas Teknik UNSIL, 12 Oktober 2026.
                                 </div>
                             </div>
 

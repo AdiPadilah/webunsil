@@ -92,11 +92,8 @@
                             <div class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition">
                                 <div class="aspect-[4/3] overflow-hidden bg-slate-100">
                                     <img loading="lazy" src="{{ asset('images/seminar-hasil-uns/foto-1.jpg') }}"
-                                         alt="Dosen UNSIL bersama kandidat doktor usai seminar hasil"
+                                         alt="Dokumentasi Seminar Hasil Disertasi di FT UNS"
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                                </div>
-                                <div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">
-                                    Dosen Teknik Sipil UNSIL selaku Penguji Eksternal (Andhy Romdani, S.T., M.Eng., Ph.D.) bersama kandidat doktor (Promovendus Sri Wanto, S.T., M.T.) usai sesi seminar hasil disertasi.
                                 </div>
                             </div>
 
@@ -104,11 +101,8 @@
                             <div class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition">
                                 <div class="aspect-[4/3] overflow-hidden bg-slate-100">
                                     <img loading="lazy" src="{{ asset('images/seminar-hasil-uns/foto-2.jpg') }}"
-                                         alt="Foto bersama seluruh tim penguji dan kandidat doktor"
+                                         alt="Dokumentasi Seminar Hasil Disertasi di FT UNS"
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                                </div>
-                                <div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">
-                                    Foto bersama seluruh tim penguji: promotor, ko-promotor, penguji internal, dan penguji eksternal dari UNSIL.
                                 </div>
                             </div>
 
@@ -116,11 +110,8 @@
                             <div class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition">
                                 <div class="aspect-[4/3] overflow-hidden bg-slate-100">
                                     <img loading="lazy" src="{{ asset('images/seminar-hasil-uns/foto-3.jpg') }}"
-                                         alt="Penguji Eksternal UNSIL sedang meninjau naskah disertasi"
+                                         alt="Dokumentasi Seminar Hasil Disertasi di FT UNS"
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                                </div>
-                                <div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">
-                                    Penguji Eksternal dari UNSIL (Andhy Romdani, S.T., M.Eng., Ph.D.) sedang menelaah naskah disertasi sebelum sesi pertanyaan dimulai.
                                 </div>
                             </div>
 
@@ -128,11 +119,8 @@
                             <div class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition">
                                 <div class="aspect-[4/3] overflow-hidden bg-slate-100">
                                     <img loading="lazy" src="{{ asset('images/seminar-hasil-uns/foto-4.jpg') }}"
-                                         alt="Suasana presentasi seminar hasil disertasi di ruang sidang FT UNS"
+                                         alt="Dokumentasi Seminar Hasil Disertasi di FT UNS"
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                                </div>
-                                <div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">
-                                    Kandidat doktor memaparkan hasil disertasinya di hadapan tim penguji di ruang sidang Pascasarjana Teknik Sipil FT UNS.
                                 </div>
                             </div>
 

@@ -95,19 +95,19 @@
                                         <button type="button"
                                                 onclick="openKolaborasiModal(this)"
                                                 data-image="{{ $photo['url'] }}"
-                                                data-title="{{ $photo['caption'] }}"
-                                                class="group text-left rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-xs hover:shadow-md hover:border-blue-300 transition flex flex-col">
-                                            <div class="aspect-[4/3] w-full overflow-hidden bg-slate-100">
+                                                data-title="{{ $mitra->nama }}"
+                                                aria-label="{{ $photo['caption'] !== '' ? $photo['caption'] : $mitra->nama }}"
+                                                class="group relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shadow-xs hover:shadow-md hover:border-blue-300 transition block w-full">
+                                            <div class="aspect-[4/3] w-full overflow-hidden">
                                                 <img loading="lazy"
                                                      src="{{ $photo['url'] }}"
-                                                     alt="{{ $photo['caption'] }}"
+                                                     alt="{{ $photo['caption'] !== '' ? $photo['caption'] : $mitra->nama }}"
                                                      class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                                                      decoding="async">
                                             </div>
-                                            <div class="px-3 py-2 bg-white border-t border-slate-100 flex-1 flex items-start justify-between gap-2 w-full">
-                                                <p class="text-[11px] text-slate-700 leading-snug line-clamp-2">{{ $photo['caption'] }}</p>
-                                                <i class="fa-solid fa-magnifying-glass-plus text-[10px] text-slate-400 group-hover:text-[#0070BA] mt-0.5 shrink-0 transition"></i>
-                                            </div>
+                                            <span class="absolute bottom-2 right-2 w-7 h-7 rounded-lg bg-slate-900/65 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                                                <i class="fa-solid fa-magnifying-glass-plus text-[11px]"></i>
+                                            </span>
                                         </button>
                                     @endforeach
                                 </div>

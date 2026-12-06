@@ -90,9 +90,6 @@
                                              alt="{{ $photo['alt'] }}"
                                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                                     </div>
-                                    <div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">
-                                        {{ $photo['caption'] }}
-                                    </div>
                                 </div>
                             @endforeach
                         </div>

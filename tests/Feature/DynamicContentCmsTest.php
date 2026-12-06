@@ -265,13 +265,22 @@ class DynamicContentCmsTest extends TestCase
             ->assertOk()
             ->assertSee('images/workshop-jurnal-q1/foto-1.jpg')
             ->assertSee('images/workshop-jurnal-q1/foto-3.jpg')
-            ->assertSee('images/workshop-jurnal-q1/foto-8.jpg');
+            ->assertSee('images/workshop-jurnal-q1/foto-8.jpg')
+            ->assertDontSee('saat registrasi peserta Workshop PASTI-Q1 di Bogor.')
+            ->assertDontSee('Sesi foto bersama peserta dan pendamping penulisan artikel jurnal internasional kuartil Q1 di panggung ballroom acara.');
 
         $this->get('/berita/workshop-penulisan-artikel-jurnal-internasional-q1-pasti-2026')
             ->assertOk()
             ->assertSee('Workshop Penulisan Artikel Submit to Journal International Q1 (PASTI-Q1) Tahun 2026, Universitas Pakuan, Bogor, 29 September - 2 Oktober 2026')
             ->assertSee('images/workshop-jurnal-q1/foto-3.jpg')
-            ->assertSee('images/workshop-jurnal-q1/foto-8.jpg');
+            ->assertSee('images/workshop-jurnal-q1/foto-8.jpg')
+            ->assertDontSee('saat registrasi peserta Workshop PASTI-Q1 di Bogor.');
+
+        $this->get('/berita/seminar-internasional-indonesia-taiwan-2026')
+            ->assertOk()
+            ->assertSee('images/seminar-taiwan/seminar-taiwan-auditorium.jpg')
+            ->assertDontSee('Suasana auditorium dipadati mahasiswa Teknik Sipil UNSIL saat pembukaan seminar internasional.')
+            ->assertDontSee('moderator Intan Nursikha Rahma');
         $this->get('/publikasi')->assertOk();
         $this->get('/kerja-praktik')
             ->assertOk()
@@ -804,8 +813,10 @@ class DynamicContentCmsTest extends TestCase
 
         $this->get('/berita/dosen-penguji-eksternal-seminar-hasil-disertasi-uns-2026')
             ->assertOk()
-            ->assertSee('Dosen Teknik Sipil UNSIL selaku Penguji Eksternal (Andhy Romdani, S.T., M.Eng., Ph.D.) bersama kandidat doktor (Promovendus Sri Wanto, S.T., M.T.) usai sesi seminar hasil disertasi.')
-            ->assertSee('Penguji Eksternal dari UNSIL (Andhy Romdani, S.T., M.Eng., Ph.D.) sedang menelaah naskah disertasi sebelum sesi pertanyaan dimulai.');
+            ->assertSee('images/seminar-hasil-uns/foto-1.jpg')
+            ->assertSee('images/seminar-hasil-uns/foto-4.jpg')
+            ->assertDontSee('Dosen Teknik Sipil UNSIL selaku Penguji Eksternal (Andhy Romdani, S.T., M.Eng., Ph.D.) bersama kandidat doktor (Promovendus Sri Wanto, S.T., M.T.) usai sesi seminar hasil disertasi.')
+            ->assertDontSee('Penguji Eksternal dari UNSIL (Andhy Romdani, S.T., M.Eng., Ph.D.) sedang menelaah naskah disertasi sebelum sesi pertanyaan dimulai.');
 
         $this->get('/dosen/empung')
             ->assertOk()
@@ -1940,6 +1951,8 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('images/kolaborasi/implementasi-pks-sidang-s3-uns/foto-4.jpg')
             ->assertSee('images/kolaborasi/implementasi-pks-sidang-s3-uns/foto-5.jpg')
             ->assertDontSee('images/kolaborasi/implementasi-pks-sidang-s3-uns/foto-2.jpg')
+            ->assertDontSee('Delegasi Prodi Teknik Sipil FT UNSIL tiba di Fakultas Teknik')
+            ->assertDontSee('usai sidang.')
             ->assertSee('openKolaborasiModal(this)', false);
 
         Livewire::test(EditMitra::class, ['record' => $mitra->getKey()])
