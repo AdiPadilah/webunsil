@@ -121,9 +121,6 @@
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white">
                 Kalender Akademik
             </h1>
-            <p class="text-slate-300 text-sm mt-2.5 max-w-2xl leading-relaxed">
-                Dokumen resmi Kalender Akademik dan Pedoman Akademik Universitas Siliwangi yang dapat dibuka atau diunduh langsung dalam format PDF.
-            </p>
         </div>
     </section>
 
