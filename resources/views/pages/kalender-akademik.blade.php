@@ -136,27 +136,39 @@
 
                     {{-- Panel Kalender Akademik --}}
                     <div id="panel-kalender" class="bg-white rounded-xl border border-slate-200 overflow-hidden">
-                        <div class="px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                        <div class="px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                             <div>
                                 <h2 class="text-base sm:text-lg font-bold text-[#0B2A4A] font-heading">
                                     Dokumen Kalender Akademik
                                 </h2>
                                 <p class="text-xs text-slate-500 mt-0.5">
-                                    Pilih tahun akademik untuk membuka atau mengunduh berkas SK Rektor.
+                                    Tahun akademik aktif di bagian atas, gunakan filter untuk arsip tahun sebelumnya.
                                 </p>
                             </div>
-                            <span class="text-xs font-medium text-slate-500 tabular-nums shrink-0">
-                                11 Tahun Akademik (2016 - 2027)
-                            </span>
+                            <div class="shrink-0">
+                                <label for="calendar-year-filter" class="sr-only">Filter Tahun Akademik</label>
+                                <select id="calendar-year-filter"
+                                        onchange="filterCalendarYear(this.value)"
+                                        class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-[#0B2A4A] focus:outline-none focus:border-[#0070BA] focus:ring-2 focus:ring-blue-100 transition">
+                                    <option value="recent" selected>3 Tahun Terbaru (2024 - 2027)</option>
+                                    <option value="all">Semua Tahun (2016 - 2027)</option>
+                                    @foreach ($calendarDocuments as $doc)
+                                        <option value="{{ $doc['tahun'] }}">TA {{ $doc['tahun'] }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
                         </div>
 
-                        <div class="divide-y divide-slate-200">
+                        <div class="divide-y divide-slate-200" id="calendar-doc-list">
                             @foreach ($calendarDocuments as $doc)
                                 @php
                                     $filePath = public_path($doc['pdf']);
                                     $sizeLabel = is_file($filePath) ? number_format(filesize($filePath) / 1048576, 1) . ' MB' : 'PDF';
+                                    $isArchive = $loop->index >= 3;
                                 @endphp
-                                <div class="px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 {{ $doc['active'] ? 'bg-blue-50/40' : 'hover:bg-slate-50/80' }} transition-colors">
+                                <div data-tahun="{{ $doc['tahun'] }}"
+                                     data-archive="{{ $isArchive ? '1' : '0' }}"
+                                     class="calendar-doc-row px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 {{ $doc['active'] ? 'bg-blue-50/40' : 'hover:bg-slate-50/80' }} {{ $isArchive ? 'hidden' : '' }} transition-colors">
                                     <div class="min-w-0 space-y-0.5">
                                         <div class="flex flex-wrap items-center gap-2">
                                             <span class="text-sm font-bold text-[#0B2A4A] tabular-nums">
@@ -193,8 +205,17 @@
                             @endforeach
                         </div>
 
-                        <div class="px-5 sm:px-6 py-3 bg-slate-50 border-t border-slate-200 text-xs text-slate-500">
-                            *) Konten dokumen akan diperbarui apabila terdapat perubahan resmi dari Universitas Siliwangi.
+                        <div id="calendar-archive-toggle-wrap" class="px-5 sm:px-6 py-3 border-t border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                            <button type="button"
+                                    id="calendar-archive-toggle-btn"
+                                    onclick="toggleCalendarArchive()"
+                                    class="inline-flex items-center gap-2 text-xs font-semibold text-[#0070BA] hover:text-[#0B2A4A] transition">
+                                <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                                <span>Tampilkan Arsip TA 2016/2017 - 2023/2024 (8 SK)</span>
+                            </button>
+                            <span class="text-[11px] text-slate-500">
+                                *) Konten diperbarui sesuai ketetapan resmi UNSIL.
+                            </span>
                         </div>
                     </div>
 
@@ -321,6 +342,41 @@
         if (window.history && window.history.replaceState) {
             window.history.replaceState(null, '', isPedoman ? '#pedoman-akademik' : '#kalender-akademik');
         }
+    }
+
+    function filterCalendarYear(value) {
+        const rows = document.querySelectorAll('.calendar-doc-row');
+        const toggleBtn = document.getElementById('calendar-archive-toggle-btn');
+
+        rows.forEach(function (row) {
+            const tahun = row.getAttribute('data-tahun') || '';
+            const isArchive = row.getAttribute('data-archive') === '1';
+            const show = value === 'all'
+                || (value === 'recent' && !isArchive)
+                || tahun === value;
+            row.classList.toggle('hidden', !show);
+        });
+
+        if (toggleBtn) {
+            if (value === 'recent') {
+                toggleBtn.classList.remove('hidden');
+                toggleBtn.innerHTML = '<i class="fa-solid fa-chevron-down text-[10px]"></i><span>Tampilkan Arsip TA 2016/2017 - 2023/2024 (8 SK)</span>';
+            } else if (value === 'all') {
+                toggleBtn.classList.remove('hidden');
+                toggleBtn.innerHTML = '<i class="fa-solid fa-chevron-up text-[10px]"></i><span>Sembunyikan Arsip Lama</span>';
+            } else {
+                toggleBtn.classList.add('hidden');
+            }
+        }
+    }
+
+    function toggleCalendarArchive() {
+        const select = document.getElementById('calendar-year-filter');
+        if (!select) {
+            return;
+        }
+        select.value = select.value === 'all' ? 'recent' : 'all';
+        filterCalendarYear(select.value);
     }
 
     function openPosterModal(src, title) {
