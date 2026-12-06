@@ -6,6 +6,9 @@
 @section('content')
     @php
         $prestasis = $prestasis ?? \App\Models\Prestasi::published()->orderByDesc('tahun')->orderByDesc('id')->get();
+        $delegasiList = collect(config('prestasi_kompetisi.items', []));
+        $delegasiPeriode = (string) config('prestasi_kompetisi.periode', 'Januari - Sekarang');
+        $delegasiCabangCounts = $delegasiList->countBy('cabang');
     @endphp
 
     {{-- Hero --}}
@@ -133,11 +136,148 @@
                     Belum ada data prestasi mahasiswa yang ditampilkan.
                 </div>
             @endif
+
+            @if($delegasiList->isNotEmpty())
+                <div id="delegasi-kompetisi-section" class="prestasi-card mt-14 pt-12 border-t border-slate-200" data-category="lomba">
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-[#0070BA]">
+                                Partisipasi &amp; Delegasi Kompetisi • {{ $delegasiPeriode }}
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B2A4A] font-heading mt-1">
+                                Daftar Delegasi Lomba Mahasiswa
+                            </h2>
+                        </div>
+
+                        <div class="w-full lg:w-80">
+                            <label for="delegasi-search" class="sr-only">Cari nama mahasiswa, NPM, tim, atau penyelenggara</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-magnifying-glass text-xs text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                <input id="delegasi-search"
+                                       type="search"
+                                       placeholder="Cari nama, NPM, tim, penyelenggara..."
+                                       class="w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-4 py-2 text-xs text-slate-700 placeholder:text-slate-400 focus:bg-white focus:border-[#0070BA] focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 mb-6">
+                        <button type="button"
+                                onclick="filterDelegasi('all')"
+                                data-delegasi-cat="all"
+                                class="delegasi-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0B2A4A] text-white transition">
+                            Semua ({{ $delegasiList->count() }})
+                        </button>
+                        @foreach($delegasiCabangCounts as $cabang => $total)
+                            <button type="button"
+                                    onclick="filterDelegasi('{{ $cabang }}')"
+                                    data-delegasi-cat="{{ $cabang }}"
+                                    class="delegasi-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200 transition">
+                                {{ $cabang }} ({{ $total }})
+                            </button>
+                        @endforeach
+                    </div>
+
+                    <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-sm">
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-[13px]">
+                                <thead class="bg-[#0B2A4A] text-white">
+                                    <tr>
+                                        <th scope="col" class="px-4 py-3 text-center font-semibold w-12">No</th>
+                                        <th scope="col" class="px-4 py-3 text-left font-semibold whitespace-nowrap">Cabang Lomba</th>
+                                        <th scope="col" class="px-4 py-3 text-left font-semibold min-w-[280px]">Anggota &amp; NPM</th>
+                                        <th scope="col" class="px-4 py-3 text-left font-semibold whitespace-nowrap">Nama Tim</th>
+                                        <th scope="col" class="px-4 py-3 text-left font-semibold min-w-[200px]">Penyelenggara</th>
+                                        <th scope="col" class="px-4 py-3 text-center font-semibold whitespace-nowrap">Skala</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="delegasi-table-body" class="divide-y divide-slate-100">
+                                    @foreach($delegasiList as $row)
+                                        @php
+                                            $searchBlob = mb_strtolower(
+                                                $row['cabang'] . ' '
+                                                . $row['tim'] . ' '
+                                                . $row['penyelenggara'] . ' '
+                                                . $row['skala'] . ' '
+                                                . collect($row['anggota'])->map(fn (array $a): string => $a['nama'] . ' ' . $a['npm'])->implode(' ')
+                                            );
+                                            $isNasional = mb_strtolower($row['skala']) === 'nasional';
+                                        @endphp
+                                        <tr class="delegasi-row hover:bg-slate-50/80 transition align-top"
+                                            data-cabang="{{ $row['cabang'] }}"
+                                            data-search="{{ $searchBlob }}">
+                                            <td class="px-4 py-3 text-center font-semibold text-slate-500 tabular-nums">{{ $row['no'] }}</td>
+                                            <td class="px-4 py-3 font-semibold text-[#0B2A4A] whitespace-nowrap">{{ $row['cabang'] }}</td>
+                                            <td class="px-4 py-3">
+                                                <ul class="space-y-1">
+                                                    @foreach($row['anggota'] as $member)
+                                                        <li class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                                                            <span class="font-medium text-slate-800">{{ $member['nama'] }}</span>
+                                                            <span class="text-[11px] font-mono text-slate-500 tabular-nums">{{ $member['npm'] }}</span>
+                                                        </li>
+                                                    @endforeach
+                                                </ul>
+                                            </td>
+                                            <td class="px-4 py-3 font-medium text-slate-700 whitespace-nowrap">{{ $row['tim'] }}</td>
+                                            <td class="px-4 py-3 text-slate-600">{{ $row['penyelenggara'] }}</td>
+                                            <td class="px-4 py-3 text-center whitespace-nowrap">
+                                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold {{ $isNasional ? 'bg-blue-50 text-[#0070BA]' : 'bg-amber-50 text-amber-800' }}">
+                                                    {{ $row['skala'] }}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="delegasi-empty" class="hidden px-6 py-8 text-center text-xs text-slate-500 bg-slate-50 border-t border-slate-100">
+                            Tidak ada delegasi lomba yang cocok dengan pencarian Anda.
+                        </div>
+                    </div>
+                </div>
+            @endif
         </div>
     </section>
 
     @push('scripts')
     <script>
+        let activeDelegasiCabang = 'all';
+
+        function applyDelegasiFilters() {
+            const rows = document.querySelectorAll('.delegasi-row');
+            const emptyState = document.getElementById('delegasi-empty');
+            const query = (document.getElementById('delegasi-search')?.value || '').trim().toLowerCase();
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+                const matchCabang = activeDelegasiCabang === 'all' || row.getAttribute('data-cabang') === activeDelegasiCabang;
+                const matchSearch = query === '' || (row.getAttribute('data-search') || '').includes(query);
+                const visible = matchCabang && matchSearch;
+                row.classList.toggle('hidden', !visible);
+                if (visible) {
+                    visibleCount++;
+                }
+            });
+
+            if (emptyState) {
+                emptyState.classList.toggle('hidden', visibleCount > 0);
+            }
+        }
+
+        function filterDelegasi(cabang) {
+            activeDelegasiCabang = cabang;
+            document.querySelectorAll('.delegasi-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-delegasi-cat') === cabang) {
+                    btn.className = 'delegasi-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0B2A4A] text-white transition';
+                } else {
+                    btn.className = 'delegasi-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200 transition';
+                }
+            });
+            applyDelegasiFilters();
+        }
+
+        document.getElementById('delegasi-search')?.addEventListener('input', applyDelegasiFilters);
+
         function filterPrestasi(category) {
             const cards = document.querySelectorAll('.prestasi-card');
             const buttons = document.querySelectorAll('.filter-btn');
