@@ -149,7 +149,7 @@ class DynamicContentCmsTest extends TestCase
             KemahasiswaanItemSeeder::class,
         ]);
 
-        $this->assertSame(15, Article::count());
+        $this->assertSame(16, Article::count());
         $this->assertSame(1, SiteSetting::count());
         $this->assertSame(24, Penelitian::count());
         $this->assertSame(9, Pengabdian::count());
@@ -208,15 +208,35 @@ class DynamicContentCmsTest extends TestCase
 
         $beritaPage1 = $this->get('/berita')->assertOk();
         $beritaPage1->assertDontSee('Berita Sebelumnya');
+        $beritaPage1->assertSee('Peluncuran dan Pelepasan Peserta KKN UNSIL Periode I Tahun Akademik 2026/2027');
         $beritaPage1->assertSee('Audit Mutu Internal (AMI) Teknik Sipil oleh Lembaga Penjaminan Mutu dan Pengembangan Pelajaran (LPMPP) UNSIL');
         $beritaPage1->assertSee('Workshop Penguatan Kurikulum Teknik Sipil Berbasis Outcome-Based Education (OBE)');
-        $beritaPage1->assertSee('Workshop Penulisan Artikel Submit to Journal International Q1 (PASTI-Q1) Tahun 2026, Universitas Pakuan, Bogor, 29 September - 2 Oktober 2026');
         $beritaPage1->assertDontSee('Tim Tirta Adhipermana Teknik Sipil UNSIL Menyabet Juara 1');
         $this->assertSame(8, substr_count($beritaPage1->getContent(), '<article class="bg-white rounded-xl'));
 
         $beritaPage2 = $this->get('/berita?page=2')->assertOk();
         $beritaPage2->assertSee('Tim Tirta Adhipermana Teknik Sipil UNSIL Menyabet Juara 1');
-        $this->assertSame(7, substr_count($beritaPage2->getContent(), '<article class="bg-white rounded-xl'));
+        $beritaPage2->assertSee('Workshop Penulisan Artikel Submit to Journal International Q1 (PASTI-Q1) Tahun 2026, Universitas Pakuan, Bogor, 29 September - 2 Oktober 2026');
+        $this->assertSame(8, substr_count($beritaPage2->getContent(), '<article class="bg-white rounded-xl'));
+
+        $this->get('/berita/detail/peluncuran-kkn-unsil-periode-1-tahun-akademik-2026-2027')
+            ->assertOk()
+            ->assertSee('images/kkn-2026/zoom-pelepasan.jpg')
+            ->assertSee('images/kkn-2026/poster.jpg')
+            ->assertSee('images/kkn-2026/foto-bimbingan-1.jpg')
+            ->assertSee('images/kkn-2026/foto-bimbingan-2.jpg')
+            ->assertSee('videos/kkn-2026/pelepasan-kkn-1.mp4')
+            ->assertSee('videos/kkn-2026/pelepasan-kkn-2.mp4');
+
+        $this->get('/kkn')
+            ->assertOk()
+            ->assertSee('Peluncuran dan Pelepasan Peserta KKN UNSIL Periode I Tahun Akademik 2026/2027')
+            ->assertSee('images/kkn-2026/zoom-pelepasan.jpg')
+            ->assertSee('images/kkn-2026/poster.jpg')
+            ->assertSee('images/kkn-2026/foto-bimbingan-1.jpg')
+            ->assertSee('images/kkn-2026/foto-bimbingan-2.jpg')
+            ->assertSee('videos/kkn-2026/pelepasan-kkn-1.mp4')
+            ->assertSee('videos/kkn-2026/pelepasan-kkn-2.mp4');
 
         $this->get('/berita/detail/audit-mutu-internal-ami-teknik-sipil-lpmpp-unsil-2026')
             ->assertOk()

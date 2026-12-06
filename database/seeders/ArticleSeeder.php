@@ -12,6 +12,7 @@ class ArticleSeeder extends Seeder
     public function run(): void
     {
         $articles = [
+            static::kknPeluncuran2026ArticleData(),
             static::amiLpmppArticleData(),
             [
                 'title' => 'Workshop Penguatan Kurikulum Teknik Sipil Berbasis Outcome-Based Education (OBE)',
@@ -215,7 +216,7 @@ class ArticleSeeder extends Seeder
     }
 
     /**
-     * @param  array<int, array{src: string, alt: string, caption: string}>  $photos
+     * @param  array<int, array{src: string, alt: string, caption: string, fit?: string}>  $photos
      */
     private static function renderPhotoGallery(string $subtitle, array $photos): string
     {
@@ -228,6 +229,7 @@ class ArticleSeeder extends Seeder
             $cardClass = 'group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition'
                 . ($isFeaturedWide ? ' sm:col-span-2' : '');
             $aspectClass = $isFeaturedWide ? 'aspect-[16/9]' : 'aspect-[4/3]';
+            $fitClass = ($photo['fit'] ?? 'cover') === 'contain' ? 'object-contain bg-slate-50' : 'object-cover object-center';
             $captionHtml = $caption !== ''
                 ? '<div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">'
                     . htmlspecialchars($caption, ENT_QUOTES, 'UTF-8')
@@ -236,7 +238,7 @@ class ArticleSeeder extends Seeder
 
             return '<div class="' . $cardClass . '">'
                 . '<div class="' . $aspectClass . ' overflow-hidden bg-slate-100">'
-                . '<img src="' . $src . '" alt="' . $alt . '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">'
+                . '<img src="' . $src . '" alt="' . $alt . '" class="w-full h-full ' . $fitClass . ' group-hover:scale-105 transition-transform duration-300">'
                 . '</div>'
                 . $captionHtml
                 . '</div>';
@@ -249,6 +251,76 @@ class ArticleSeeder extends Seeder
             . '</div>'
             . '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">' . $galleryHtml . '</div>'
             . '</div>';
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function kknPeluncuran2026ArticleData(): array
+    {
+        $photos = [
+            [
+                'src' => '/images/kkn-2026/zoom-pelepasan.jpg',
+                'alt' => 'Pelepasan Peserta KKN Periode I T.A. 2026/2027 Universitas Siliwangi melalui Zoom',
+                'caption' => 'Pelepasan peserta KKN Periode I Tahun Akademik 2026/2027 Universitas Siliwangi secara daring bersama kelompok desa binaan.',
+            ],
+            [
+                'src' => '/images/kkn-2026/poster.jpg',
+                'alt' => 'Poster Peluncuran KKN UNSIL Gelombang ke-1 Tahun Akademik 2026/2027',
+                'caption' => 'Poster resmi Peluncuran KKN UNSIL Gelombang ke-1 Tahun Akademik 2026/2027 sebagai Duta Pengabdian kepada Masyarakat.',
+                'fit' => 'contain',
+            ],
+            [
+                'src' => '/images/kkn-2026/foto-bimbingan-1.jpg',
+                'alt' => 'Foto bersama DPL Teknik Sipil UNSIL dengan mahasiswa peserta KKN Periode I',
+                'caption' => 'Koordinasi dan foto bersama Dosen Pembimbing Lapangan (DPL) Teknik Sipil UNSIL bersama kelompok mahasiswa peserta KKN.',
+            ],
+            [
+                'src' => '/images/kkn-2026/foto-bimbingan-2.jpg',
+                'alt' => 'Pendampingan persiapan pelepasan mahasiswa KKN Program Studi Teknik Sipil UNSIL',
+                'caption' => 'Pembekalan dan foto bersama DPL Andhy Romdani, S.T., M.Eng., Ph.D. menjelang penerjunan KKN Periode I TA 2026/2027.',
+            ],
+        ];
+
+        $galleryBlock = static::renderPhotoGallery(
+            'Dokumentasi peluncuran dan pelepasan peserta KKN UNSIL Periode I Tahun Akademik 2026/2027:',
+            $photos
+        );
+
+        $videos = [
+            ['src' => '/videos/kkn-2026/pelepasan-kkn-1.mp4', 'label' => 'Suasana daring pelepasan peserta KKN Periode I TA 2026/2027 bersama kelompok desa binaan.'],
+            ['src' => '/videos/kkn-2026/pelepasan-kkn-2.mp4', 'label' => 'Dokumentasi interaksi peserta KKN UNSIL dari berbagai lokasi pengabdian saat acara pelepasan.'],
+        ];
+
+        $videoHtml = implode('', array_map(static function (array $video): string {
+            $src = htmlspecialchars($video['src'], ENT_QUOTES, 'UTF-8');
+            $label = htmlspecialchars($video['label'], ENT_QUOTES, 'UTF-8');
+
+            return '<div class="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">'
+                . '<div class="aspect-video bg-slate-950">'
+                . '<video controls preload="metadata" playsinline class="w-full h-full object-contain">'
+                . '<source src="' . $src . '" type="video/mp4">'
+                . '</video>'
+                . '</div>'
+                . '<div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">' . $label . '</div>'
+                . '</div>';
+        }, $videos));
+
+        $videoBlock = '<div class="mt-8 pt-6 border-t border-slate-200">'
+            . '<h3 class="text-lg sm:text-xl font-bold text-slate-900 font-heading flex items-center gap-2 mb-4"><i class="fa-solid fa-video text-blue-600"></i> Video Dokumentasi</h3>'
+            . '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">' . $videoHtml . '</div>'
+            . '</div>';
+
+        return [
+            'title' => 'Peluncuran dan Pelepasan Peserta KKN UNSIL Periode I Tahun Akademik 2026/2027',
+            'slug' => 'peluncuran-kkn-unsil-periode-1-tahun-akademik-2026-2027',
+            'category' => 'Berita',
+            'thumbnail' => 'images/kkn-2026/zoom-pelepasan.jpg',
+            'excerpt' => 'Universitas Siliwangi resmi meluncurkan dan melepas peserta Kuliah Kerja Nyata (KKN) Periode I Tahun Akademik 2026/2027 bersama mahasiswa dan Dosen Pembimbing Lapangan Program Studi S-1 Teknik Sipil.',
+            'content' => '<p>Universitas Siliwangi (UNSIL) melaksanakan agenda <strong>Peluncuran dan Pelepasan Peserta Kuliah Kerja Nyata (KKN) Periode I / Gelombang ke-1 Tahun Akademik 2026/2027</strong> bagi mahasiswa Duta Pengabdian kepada Masyarakat, termasuk mahasiswa Program Studi S-1 Teknik Sipil Fakultas Teknik UNSIL yang mengikuti kegiatan pelepasan dan pembekalan bersama Dosen Pembimbing Lapangan (DPL) pada 5 hingga 6 Desember 2026.</p><p>Kegiatan pelepasan dilaksanakan secara daring dengan ratusan partisipan kelompok KKN di desa-desa lokasi pengabdian serta pembekalan langsung di tingkat dosen pembimbing lapangan. Program KKN Periode I Tahun Akademik 2026/2027 berlangsung sepanjang Desember 2026 sesuai kalender akademik resmi universitas.</p><p>Melalui KKN ini, mahasiswa Teknik Sipil UNSIL diharapkan dapat mengaplikasikan pengetahuan keteknikan sipil, infrastruktur desa, sanitasi, serta manajemen pembangunan partisipatif guna memberi dampak nyata bagi masyarakat di lokasi penugasan.</p>' . $galleryBlock . $videoBlock,
+            'published_at' => Carbon::parse('2026-12-06 09:00:00'),
+            'is_published' => true,
+        ];
     }
 
     /**
