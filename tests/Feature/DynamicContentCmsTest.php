@@ -2838,4 +2838,25 @@ class DynamicContentCmsTest extends TestCase
 
         $this->assertDatabaseMissing('laboratoriums', ['id' => $lab->id]);
     }
+
+    public function test_kalender_akademik_displays_unsil_calendar_and_pedoman_akademik(): void
+    {
+        $this->get('/kalender-akademik')
+            ->assertOk()
+            ->assertSee('Keputusan Rektor UNSIL Nomor 964/UN58/P/2026')
+            ->assertSee('30 November - 5 Desember 2026')
+            ->assertSee('24 - 29 Mei 2027')
+            ->assertSee('TA 2016/2017')
+            ->assertSee('TA 2026/2027')
+            ->assertSee('Peraturan Rektor Nomor 8 Tahun 2026')
+            ->assertSee('Pedoman Akademik di Universitas Siliwangi')
+            ->assertSee('documents/kalender-akademik/sk-kalender-akademik-2026-2027.pdf')
+            ->assertSee('documents/kalender-akademik/sk-kalender-akademik-2016-2017.pdf')
+            ->assertSee('documents/pedoman-akademik/peraturan-rektor-8-tahun-2026-pedoman-akademik-unsil.pdf');
+
+        $this->assertFileExists(public_path('documents/kalender-akademik/sk-kalender-akademik-2026-2027.pdf'));
+        $this->assertFileExists(public_path('documents/kalender-akademik/sk-kalender-akademik-2025-2026.pdf'));
+        $this->assertFileExists(public_path('documents/kalender-akademik/sk-kalender-akademik-2016-2017.pdf'));
+        $this->assertFileExists(public_path('documents/pedoman-akademik/peraturan-rektor-8-tahun-2026-pedoman-akademik-unsil.pdf'));
+    }
 }
