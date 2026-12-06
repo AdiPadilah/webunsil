@@ -2843,14 +2843,14 @@ class DynamicContentCmsTest extends TestCase
     {
         $this->get('/kalender-akademik')
             ->assertOk()
-            ->assertSee('Keputusan Rektor UNSIL Nomor 964/UN58/P/2026')
-            ->assertSee('30 November - 5 Desember 2026')
-            ->assertSee('24 - 29 Mei 2027')
-            ->assertSee('TA 2016/2017')
-            ->assertSee('TA 2026/2027')
-            ->assertSee('Peraturan Rektor Nomor 8 Tahun 2026')
-            ->assertSee('Pedoman Akademik di Universitas Siliwangi')
+            ->assertSee('Dokumen Kalender Akademik')
+            ->assertSee('Keputusan Rektor Nomor 964/UN58/P/2026')
+            ->assertSee('Kalender Akademik UNSIL TA 2026/2027')
+            ->assertSee('Kalender Akademik UNSIL TA 2016/2017')
+            ->assertSee('Dokumen Pedoman Akademik')
+            ->assertSee('Peraturan Rektor UNSIL Nomor 8 Tahun 2026 tentang Pedoman Akademik di Universitas Siliwangi')
             ->assertSee('documents/kalender-akademik/sk-kalender-akademik-2026-2027.pdf')
+            ->assertSee('documents/kalender-akademik/poster-kalender-akademik-2026-2027.png')
             ->assertSee('documents/kalender-akademik/sk-kalender-akademik-2016-2017.pdf')
             ->assertSee('documents/pedoman-akademik/peraturan-rektor-8-tahun-2026-pedoman-akademik-unsil.pdf');
 
