@@ -12,6 +12,7 @@ class ArticleSeeder extends Seeder
     public function run(): void
     {
         $articles = [
+            static::amiLpmppArticleData(),
             [
                 'title' => 'Workshop Penguatan Kurikulum Teknik Sipil Berbasis Outcome-Based Education (OBE)',
                 'slug' => 'workshop-penguatan-kurikulum-obe-2026',
@@ -214,24 +215,86 @@ class ArticleSeeder extends Seeder
     }
 
     /**
-     * @return array<string, mixed>
+     * @param  array<int, array{src: string, alt: string, caption: string}>  $photos
      */
-    public static function pastiQ1ArticleData(): array
+    private static function renderPhotoGallery(string $subtitle, array $photos): string
     {
-        $photos = static::pastiQ1Photos();
-
-        $galleryHtml = implode('', array_map(static function (array $photo): string {
+        $total = count($photos);
+        $galleryHtml = implode('', array_map(static function (array $photo, int $index) use ($total): string {
             $src = htmlspecialchars($photo['src'], ENT_QUOTES, 'UTF-8');
             $alt = htmlspecialchars($photo['alt'], ENT_QUOTES, 'UTF-8');
             $caption = htmlspecialchars($photo['caption'], ENT_QUOTES, 'UTF-8');
+            $isFeaturedWide = $total === 3 && $index === 0;
+            $cardClass = 'group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition'
+                . ($isFeaturedWide ? ' sm:col-span-2' : '');
+            $aspectClass = $isFeaturedWide ? 'aspect-[16/9]' : 'aspect-[4/3]';
 
-            return '<div class="group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition">'
-                . '<div class="aspect-[4/3] overflow-hidden bg-slate-100">'
+            return '<div class="' . $cardClass . '">'
+                . '<div class="' . $aspectClass . ' overflow-hidden bg-slate-100">'
                 . '<img src="' . $src . '" alt="' . $alt . '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">'
                 . '</div>'
                 . '<div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">' . $caption . '</div>'
                 . '</div>';
-        }, $photos));
+        }, $photos, array_keys($photos)));
+
+        return '<div class="mt-10 pt-8 border-t border-slate-200">'
+            . '<div class="mb-5">'
+            . '<h3 class="text-lg sm:text-xl font-bold text-slate-900 font-heading flex items-center gap-2"><i class="fa-solid fa-images text-blue-600"></i> Dokumentasi Kegiatan</h3>'
+            . '<p class="text-xs text-slate-500 mt-1">' . htmlspecialchars($subtitle, ENT_QUOTES, 'UTF-8') . '</p>'
+            . '</div>'
+            . '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">' . $galleryHtml . '</div>'
+            . '</div>';
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function amiLpmppArticleData(): array
+    {
+        $photos = [
+            [
+                'src' => '/images/ami-lpmpp-2026/foto-1.jpg',
+                'alt' => 'Foto bersama Tim Auditor LPMPP UNSIL dan dosen Teknik Sipil FT UNSIL pada AMI 4 Desember 2026',
+                'caption' => 'Sesi foto bersama jajaran dosen Program Studi S-1 Teknik Sipil dan Tim Auditor LPMPP Universitas Siliwangi usai pelaksanaan Audit Mutu Internal (AMI), 4 Desember 2026.',
+            ],
+            [
+                'src' => '/images/ami-lpmpp-2026/foto-2.jpg',
+                'alt' => 'Pembahasan dan verifikasi dokumen mutu akademik AMI Program Studi Teknik Sipil UNSIL',
+                'caption' => 'Pemeriksaan dan klarifikasi dokumen evaluasi diri, ketercapaian standar pembelajaran, serta tata kelola program studi bersama auditor LPMPP UNSIL.',
+            ],
+            [
+                'src' => '/images/ami-lpmpp-2026/foto-3.jpg',
+                'alt' => 'Diskusi tim penjaminan mutu Program Studi Teknik Sipil bersama auditor LPMPP UNSIL',
+                'caption' => 'Suasana diskusi pendalaman tindak lanjut peningkatan mutu berkelanjutan bersama dosen dan pengelola Program Studi Teknik Sipil UNSIL.',
+            ],
+        ];
+
+        $galleryBlock = static::renderPhotoGallery(
+            'Dokumentasi pelaksanaan Audit Mutu Internal (AMI) Program Studi Teknik Sipil bersama LPMPP UNSIL, 4 Desember 2026:',
+            $photos
+        );
+
+        return [
+            'title' => 'Audit Mutu Internal (AMI) Teknik Sipil oleh Lembaga Penjaminan Mutu dan Pengembangan Pelajaran (LPMPP) UNSIL — 4 Desember 2026',
+            'slug' => 'audit-mutu-internal-ami-teknik-sipil-lpmpp-unsil-2026',
+            'category' => 'Berita',
+            'thumbnail' => 'images/ami-lpmpp-2026/foto-1.jpg',
+            'excerpt' => 'Program Studi S-1 Teknik Sipil FT UNSIL melaksanakan Audit Mutu Internal (AMI) bersama tim auditor Lembaga Penjaminan Mutu dan Pengembangan Pelajaran (LPMPP) Universitas Siliwangi pada Jumat, 4 Desember 2026.',
+            'content' => '<p>Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi (UNSIL) melaksanakan kegiatan <strong>Audit Mutu Internal (AMI)</strong> bersama tim auditor dari <strong>Lembaga Penjaminan Mutu dan Pengembangan Pelajaran (LPMPP) Universitas Siliwangi</strong> pada Jumat (04/12/2026).</p><p>Audit Mutu Internal merupakan agenda evaluasi berkala dalam Sistem Penjaminan Mutu Internal (SPMI) Universitas Siliwangi guna memastikan kesesuaian pelaksanaan tridarma perguruan tinggi—meliputi pendidikan, penelitian, pengabdian kepada masyarakat, serta tata kelola program studi—terhadap standar mutu yang ditetapkan.</p><p>Dalam forum tersebut, tim pengelola Program Studi S-1 Teknik Sipil bersama jajaran dosen memaparkan bukti implementasi pembelajaran berbasis capaian, pelaporan kinerja akademik, dokumentasi kelulusan, serta rencana tindak lanjut perbaikan berkelanjutan (<em>continuous quality improvement</em>).</p><p>Melalui pelaksanaan AMI oleh LPMPP UNSIL, Program Studi Teknik Sipil berkomitmen terus menjaga budaya mutu akademik, meningkatkan efektivitas tata kelola prodi, dan memperkuat kesiapan akreditasi nasional maupun internasional secara berkelanjutan.</p>' . $galleryBlock,
+            'published_at' => Carbon::parse('2026-12-04 09:00:00'),
+            'is_published' => true,
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function pastiQ1ArticleData(): array
+    {
+        $galleryBlock = static::renderPhotoGallery(
+            'Dokumentasi kegiatan Workshop PASTI-Q1 Tahun 2026 di Universitas Pakuan, Bogor (29 September - 2 Oktober 2026):',
+            static::pastiQ1Photos()
+        );
 
         return [
             'title' => 'Workshop Penulisan Artikel Submit to Journal International Q1 (PASTI-Q1) Tahun 2026, Universitas Pakuan, Bogor, 29 September - 2 Oktober 2026',
@@ -239,7 +302,7 @@ class ArticleSeeder extends Seeder
             'category' => 'Berita',
             'thumbnail' => 'images/workshop-jurnal-q1/foto-2.jpg',
             'excerpt' => 'Delegasi dosen Teknik Sipil UNSIL mengikuti pendampingan intensif penulisan naskah ilmiah bereputasi global pada program PASTI-Q1 Kemendiktisaintek di Universitas Pakuan, Bogor.',
-            'content' => '<p>Dosen sekaligus Ketua Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi (UNSIL), <strong>Andhy Romdani, S.T., M.Eng., Ph.D.</strong>, berhasil lolos seleksi nasional dan terpilih sebagai peserta dalam kegiatan bergengsi <strong>Workshop Penulisan Artikel Submit to Journal International Q1 (PASTI-Q1) Tahun 2026</strong> yang diselenggarakan di Universitas Pakuan, Bogor pada 29 September hingga 2 Oktober 2026.</p><p>Kegiatan ini diinisiasi secara resmi oleh <strong>Direktorat Bina Talenta Penelitian dan Pengembangan, Direktorat Jenderal Riset dan Pengembangan, Kementerian Pendidikan Tinggi, Sains, dan Teknologi (Kemendiktisaintek)</strong> yang bekerja sama dengan <strong>Universitas Pakuan</strong> sebagai mitra pelaksana.</p><p>Program PASTI-Q1 merupakan program akselerasi nasional yang dirancang khusus untuk membina dan mendampingi para akademisi terpilih dari berbagai perguruan tinggi di Indonesia agar mampu menembus publikasi naskah ilmiah pada jurnal internasional bereputasi kuartil tertinggi (Scopus Q1).</p><p>Selama empat hari pelaksanaan intensif, para peserta mendapatkan pendampingan tatap muka (mentoring) langsung dari para editor jurnal internasional ternama dan pakar publikasi global. Materi yang diberikan mencakup teknik penyusunan manuskrip berstandar tinggi, penguatan state-of-the-art dan novelty riset, strategi visualisasi data keteknikan, hingga kiat merespons telaah reviewer (peer review response) secara tepat.</p><p>Keikutsertaan perwakilan dosen Program Studi Teknik Sipil UNSIL dalam forum ini diharapkan dapat memacu peningkatan iklim publikasi ilmiah internasional bereputasi tinggi di lingkungan Fakultas Teknik UNSIL, serta menjadi motivasi bagi dosen muda dan mahasiswa untuk terus berkontribusi dalam riset rekayasa sipil berdaya saing global.</p><div class="mt-10 pt-8 border-t border-slate-200"><div class="mb-5"><h3 class="text-lg sm:text-xl font-bold text-slate-900 font-heading flex items-center gap-2"><i class="fa-solid fa-images text-blue-600"></i> Dokumentasi Kegiatan</h3><p class="text-xs text-slate-500 mt-1">Dokumentasi kegiatan Workshop PASTI-Q1 Tahun 2026 di Universitas Pakuan, Bogor (29 September - 2 Oktober 2026):</p></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-4">' . $galleryHtml . '</div></div>',
+            'content' => '<p>Dosen sekaligus Ketua Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi (UNSIL), <strong>Andhy Romdani, S.T., M.Eng., Ph.D.</strong>, berhasil lolos seleksi nasional dan terpilih sebagai peserta dalam kegiatan bergengsi <strong>Workshop Penulisan Artikel Submit to Journal International Q1 (PASTI-Q1) Tahun 2026</strong> yang diselenggarakan di Universitas Pakuan, Bogor pada 29 September hingga 2 Oktober 2026.</p><p>Kegiatan ini diinisiasi secara resmi oleh <strong>Direktorat Bina Talenta Penelitian dan Pengembangan, Direktorat Jenderal Riset dan Pengembangan, Kementerian Pendidikan Tinggi, Sains, dan Teknologi (Kemendiktisaintek)</strong> yang bekerja sama dengan <strong>Universitas Pakuan</strong> sebagai mitra pelaksana.</p><p>Program PASTI-Q1 merupakan program akselerasi nasional yang dirancang khusus untuk membina dan mendampingi para akademisi terpilih dari berbagai perguruan tinggi di Indonesia agar mampu menembus publikasi naskah ilmiah pada jurnal internasional bereputasi kuartil tertinggi (Scopus Q1).</p><p>Selama empat hari pelaksanaan intensif, para peserta mendapatkan pendampingan tatap muka (mentoring) langsung dari para editor jurnal internasional ternama dan pakar publikasi global. Materi yang diberikan mencakup teknik penyusunan manuskrip berstandar tinggi, penguatan state-of-the-art dan novelty riset, strategi visualisasi data keteknikan, hingga kiat merespons telaah reviewer (peer review response) secara tepat.</p><p>Keikutsertaan perwakilan dosen Program Studi Teknik Sipil UNSIL dalam forum ini diharapkan dapat memacu peningkatan iklim publikasi ilmiah internasional bereputasi tinggi di lingkungan Fakultas Teknik UNSIL, serta menjadi motivasi bagi dosen muda dan mahasiswa untuk terus berkontribusi dalam riset rekayasa sipil berdaya saing global.</p>' . $galleryBlock,
             'published_at' => Carbon::parse('2026-10-02 09:00:00'),
             'is_published' => true,
         ];
