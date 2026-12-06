@@ -208,7 +208,7 @@ class DynamicContentCmsTest extends TestCase
 
         $beritaPage1 = $this->get('/berita')->assertOk();
         $beritaPage1->assertDontSee('Berita Sebelumnya');
-        $beritaPage1->assertSee('Peluncuran dan Pelepasan Peserta KKN UNSIL Periode I Tahun Akademik 2026/2027');
+        $beritaPage1->assertSee('UNSIL Lepas Peserta KKN Periode 1 T.A. 2026/2027 Secara Daring, Usung Tema Pemberdayaan Masyarakat Desa di Era Industri 4.0');
         $beritaPage1->assertSee('Audit Mutu Internal (AMI) Teknik Sipil oleh Lembaga Penjaminan Mutu dan Pengembangan Pelajaran (LPMPP) UNSIL');
         $beritaPage1->assertSee('Workshop Penguatan Kurikulum Teknik Sipil Berbasis Outcome-Based Education (OBE)');
         $beritaPage1->assertDontSee('Tim Tirta Adhipermana Teknik Sipil UNSIL Menyabet Juara 1');
@@ -221,7 +221,17 @@ class DynamicContentCmsTest extends TestCase
 
         $this->get('/berita/detail/peluncuran-kkn-unsil-periode-1-tahun-akademik-2026-2027')
             ->assertOk()
+            ->assertSee('Prof. Dr. Eng. Ir. Aripin, IPU., ASEAN Eng.')
+            ->assertSee('Agianto Ahmad Tahir, S.STP., M.Si.')
+            ->assertSee('dr. Uus Supangat, M.KM.')
+            ->assertSee('images/kkn-2026/zoom-pimpinan-daerah.jpg')
+            ->assertSee('images/kkn-2026/banner-tema.jpg')
             ->assertSee('images/kkn-2026/zoom-pelepasan.jpg')
+            ->assertSee('images/kkn-2026/zoom-peserta-1.jpg')
+            ->assertSee('images/kkn-2026/zoom-peserta-2.jpg')
+            ->assertSee('images/kkn-2026/zoom-sambutan-lppm.jpg')
+            ->assertSee('images/kkn-2026/zoom-sambutan-irani.jpg')
+            ->assertSee('images/kkn-2026/zoom-lppm-mc.jpg')
             ->assertSee('images/kkn-2026/poster.jpg')
             ->assertSee('images/kkn-2026/foto-bimbingan-1.jpg')
             ->assertSee('images/kkn-2026/foto-bimbingan-2.jpg')
@@ -230,7 +240,9 @@ class DynamicContentCmsTest extends TestCase
 
         $this->get('/kkn')
             ->assertOk()
-            ->assertSee('Peluncuran dan Pelepasan Peserta KKN UNSIL Periode I Tahun Akademik 2026/2027')
+            ->assertSee('UNSIL Lepas Peserta KKN Periode 1 T.A. 2026/2027 Secara Daring, Usung Tema Pemberdayaan Masyarakat Desa di Era Industri 4.0')
+            ->assertSee('images/kkn-2026/zoom-pimpinan-daerah.jpg')
+            ->assertSee('images/kkn-2026/banner-tema.jpg')
             ->assertSee('images/kkn-2026/zoom-pelepasan.jpg')
             ->assertSee('images/kkn-2026/poster.jpg')
             ->assertSee('images/kkn-2026/foto-bimbingan-1.jpg')

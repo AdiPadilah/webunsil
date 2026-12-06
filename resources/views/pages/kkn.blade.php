@@ -7,8 +7,43 @@
 @php
     $photos = [
         [
+            'url' => asset('images/kkn-2026/zoom-pimpinan-daerah.jpg'),
+            'caption' => 'Rektor UNSIL Prof. Dr. Eng. Ir. Aripin, IPU., ASEAN Eng. bersama dr. Uus Supangat, M.KM. (Pemkot Tasikmalaya) dan Agianto Ahmad Tahir, S.STP., M.Si. (Pemkab Tasikmalaya).',
+            'fit' => 'cover object-center',
+        ],
+        [
+            'url' => asset('images/kkn-2026/banner-tema.jpg'),
+            'caption' => 'Tema Pelepasan KKN Periode I T.A. 2026/2027: Pemberdayaan Masyarakat Desa Melalui KKN Tematik di Era Industri 4.0 untuk SDGs.',
+            'fit' => 'contain bg-white',
+        ],
+        [
             'url' => asset('images/kkn-2026/zoom-pelepasan.jpg'),
-            'caption' => 'Pelepasan peserta KKN Periode I T.A. 2026/2027 Universitas Siliwangi melalui Zoom Meeting.',
+            'caption' => 'Suasana Zoom Meeting pelepasan peserta KKN Periode 1 T.A. 2026/2027 bersama kelompok mahasiswa di desa binaan.',
+            'fit' => 'cover object-center',
+        ],
+        [
+            'url' => asset('images/kkn-2026/zoom-peserta-1.jpg'),
+            'caption' => 'Peserta KKN UNSIL dari berbagai desa dan kelurahan mengikuti prosesi pelepasan secara daring.',
+            'fit' => 'cover object-center',
+        ],
+        [
+            'url' => asset('images/kkn-2026/zoom-peserta-2.jpg'),
+            'caption' => 'Kelompok mahasiswa peserta KKN Periode 1 T.A. 2026/2027 siap melaksanakan pengabdian di lokasi penugasan.',
+            'fit' => 'cover object-center',
+        ],
+        [
+            'url' => asset('images/kkn-2026/zoom-sambutan-lppm.jpg'),
+            'caption' => 'Sambutan jajaran LPPM UNSIL terkait etika pengabdian, strategi program kerja, dan pencapaian SDGs desa.',
+            'fit' => 'cover object-center',
+        ],
+        [
+            'url' => asset('images/kkn-2026/zoom-sambutan-irani.jpg'),
+            'caption' => 'Pemandu acara Pelepasan Peserta KKN Periode 1 T.A. 2026/2027 Universitas Siliwangi via Zoom Workplace.',
+            'fit' => 'cover object-center',
+        ],
+        [
+            'url' => asset('images/kkn-2026/zoom-lppm-mc.jpg'),
+            'caption' => 'Perwakilan tim LPPM UNSIL pada rangkaian prosesi pelepasan peserta KKN Periode 1 T.A. 2026/2027.',
             'fit' => 'cover object-center',
         ],
         [
@@ -31,13 +66,13 @@
     $videos = [
         [
             'url' => asset('videos/kkn-2026/pelepasan-kkn-1.mp4'),
-            'title' => 'Rekaman Pelepasan KKN Periode I (Sesi Daring)',
-            'caption' => 'Suasana sapaan peserta kelompok KKN UNSIL di lokasi pengabdian pada pelepasan Periode I TA 2026/2027.',
+            'title' => 'Rekaman Pelepasan KKN Periode 1 (Sesi Daring)',
+            'caption' => 'Suasana sapaan peserta kelompok KKN UNSIL di lokasi pengabdian pada pelepasan Periode 1 T.A. 2026/2027.',
         ],
         [
             'url' => asset('videos/kkn-2026/pelepasan-kkn-2.mp4'),
             'title' => 'Rekaman Antusiasme Kelompok KKN UNSIL',
-            'caption' => 'Kebersamaan kelompok mahasiswa peserta KKN Periode I TA 2026/2027 sebelum terjun ke desa binaan.',
+            'caption' => 'Kebersamaan kelompok mahasiswa peserta KKN Periode 1 T.A. 2026/2027 bersama masyarakat desa binaan.',
         ],
     ];
 @endphp
@@ -63,21 +98,21 @@
     <section class="py-12 md:py-16 bg-slate-50 min-h-[55vh]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
 
-            {{-- Blok Utama Peluncuran KKN Periode I TA 2026/2027 --}}
+            {{-- Blok Utama Pelepasan KKN Periode 1 T.A. 2026/2027 --}}
             <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
                 <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 border-b border-slate-100 pb-5">
-                    <div class="space-y-2 max-w-3xl">
+                    <div class="space-y-2.5 max-w-3xl">
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-semibold bg-amber-100 text-amber-900">
-                                Periode I TA 2026/2027
+                                Periode 1 T.A. 2026/2027
                             </span>
-                            <span class="text-xs text-slate-500">5 - 6 Desember 2026</span>
+                            <span class="text-xs text-slate-500">Tasikmalaya, 5 Desember 2026 · Daring via Zoom Meeting</span>
                         </div>
                         <h2 class="text-xl sm:text-2xl font-bold text-[#0B2A4A] font-heading leading-snug">
-                            Peluncuran dan Pelepasan Peserta KKN UNSIL Periode I Tahun Akademik 2026/2027
+                            UNSIL Lepas Peserta KKN Periode 1 T.A. 2026/2027 Secara Daring, Usung Tema Pemberdayaan Masyarakat Desa di Era Industri 4.0
                         </h2>
                         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                            Mahasiswa Program Studi S-1 Teknik Sipil Fakultas Teknik UNSIL resmi mengikuti peluncuran dan pelepasan Kuliah Kerja Nyata (KKN) Periode I / Gelombang ke-1 Tahun Akademik 2026/2027 sebagai Duta Pengabdian kepada Masyarakat Universitas Siliwangi.
+                            Rektor Universitas Siliwangi <strong>Prof. Dr. Eng. Ir. Aripin, IPU., ASEAN Eng.</strong> melalui LPPM UNSIL secara resmi melepas ribuan peserta KKN Periode 1 T.A. 2026/2027 kepada Pemerintah Kabupaten Tasikmalaya (diwakili Kabag Tapem Setda <strong>Agianto Ahmad Tahir, S.STP., M.Si.</strong>) dan Pemerintah Kota Tasikmalaya (diwakili Staf Ahli Bidang Kemasyarakatan <strong>dr. Uus Supangat, M.KM.</strong>). Mengusung tema <em>&ldquo;Pemberdayaan Masyarakat Desa Melalui KKN Tematik di Era Industri 4.0 untuk Mendukung Pencapaian Tujuan Pembangunan Berkelanjutan (SDGs)&rdquo;</em>.
                         </p>
                     </div>
 
@@ -90,10 +125,29 @@
                     </div>
                 </div>
 
-                {{-- Galeri 4 Foto --}}
+                {{-- Ringkasan Info Utama --}}
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+                    <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Penyelenggara</p>
+                        <p class="font-semibold text-[#0B2A4A] mt-1">LPPM Universitas Siliwangi</p>
+                        <p class="text-slate-600 mt-0.5">Ribuan peserta lintas desa &amp; kelurahan bersama DPL</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Wilayah Penyerahan</p>
+                        <p class="font-semibold text-[#0B2A4A] mt-1">Kab. Tasikmalaya &amp; Kota Tasikmalaya</p>
+                        <p class="text-slate-600 mt-0.5">Sinergi perguruan tinggi &amp; pemerintah daerah</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Fokus Program Kerja</p>
+                        <p class="font-semibold text-[#0B2A4A] mt-1">Pendidikan, Ekonomi, Kesehatan, Lingkungan &amp; Digital</p>
+                        <p class="text-slate-600 mt-0.5">Berorientasi pencapaian SDGs desa</p>
+                    </div>
+                </div>
+
+                {{-- Galeri 11 Foto --}}
                 <div class="space-y-3">
-                    <h3 class="text-sm font-bold text-[#0B2A4A] font-heading">Dokumentasi Foto Peluncuran &amp; Pembekalan</h3>
-                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <h3 class="text-sm font-bold text-[#0B2A4A] font-heading">Dokumentasi Foto Pelepasan &amp; Pembekalan</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
                         @foreach ($photos as $photo)
                             <button type="button"
                                     onclick="openKknModal(this)"

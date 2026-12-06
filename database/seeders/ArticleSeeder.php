@@ -260,14 +260,50 @@ class ArticleSeeder extends Seeder
     {
         $photos = [
             [
+                'src' => '/images/kkn-2026/zoom-pimpinan-daerah.jpg',
+                'alt' => 'Rektor UNSIL Prof. Dr. Eng. Ir. Aripin bersama perwakilan Pemkab dan Pemkot Tasikmalaya saat pelepasan KKN Periode 1 T.A. 2026/2027',
+                'caption' => 'Rektor UNSIL Prof. Dr. Eng. Ir. Aripin, IPU., ASEAN Eng. bersama perwakilan Pemerintah Kota Tasikmalaya dr. Uus Supangat, M.KM. dan Pemkab Tasikmalaya Agianto Ahmad Tahir, S.STP., M.Si.',
+            ],
+            [
+                'src' => '/images/kkn-2026/banner-tema.jpg',
+                'alt' => 'Tema Pelepasan Peserta KKN Periode I T.A. 2026/2027 Universitas Siliwangi',
+                'caption' => 'Tema resmi Pelepasan Peserta KKN Periode I T.A. 2026/2027: Pemberdayaan Masyarakat Desa Melalui KKN Tematik di Era Industri 4.0 untuk Mendukung Pencapaian SDGs.',
+                'fit' => 'contain',
+            ],
+            [
                 'src' => '/images/kkn-2026/zoom-pelepasan.jpg',
-                'alt' => 'Pelepasan Peserta KKN Periode I T.A. 2026/2027 Universitas Siliwangi melalui Zoom',
-                'caption' => 'Pelepasan peserta KKN Periode I Tahun Akademik 2026/2027 Universitas Siliwangi secara daring bersama kelompok desa binaan.',
+                'alt' => 'Pelepasan Peserta KKN Periode I T.A. 2026/2027 Universitas Siliwangi melalui Zoom Meeting',
+                'caption' => 'Suasana Zoom Meeting Pelepasan Peserta KKN Periode 1 T.A. 2026/2027 yang diikuti kelompok mahasiswa dari berbagai desa lokasi KKN.',
+            ],
+            [
+                'src' => '/images/kkn-2026/zoom-peserta-1.jpg',
+                'alt' => 'Antusiasme kelompok mahasiswa peserta KKN Periode 1 T.A. 2026/2027 di Zoom Meeting',
+                'caption' => 'Peserta KKN dari berbagai desa dan kelurahan mengikuti prosesi pelepasan daring bersama sivitas akademika UNSIL.',
+            ],
+            [
+                'src' => '/images/kkn-2026/zoom-peserta-2.jpg',
+                'alt' => 'Ribuan peserta kelompok KKN UNSIL Periode 1 T.A. 2026/2027 hadir secara daring',
+                'caption' => 'Kelompok mahasiswa peserta KKN UNSIL lintas desa siap mengimplementasikan program kerja tematik pemberdayaan masyarakat.',
+            ],
+            [
+                'src' => '/images/kkn-2026/zoom-sambutan-lppm.jpg',
+                'alt' => 'Sambutan jajaran LPPM UNSIL pada Pelepasan Peserta KKN Periode 1 T.A. 2026/2027',
+                'caption' => 'Arahan dan sambutan jajaran LPPM Universitas Siliwangi terkait pelaksanaan program kerja dan etika pengabdian KKN.',
+            ],
+            [
+                'src' => '/images/kkn-2026/zoom-sambutan-irani.jpg',
+                'alt' => 'Pemandu acara Pelepasan Peserta KKN Periode 1 T.A. 2026/2027 Universitas Siliwangi',
+                'caption' => 'Penyampaian rangkaian acara Pelepasan Peserta KKN Periode 1 T.A. 2026/2027 secara daring melalui Zoom Workplace.',
+            ],
+            [
+                'src' => '/images/kkn-2026/zoom-lppm-mc.jpg',
+                'alt' => 'Perwakilan tim LPPM UNSIL memandu sesi pelepasan KKN Periode 1 T.A. 2026/2027',
+                'caption' => 'Tim Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM) Universitas Siliwangi pada acara pelepasan peserta KKN.',
             ],
             [
                 'src' => '/images/kkn-2026/poster.jpg',
                 'alt' => 'Poster Peluncuran KKN UNSIL Gelombang ke-1 Tahun Akademik 2026/2027',
-                'caption' => 'Poster resmi Peluncuran KKN UNSIL Gelombang ke-1 Tahun Akademik 2026/2027 sebagai Duta Pengabdian kepada Masyarakat.',
+                'caption' => 'Poster Peluncuran KKN UNSIL Gelombang ke-1 Tahun Akademik 2026/2027 sebagai Duta Pengabdian kepada Masyarakat (5 Desember 2026).',
                 'fit' => 'contain',
             ],
             [
@@ -278,12 +314,12 @@ class ArticleSeeder extends Seeder
             [
                 'src' => '/images/kkn-2026/foto-bimbingan-2.jpg',
                 'alt' => 'Pendampingan persiapan pelepasan mahasiswa KKN Program Studi Teknik Sipil UNSIL',
-                'caption' => 'Pembekalan dan foto bersama DPL Andhy Romdani, S.T., M.Eng., Ph.D. menjelang penerjunan KKN Periode I TA 2026/2027.',
+                'caption' => 'Pembekalan dan foto bersama DPL Andhy Romdani, S.T., M.Eng., Ph.D. menjelang penerjunan KKN Periode 1 T.A. 2026/2027.',
             ],
         ];
 
         $galleryBlock = static::renderPhotoGallery(
-            'Dokumentasi peluncuran dan pelepasan peserta KKN UNSIL Periode I Tahun Akademik 2026/2027:',
+            'Dokumentasi pelepasan peserta KKN Periode 1 T.A. 2026/2027 Universitas Siliwangi dan pembekalan mahasiswa Teknik Sipil:',
             $photos
         );
 
@@ -311,14 +347,24 @@ class ArticleSeeder extends Seeder
             . '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">' . $videoHtml . '</div>'
             . '</div>';
 
+        $content = '<p><strong>Tasikmalaya, 05 Desember 2026</strong> - Universitas Siliwangi (UNSIL) melalui <strong>Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM)</strong> melaksanakan <strong>Pelepasan Peserta Kuliah Kerja Nyata (KKN) Periode 1 Tahun Akademik 2026/2027</strong> secara daring melalui Zoom Meeting. Kegiatan pelepasan ini menjadi penanda dimulainya pengabdian mahasiswa kepada masyarakat di berbagai desa lokasi KKN.</p>'
+            . '<p>Pelepasan KKN Periode 1 T.A. 2026/2027 ini mengusung tema <em>&ldquo;Pemberdayaan Masyarakat Desa Melalui KKN Tematik di Era Industri 4.0 untuk Mendukung Pencapaian Tujuan Pembangunan Berkelanjutan (SDGs)&rdquo;</em>. Melalui tema tersebut, mahasiswa diharapkan mampu menghadirkan program-program pemberdayaan yang inovatif, adaptif terhadap perkembangan teknologi, serta relevan dengan kebutuhan dan potensi desa.</p>'
+            . '<p>Peserta KKN Periode 1 T.A. 2026/2027 secara resmi dilepas oleh Rektor Universitas Siliwangi <strong>Prof. Dr. Eng. Ir. Aripin, IPU., ASEAN Eng.</strong> kepada Pemerintah Kabupaten Tasikmalaya dan Pemerintah Kota Tasikmalaya. Penyerahan peserta tersebut menjadi bentuk sinergi antara perguruan tinggi dan pemerintah daerah dalam mendukung pembangunan masyarakat desa.</p>'
+            . '<p>Mewakili Bupati Tasikmalaya, Kepala Bagian Tata Pemerintahan Setda Kabupaten Tasikmalaya <strong>Agianto Ahmad Tahir, S.STP., M.Si.</strong> menyambut baik kehadiran mahasiswa KKN UNSIL di wilayah Kabupaten Tasikmalaya. Ia menekankan bahwa kolaborasi antara akademisi dan pemerintah desa sangat dibutuhkan untuk mengakselerasi pembangunan di tingkat tapak, terutama dalam mendorong inovasi serta penguatan potensi desa di era digital.</p>'
+            . '<p>Sementara itu, Wali Kota Tasikmalaya yang diwakili oleh Staf Ahli Bidang Kemasyarakatan Setda Kota Tasikmalaya <strong>dr. Uus Supangat, M.KM.</strong> menyampaikan apresiasinya atas konsistensi UNSIL dalam menerjunkan mahasiswa ke tengah masyarakat. Ia berharap para peserta KKN mampu beradaptasi dengan karakteristik sosial masyarakat setempat serta menghadirkan program pemberdayaan yang solutif dan berdampak langsung bagi peningkatan kesejahteraan warga Kota Tasikmalaya.</p>'
+            . '<p>Kegiatan pelepasan diikuti oleh ribuan peserta dari berbagai kelompok KKN yang tersebar di desa dan kelurahan lokasi KKN, dosen pembimbing lapangan, serta jajaran pimpinan universitas dan LPPM UNSIL. Dalam kesempatan tersebut, peserta dibekali dengan arahan terkait etika pengabdian, strategi pelaksanaan program kerja, serta pentingnya menjaga nama baik almamater selama berada di lokasi KKN.</p>'
+            . '<p>Sebagai bagian dari Tri Dharma Perguruan Tinggi, KKN menjadi wadah bagi mahasiswa untuk menerapkan ilmu pengetahuan yang diperoleh di bangku kuliah secara langsung di tengah masyarakat. Melalui kolaborasi dengan pemerintah setempat dan warga, peserta diharapkan mampu mengidentifikasi permasalahan, menggali potensi lokal, serta merumuskan solusi yang berkelanjutan.</p>'
+            . '<p>Selama pelaksanaan KKN, mahasiswa akan melaksanakan berbagai program kerja yang berorientasi pada pemberdayaan masyarakat, mulai dari bidang pendidikan, ekonomi, kesehatan, lingkungan, hingga pemanfaatan teknologi digital. Program-program tersebut dirancang untuk mendukung pencapaian Tujuan Pembangunan Berkelanjutan (SDGs) sekaligus meningkatkan kesejahteraan masyarakat.</p>'
+            . '<p>Melalui pelaksanaan KKN Periode 1 T.A. 2026/2027, UNSIL berkomitmen menghadirkan program pengabdian masyarakat yang kolaboratif, berdampak, dan berkelanjutan, sekaligus memperkuat peran perguruan tinggi dalam pemberdayaan masyarakat di era Industri 4.0.</p>';
+
         return [
-            'title' => 'Peluncuran dan Pelepasan Peserta KKN UNSIL Periode I Tahun Akademik 2026/2027',
+            'title' => 'UNSIL Lepas Peserta KKN Periode 1 T.A. 2026/2027 Secara Daring, Usung Tema Pemberdayaan Masyarakat Desa di Era Industri 4.0',
             'slug' => 'peluncuran-kkn-unsil-periode-1-tahun-akademik-2026-2027',
             'category' => 'Berita',
             'thumbnail' => 'images/kkn-2026/zoom-pelepasan.jpg',
-            'excerpt' => 'Universitas Siliwangi resmi meluncurkan dan melepas peserta Kuliah Kerja Nyata (KKN) Periode I Tahun Akademik 2026/2027 bersama mahasiswa dan Dosen Pembimbing Lapangan Program Studi S-1 Teknik Sipil.',
-            'content' => '<p>Universitas Siliwangi (UNSIL) melaksanakan agenda <strong>Peluncuran dan Pelepasan Peserta Kuliah Kerja Nyata (KKN) Periode I / Gelombang ke-1 Tahun Akademik 2026/2027</strong> bagi mahasiswa Duta Pengabdian kepada Masyarakat, termasuk mahasiswa Program Studi S-1 Teknik Sipil Fakultas Teknik UNSIL yang mengikuti kegiatan pelepasan dan pembekalan bersama Dosen Pembimbing Lapangan (DPL) pada 5 hingga 6 Desember 2026.</p><p>Kegiatan pelepasan dilaksanakan secara daring dengan ratusan partisipan kelompok KKN di desa-desa lokasi pengabdian serta pembekalan langsung di tingkat dosen pembimbing lapangan. Program KKN Periode I Tahun Akademik 2026/2027 berlangsung sepanjang Desember 2026 sesuai kalender akademik resmi universitas.</p><p>Melalui KKN ini, mahasiswa Teknik Sipil UNSIL diharapkan dapat mengaplikasikan pengetahuan keteknikan sipil, infrastruktur desa, sanitasi, serta manajemen pembangunan partisipatif guna memberi dampak nyata bagi masyarakat di lokasi penugasan.</p>' . $galleryBlock . $videoBlock,
-            'published_at' => Carbon::parse('2026-12-06 09:00:00'),
+            'excerpt' => 'Universitas Siliwangi melalui LPPM secara resmi melepas ribuan peserta KKN Periode 1 T.A. 2026/2027 secara daring kepada Pemerintah Kabupaten dan Kota Tasikmalaya dengan tema pemberdayaan desa di era Industri 4.0.',
+            'content' => $content . $galleryBlock . $videoBlock,
+            'published_at' => Carbon::parse('2026-12-05 15:00:00'),
             'is_published' => true,
         ];
     }
