@@ -49,7 +49,7 @@
                         </p>
 
                         <p>
-                            Perwakilan Jurusan Teknik Sipil Universitas Siliwangi ini berhasil menyisihkan <strong>81 peserta</strong> dari berbagai penjuru Indonesia pada acara yang diselenggarakan oleh Himpunan Mahasiswa Sipil (HMS) Universitas Syiah Kuala, Aceh. Lomba dilaksanakan secara hibrid — langsung dan daring — dengan penilaian yang sangat ketat.
+                            Perwakilan Jurusan Teknik Sipil Universitas Siliwangi ini berhasil menyisihkan <strong>81 peserta</strong> dari berbagai penjuru Indonesia pada acara yang diselenggarakan oleh Himpunan Mahasiswa Sipil (HMS) Universitas Syiah Kuala, Aceh. Lomba dilaksanakan secara hibrid (langsung dan daring) dengan penilaian yang sangat ketat.
                         </p>
 
                         <h3 class="text-lg font-bold text-slate-900 mt-6 mb-2">Topik Paper: Sumur Artesis Pasca-Gempa Bumi</h3>

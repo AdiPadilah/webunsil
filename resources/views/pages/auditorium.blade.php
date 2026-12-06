@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Ruang Auditorium | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
-@section('meta_description', 'Fasilitas Ruang Seminar dan Sidang Tugas Akhir Program Studi S-1 Teknik Sipil FT Universitas Siliwangi Kampus 2 Mugarsari — dilengkapi proyektor, AC, sound system, dan layar motorized.')
+@section('meta_description', 'Fasilitas Ruang Seminar dan Sidang Tugas Akhir Program Studi S-1 Teknik Sipil FT Universitas Siliwangi Kampus 2 Mugarsari yang dilengkapi proyektor, AC, sound system, dan layar motorized.')
 
 @section('content')
 

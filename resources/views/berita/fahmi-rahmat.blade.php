@@ -49,7 +49,7 @@
 
                     <div class="prose prose-sm max-w-none text-slate-700 leading-relaxed space-y-5">
                         <p class="text-base font-medium text-slate-900 leading-relaxed">
-                            <strong>Humas UNSIL</strong> &mdash; Di usia akademiknya yang masih muda, Fahmi Rahmat Amanulloh, mahasiswa semester 7 pada Program Studi Teknik Sipil Universitas Siliwangi, menorehkan sejarah luar biasa. Julukan <strong>“Mahasiswa Ajaib Unsil”</strong> kini melekat padanya setelah berhasil mempublikasikan lima karya ilmiah sekaligus sebelum lulus &mdash; tiga di jurnal internasional bereputasi Scopus dan dua di jurnal nasional. Prestasi ini menempatkannya sebagai salah satu mahasiswa paling produktif dalam bidang penelitian di tingkat universitas.
+                            <strong>Humas UNSIL</strong> &mdash; Di usia akademiknya yang masih muda, Fahmi Rahmat Amanulloh, mahasiswa semester 7 pada Program Studi Teknik Sipil Universitas Siliwangi, menorehkan sejarah luar biasa. Julukan <strong>“Mahasiswa Ajaib Unsil”</strong> kini melekat padanya setelah berhasil mempublikasikan lima karya ilmiah sekaligus sebelum lulus, terdiri dari tiga di jurnal internasional bereputasi Scopus dan dua di jurnal nasional. Prestasi ini menempatkannya sebagai salah satu mahasiswa paling produktif dalam bidang penelitian di tingkat universitas.
                         </p>
 
                         <h3 class="text-lg font-bold text-slate-900 mt-6 mb-2">Daftar Publikasi Jurnal Internasional Scopus:</h3>

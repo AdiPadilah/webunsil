@@ -54,7 +54,7 @@
 
                         <h3 class="text-lg font-bold text-slate-900 mt-6 mb-2">Fokus Pembahasan: Teknologi Modern Pengelolaan Air</h3>
                         <p>
-                            Seminar ini secara khusus menyoroti bagaimana teknologi terkini — mulai dari pemodelan hidrologi berbasis digital, sensor IoT untuk monitoring sungai dan bendungan, hingga penginderaan jauh untuk pemetaan potensi banjir — dapat diintegrasikan dalam manajemen sumber daya air yang berkelanjutan di Indonesia.
+                            Seminar ini secara khusus menyoroti bagaimana teknologi terkini (mulai dari pemodelan hidrologi berbasis digital, sensor IoT untuk monitoring sungai dan bendungan, hingga penginderaan jauh untuk pemetaan potensi banjir) dapat diintegrasikan dalam manajemen sumber daya air yang berkelanjutan di Indonesia.
                         </p>
 
                         <div class="p-5 bg-blue-50 border-l-4 border-blue-600 rounded-r-xl my-6">

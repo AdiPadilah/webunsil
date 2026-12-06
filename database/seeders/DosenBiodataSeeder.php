@@ -716,7 +716,7 @@ class DosenBiodataSeeder
                 ],
                 'biografi' => implode("\n\n", [
                     'Shanti Astri Noviani, S.Pd., M.T. adalah dosen tetap di Program Studi Teknik Sipil, Universitas Siliwangi, dengan fokus keahlian pada bidang Manajemen Rekayasa Konstruksi dan transformasi digital berbasis Building Information Modeling (BIM). Ia menyelesaikan pendidikan Magister Teknik Sipil di Universitas Mercu Buana.',
-                    'Sebelum bergabung sebagai akademisi, ia berpengalaman sebagai Tenaga Ahli Knowledge Management di Balai Penerapan Teknologi Konstruksi — Kementerian PUPR. Minat risetnya mencakup Green & Sustainable Construction, Lean Construction, dan penerapan BIM 5D pada proyek konstruksi skala besar.',
+                    'Sebelum bergabung sebagai akademisi, ia berpengalaman sebagai Tenaga Ahli Knowledge Management di Balai Penerapan Teknologi Konstruksi, Kementerian PUPR. Minat risetnya mencakup Green & Sustainable Construction, Lean Construction, dan penerapan BIM 5D pada proyek konstruksi skala besar.',
                 ]),
                 'fokus_keahlian' => ['Building Information Modeling (BIM)', 'Green & Sustainable Construction', 'Lean Construction'],
                 'fokus_label_style' => 'blue',

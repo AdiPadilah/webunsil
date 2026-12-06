@@ -224,7 +224,8 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('images/ami-lpmpp-2026/foto-2.jpg')
             ->assertSee('images/ami-lpmpp-2026/foto-3.jpg')
             ->assertDontSee('Sesi foto bersama jajaran dosen Program Studi S-1 Teknik Sipil')
-            ->assertDontSee('Pemeriksaan dan klarifikasi dokumen evaluasi diri');
+            ->assertDontSee('Pemeriksaan dan klarifikasi dokumen evaluasi diri')
+            ->assertDontSee('tridarma perguruan tinggi—meliputi');
 
         $this->get('/berita/detail/workshop-penulisan-artikel-jurnal-internasional-q1-pasti-2026')
             ->assertOk()
@@ -2486,6 +2487,7 @@ class DynamicContentCmsTest extends TestCase
             '/tenaga-kependidikan' => 'Tenaga Kependidikan',
             '/akademik' => 'Akademik',
             '/kurikulum' => 'Kurikulum',
+            '/kalender-akademik' => 'Kalender Akademik',
             '/alur-pengurusan-kerja-praktik' => 'Alur Pengurusan Kerja Praktik',
             '/daftar-kerja-praktik' => 'Daftar Kerja Praktik',
             '/dokumentasi-kerja-praktik' => 'Dokumentasi Kerja Praktik',

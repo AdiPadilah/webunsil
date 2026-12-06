@@ -65,7 +65,7 @@
 
                         <div class="p-5 bg-cyan-50 border-l-4 border-cyan-600 rounded-r-xl my-6">
                             <p class="text-sm font-semibold text-cyan-950 italic">
-                                "FGD ini diharapkan dapat menghasilkan alternatif-alternatif penanganan yang tepat untuk dilakukan dalam mengatasi sedimentasi di Segara Anakan — sebuah ekosistem laguna yang sangat penting bagi wilayah Ciamis dan Cilacap."
+                                "FGD ini diharapkan dapat menghasilkan alternatif-alternatif penanganan yang tepat untuk dilakukan dalam mengatasi sedimentasi di Segara Anakan, ekosistem laguna yang sangat penting bagi wilayah Ciamis dan Cilacap."
                             </p>
                             <span class="text-xs text-cyan-800 font-bold block mt-2">&mdash; Elroy Koyari, S.T., M.T. (Kepala BBWS Citanduy)</span>
                         </div>

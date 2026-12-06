@@ -160,6 +160,10 @@ Route::get('/kurikulum', function () {
     return view('pages.kurikulum', compact('kurikulumItems'));
 })->name('kurikulum');
 
+Route::get('/kalender-akademik', function () {
+    return view('pages.kalender-akademik');
+})->name('kalender-akademik');
+
 // Prestasi Mahasiswa
 Route::get('/prestasi-mahasiswa', function () {
     $prestasis = \App\Models\Prestasi::published()
