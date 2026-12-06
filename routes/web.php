@@ -411,6 +411,10 @@ Route::get('/ikatan-alumni', function () {
     return view('pages.ikatan-alumni', compact('items'));
 })->name('ikatan-alumni');
 
+Route::get('/kkn', function () {
+    return view('pages.kkn');
+})->name('kkn');
+
 // 11a. Kerja Praktik & Alur Pengurusan Kerja Praktik & Skripsi
 $renderPanduanPage = function (string $halaman, string $view) {
     $items = \App\Models\KerjaPraktik::published()

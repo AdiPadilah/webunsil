@@ -2519,6 +2519,7 @@ class DynamicContentCmsTest extends TestCase
             '/mahasiswa-alumni' => 'Mahasiswa dan Alumni',
             '/prestasi-mahasiswa' => 'Prestasi Mahasiswa',
             '/himpunan-mahasiswa' => 'Himpunan Mahasiswa (HMS)',
+            '/kkn' => 'KKN',
             '/ikatan-alumni' => 'Ikatan Alumni',
         ];
 
