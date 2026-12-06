@@ -222,7 +222,9 @@ class DynamicContentCmsTest extends TestCase
             ->assertOk()
             ->assertSee('images/ami-lpmpp-2026/foto-1.jpg')
             ->assertSee('images/ami-lpmpp-2026/foto-2.jpg')
-            ->assertSee('images/ami-lpmpp-2026/foto-3.jpg');
+            ->assertSee('images/ami-lpmpp-2026/foto-3.jpg')
+            ->assertDontSee('Sesi foto bersama jajaran dosen Program Studi S-1 Teknik Sipil')
+            ->assertDontSee('Pemeriksaan dan klarifikasi dokumen evaluasi diri');
 
         $this->get('/berita/detail/workshop-penulisan-artikel-jurnal-internasional-q1-pasti-2026')
             ->assertOk()

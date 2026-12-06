@@ -223,17 +223,22 @@ class ArticleSeeder extends Seeder
         $galleryHtml = implode('', array_map(static function (array $photo, int $index) use ($total): string {
             $src = htmlspecialchars($photo['src'], ENT_QUOTES, 'UTF-8');
             $alt = htmlspecialchars($photo['alt'], ENT_QUOTES, 'UTF-8');
-            $caption = htmlspecialchars($photo['caption'], ENT_QUOTES, 'UTF-8');
+            $caption = trim((string) ($photo['caption'] ?? ''));
             $isFeaturedWide = $total === 3 && $index === 0;
             $cardClass = 'group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition'
                 . ($isFeaturedWide ? ' sm:col-span-2' : '');
             $aspectClass = $isFeaturedWide ? 'aspect-[16/9]' : 'aspect-[4/3]';
+            $captionHtml = $caption !== ''
+                ? '<div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">'
+                    . htmlspecialchars($caption, ENT_QUOTES, 'UTF-8')
+                    . '</div>'
+                : '';
 
             return '<div class="' . $cardClass . '">'
                 . '<div class="' . $aspectClass . ' overflow-hidden bg-slate-100">'
                 . '<img src="' . $src . '" alt="' . $alt . '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">'
                 . '</div>'
-                . '<div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">' . $caption . '</div>'
+                . $captionHtml
                 . '</div>';
         }, $photos, array_keys($photos)));
 
@@ -255,17 +260,17 @@ class ArticleSeeder extends Seeder
             [
                 'src' => '/images/ami-lpmpp-2026/foto-1.jpg',
                 'alt' => 'Foto bersama Tim Auditor LPMPP UNSIL dan dosen Teknik Sipil FT UNSIL pada AMI 4 Desember 2026',
-                'caption' => 'Sesi foto bersama jajaran dosen Program Studi S-1 Teknik Sipil dan Tim Auditor LPMPP Universitas Siliwangi usai pelaksanaan Audit Mutu Internal (AMI), 4 Desember 2026.',
+                'caption' => '',
             ],
             [
                 'src' => '/images/ami-lpmpp-2026/foto-2.jpg',
                 'alt' => 'Pembahasan dan verifikasi dokumen mutu akademik AMI Program Studi Teknik Sipil UNSIL',
-                'caption' => 'Pemeriksaan dan klarifikasi dokumen evaluasi diri, ketercapaian standar pembelajaran, serta tata kelola program studi bersama auditor LPMPP UNSIL.',
+                'caption' => '',
             ],
             [
                 'src' => '/images/ami-lpmpp-2026/foto-3.jpg',
                 'alt' => 'Diskusi tim penjaminan mutu Program Studi Teknik Sipil bersama auditor LPMPP UNSIL',
-                'caption' => 'Suasana diskusi pendalaman tindak lanjut peningkatan mutu berkelanjutan bersama dosen dan pengelola Program Studi Teknik Sipil UNSIL.',
+                'caption' => '',
             ],
         ];
 
