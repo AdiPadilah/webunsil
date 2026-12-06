@@ -8,72 +8,64 @@
     $photos = [
         [
             'url' => asset('images/kkn-2026/zoom-pimpinan-daerah.jpg'),
-            'caption' => 'Rektor UNSIL Prof. Dr. Eng. Ir. Aripin, IPU., ASEAN Eng. bersama dr. Uus Supangat, M.KM. (Pemkot Tasikmalaya) dan Agianto Ahmad Tahir, S.STP., M.Si. (Pemkab Tasikmalaya).',
+            'alt' => 'Dokumentasi Pelepasan KKN Periode 1 T.A. 2026/2027 Universitas Siliwangi',
             'fit' => 'cover object-center',
         ],
         [
             'url' => asset('images/kkn-2026/banner-tema.jpg'),
-            'caption' => 'Tema Pelepasan KKN Periode I T.A. 2026/2027: Pemberdayaan Masyarakat Desa Melalui KKN Tematik di Era Industri 4.0 untuk SDGs.',
+            'alt' => 'Tema Pelepasan Peserta KKN Periode I T.A. 2026/2027 Universitas Siliwangi',
             'fit' => 'contain bg-white',
         ],
         [
             'url' => asset('images/kkn-2026/zoom-pelepasan.jpg'),
-            'caption' => 'Suasana Zoom Meeting pelepasan peserta KKN Periode 1 T.A. 2026/2027 bersama kelompok mahasiswa di desa binaan.',
+            'alt' => 'Zoom Meeting Pelepasan KKN Periode 1 T.A. 2026/2027 Universitas Siliwangi',
             'fit' => 'cover object-center',
         ],
         [
             'url' => asset('images/kkn-2026/zoom-peserta-1.jpg'),
-            'caption' => 'Peserta KKN UNSIL dari berbagai desa dan kelurahan mengikuti prosesi pelepasan secara daring.',
+            'alt' => 'Peserta KKN Periode 1 T.A. 2026/2027 Universitas Siliwangi',
             'fit' => 'cover object-center',
         ],
         [
             'url' => asset('images/kkn-2026/zoom-peserta-2.jpg'),
-            'caption' => 'Kelompok mahasiswa peserta KKN Periode 1 T.A. 2026/2027 siap melaksanakan pengabdian di lokasi penugasan.',
+            'alt' => 'Peserta KKN Periode 1 T.A. 2026/2027 Universitas Siliwangi',
             'fit' => 'cover object-center',
         ],
         [
             'url' => asset('images/kkn-2026/zoom-sambutan-lppm.jpg'),
-            'caption' => 'Sambutan jajaran LPPM UNSIL terkait etika pengabdian, strategi program kerja, dan pencapaian SDGs desa.',
+            'alt' => 'Dokumentasi Pelepasan KKN Periode 1 T.A. 2026/2027 Universitas Siliwangi',
             'fit' => 'cover object-center',
         ],
         [
             'url' => asset('images/kkn-2026/zoom-sambutan-irani.jpg'),
-            'caption' => 'Pemandu acara Pelepasan Peserta KKN Periode 1 T.A. 2026/2027 Universitas Siliwangi via Zoom Workplace.',
+            'alt' => 'Dokumentasi Pelepasan KKN Periode 1 T.A. 2026/2027 Universitas Siliwangi',
             'fit' => 'cover object-center',
         ],
         [
             'url' => asset('images/kkn-2026/zoom-lppm-mc.jpg'),
-            'caption' => 'Perwakilan tim LPPM UNSIL pada rangkaian prosesi pelepasan peserta KKN Periode 1 T.A. 2026/2027.',
+            'alt' => 'Dokumentasi Pelepasan KKN Periode 1 T.A. 2026/2027 Universitas Siliwangi',
             'fit' => 'cover object-center',
         ],
         [
             'url' => asset('images/kkn-2026/poster.jpg'),
-            'caption' => 'Poster Peluncuran KKN UNSIL Gelombang ke-1 Tahun Akademik 2026/2027 (5 Desember 2026).',
+            'alt' => 'Poster Peluncuran KKN UNSIL Gelombang ke-1 T.A. 2026/2027',
             'fit' => 'contain bg-white',
         ],
         [
             'url' => asset('images/kkn-2026/foto-bimbingan-1.jpg'),
-            'caption' => 'Foto bersama DPL Teknik Sipil UNSIL dan mahasiswa kelompok peserta KKN Periode I.',
+            'alt' => 'Dokumentasi Mahasiswa KKN Teknik Sipil UNSIL',
             'fit' => 'cover object-bottom',
         ],
         [
             'url' => asset('images/kkn-2026/foto-bimbingan-2.jpg'),
-            'caption' => 'Pembekalan kelompok KKN bersama Dosen Pembimbing Lapangan Andhy Romdani, S.T., M.Eng., Ph.D.',
+            'alt' => 'Dokumentasi Mahasiswa KKN Teknik Sipil UNSIL',
             'fit' => 'cover object-center',
         ],
     ];
 
     $videos = [
-        [
-            'url' => asset('videos/kkn-2026/pelepasan-kkn-1.mp4'),
-            'title' => 'Rekaman Pelepasan KKN Periode 1 (Sesi Daring)',
-            'caption' => 'Suasana sapaan peserta kelompok KKN UNSIL di lokasi pengabdian pada pelepasan Periode 1 T.A. 2026/2027.',
-        ],
-        [
-            'url' => asset('videos/kkn-2026/pelepasan-kkn-2.mp4'),
-            'title' => 'Rekaman Antusiasme Kelompok KKN UNSIL',
-            'caption' => 'Kebersamaan kelompok mahasiswa peserta KKN Periode 1 T.A. 2026/2027 bersama masyarakat desa binaan.',
-        ],
+        asset('videos/kkn-2026/pelepasan-kkn-1.mp4'),
+        asset('videos/kkn-2026/pelepasan-kkn-2.mp4'),
     ];
 @endphp
 
@@ -146,25 +138,25 @@
 
                 {{-- Galeri 11 Foto --}}
                 <div class="space-y-3">
-                    <h3 class="text-sm font-bold text-[#0B2A4A] font-heading">Dokumentasi Foto Pelepasan &amp; Pembekalan</h3>
+                    <h3 class="text-sm font-bold text-[#0B2A4A] font-heading">Dokumentasi Foto</h3>
                     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
                         @foreach ($photos as $photo)
                             <button type="button"
                                     onclick="openKknModal(this)"
                                     data-image="{{ $photo['url'] }}"
-                                    data-title="{{ $photo['caption'] }}"
-                                    class="group text-left rounded-xl overflow-hidden border border-slate-200 bg-slate-50 hover:shadow-md hover:border-blue-300 transition flex flex-col">
-                                <div class="aspect-[4/3] w-full overflow-hidden bg-slate-100">
+                                    data-title="Dokumentasi KKN UNSIL Periode 1 T.A. 2026/2027"
+                                    aria-label="{{ $photo['alt'] }}"
+                                    class="group relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100 hover:shadow-md hover:border-blue-300 transition block w-full">
+                                <div class="aspect-[4/3] w-full overflow-hidden">
                                     <img loading="lazy"
                                          src="{{ $photo['url'] }}"
-                                         alt="{{ $photo['caption'] }}"
+                                         alt="{{ $photo['alt'] }}"
                                          class="w-full h-full object-{{ $photo['fit'] }} group-hover:scale-105 transition-transform duration-300"
                                          decoding="async">
                                 </div>
-                                <div class="px-3 py-2 bg-white border-t border-slate-100 flex-1 flex items-start justify-between gap-2 w-full">
-                                    <p class="text-[11px] text-slate-700 leading-snug line-clamp-2">{{ $photo['caption'] }}</p>
-                                    <i class="fa-solid fa-magnifying-glass-plus text-[10px] text-slate-400 group-hover:text-[#0070BA] mt-0.5 shrink-0 transition"></i>
-                                </div>
+                                <span class="absolute bottom-2 right-2 w-7 h-7 rounded-lg bg-slate-900/65 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                                    <i class="fa-solid fa-magnifying-glass-plus text-[11px]"></i>
+                                </span>
                             </button>
                         @endforeach
                     </div>
@@ -172,19 +164,13 @@
 
                 {{-- Video Dokumentasi --}}
                 <div class="pt-5 border-t border-slate-100 space-y-3">
-                    <h3 class="text-sm font-bold text-[#0B2A4A] font-heading">Video Dokumentasi Pelepasan KKN</h3>
+                    <h3 class="text-sm font-bold text-[#0B2A4A] font-heading">Video Dokumentasi</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        @foreach ($videos as $video)
-                            <div class="rounded-xl overflow-hidden border border-slate-200 bg-white">
-                                <div class="aspect-video bg-slate-950">
-                                    <video controls preload="metadata" playsinline class="w-full h-full object-contain">
-                                        <source src="{{ $video['url'] }}" type="video/mp4">
-                                    </video>
-                                </div>
-                                <div class="px-4 py-3 border-t border-slate-100">
-                                    <p class="text-xs font-bold text-[#0B2A4A]">{{ $video['title'] }}</p>
-                                    <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">{{ $video['caption'] }}</p>
-                                </div>
+                        @foreach ($videos as $videoUrl)
+                            <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-950 aspect-video">
+                                <video controls preload="metadata" playsinline class="w-full h-full object-contain">
+                                    <source src="{{ $videoUrl }}" type="video/mp4">
+                                </video>
                             </div>
                         @endforeach
                     </div>

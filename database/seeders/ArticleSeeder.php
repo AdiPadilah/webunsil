@@ -261,84 +261,80 @@ class ArticleSeeder extends Seeder
         $photos = [
             [
                 'src' => '/images/kkn-2026/zoom-pimpinan-daerah.jpg',
-                'alt' => 'Rektor UNSIL Prof. Dr. Eng. Ir. Aripin bersama perwakilan Pemkab dan Pemkot Tasikmalaya saat pelepasan KKN Periode 1 T.A. 2026/2027',
-                'caption' => 'Rektor UNSIL Prof. Dr. Eng. Ir. Aripin, IPU., ASEAN Eng. bersama perwakilan Pemerintah Kota Tasikmalaya dr. Uus Supangat, M.KM. dan Pemkab Tasikmalaya Agianto Ahmad Tahir, S.STP., M.Si.',
+                'alt' => 'Dokumentasi Pelepasan Peserta KKN Periode 1 T.A. 2026/2027 UNSIL secara daring',
+                'caption' => '',
             ],
             [
                 'src' => '/images/kkn-2026/banner-tema.jpg',
                 'alt' => 'Tema Pelepasan Peserta KKN Periode I T.A. 2026/2027 Universitas Siliwangi',
-                'caption' => 'Tema resmi Pelepasan Peserta KKN Periode I T.A. 2026/2027: Pemberdayaan Masyarakat Desa Melalui KKN Tematik di Era Industri 4.0 untuk Mendukung Pencapaian SDGs.',
+                'caption' => '',
                 'fit' => 'contain',
             ],
             [
                 'src' => '/images/kkn-2026/zoom-pelepasan.jpg',
-                'alt' => 'Pelepasan Peserta KKN Periode I T.A. 2026/2027 Universitas Siliwangi melalui Zoom Meeting',
-                'caption' => 'Suasana Zoom Meeting Pelepasan Peserta KKN Periode 1 T.A. 2026/2027 yang diikuti kelompok mahasiswa dari berbagai desa lokasi KKN.',
+                'alt' => 'Zoom Meeting Pelepasan Peserta KKN Periode 1 T.A. 2026/2027 Universitas Siliwangi',
+                'caption' => '',
             ],
             [
                 'src' => '/images/kkn-2026/zoom-peserta-1.jpg',
-                'alt' => 'Antusiasme kelompok mahasiswa peserta KKN Periode 1 T.A. 2026/2027 di Zoom Meeting',
-                'caption' => 'Peserta KKN dari berbagai desa dan kelurahan mengikuti prosesi pelepasan daring bersama sivitas akademika UNSIL.',
+                'alt' => 'Peserta KKN UNSIL Periode 1 T.A. 2026/2027 mengikuti pelepasan daring',
+                'caption' => '',
             ],
             [
                 'src' => '/images/kkn-2026/zoom-peserta-2.jpg',
-                'alt' => 'Ribuan peserta kelompok KKN UNSIL Periode 1 T.A. 2026/2027 hadir secara daring',
-                'caption' => 'Kelompok mahasiswa peserta KKN UNSIL lintas desa siap mengimplementasikan program kerja tematik pemberdayaan masyarakat.',
+                'alt' => 'Kelompok mahasiswa KKN UNSIL Periode 1 T.A. 2026/2027 pada sesi Zoom Meeting',
+                'caption' => '',
             ],
             [
                 'src' => '/images/kkn-2026/zoom-sambutan-lppm.jpg',
-                'alt' => 'Sambutan jajaran LPPM UNSIL pada Pelepasan Peserta KKN Periode 1 T.A. 2026/2027',
-                'caption' => 'Arahan dan sambutan jajaran LPPM Universitas Siliwangi terkait pelaksanaan program kerja dan etika pengabdian KKN.',
+                'alt' => 'Sesi pemaparan daring Pelepasan Peserta KKN Periode 1 T.A. 2026/2027 UNSIL',
+                'caption' => '',
             ],
             [
                 'src' => '/images/kkn-2026/zoom-sambutan-irani.jpg',
-                'alt' => 'Pemandu acara Pelepasan Peserta KKN Periode 1 T.A. 2026/2027 Universitas Siliwangi',
-                'caption' => 'Penyampaian rangkaian acara Pelepasan Peserta KKN Periode 1 T.A. 2026/2027 secara daring melalui Zoom Workplace.',
+                'alt' => 'Sesi daring Pelepasan Peserta KKN Periode 1 T.A. 2026/2027 UNSIL',
+                'caption' => '',
             ],
             [
                 'src' => '/images/kkn-2026/zoom-lppm-mc.jpg',
-                'alt' => 'Perwakilan tim LPPM UNSIL memandu sesi pelepasan KKN Periode 1 T.A. 2026/2027',
-                'caption' => 'Tim Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM) Universitas Siliwangi pada acara pelepasan peserta KKN.',
+                'alt' => 'Dokumentasi sesi daring Pelepasan Peserta KKN Periode 1 T.A. 2026/2027 UNSIL',
+                'caption' => '',
             ],
             [
                 'src' => '/images/kkn-2026/poster.jpg',
                 'alt' => 'Poster Peluncuran KKN UNSIL Gelombang ke-1 Tahun Akademik 2026/2027',
-                'caption' => 'Poster Peluncuran KKN UNSIL Gelombang ke-1 Tahun Akademik 2026/2027 sebagai Duta Pengabdian kepada Masyarakat (5 Desember 2026).',
+                'caption' => '',
                 'fit' => 'contain',
             ],
             [
                 'src' => '/images/kkn-2026/foto-bimbingan-1.jpg',
-                'alt' => 'Foto bersama DPL Teknik Sipil UNSIL dengan mahasiswa peserta KKN Periode I',
-                'caption' => 'Koordinasi dan foto bersama Dosen Pembimbing Lapangan (DPL) Teknik Sipil UNSIL bersama kelompok mahasiswa peserta KKN.',
+                'alt' => 'Dokumentasi mahasiswa KKN Program Studi Teknik Sipil UNSIL bersama DPL',
+                'caption' => '',
             ],
             [
                 'src' => '/images/kkn-2026/foto-bimbingan-2.jpg',
-                'alt' => 'Pendampingan persiapan pelepasan mahasiswa KKN Program Studi Teknik Sipil UNSIL',
-                'caption' => 'Pembekalan dan foto bersama DPL Andhy Romdani, S.T., M.Eng., Ph.D. menjelang penerjunan KKN Periode 1 T.A. 2026/2027.',
+                'alt' => 'Dokumentasi pembekalan KKN Program Studi Teknik Sipil UNSIL',
+                'caption' => '',
             ],
         ];
 
         $galleryBlock = static::renderPhotoGallery(
-            'Dokumentasi pelepasan peserta KKN Periode 1 T.A. 2026/2027 Universitas Siliwangi dan pembekalan mahasiswa Teknik Sipil:',
+            'Dokumentasi pelepasan peserta KKN Periode 1 T.A. 2026/2027 Universitas Siliwangi:',
             $photos
         );
 
         $videos = [
-            ['src' => '/videos/kkn-2026/pelepasan-kkn-1.mp4', 'label' => 'Suasana daring pelepasan peserta KKN Periode I TA 2026/2027 bersama kelompok desa binaan.'],
-            ['src' => '/videos/kkn-2026/pelepasan-kkn-2.mp4', 'label' => 'Dokumentasi interaksi peserta KKN UNSIL dari berbagai lokasi pengabdian saat acara pelepasan.'],
+            '/videos/kkn-2026/pelepasan-kkn-1.mp4',
+            '/videos/kkn-2026/pelepasan-kkn-2.mp4',
         ];
 
-        $videoHtml = implode('', array_map(static function (array $video): string {
-            $src = htmlspecialchars($video['src'], ENT_QUOTES, 'UTF-8');
-            $label = htmlspecialchars($video['label'], ENT_QUOTES, 'UTF-8');
+        $videoHtml = implode('', array_map(static function (string $videoSrc): string {
+            $src = htmlspecialchars($videoSrc, ENT_QUOTES, 'UTF-8');
 
-            return '<div class="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">'
-                . '<div class="aspect-video bg-slate-950">'
+            return '<div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-950 shadow-sm aspect-video">'
                 . '<video controls preload="metadata" playsinline class="w-full h-full object-contain">'
                 . '<source src="' . $src . '" type="video/mp4">'
                 . '</video>'
-                . '</div>'
-                . '<div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">' . $label . '</div>'
                 . '</div>';
         }, $videos));
 
