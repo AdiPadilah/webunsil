@@ -3386,6 +3386,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Dosen Penguji II', false)
             ->assertSee('kop-surat-unsil.png', false)
             ->assertSee('Andhy Romdani')
+            ->assertDontSee('Simpan ke Arsip Admin')
             ->assertDontSee('Muat dari Arsip Surat Prodi...')
             ->assertDontSee('Izin Kerja Praktik (KP)')
             ->assertDontSee('permohonan izin KP/PKL')
@@ -3494,6 +3495,18 @@ class DynamicContentCmsTest extends TestCase
         ])->assertCreated();
 
         $umumSurat = AdministrasiSurat::where('nomor_surat', 'B/046/UN58.09/EP.00.01/2026')->firstOrFail();
+
+        $this->postJson('/administrasi/letters', [
+            'id' => $umumSurat->id,
+            'jenis' => AdministrasiSurat::JENIS_UMUM,
+            'nomor_surat' => 'B/046/UN58.09/EP.00.01/2026',
+            'perihal' => 'Permohonan Izin Survei Lapangan (Revisi)',
+            'kepada' => 'Kepala Dinas PUPR Tasikmalaya',
+            'isi_surat' => 'Mohon izin pelaksanaan survei penelitian mahasiswa.',
+            'penandatangan_nama' => 'Andhy Romdani, S.T., M.Eng., Ph.D.',
+            'penandatangan_jabatan' => 'Ketua Program Studi Teknik Sipil',
+            'kota_terbit' => 'Tasikmalaya',
+        ])->assertOk()->assertJsonPath('surat.perihal', 'Permohonan Izin Survei Lapangan (Revisi)');
 
         Livewire::test(ListAdministrasiSurats::class)
             ->assertOk()

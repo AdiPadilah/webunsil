@@ -38,10 +38,11 @@ class AdministrasiController extends Controller
         ]);
 
         $login = trim($credentials['login']);
-        $user = User::query()
-            ->where('email', $login)
-            ->orWhere('name', $login)
-            ->first();
+        $user = User::query()->where('email', $login)->first()
+            ?? User::query()
+                ->whereIn('role', [User::ROLE_SUPER_ADMIN, User::ROLE_ADMIN])
+                ->where('name', $login)
+                ->first();
 
         if (! $user || ! Hash::check($credentials['password'], $user->password)) {
             return back()
@@ -345,6 +346,7 @@ class AdministrasiController extends Controller
         $this->authorizeAdmin($request);
 
         $data = $request->validate([
+            'id' => ['nullable', 'integer', 'exists:administrasi_surats,id'],
             'jenis' => ['required', 'in:umum,undangan'],
             'skripsi_monitoring_id' => ['nullable', 'integer', 'exists:skripsi_monitorings,id'],
             'nomor_surat' => ['nullable', 'string', 'max:255'],
@@ -382,7 +384,7 @@ class AdministrasiController extends Controller
             }
         }
 
-        $surat = AdministrasiSurat::create([
+        $attributes = [
             'jenis' => $data['jenis'],
             'skripsi_monitoring_id' => $data['skripsi_monitoring_id'] ?? null,
             'nomor_surat' => filled($data['nomor_surat'] ?? null) ? trim((string) $data['nomor_surat']) : null,
@@ -406,7 +408,16 @@ class AdministrasiController extends Controller
             'penandatangan_jabatan' => trim($data['penandatangan_jabatan']),
             'kota_terbit' => trim($data['kota_terbit']),
             'catatan' => $data['catatan'] ?? null,
-        ]);
+        ];
+
+        if (! empty($data['id'])) {
+            $surat = AdministrasiSurat::findOrFail($data['id']);
+            $surat->update($attributes);
+
+            return response()->json(['surat' => self::serializeSurat($surat->fresh())]);
+        }
+
+        $surat = AdministrasiSurat::create($attributes);
 
         return response()->json(['surat' => self::serializeSurat($surat)], 201);
     }

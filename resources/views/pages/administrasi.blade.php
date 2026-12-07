@@ -773,11 +773,8 @@
                     <div class="flex flex-wrap gap-2">
                         <button type="button" id="generateLetters" class="px-4 py-2 rounded-xl bg-[#0B2A4A] hover:bg-[#0070BA] text-white text-xs font-bold transition">Buat Surat Undangan</button>
                         <button type="button" id="printLetters" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-[#0B2A4A] text-xs font-bold transition">Cetak / Simpan PDF</button>
-                        @if ($canManageDb)
-                            <button type="button" id="saveInviteArchive" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Simpan ke Arsip Admin</button>
-                        @endif
                     </div>
-                    <p class="text-xs text-slate-500">Gunakan fitur Cetak / Simpan PDF pada browser untuk menghasilkan PDF A4.</p>
+                    <p class="text-xs text-slate-500">Setiap surat undangan yang dibuat atau dicetak otomatis masuk ke Panel Admin. Gunakan fitur Cetak / Simpan PDF browser untuk ekspor PDF A4.</p>
                 </div>
 
                 <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs print-panel">
@@ -910,11 +907,9 @@
                     <div class="flex flex-wrap gap-2">
                         <button type="button" id="generalPreview" class="px-4 py-2 rounded-xl bg-[#0B2A4A] hover:bg-[#0070BA] text-white text-xs font-bold transition">Tampilkan / Perbarui Pratinjau</button>
                         <button type="button" id="generalPrint" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-[#0B2A4A] text-xs font-bold transition">Cetak / Simpan sebagai PDF</button>
-                        @if ($canManageDb)
-                            <button type="button" id="saveGeneralArchive" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Simpan ke Arsip Admin</button>
-                        @endif
                         <button type="button" id="generalClear" class="px-4 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">Kosongkan Formulir</button>
                     </div>
+                    <p class="text-xs text-slate-500">Setiap surat yang dibuat otomatis masuk dan tercatat di Panel Admin.</p>
                 </div>
 
                 <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs print-panel">
@@ -1824,6 +1819,8 @@
             function loadSuratIntoForm(s) {
                 if (!s) return;
                 if (s.jenis === 'umum') {
+                    currentGeneralLetterId = s.id || null;
+                    lastGeneralSavedSig = '';
                     document.getElementById('generalNumber').value = s.nomor_surat || '';
                     document.getElementById('generalAttachment').value = s.lampiran || '-';
                     document.getElementById('generalDate').value = s.tanggal_surat || '';
@@ -1836,6 +1833,8 @@
                     document.getElementById('generalPosition').value = s.penandatangan_jabatan || '';
                     if (s.perihal && s.kepada && s.isi_surat) generateGeneralLetterPreview();
                 } else {
+                    currentInviteLetterId = s.id || null;
+                    lastInviteSavedSig = '';
                     if (s.skripsi_monitoring_id) document.getElementById('letterStudent').value = String(s.skripsi_monitoring_id);
                     document.getElementById('letterType').value = s.jenis_kegiatan || 'Seminar Proposal';
                     document.getElementById('letterNumber').value = s.nomor_surat || '';
@@ -1979,37 +1978,138 @@
                 r.readAsText(f);
             };
 
+            let currentGeneralLetterId = null;
+            let lastGeneralSavedSig = '';
+            let generalAutoSaveTimer = null;
+            let currentInviteLetterId = null;
+            let lastInviteSavedSig = '';
+            let inviteAutoSaveTimer = null;
+
+            function syncSavedSuratList(surat) {
+                if (!surat?.id) return;
+                const idx = savedSurats.findIndex((x) => Number(x.id) === Number(surat.id));
+                if (idx >= 0) savedSurats[idx] = surat;
+                else savedSurats.unshift(surat);
+                populateArchiveDropdowns();
+            }
+
+            async function persistGeneralLetter(data, notify = false) {
+                if (!CAN_MANAGE_DB || !data) return;
+                const payload = {
+                    jenis: 'umum',
+                    nomor_surat: data.number,
+                    lampiran: data.attachment,
+                    tanggal_surat: data.date || null,
+                    perihal: data.subject,
+                    kepada: data.to,
+                    isi_surat: data.body,
+                    penandatangan_nama: data.signer,
+                    penandatangan_nip: data.nip,
+                    penandatangan_jabatan: data.position,
+                    kota_terbit: data.city,
+                };
+                const sig = JSON.stringify(payload);
+                if (sig === lastGeneralSavedSig) return;
+                lastGeneralSavedSig = sig;
+                try {
+                    const res = await apiRequest(ENDPOINTS.letterStore, 'POST', currentGeneralLetterId ? { id: currentGeneralLetterId, ...payload } : payload);
+                    currentGeneralLetterId = res.surat.id;
+                    syncSavedSuratList(res.surat);
+                    if (notify) toast('Surat otomatis masuk ke Admin.');
+                } catch (e) {
+                    lastGeneralSavedSig = '';
+                    if (notify) alert(e.message);
+                }
+            }
+
+            async function persistInviteLetter(data, notify = false) {
+                if (!CAN_MANAGE_DB || !data || !data.student) return;
+                const payload = {
+                    jenis: 'undangan',
+                    skripsi_monitoring_id: data.student.id || null,
+                    nomor_surat: data.details.number,
+                    lampiran: data.details.attachment,
+                    tanggal_surat: data.details.issueDate || null,
+                    jenis_kegiatan: data.type,
+                    nama_mahasiswa: data.student.nama,
+                    npm: data.student.npm,
+                    angkatan: data.student.angkatan,
+                    judul_skripsi: data.student.judul,
+                    tanggal_kegiatan: data.details.date,
+                    waktu_kegiatan: data.details.time,
+                    tempat_kegiatan: data.details.place,
+                    penerima_dosen: data.recipients,
+                    alamat_kop: data.details.headerAddress,
+                    penandatangan_nama: data.details.signer,
+                    penandatangan_nip: data.details.nip,
+                    penandatangan_jabatan: data.details.position,
+                    kota_terbit: data.details.issuePlace,
+                    catatan: data.details.notes,
+                };
+                const sig = JSON.stringify(payload);
+                if (sig === lastInviteSavedSig) return;
+                lastInviteSavedSig = sig;
+                try {
+                    const res = await apiRequest(ENDPOINTS.letterStore, 'POST', currentInviteLetterId ? { id: currentInviteLetterId, ...payload } : payload);
+                    currentInviteLetterId = res.surat.id;
+                    syncSavedSuratList(res.surat);
+                    if (notify) toast('Surat undangan otomatis masuk ke Admin.');
+                } catch (e) {
+                    lastInviteSavedSig = '';
+                    if (notify) alert(e.message);
+                }
+            }
+
+            function scheduleInviteAutoSave(data) {
+                clearTimeout(inviteAutoSaveTimer);
+                if (data) inviteAutoSaveTimer = setTimeout(() => persistInviteLetter(data, false), 900);
+            }
+
+            function scheduleGeneralAutoSave(data) {
+                clearTimeout(generalAutoSaveTimer);
+                if (data) generalAutoSaveTimer = setTimeout(() => persistGeneralLetter(data, false), 900);
+            }
+
             document.getElementById('letterStudent').addEventListener('change', () => {
+                currentInviteLetterId = null;
+                lastInviteSavedSig = '';
                 const s = selectedLetterStudent();
                 const u1El = document.getElementById('extraPengujiUtama');
                 const u2El = document.getElementById('extraPenguji');
                 if (u1El) u1El.value = [...u1El.options].some((o) => o.value === (s?.u1 || '')) ? (s?.u1 || '') : '';
                 if (u2El) u2El.value = [...u2El.options].some((o) => o.value === (s?.u2 || '')) ? (s?.u2 || '') : '';
                 renderLetterRecipients();
-                generateLetters(null, null, true);
+                scheduleInviteAutoSave(generateLetters(null, null, true));
             });
             document.querySelectorAll('#letterRoleFilter [data-role-filter]').forEach((btn) => {
                 btn.addEventListener('click', () => {
                     currentLetterRoleFilter = btn.dataset.roleFilter;
                     applyLetterRecipientFilters(true);
-                    generateLetters(null, null, true);
+                    scheduleInviteAutoSave(generateLetters(null, null, true));
                 });
             });
             document.getElementById('letterRecipientSearch')?.addEventListener('input', () => applyLetterRecipientFilters(false));
             ['extraPengujiUtama', 'extraPenguji'].forEach((id) => {
                 document.getElementById(id)?.addEventListener('change', () => {
                     renderLetterRecipients();
-                    generateLetters(null, null, true);
+                    scheduleInviteAutoSave(generateLetters(null, null, true));
                 });
             });
-            document.getElementById('letterRecipients')?.addEventListener('change', () => generateLetters(null, null, true));
+            ['letterType', 'letterNumber', 'letterAttachment', 'letterDate', 'letterTime', 'letterPlace', 'letterIssueDate', 'letterIssuePlace', 'letterHeaderAddress', 'letterSigner', 'letterNip', 'letterPosition', 'letterOutputMode', 'letterNotes', 'letterRecipients'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const eventName = (el.tagName === 'SELECT' || el.type === 'date' || id === 'letterRecipients') ? 'change' : 'input';
+                el.addEventListener(eventName, () => scheduleInviteAutoSave(generateLetters(null, null, true)));
+            });
             document.getElementById('loadRecipients').onclick = () => renderLetterRecipients();
-            document.getElementById('generateLetters').onclick = () => generateLetters();
-            document.getElementById('printLetters').onclick = () => {
-                if (!document.querySelector('#letterPreview .letter-page')) {
-                    alert('Buat surat undangan terlebih dahulu.');
-                    return;
-                }
+            document.getElementById('generateLetters').onclick = async () => {
+                const data = generateLetters();
+                if (data) await persistInviteLetter(data, true);
+            };
+            document.getElementById('printLetters').onclick = async () => {
+                const data = generateLetters(null, null, Boolean(document.querySelector('#letterPreview .letter-page')));
+                if (!data && !document.querySelector('#letterPreview .letter-page')) return;
+                if (data) await persistInviteLetter(data, true);
                 document.body.dataset.printTarget = 'academic';
                 window.print();
             };
@@ -2070,7 +2170,7 @@
                 return "Yth. Bapak/Ibu:\n(daftar terlampir)\ndi tempat";
             }
 
-            function syncQuickFieldsToGeneralLetter() {
+            function syncQuickFieldsToGeneralLetter(shouldSave = true) {
                 const key = currentGeneralPreset || 'undangan_ujian';
                 const defs = GENERAL_PRESET_DEFAULTS[key] || GENERAL_PRESET_DEFAULTS.undangan_ujian;
                 const purpose = val('qPurpose') || defs.purpose;
@@ -2098,13 +2198,16 @@
                 document.getElementById('generalSubject').value = subject;
                 document.getElementById('generalTo').value = buildQuickGeneralTo(key, ythFilter);
                 document.getElementById('generalBody').value = body;
-                generateGeneralLetterPreview(true);
+                const data = generateGeneralLetterPreview(true);
+                if (shouldSave) scheduleGeneralAutoSave(data);
             }
 
-            function applyGeneralTemplate(key) {
+            function applyGeneralTemplate(key, shouldSave = true) {
                 const defs = GENERAL_PRESET_DEFAULTS[key];
                 if (!defs) return;
                 currentGeneralPreset = key;
+                currentGeneralLetterId = null;
+                lastGeneralSavedSig = '';
                 const tplEl = document.getElementById('generalTemplateSelect');
                 if (tplEl) tplEl.value = key;
                 document.getElementById('generalNumber').value = defs.number || '';
@@ -2117,10 +2220,12 @@
                 document.getElementById('qDate').value = defs.date || '';
                 document.getElementById('qTime').value = defs.time || '';
                 document.getElementById('qPlace').value = defs.place || '';
-                syncQuickFieldsToGeneralLetter();
+                syncQuickFieldsToGeneralLetter(shouldSave);
             }
 
             document.getElementById('qStudent')?.addEventListener('change', () => {
+                currentGeneralLetterId = null;
+                lastGeneralSavedSig = '';
                 const sid = val('qStudent');
                 const student = db.students.find((x) => String(x.id) === sid);
                 if (student) {
@@ -2130,18 +2235,18 @@
                         document.getElementById('qPurpose').value = student.judul;
                     }
                 }
-                syncQuickFieldsToGeneralLetter();
+                syncQuickFieldsToGeneralLetter(true);
             });
             ['qYthFilter', 'qPurpose', 'qIdentityName', 'qIdentityNim', 'qDate', 'qTime', 'qPlace'].forEach((id) => {
                 const el = document.getElementById(id);
                 if (!el) return;
                 const eventName = (el.tagName === 'SELECT' || el.type === 'date') ? 'change' : 'input';
-                el.addEventListener(eventName, () => syncQuickFieldsToGeneralLetter());
+                el.addEventListener(eventName, () => syncQuickFieldsToGeneralLetter(true));
             });
 
-            document.getElementById('generalTemplateSelect')?.addEventListener('change', (e) => applyGeneralTemplate(e.target.value));
+            document.getElementById('generalTemplateSelect')?.addEventListener('change', (e) => applyGeneralTemplate(e.target.value, true));
             document.querySelectorAll('[data-general-preset]').forEach((btn) => {
-                btn.addEventListener('click', () => applyGeneralTemplate(btn.dataset.generalPreset));
+                btn.addEventListener('click', () => applyGeneralTemplate(btn.dataset.generalPreset, true));
             });
 
             let __generalLiveTimer;
@@ -2151,17 +2256,28 @@
                 const eventName = el.type === 'date' ? 'change' : 'input';
                 el.addEventListener(eventName, () => {
                     clearTimeout(__generalLiveTimer);
-                    __generalLiveTimer = setTimeout(() => generateGeneralLetterPreview(true), 120);
+                    __generalLiveTimer = setTimeout(() => {
+                        const data = generateGeneralLetterPreview(true);
+                        scheduleGeneralAutoSave(data);
+                    }, 120);
                 });
             });
-            document.getElementById('generalPreview').onclick = () => generateGeneralLetterPreview(false);
-            document.getElementById('generalPrint').onclick = () => {
-                if (generateGeneralLetterPreview()) {
+            document.getElementById('generalPreview').onclick = async () => {
+                const data = generateGeneralLetterPreview(false);
+                if (data) await persistGeneralLetter(data, true);
+            };
+            document.getElementById('generalPrint').onclick = async () => {
+                const data = generateGeneralLetterPreview();
+                if (data) {
+                    await persistGeneralLetter(data, true);
                     document.body.dataset.printTarget = 'general';
                     window.print();
                 }
             };
             document.getElementById('generalClear').onclick = () => {
+                currentGeneralLetterId = null;
+                lastGeneralSavedSig = '';
+                clearTimeout(generalAutoSaveTimer);
                 ['generalNumber', 'generalSubject', 'generalTo', 'generalBody', 'qStudent', 'qPurpose', 'qIdentityName', 'qIdentityNim', 'qDate', 'qTime', 'qPlace'].forEach((id) => {
                     const el = document.getElementById(id);
                     if (el) el.value = '';
@@ -2179,61 +2295,6 @@
             };
 
             if (CAN_MANAGE_DB) {
-                document.getElementById('saveGeneralArchive')?.addEventListener('click', async () => {
-                    const data = generateGeneralLetterPreview();
-                    if (!data) return;
-                    try {
-                        const res = await apiRequest(ENDPOINTS.letterStore, 'POST', {
-                            jenis: 'umum',
-                            nomor_surat: data.number,
-                            lampiran: data.attachment,
-                            tanggal_surat: data.date || null,
-                            perihal: data.subject,
-                            kepada: data.to,
-                            isi_surat: data.body,
-                            penandatangan_nama: data.signer,
-                            penandatangan_nip: data.nip,
-                            penandatangan_jabatan: data.position,
-                            kota_terbit: data.city,
-                        });
-                        savedSurats.unshift(res.surat);
-                        populateArchiveDropdowns();
-                        toast('Surat Prodi tersimpan ke Arsip Admin.');
-                    } catch (e) { alert(e.message); }
-                });
-
-                document.getElementById('saveInviteArchive')?.addEventListener('click', async () => {
-                    const data = generateLetters();
-                    if (!data) return;
-                    try {
-                        const res = await apiRequest(ENDPOINTS.letterStore, 'POST', {
-                            jenis: 'undangan',
-                            skripsi_monitoring_id: data.student.id || null,
-                            nomor_surat: data.details.number,
-                            lampiran: data.details.attachment,
-                            tanggal_surat: data.details.issueDate || null,
-                            jenis_kegiatan: data.type,
-                            nama_mahasiswa: data.student.nama,
-                            npm: data.student.npm,
-                            angkatan: data.student.angkatan,
-                            judul_skripsi: data.student.judul,
-                            tanggal_kegiatan: data.details.date,
-                            waktu_kegiatan: data.details.time,
-                            tempat_kegiatan: data.details.place,
-                            penerima_dosen: data.recipients,
-                            alamat_kop: data.details.headerAddress,
-                            penandatangan_nama: data.details.signer,
-                            penandatangan_nip: data.details.nip,
-                            penandatangan_jabatan: data.details.position,
-                            kota_terbit: data.details.issuePlace,
-                            catatan: data.details.notes,
-                        });
-                        savedSurats.unshift(res.surat);
-                        populateArchiveDropdowns();
-                        toast('Surat Undangan tersimpan ke Arsip Admin.');
-                    } catch (e) { alert(e.message); }
-                });
-
                 document.getElementById('inviteArchiveSelect')?.addEventListener('change', (e) => {
                     const s = savedSurats.find((x) => String(x.id) === e.target.value);
                     if (s) loadSuratIntoForm(s);
@@ -2247,7 +2308,7 @@
             if (initialSurat) {
                 loadSuratIntoForm(initialSurat);
             } else if (!val('generalSubject') && !val('generalTo') && !val('generalBody')) {
-                applyGeneralTemplate('undangan_ujian');
+                applyGeneralTemplate('undangan_ujian', false);
             } else {
                 generateGeneralLetterPreview(true);
             }

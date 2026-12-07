@@ -48,9 +48,12 @@
                 </div>
             </div>
 
-            <h1 class="text-2xl font-bold text-slate-900 text-center tracking-tight mb-6">
+            <h1 class="text-2xl font-bold text-slate-900 text-center tracking-tight mb-1.5">
                 Masuk ke Administrasi
             </h1>
+            <p class="text-xs text-slate-500 text-center mb-6">
+                Khusus Admin Program Studi Teknik Sipil UNSIL.
+            </p>
 
             @if (session('info'))
                 <div class="mb-5 p-3 rounded-lg bg-sky-50 border border-sky-200 text-sky-800 text-xs font-semibold">
