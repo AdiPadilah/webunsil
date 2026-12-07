@@ -1829,6 +1829,25 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('h-[350px]', false);
         $patimbanKpVideo->delete();
 
+        $marundaKpVideo = DokumentasiKerjaPraktik::create([
+            'angkatan' => '2023',
+            'media_type' => 'video',
+            'judul' => 'Kelompok 15_Rusun Marunda',
+            'media_file' => 'dokumentasi-kp/kp-kelompok-15-rusun-marunda.mp4',
+            'caption' => 'Video dokumentasi kegiatan Kerja Praktik mahasiswa Program Studi S-1 Teknik Sipil UNSIL Kelompok 15 pada proyek Rusun Marunda, Cilincing, Jakarta Utara.',
+            'urutan' => 6,
+            'is_published' => true,
+        ]);
+
+        $this->assertSame(['width' => 1280, 'height' => 720], $marundaKpVideo->videoDimensions());
+        $this->assertTrue($marundaKpVideo->isLandscapeVideo());
+        $this->get('/dokumentasi-kerja-praktik')
+            ->assertOk()
+            ->assertSee('Kelompok 15_Rusun Marunda')
+            ->assertSee('videos/kp/kp-kelompok-15-rusun-marunda.mp4')
+            ->assertSee('aspect-[16/9]', false);
+        $marundaKpVideo->delete();
+
         // 9c. Informasi Proses Publikasi - Create, Hide Unpublished, Read, Update, Delete
         Livewire::test(CreateProsesPublikasi::class)
             ->fillForm([
