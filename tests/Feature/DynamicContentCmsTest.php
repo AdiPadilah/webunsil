@@ -2688,7 +2688,7 @@ class DynamicContentCmsTest extends TestCase
             '/tenaga-kependidikan' => 'Tenaga Kependidikan',
             '/akademik' => 'Akademik',
             '/kurikulum' => 'Kurikulum',
-            '/kalender-akademik' => 'Kalender Akademik',
+            '/kalender-akademik' => 'Pedoman dan Kalender Akademik',
             '/administrasi' => 'Administrasi',
             '/alur-pengurusan-kerja-praktik' => 'Alur Pengurusan Kerja Praktik',
             '/daftar-kerja-praktik' => 'Daftar Kerja Praktik',

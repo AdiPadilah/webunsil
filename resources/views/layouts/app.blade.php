@@ -387,7 +387,7 @@
                         </span>
                         <div class="dropdown-menu hidden absolute top-full left-0 min-w-60 w-max bg-white border border-slate-200 shadow-2xl rounded-xl py-2 z-50 text-slate-800">
                             <a href="{{ route('kurikulum') }}" class="nav-link block px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('kurikulum') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">Kurikulum</a>
-                            <a href="{{ route('kalender-akademik') }}" class="nav-link block px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('kalender-akademik') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">Kalender Akademik</a>
+                            <a href="{{ route('kalender-akademik') }}" class="nav-link block px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('kalender-akademik') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">Pedoman dan Kalender Akademik</a>
                             <a href="{{ route('layanan') }}" class="nav-link block px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('layanan') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">Layanan Terpadu</a>
                             <div class="border-t border-slate-100 my-1"></div>
                             <div class="relative sub-dropdown">
@@ -543,7 +543,7 @@
 
             <span class="block py-2 border-b border-slate-800 cursor-default select-none {{ request()->routeIs('kurikulum', 'kalender-akademik', 'administrasi', 'administrasi.login', 'layanan', 'kerja-praktik', 'daftar-kerja-praktik', 'dokumentasi-kerja-praktik', 'alur-pengurusan-kp-skripsi', 'alur-pengurusan-kerja-praktik', 'alur-pengurusan-skripsi', 'jadwal-sidang-skripsi', 'seminar-proposal', 'seminar-hasil', 'sidang-akhir', 'alur-kelulusan-jalur-publikasi', 'naskah-akademik-kelulusan-jalur-publikasi', 'informasi-proses-publikasi') ? 'text-amber-400 font-bold' : '' }}">Akademik</span>
             <a href="{{ route('kurikulum') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('kurikulum') ? 'text-amber-400 font-bold' : '' }}">&mdash; Kurikulum</a>
-            <a href="{{ route('kalender-akademik') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('kalender-akademik') ? 'text-amber-400 font-bold' : '' }}">&mdash; Kalender Akademik</a>
+            <a href="{{ route('kalender-akademik') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('kalender-akademik') ? 'text-amber-400 font-bold' : '' }}">&mdash; Pedoman dan Kalender Akademik</a>
             <a href="{{ route('layanan') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('layanan') ? 'text-amber-400 font-bold' : '' }}">&mdash; Layanan Terpadu</a>
             <span class="block py-1.5 pl-4 border-b border-slate-800 text-xs cursor-default select-none {{ request()->routeIs('kerja-praktik', 'daftar-kerja-praktik', 'dokumentasi-kerja-praktik', 'alur-pengurusan-kerja-praktik') ? 'text-amber-400 font-bold' : 'text-slate-400' }}">&mdash; Kerja Praktik</span>
             <a href="{{ route('alur-pengurusan-kerja-praktik') }}" class="nav-link block py-1.5 pl-8 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('alur-pengurusan-kerja-praktik') ? 'text-amber-400 font-bold' : '' }}">&bull; Alur Pengurusan Kerja Praktik</a>
@@ -887,14 +887,14 @@
                     <i class="fa-solid fa-arrow-right text-[10px] text-slate-400 group-hover:text-blue-700 transition"></i>
                 </a>
 
-                <a href="{{ route('kalender-akademik') }}" class="search-item flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 transition group" data-keywords="kalender akademik jadwal semester perkuliahan uts uas krs registrasi">
+                <a href="{{ route('kalender-akademik') }}" class="search-item flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 transition group" data-keywords="kalender akademik pedoman peraturan rektor jadwal semester perkuliahan uts uas krs registrasi">
                     <div class="flex items-center gap-3">
                         <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center flex-shrink-0 group-hover:bg-[#0B2A4A] group-hover:text-white transition">
                             <i class="fa-solid fa-calendar-days text-sm"></i>
                         </div>
                         <div>
-                            <p class="text-xs font-bold text-slate-900 group-hover:text-blue-700">Kalender Akademik</p>
-                            <p class="text-[11px] text-slate-500">Jadwal kegiatan akademik Program Studi S-1 Teknik Sipil UNSIL</p>
+                            <p class="text-xs font-bold text-slate-900 group-hover:text-blue-700">Pedoman dan Kalender Akademik</p>
+                            <p class="text-[11px] text-slate-500">Dokumen Pedoman Akademik &amp; Kalender Akademik Universitas Siliwangi</p>
                         </div>
                     </div>
                     <i class="fa-solid fa-arrow-right text-[10px] text-slate-400 group-hover:text-blue-700 transition"></i>

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Kalender Akademik | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
+@section('title', 'Pedoman dan Kalender Akademik | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
 @section('meta_description', 'Unduh dokumen resmi Kalender Akademik Universitas Siliwangi (TA 2016/2017 sampai 2026/2027) dan Peraturan Rektor Nomor 8 Tahun 2026 tentang Pedoman Akademik UNSIL.')
 
 @section('content')
@@ -59,10 +59,10 @@
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
                 <a href="{{ route('akademik') }}" class="hover:underline text-slate-300 hover:text-amber-400 transition">Akademik</a>
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
-                <span class="text-slate-200">Kalender Akademik</span>
+                <span class="text-slate-200">Pedoman dan Kalender Akademik</span>
             </nav>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white">
-                Kalender Akademik
+                Pedoman dan Kalender Akademik
             </h1>
         </div>
     </section>
