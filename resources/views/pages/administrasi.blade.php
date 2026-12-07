@@ -113,7 +113,8 @@
         background: #ffffff;
         color: #111111;
         width: 210mm;
-        max-width: 100%;
+        min-width: 210mm;
+        max-width: none;
         min-height: 255mm;
         box-sizing: border-box;
         margin: 0 auto 1.5rem;
@@ -212,10 +213,11 @@
         margin: 0 0 7px;
         text-align: justify;
         text-align-last: left;
+        text-indent: 0;
         line-height: 1.36;
     }
     .letter-page p.letter-para-indent {
-        text-indent: 48px;
+        text-indent: 48px !important;
     }
     .letter-page .sign {
         width: 265px;
@@ -775,45 +777,45 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                         <div>
                             <label for="generalNumber" class="block text-xs font-semibold text-slate-600 mb-1">Nomor Surat</label>
-                            <input id="generalNumber" placeholder="Contoh: 123/UN58.09/EP.00.01/2026" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                            <input id="generalNumber" autocomplete="off" placeholder="Contoh: 123/UN58.09/EP.00.01/2026" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
                         </div>
                         <div>
                             <label for="generalAttachment" class="block text-xs font-semibold text-slate-600 mb-1">Lampiran</label>
-                            <input id="generalAttachment" placeholder="- / 1 berkas" value="-" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                            <input id="generalAttachment" autocomplete="off" placeholder="- / 1 berkas" value="-" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
                         </div>
                         <div>
                             <label for="generalDate" class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Surat</label>
-                            <input id="generalDate" type="date" value="{{ now()->format('Y-m-d') }}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                            <input id="generalDate" autocomplete="off" type="date" value="{{ now()->format('Y-m-d') }}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
                         </div>
                         <div>
                             <label for="generalCity" class="block text-xs font-semibold text-slate-600 mb-1">Kota Penerbitan</label>
-                            <input id="generalCity" value="Tasikmalaya" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                            <input id="generalCity" autocomplete="off" value="Tasikmalaya" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
                         </div>
                         <div class="sm:col-span-2 lg:col-span-4">
                             <label for="generalSubject" class="block text-xs font-semibold text-slate-600 mb-1">Hal / Perihal</label>
-                            <input id="generalSubject" placeholder="Contoh: Undangan / Permohonan Izin Kerja Praktik" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                            <input id="generalSubject" autocomplete="off" placeholder="Contoh: Undangan / Permohonan Izin Kerja Praktik" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
                         </div>
                         <div class="sm:col-span-2">
                             <label for="generalTo" class="block text-xs font-semibold text-slate-600 mb-1">Kepada (Yth.)</label>
-                            <textarea id="generalTo" rows="3" placeholder="Yth. Bapak/Ibu Pimpinan ...&#10;di Tempat" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none"></textarea>
+                            <textarea id="generalTo" autocomplete="off" rows="3" placeholder="Yth. Bapak/Ibu Pimpinan ...&#10;di Tempat" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none"></textarea>
                         </div>
                         <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label for="generalSigner" class="block text-xs font-semibold text-slate-600 mb-1">Nama Penandatangan</label>
-                                <input id="generalSigner" value="{{ $setting->kaprodi_nama }}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                                <input id="generalSigner" autocomplete="off" value="{{ $setting->kaprodi_nama }}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
                             </div>
                             <div>
                                 <label for="generalNip" class="block text-xs font-semibold text-slate-600 mb-1">NIP Penandatangan</label>
-                                <input id="generalNip" value="198008032015041003" placeholder="Masukkan NIP Penandatangan" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                                <input id="generalNip" autocomplete="off" value="198008032015041003" placeholder="Masukkan NIP Penandatangan" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
                             </div>
                             <div class="sm:col-span-2">
                                 <label for="generalPosition" class="block text-xs font-semibold text-slate-600 mb-1">Jabatan Penandatangan</label>
-                                <input id="generalPosition" value="Ketua Program Studi Teknik Sipil" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                                <input id="generalPosition" autocomplete="off" value="Ketua Program Studi Teknik Sipil" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
                             </div>
                         </div>
                         <div class="sm:col-span-2 lg:col-span-4">
                             <label for="generalBody" class="block text-xs font-semibold text-slate-600 mb-1">Isi Teks Surat</label>
-                            <textarea id="generalBody" rows="8" placeholder="Assalamualaikum Wr. Wb.,&#10;&#10;Tuliskan isi pokok surat di sini..." class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none"></textarea>
+                            <textarea id="generalBody" autocomplete="off" rows="8" placeholder="Assalamualaikum Wr. Wb.,&#10;&#10;Tuliskan isi pokok surat di sini..." class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none"></textarea>
                             <p class="text-[11px] text-slate-500 mt-1">Isi badan surat saja (Kop, Nomor, Hal, Kepada, Tanggal, dan Tanda Tangan otomatis diformat). Baris berformat <code class="px-1 bg-slate-100 rounded">Label : Isi</code> otomatis sejajar rapi dan <code class="px-1 bg-slate-100 rounded">**teks**</code> dicetak tebal.</p>
                         </div>
                     </div>
@@ -1451,6 +1453,7 @@
                         if (kvCheck && (DETAIL_LABEL_RE.test(kvCheck[0]) || parseInlineKv(nextCheck) || parseStandaloneLabel(nextCheck))) break;
                         if (STANDALONE_PARA_RE.test(cur) && cur.length <= 64) break;
                         if (paraLines.length > 0 && PARA_STARTER_RE.test(cur)) break;
+                        if (paraLines.length > 0 && /[.!?]["')\]]*$/.test(paraLines[paraLines.length - 1]) && /^[A-Z]/.test(cur)) break;
                         paraLines.push(cur);
                         i++;
                         if (cur.endsWith(':')) break;
@@ -1756,6 +1759,13 @@
                     showAppSection('dashboard');
                 } else if (moduleName === 'prodi') {
                     showAppSection('suratumum');
+                    if (!document.querySelector('#generalLetterPreview .letter-page')) {
+                        if (!val('generalSubject') && !val('generalTo') && !val('generalBody')) {
+                            applyGeneralTemplate('undangan_ujian');
+                        } else {
+                            generateGeneralLetterPreview(true);
+                        }
+                    }
                 } else if (moduleName === 'invite') {
                     showAppSection('surat');
                 }
@@ -1988,6 +1998,8 @@
                 loadSuratIntoForm(initialSurat);
             } else if (!val('generalSubject') && !val('generalTo') && !val('generalBody')) {
                 applyGeneralTemplate('undangan_ujian');
+            } else {
+                generateGeneralLetterPreview(true);
             }
         })();
     </script>

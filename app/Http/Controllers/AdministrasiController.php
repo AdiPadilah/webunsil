@@ -7,13 +7,13 @@ use App\Models\SiteSetting;
 use App\Models\SkripsiMonitoring;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\View\View;
 
 class AdministrasiController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): Response
     {
         $setting = SiteSetting::current();
         $canManageDb = Auth::guard('web')->check() && (bool) Auth::guard('web')->user()?->isAdmin();
@@ -67,19 +67,22 @@ class AdministrasiController extends Controller
             default => 'monitor',
         };
 
-        return view('pages.administrasi', [
-            'setting' => $setting,
-            'canManageDb' => $canManageDb,
-            'students' => $students,
-            'lecturers' => $lecturers,
-            'concentrations' => $concentrations,
-            'statuses' => $statuses,
-            'savedSurats' => $savedSurats,
-            'initialSurat' => $initialSurat,
-            'initialModule' => $initialSurat
-                ? ($initialSurat['jenis'] === AdministrasiSurat::JENIS_UNDANGAN ? 'invite' : 'prodi')
-                : $requestedTab,
-        ]);
+        return response()
+            ->view('pages.administrasi', [
+                'setting' => $setting,
+                'canManageDb' => $canManageDb,
+                'students' => $students,
+                'lecturers' => $lecturers,
+                'concentrations' => $concentrations,
+                'statuses' => $statuses,
+                'savedSurats' => $savedSurats,
+                'initialSurat' => $initialSurat,
+                'initialModule' => $initialSurat
+                    ? ($initialSurat['jenis'] === AdministrasiSurat::JENIS_UNDANGAN ? 'invite' : 'prodi')
+                    : $requestedTab,
+            ])
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
+            ->header('Pragma', 'no-cache');
     }
 
     public function storeStudent(Request $request): JsonResponse

@@ -29,6 +29,7 @@
                         "and": [
                             { "href_matches": "/*" },
                             { "not": { "href_matches": "/admin*" } },
+                            { "not": { "href_matches": "/administrasi*" } },
                             { "not": { "href_matches": "/layanan/logout*" } },
                             { "not": { "href_matches": "/storage/*" } }
                         ]
@@ -42,6 +43,7 @@
                         "and": [
                             { "href_matches": "/*" },
                             { "not": { "href_matches": "/admin*" } },
+                            { "not": { "href_matches": "/administrasi*" } },
                             { "not": { "href_matches": "/layanan/logout*" } },
                             { "not": { "href_matches": "/storage/*" } }
                         ]
