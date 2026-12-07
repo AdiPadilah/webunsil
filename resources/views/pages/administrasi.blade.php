@@ -149,7 +149,7 @@
         vertical-align: top;
     }
     .letter-page .letter-meta-table td.meta-label {
-        width: 72px;
+        width: 58px;
         white-space: nowrap;
     }
     .letter-page .letter-meta-table td.meta-colon {
@@ -170,15 +170,18 @@
     .letter-page td {
         font: inherit;
         border: 0;
-        padding: 2px 4px 2px 0;
+        padding: 1.5px 4px 1.5px 0;
         vertical-align: top;
     }
     .letter-page .letter-detail-table {
-        width: calc(100% - 26px) !important;
-        margin: 4px 0 12px 26px;
+        width: calc(100% - 34px) !important;
+        margin: 4px 0 10px 34px;
+    }
+    .letter-page .letter-detail-table td {
+        padding: 1px 4px 1px 0;
     }
     .letter-page .letter-detail-table td.detail-label {
-        width: 155px;
+        width: 118px;
         white-space: nowrap;
         padding-right: 8px;
     }
@@ -187,20 +190,51 @@
         text-align: center;
         white-space: nowrap;
     }
+    .letter-page .letter-recipient-block {
+        margin: 0 0 12px;
+        line-height: 1.44;
+    }
+    .letter-page .letter-recipient-list {
+        margin: 2px 0 2px 16px;
+        padding-left: 16px;
+        list-style: decimal;
+    }
+    .letter-page .letter-recipient-list li {
+        margin: 1px 0;
+        padding-left: 4px;
+    }
     .letter-page p.letter-para {
-        margin: 0 0 10px;
+        margin: 0 0 8px;
         text-align: justify;
+        line-height: 1.44;
+    }
+    .letter-page p.letter-para-indent {
+        text-indent: 34px;
     }
     .letter-page .sign {
-        width: 280px;
-        margin: 22px 0 0 auto;
+        width: 265px;
+        margin: 16px 0 0 auto;
         text-align: left;
-        line-height: 1.42;
+        line-height: 1.38;
         page-break-inside: avoid;
         break-inside: avoid;
     }
     .letter-page .sign-space {
-        height: 62px;
+        height: 58px;
+    }
+    .letter-page .letter-catatan {
+        margin-top: 22px;
+        font-size: 10.5pt;
+        line-height: 1.42;
+    }
+    .letter-page .letter-catatan-table {
+        width: auto !important;
+        margin-top: 2px;
+        border-collapse: collapse;
+    }
+    .letter-page .letter-catatan-table td {
+        padding: 1px 6px 1px 0;
+        white-space: nowrap;
     }
     .adm-toast {
         position: fixed;
@@ -608,6 +642,9 @@
                         <div>
                             <label for="letterType" class="block text-xs font-semibold text-slate-600 mb-1">Jenis kegiatan *</label>
                             <select id="letterType" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white outline-none">
+                                <option value="Ujian Proposal Penelitian">Ujian Proposal Penelitian</option>
+                                <option value="Ujian Hasil Penelitian">Ujian Hasil Penelitian</option>
+                                <option value="Ujian Sidang Skripsi">Ujian Sidang Skripsi</option>
                                 <option value="Seminar Proposal">Seminar Proposal</option>
                                 <option value="Seminar Hasil">Seminar Hasil</option>
                                 <option value="Sidang Akhir">Sidang Akhir</option>
@@ -651,11 +688,18 @@
                         </div>
                         <div>
                             <label for="letterNip" class="block text-xs font-semibold text-slate-600 mb-1">NIP penandatangan</label>
-                            <input id="letterNip" placeholder="NIP Ketua Program Studi" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                            <input id="letterNip" value="198008032015041003" placeholder="NIP Ketua Program Studi" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
                         </div>
-                        <div class="sm:col-span-2">
+                        <div>
                             <label for="letterPosition" class="block text-xs font-semibold text-slate-600 mb-1">Jabatan penandatangan</label>
                             <input id="letterPosition" value="Ketua Program Studi Teknik Sipil" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                        </div>
+                        <div>
+                            <label for="letterOutputMode" class="block text-xs font-semibold text-slate-600 mb-1">Format undangan</label>
+                            <select id="letterOutputMode" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white outline-none">
+                                <option value="collective">Kolektif Majelis (Format Resmi UNSIL)</option>
+                                <option value="individual">Terpisah per Dosen</option>
+                            </select>
                         </div>
                         <div class="sm:col-span-2 lg:col-span-4">
                             <label for="letterNotes" class="block text-xs font-semibold text-slate-600 mb-1">Catatan tambahan (opsional)</label>
@@ -745,7 +789,7 @@
                             </div>
                             <div>
                                 <label for="generalNip" class="block text-xs font-semibold text-slate-600 mb-1">NIP Penandatangan</label>
-                                <input id="generalNip" placeholder="Masukkan NIP Penandatangan" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                                <input id="generalNip" value="198008032015041003" placeholder="Masukkan NIP Penandatangan" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
                             </div>
                             <div class="sm:col-span-2">
                                 <label for="generalPosition" class="block text-xs font-semibold text-slate-600 mb-1">Jabatan Penandatangan</label>
@@ -1106,7 +1150,7 @@
                 const d = new Date(`${value}T00:00:00`);
                 return Number.isNaN(d.getTime())
                     ? value
-                    : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+                    : d.toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
             }
 
             function formatDayDateID(value) {
@@ -1114,7 +1158,7 @@
                 const d = new Date(`${value}T00:00:00`);
                 return Number.isNaN(d.getTime())
                     ? value
-                    : d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+                    : d.toLocaleDateString('id-ID', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
             }
 
             function selectedLetterStudent() {
@@ -1135,7 +1179,7 @@
             function getLetterRecipients() {
                 const s = selectedLetterStudent();
                 if (!s) return [];
-                const roles = [['p1', 'Pembimbing 1'], ['p2', 'Pembimbing 2'], ['u1', 'Penguji 1'], ['u2', 'Penguji 2']];
+                const roles = [['u1', 'Penguji Utama'], ['u2', 'Penguji'], ['p1', 'Pembimbing 1'], ['p2', 'Pembimbing 2']];
                 const grouped = new Map();
                 roles.forEach(([field, role]) => {
                     const name = (s[field] || '').trim();
@@ -1175,6 +1219,8 @@
                 const roleMap = {
                     'Pembimbing 1': 'p1',
                     'Pembimbing 2': 'p2',
+                    'Penguji Utama': 'u1',
+                    'Penguji': 'u2',
                     'Penguji 1': 'u1',
                     'Penguji 2': 'u2',
                 };
@@ -1202,14 +1248,14 @@
                             <td>${esc(number || '........................................')}</td>
                         </tr>
                         <tr>
-                            <td class="meta-label">Lampiran</td>
-                            <td class="meta-colon">:</td>
-                            <td>${esc(attachment || '-')}</td>
-                        </tr>
-                        <tr>
                             <td class="meta-label">${esc(subjectLabel)}</td>
                             <td class="meta-colon">:</td>
-                            <td><b>${esc(subjectValue)}</b></td>
+                            <td>${esc(subjectValue)}</td>
+                        </tr>
+                        <tr>
+                            <td class="meta-label">Lamp.</td>
+                            <td class="meta-colon">:</td>
+                            <td>${esc(attachment || '-')}</td>
                         </tr>
                     </table>
                     <div class="letter-date">${esc(city)}, ${esc(dateText)}</div>
@@ -1217,15 +1263,14 @@
             }
 
             function renderLetterSign(position, signer, nip, nipFallback = '') {
-                const roleLine = esc(position).replace(/,\s*$/, '') + ',';
-                const nipLine = nip
-                    ? `<br>NIP. ${esc(nip)}`
-                    : (nipFallback ? `<br>NIP. ${esc(nipFallback)}` : '');
+                const roleLine = esc(position).replace(/,\s*$/, '');
+                const resolvedNip = nip || (String(signer).toLowerCase().includes('andhy romdani') ? '198008032015041003' : nipFallback);
+                const nipLine = resolvedNip ? `<br>NIP. ${esc(resolvedNip)}` : '';
 
                 return `<div class="sign">
                     ${roleLine}
                     <div class="sign-space"></div>
-                    <b>${esc(signer)}</b>${nipLine}
+                    <b><u>${esc(signer)}</u></b>${nipLine}
                 </div>`;
             }
 
@@ -1263,6 +1308,7 @@
                         }
 
                         const paraLines = [];
+                        const rawParaLines = [];
                         while (idx < lines.length) {
                             const nextMatch = lines[idx].match(/^([A-Za-z][A-Za-z0-9.,\/&\s-]{1,34}?)\s*:\s+(.+)$/);
                             if (nextMatch) {
@@ -1272,11 +1318,17 @@
                                     break;
                                 }
                             }
-                            paraLines.push(formatInlineLetterMarkup(lines[idx].trim()));
+                            const trimmedLine = lines[idx].trim();
+                            rawParaLines.push(trimmedLine);
+                            paraLines.push(formatInlineLetterMarkup(trimmedLine));
                             idx++;
                         }
                         if (paraLines.length) {
-                            html.push(`<p class="letter-para">${paraLines.join('<br>')}</p>`);
+                            const plainText = rawParaLines.join(' ');
+                            const isShortGreeting = /^(dengan hormat|assalamu|wa'?alaikum|wassalamu|salam sejahtera|di\s+tempat|yth\.?|catatan)/i.test(plainText)
+                                && plainText.length <= 48;
+                            const paraClass = isShortGreeting ? 'letter-para' : 'letter-para letter-para-indent';
+                            html.push(`<p class="${paraClass}">${paraLines.join('<br>')}</p>`);
                         }
                     }
                 });
@@ -1286,32 +1338,83 @@
 
             const GENERAL_TEMPLATES = {
                 undangan: {
-                    attachment: '1 (satu) Berkas',
+                    attachment: '-',
                     subject: 'Undangan',
-                    to: "Yth.\n(daftar terlampir)",
-                    body: "Assalamualaikum Wr. Wb.,\n\nMengundang dengan hormat kepada Bapak/Ibu untuk menghadiri kegiatan **Lokakarya Penyusunan Visi dan Misi Program Studi S-1 Teknik Sipil** yang diselenggarakan dalam rangka memperoleh masukan dan rekomendasi terkait arah pengembangan kurikulum dan lulusan, yang akan dilaksanakan pada:\n\nHari, Tanggal : Selasa, 8 Desember 2026\nWaktu : Pukul 09.00 WIB s.d. selesai\nTempat : Ruang Rapat Fakultas Teknik, Kampus 2 Mugarsari UNSIL\nAcara : **Lokakarya Penyusunan Kurikulum & Pemangku Kepentingan**\n\nMengingat pentingnya kegiatan tersebut, kami mengharapkan kehadiran Bapak/Ibu untuk dapat memberikan masukan serta rekomendasi bagi kemajuan Program Studi S-1 Teknik Sipil Universitas Siliwangi.\n\nDemikian surat undangan ini kami sampaikan. Atas perhatian dan kerja samanya diucapkan terima kasih.\n\nWassalamualaikum Wr. Wb.",
+                    to: "Yth. Bapak/Ibu:\n(daftar terlampir)\ndi tempat",
+                    body: "Dengan hormat,\n\nSehubungan dengan pelaksanaan kegiatan akademik Program Studi Teknik Sipil Fakultas Teknik Universitas Siliwangi, mengharap kesediaan Bapak/Ibu untuk hadir pada kegiatan yang akan dilaksanakan pada:\n\nHari/Tanggal : Selasa, 8 Desember 2026\nWaktu : 09:00 WIB\nTempat : Ruang Seminar FT3-1E\nAcara : Lokakarya Penyusunan Kurikulum Program Studi Teknik Sipil\n\nDemikian undangan ini kami sampaikan. Atas perhatian, kesediaan, dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.",
                 },
                 izin_pkl: {
-                    attachment: '1 (satu) Berkas',
+                    attachment: '-',
                     subject: 'Permohonan Izin Kerja Praktik (KP)',
-                    to: "Yth. Pimpinan / Kepala Divisi SDM\nPT / Instansi Tujuan\ndi Tempat",
-                    body: "Assalamualaikum Wr. Wb.,\n\nDalam rangka memenuhi salah satu persyaratan akademik Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi serta meningkatkan pemahaman dan keterampilan mahasiswa di lapangan konstruksi, kami mengajukan permohonan izin pelaksanaan **Kerja Praktik (KP)** bagi mahasiswa berikut:\n\nNama : Nama Mahasiswa\nNPM : NPM Mahasiswa\nProgram Studi : S-1 Teknik Sipil\nFakultas : Fakultas Teknik Universitas Siliwangi\nRencana Waktu : Januari s.d. Februari 2027\n\nBesar harapan kami Bapak/Ibu berkenan memberikan izin dan bimbingan kepada mahasiswa tersebut untuk melaksanakan Kerja Praktik di instansi yang Bapak/Ibu pimpin.\n\nDemikian surat permohonan ini kami sampaikan. Atas perhatian, bantuan, dan kerja samanya kami ucapkan terima kasih.\n\nWassalamualaikum Wr. Wb.",
+                    to: "Yth. Pimpinan / Kepala Divisi SDM\nPT / Instansi Tujuan\ndi tempat",
+                    body: "Dengan hormat,\n\nSehubungan dengan pemenuhan salah satu persyaratan akademik mahasiswa Program Studi Teknik Sipil Fakultas Teknik Universitas Siliwangi tersebut di bawah ini:\n\nNama : Nama Mahasiswa\nNIM : NIM Mahasiswa\nProgram Studi : Teknik Sipil\nFakultas : Fakultas Teknik Universitas Siliwangi\nRencana Waktu : Januari s.d. Februari 2027\n\nmengharap kesediaan Bapak/Ibu untuk memberikan izin pelaksanaan **Kerja Praktik (KP)** di perusahaan/instansi yang Bapak/Ibu pimpin.\n\nDemikian permohonan ini kami sampaikan. Atas perhatian, bantuan, dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.",
                 },
                 izin_survei: {
                     attachment: '-',
                     subject: 'Permohonan Izin Pengambilan Data / Survei Penelitian',
-                    to: "Yth. Kepala Dinas / Pimpinan Instansi\ndi Tempat",
-                    body: "Assalamualaikum Wr. Wb.,\n\nSehubungan dengan penyusunan Tugas Akhir / Skripsi mahasiswa Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi, dengan ini kami mohon izin bagi mahasiswa tersebut untuk melaksanakan survei lapangan serta pengumpulan data pendukung pada:\n\nNama : Nama Mahasiswa\nNPM : NPM Mahasiswa\nJudul Penelitian : **Judul Penelitian Mahasiswa**\nLokasi Survei : Lokasi / Wilayah Kajian\n\nData yang diperoleh semata-mata digunakan untuk keperluan akademik dan penyusunan laporan penelitian.\n\nDemikian surat permohonan ini kami sampaikan. Atas perhatian dan kerja samanya diucapkan terima kasih.\n\nWassalamualaikum Wr. Wb.",
+                    to: "Yth. Kepala Dinas / Pimpinan Instansi\ndi tempat",
+                    body: "Dengan hormat,\n\nSehubungan dengan penyusunan Tugas Akhir / Skripsi mahasiswa Program Studi Teknik Sipil Fakultas Teknik Universitas Siliwangi tersebut di bawah ini:\n\nNama : Nama Mahasiswa\nNIM : NIM Mahasiswa\nJudul Penelitian : Judul Penelitian Mahasiswa\nLokasi Survei : Lokasi / Wilayah Kajian\n\nmengharap kesediaan Bapak/Ibu untuk memberikan izin pelaksanaan survei lapangan dan pengambilan data penelitian bagi keperluan akademik mahasiswa yang bersangkutan.\n\nDemikian permohonan ini kami sampaikan. Atas perhatian dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.",
                 },
             };
 
-            function makeLetterPage(recipient, student, type, details, panel = {}) {
+            function makeCollectiveLetterPage(recipients, student, type, details) {
+                const subject = `Undangan ${type}`;
+                const headerAddr = details.headerAddress ? `<p style="text-align:center;font-size:10.5pt;margin:-8px 0 10px;color:#333">${esc(details.headerAddress)}</p>` : '';
+                const issueDateText = formatDateID(details.issueDate);
+                const recipientListHtml = recipients.map((r) => {
+                    const roleSuffix = (r.roles && r.roles.length) ? ` (${esc(r.roles.join(' / '))})` : '';
+                    return `<li>${esc(r.name || 'Dosen')}${roleSuffix}</li>`;
+                }).join('');
+                const studentRows = [
+                    ['Nama', student.nama || '........................................................'],
+                    ['NIM', student.npm || '........................................................'],
+                ];
+                const eventRows = [
+                    ['Hari/Tanggal', formatDayDateID(details.date)],
+                    ['Waktu', details.time || '........................................................'],
+                    ['Tempat', details.place || '........................................................'],
+                    ['Acara', type],
+                ];
+                const extraNotesHtml = details.notes
+                    ? `<p style="margin:6px 0 0;white-space:pre-line">${esc(details.notes)}</p>`
+                    : '';
+
+                return `<article class="letter-page">
+                    <img class="letterhead-image" src="${KOP_URL}" alt="Kop surat resmi Fakultas Teknik Universitas Siliwangi">
+                    ${headerAddr}
+                    ${renderLetterMetaHeader(details.number, details.attachment, 'Hal', subject, details.issuePlace || 'Tasikmalaya', issueDateText)}
+                    <div class="letter-recipient-block">
+                        Yth. Bapak/Ibu:
+                        <ol class="letter-recipient-list">${recipientListHtml}</ol>
+                        di tempat
+                    </div>
+                    <p class="letter-para">Dengan hormat,</p>
+                    <p class="letter-para letter-para-indent">Sehubungan dengan pelaksanaan ${esc(type)} mahasiswa Program Studi Teknik Sipil Fakultas Teknik Universitas Siliwangi tersebut di bawah ini:</p>
+                    <table class="letter-detail-table">${studentRows.map(([k, v]) => `<tr><td class="detail-label">${esc(k)}</td><td class="detail-colon">:</td><td>${esc(v)}</td></tr>`).join('')}</table>
+                    <p class="letter-para letter-para-indent">mengharap kesediaan Bapak/Ibu untuk hadir dan melaksanakan tugas sesuai kedudukan dalam Majelis Penguji/Pembimbing pada kegiatan yang akan dilaksanakan pada:</p>
+                    <table class="letter-detail-table">${eventRows.map(([k, v]) => `<tr><td class="detail-label">${esc(k)}</td><td class="detail-colon">:</td><td>${esc(v)}</td></tr>`).join('')}</table>
+                    <p class="letter-para letter-para-indent">Demikian undangan ini kami sampaikan. Atas perhatian, kesediaan, dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.</p>
+                    ${renderLetterSign(details.position, details.signer, details.nip, '198008032015041003')}
+                    <div class="letter-catatan">
+                        <div><b><i><u>CATATAN:</u></i></b></div>
+                        <table class="letter-catatan-table">
+                            <tr><td>-</td><td>Mhs.</td><td>:</td><td>Pria</td><td>: Jas berdasi</td></tr>
+                            <tr><td></td><td></td><td></td><td>Wanita</td><td>: Blazer</td></tr>
+                            <tr><td>-</td><td>Tim Penguji</td><td>:</td><td>Pria</td><td>: Jas berdasi</td></tr>
+                            <tr><td></td><td></td><td></td><td>Wanita</td><td>: Blazer</td></tr>
+                        </table>
+                        ${extraNotesHtml}
+                    </div>
+                </article>`;
+            }
+
+            function makeIndividualLetterPage(recipient, student, type, details, panel = {}) {
                 const subject = `Undangan ${type}`;
                 const rows = [
                     ['Nama', student.nama || '........................................................'],
-                    ['NPM', student.npm || '........................................................'],
+                    ['NIM', student.npm || '........................................................'],
                     ['Judul Skripsi', student.judul || '........................................................'],
-                    ['Hari, Tanggal', formatDayDateID(details.date)],
+                    ['Hari/Tanggal', formatDayDateID(details.date)],
                     ['Waktu', details.time || '........................................................'],
                     ['Tempat', details.place || '........................................................'],
                 ];
@@ -1329,20 +1432,19 @@
                     <img class="letterhead-image" src="${KOP_URL}" alt="Kop surat resmi Fakultas Teknik Universitas Siliwangi">
                     ${headerAddr}
                     ${renderLetterMetaHeader(details.number, details.attachment, 'Hal', subject, details.issuePlace || 'Tasikmalaya', issueDateText)}
-                    <div style="margin:0 0 14px;line-height:1.45">
-                        Yth.<br>
-                        Bapak/Ibu <b>${esc(recipient.name || 'Dosen')}</b><br>
+                    <div class="letter-recipient-block">
+                        Yth. Bapak/Ibu <b>${esc(recipient.name || 'Dosen')}</b><br>
                         Program Studi Teknik Sipil, Fakultas Teknik Universitas Siliwangi<br>
-                        di Tempat
+                        di tempat
                     </div>
                     <p class="letter-para">Dengan hormat,</p>
-                    <p class="letter-para">Sehubungan dengan pelaksanaan kegiatan akademik mahasiswa Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi, kami mengundang Bapak/Ibu untuk menghadiri dan menguji kegiatan <b>${esc(type)}</b> mahasiswa berikut:</p>
+                    <p class="letter-para letter-para-indent">Sehubungan dengan pelaksanaan ${esc(type)} mahasiswa Program Studi Teknik Sipil Fakultas Teknik Universitas Siliwangi, mengharap kesediaan Bapak/Ibu untuk hadir dan melaksanakan tugas pada kegiatan berikut:</p>
                     <table class="letter-detail-table">${rows.map(([k, v]) => `<tr><td class="detail-label">${esc(k)}</td><td class="detail-colon">:</td><td>${esc(v)}</td></tr>`).join('')}</table>
-                    <p class="letter-para" style="margin-bottom:6px">Adapun susunan dosen pembimbing dan dosen penguji adalah sebagai berikut:</p>
+                    <p class="letter-para letter-para-indent" style="margin-bottom:6px">Adapun susunan Majelis Penguji/Pembimbing adalah sebagai berikut:</p>
                     <table class="letter-detail-table">${committee.map(([no, role, name]) => `<tr><td style="width:20px">${no}</td><td style="width:165px">${esc(role)}</td><td class="detail-colon">:</td><td>${esc(name)}</td></tr>`).join('')}</table>
-                    <p class="letter-para">Demikian surat undangan ini kami sampaikan. Atas perhatian dan kesediaan Bapak/Ibu untuk hadir tepat pada waktunya diucapkan terima kasih.</p>
+                    <p class="letter-para letter-para-indent">Demikian undangan ini kami sampaikan. Atas perhatian, kesediaan, dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.</p>
                     ${notes}
-                    ${renderLetterSign(details.position, details.signer, details.nip, '........................................')}
+                    ${renderLetterSign(details.position, details.signer, details.nip, '198008032015041003')}
                 </article>`;
             }
 
@@ -1376,9 +1478,14 @@
                     headerAddress: val('letterHeaderAddress'),
                 };
                 const type = val('letterType');
+                const outputMode = val('letterOutputMode') || 'collective';
                 const panel = resolvePanelFromRecipients(student, recipientsPool);
-                document.getElementById('letterPreview').innerHTML = recipients.map((r) => makeLetterPage(r, student, type, details, panel)).join('');
-                toast(`${recipients.length} surat undangan berhasil dibuat.`);
+                document.getElementById('letterPreview').innerHTML = outputMode === 'individual'
+                    ? recipients.map((r) => makeIndividualLetterPage(r, student, type, details, panel)).join('')
+                    : makeCollectiveLetterPage(recipients, student, type, details);
+                toast(outputMode === 'individual'
+                    ? `${recipients.length} surat undangan individual berhasil dibuat.`
+                    : 'Surat undangan kolektif berhasil dibuat.');
                 return { student, type, details, recipients };
             }
 
@@ -1405,7 +1512,7 @@
                 document.getElementById('generalLetterPreview').innerHTML = `<article class="letter-page">
                     <img class="letterhead-image" src="${KOP_URL}" alt="Kop surat resmi Fakultas Teknik Universitas Siliwangi">
                     ${renderLetterMetaHeader(number, attachment, 'Hal', subject, city, dateText)}
-                    <div style="margin:0 0 14px;line-height:1.45">${escapeLetterText(to)}</div>
+                    <div class="letter-recipient-block">${escapeLetterText(to)}</div>
                     <div>${formatGeneralLetterBody(body)}</div>
                     ${renderLetterSign(position, signer, nip)}
                 </article>`;
@@ -1606,7 +1713,7 @@
                 }
             };
             document.getElementById('generalClear').onclick = () => {
-                ['generalNumber', 'generalSubject', 'generalTo', 'generalBody', 'generalNip'].forEach((id) => {
+                ['generalNumber', 'generalSubject', 'generalTo', 'generalBody'].forEach((id) => {
                     document.getElementById(id).value = '';
                 });
                 const tplEl = document.getElementById('generalTemplateSelect');
@@ -1614,6 +1721,7 @@
                 document.getElementById('generalAttachment').value = '-';
                 document.getElementById('generalDate').value = @json(now()->format('Y-m-d'));
                 document.getElementById('generalSigner').value = @json($setting->kaprodi_nama);
+                document.getElementById('generalNip').value = '198008032015041003';
                 document.getElementById('generalPosition').value = 'Ketua Program Studi Teknik Sipil';
                 document.getElementById('generalCity').value = 'Tasikmalaya';
                 document.getElementById('generalLetterPreview').innerHTML = '<p class="text-xs text-slate-500 text-center py-6">Isi formulir dan tekan Tampilkan / Perbarui Pratinjau.</p>';

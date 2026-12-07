@@ -15,6 +15,9 @@ class AdministrasiSurat extends Model
     public const JENIS_UNDANGAN = 'undangan';
 
     public const KEGIATAN_OPTIONS = [
+        'Ujian Proposal Penelitian' => 'Ujian Proposal Penelitian',
+        'Ujian Hasil Penelitian' => 'Ujian Hasil Penelitian',
+        'Ujian Sidang Skripsi' => 'Ujian Sidang Skripsi',
         'Seminar Proposal' => 'Seminar Proposal',
         'Seminar Hasil' => 'Seminar Hasil',
         'Sidang Akhir' => 'Sidang Akhir',
