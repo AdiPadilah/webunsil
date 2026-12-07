@@ -236,15 +236,9 @@
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
                 <span class="text-slate-200">Administrasi</span>
             </nav>
-            <p class="text-[#0070BA] font-medium text-xs">
-                Akademik · Aplikasi Terpadu Prodi
-            </p>
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white mt-1">
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white">
                 Administrasi
             </h1>
-            <p class="text-slate-300 text-sm sm:text-base mt-2.5 max-w-3xl">
-                Monitoring Skripsi, Generator Surat Prodi Teknik Sipil, dan Generator Surat Undangan Seminar/Sidang Fakultas Teknik Universitas Siliwangi.
-            </p>
         </div>
     </section>
 
