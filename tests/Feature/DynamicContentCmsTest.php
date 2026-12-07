@@ -1791,6 +1791,25 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('<video', false);
         $dokKpVideo->delete();
 
+        $herminaKpVideo = DokumentasiKerjaPraktik::create([
+            'angkatan' => '2023',
+            'media_type' => 'video',
+            'judul' => 'Tim KP23_RS Hermina Arcamanik',
+            'media_file' => 'dokumentasi-kp/kp-tim-23-rs-hermina-arcamanik.mp4',
+            'caption' => 'Video dokumentasi kegiatan Kerja Praktik mahasiswa Program Studi S-1 Teknik Sipil UNSIL Angkatan 2023 pada proyek Pembangunan Gedung 3 Rumah Sakit Hermina Arcamanik.',
+            'urutan' => 4,
+            'is_published' => true,
+        ]);
+
+        $this->assertSame(['width' => 1280, 'height' => 720], $herminaKpVideo->videoDimensions());
+        $this->assertTrue($herminaKpVideo->isLandscapeVideo());
+        $this->get('/dokumentasi-kerja-praktik')
+            ->assertOk()
+            ->assertSee('Tim KP23_RS Hermina Arcamanik')
+            ->assertSee('videos/kp/kp-tim-23-rs-hermina-arcamanik.mp4')
+            ->assertSee('aspect-[16/9]', false);
+        $herminaKpVideo->delete();
+
         // 9c. Informasi Proses Publikasi - Create, Hide Unpublished, Read, Update, Delete
         Livewire::test(CreateProsesPublikasi::class)
             ->fillForm([
