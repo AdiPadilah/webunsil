@@ -117,10 +117,10 @@
         min-height: 255mm;
         box-sizing: border-box;
         margin: 0 auto 1.5rem;
-        padding: 13mm 20mm 16mm 22mm;
+        padding: 13mm 19mm 16mm 19mm;
         border: 1px solid #cbd5e1;
         box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
-        font: 11pt/1.38 "Times New Roman", Times, serif;
+        font: 11.5pt/1.36 "Times New Roman", Times, serif;
     }
     .letter-page:last-child {
         margin-bottom: 0;
@@ -177,17 +177,17 @@
         vertical-align: top;
     }
     .letter-page .letter-detail-table {
-        width: calc(100% - 34px) !important;
-        margin: 4px 0 9px 34px;
+        width: calc(100% - 48px) !important;
+        margin: 4px 0 9px 48px;
     }
     .letter-page .letter-detail-table td {
         padding: 1px 4px 1px 0;
     }
     .letter-page .letter-detail-table td.detail-label {
-        width: 1%;
-        min-width: 108px;
+        width: 112px;
+        min-width: 112px;
         white-space: nowrap;
-        padding-right: 12px;
+        padding-right: 10px;
     }
     .letter-page .letter-detail-table td.detail-colon {
         width: 1%;
@@ -200,7 +200,7 @@
         line-height: 1.38;
     }
     .letter-page .letter-recipient-list {
-        margin: 2px 0 2px 16px;
+        margin: 2px 0 2px 18px;
         padding-left: 16px;
         list-style: decimal;
     }
@@ -211,10 +211,11 @@
     .letter-page p.letter-para {
         margin: 0 0 7px;
         text-align: justify;
-        line-height: 1.38;
+        text-align-last: left;
+        line-height: 1.36;
     }
     .letter-page p.letter-para-indent {
-        text-indent: 34px;
+        text-indent: 48px;
     }
     .letter-page .sign {
         width: 265px;
@@ -1360,7 +1361,7 @@
                             items.push(m[1].trim());
                             i++;
                         }
-                        html.push(`<ol class="letter-recipient-list" style="margin-bottom:8px;margin-left:34px">${items.map((x) => `<li>${formatInlineLetterMarkup(x)}</li>`).join('')}</ol>`);
+                        html.push(`<ol class="letter-recipient-list" style="margin-bottom:8px;margin-left:48px">${items.map((x) => `<li>${formatInlineLetterMarkup(x)}</li>`).join('')}</ol>`);
                         continue;
                     }
 
