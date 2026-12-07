@@ -3223,8 +3223,15 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Referensi')
             ->assertSee('id="filterAngkatan"', false)
             ->assertSee('id="sortAngkatan"', false)
+            ->assertSee('id="letterAttachment"', false)
+            ->assertSee('id="letterNip"', false)
+            ->assertSee('Dosen Pembimbing I', false)
+            ->assertSee('Dosen Penguji II', false)
             ->assertSee('kop-surat-unsil.png', false)
-            ->assertSee('Andhy Romdani');
+            ->assertSee('Andhy Romdani')
+            ->assertDontSee('Tersinkron Admin DB')
+            ->assertDontSee('Kelola di Admin')
+            ->assertDontSee('Mode Pratinjau');
 
         // 2. Write endpoints under /administrasi reject guests and non-admin users with 403
         $studentPayload = [
@@ -3294,7 +3301,9 @@ class DynamicContentCmsTest extends TestCase
         $this->get('/administrasi')
             ->assertOk()
             ->assertSee('Budi Santoso')
-            ->assertSee('227011099');
+            ->assertSee('227011099')
+            ->assertDontSee('Tersinkron Admin DB')
+            ->assertDontSee('Kelola di Admin');
 
         Livewire::test(EditSkripsiMonitoring::class, ['record' => $student->getKey()])
             ->assertOk()

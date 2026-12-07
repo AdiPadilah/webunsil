@@ -139,7 +139,7 @@
         vertical-align: top;
     }
     .letter-page .sign {
-        width: 260px;
+        width: 285px;
         margin: 24px 0 0 auto;
         text-align: left;
     }
@@ -163,7 +163,6 @@
         .adm-hero,
         #mainNav,
         #subNav,
-        .adm-auth-bar,
         #dashboard,
         #data,
         #rekap,
@@ -244,34 +243,6 @@
 
     <section id="admSection" class="adm-app py-8 md:py-12 bg-slate-50 min-h-[65vh]">
         <div class="adm-wrap max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-            {{-- Status Sinkronisasi Admin --}}
-            <div class="adm-auth-bar no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-slate-200 rounded-2xl px-4 py-3 shadow-xs">
-                <div class="flex items-center gap-2.5 text-xs text-slate-700">
-                    @if ($canManageDb)
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">
-                            <i class="fa-solid fa-database text-[10px]"></i> Tersinkron Admin DB
-                        </span>
-                        <span>Perubahan mahasiswa, referensi, dan arsip surat otomatis tersimpan dan sama dengan Panel Admin.</span>
-                    @else
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 text-[#0B2A4A] border border-blue-200 font-semibold">
-                            <i class="fa-solid fa-eye text-[10px]"></i> Mode Pratinjau &amp; Cetak
-                        </span>
-                        <span>Menampilkan data sinkron Prodi. Untuk menyimpan perubahan ke database pusat, masuk sebagai Admin Prodi.</span>
-                    @endif
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                    @if ($canManageDb)
-                        <a href="{{ route('filament.admin.resources.skripsi-monitorings.index') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0B2A4A] text-xs font-semibold transition">
-                            <i class="fa-solid fa-gauge-high text-[11px]"></i> Kelola di Admin
-                        </a>
-                    @else
-                        <a href="{{ route('filament.admin.auth.login') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0B2A4A] hover:bg-[#0070BA] text-white text-xs font-semibold transition">
-                            <i class="fa-solid fa-right-to-bracket text-[11px]"></i> Login Admin Prodi
-                        </a>
-                    @endif
-                </div>
-            </div>
-
             {{-- Navigasi Utama Modul --}}
             <nav id="mainNav" class="no-print flex flex-wrap gap-2" aria-label="Modul Administrasi Prodi">
                 <button type="button" class="adm-nav-btn active px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-[#0B2A4A] text-xs sm:text-sm font-bold shadow-xs hover:border-[#0070BA] transition" data-module="monitor">
@@ -581,6 +552,10 @@
                             <input id="letterNumber" placeholder="Nomor surat sesuai agenda" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
                         </div>
                         <div>
+                            <label for="letterAttachment" class="block text-xs font-semibold text-slate-600 mb-1">Lampiran</label>
+                            <input id="letterAttachment" value="-" placeholder="-" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                        </div>
+                        <div>
                             <label for="letterDate" class="block text-xs font-semibold text-slate-600 mb-1">Hari/Tanggal kegiatan *</label>
                             <input id="letterDate" type="date" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
                         </div>
@@ -588,9 +563,9 @@
                             <label for="letterTime" class="block text-xs font-semibold text-slate-600 mb-1">Waktu *</label>
                             <input id="letterTime" placeholder="08.00 WIB s.d. selesai" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
                         </div>
-                        <div class="sm:col-span-2">
+                        <div>
                             <label for="letterPlace" class="block text-xs font-semibold text-slate-600 mb-1">Tempat *</label>
-                            <input id="letterPlace" placeholder="Ruang Seminar, Gedung Fakultas Teknik, Universitas Siliwangi" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                            <input id="letterPlace" placeholder="Ruang Seminar FT UNSIL" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
                         </div>
                         <div>
                             <label for="letterIssueDate" class="block text-xs font-semibold text-slate-600 mb-1">Tanggal surat</label>
@@ -609,10 +584,14 @@
                             <input id="letterSigner" value="{{ $setting->kaprodi_nama }}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
                         </div>
                         <div>
+                            <label for="letterNip" class="block text-xs font-semibold text-slate-600 mb-1">NIP penandatangan</label>
+                            <input id="letterNip" placeholder="NIP Ketua Program Studi" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                        </div>
+                        <div class="sm:col-span-2">
                             <label for="letterPosition" class="block text-xs font-semibold text-slate-600 mb-1">Jabatan penandatangan</label>
                             <input id="letterPosition" value="Ketua Program Studi Teknik Sipil" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
                         </div>
-                        <div class="sm:col-span-2">
+                        <div class="sm:col-span-2 lg:col-span-4">
                             <label for="letterNotes" class="block text-xs font-semibold text-slate-600 mb-1">Catatan tambahan (opsional)</label>
                             <textarea id="letterNotes" rows="2" placeholder="Contoh: Dimohon hadir 15 menit sebelum kegiatan dimulai." class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none"></textarea>
                         </div>
@@ -1050,11 +1029,19 @@
             }
 
             function formatDateID(value) {
-                if (!value) return '................................';
+                if (!value) return '........................................';
                 const d = new Date(`${value}T00:00:00`);
                 return Number.isNaN(d.getTime())
                     ? value
                     : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+            }
+
+            function formatDayDateID(value) {
+                if (!value) return '........................................................';
+                const d = new Date(`${value}T00:00:00`);
+                return Number.isNaN(d.getTime())
+                    ? value
+                    : d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
             }
 
             function selectedLetterStudent() {
@@ -1105,32 +1092,70 @@
                 `).join('');
             }
 
-            function makeLetterPage(recipient, student, type, details) {
-                const roles = (recipient.roles || []).join(' dan ') || 'Dosen Penguji / Pembimbing';
+            function resolvePanelFromRecipients(student, recipients = []) {
+                const panel = {
+                    p1: (student?.p1 || '').trim(),
+                    p2: (student?.p2 || '').trim(),
+                    u1: (student?.u1 || '').trim(),
+                    u2: (student?.u2 || '').trim(),
+                };
+                const roleMap = {
+                    'Pembimbing 1': 'p1',
+                    'Pembimbing 2': 'p2',
+                    'Penguji 1': 'u1',
+                    'Penguji 2': 'u2',
+                };
+                (recipients || []).forEach((r) => {
+                    (r.roles || []).forEach((role) => {
+                        const field = roleMap[role];
+                        if (field && !panel[field] && r.name) {
+                            panel[field] = r.name;
+                        }
+                    });
+                });
+                return panel;
+            }
+
+            function makeLetterPage(recipient, student, type, details, panel = {}) {
                 const subject = `Undangan ${type}`;
                 const rows = [
-                    ['Nama', student.nama],
-                    ['NPM', student.npm],
-                    ['Angkatan', student.angkatan || '-'],
-                    ['Judul Skripsi', student.judul || '-'],
-                    ['Kegiatan', type],
-                    ['Hari/Tanggal', formatDateID(details.date)],
-                    ['Waktu', details.time],
-                    ['Tempat', details.place],
+                    ['Nama', student.nama || '........................................................'],
+                    ['NPM', student.npm || '........................................................'],
+                    ['Judul Skripsi', student.judul || '........................................................'],
+                    ['Hari/Tanggal', formatDayDateID(details.date)],
+                    ['Waktu', details.time || '........................................................'],
+                    ['Tempat', details.place || '........................................................'],
                 ];
-                const notes = details.notes ? `<p style="margin-top:10px">${esc(details.notes)}</p>` : '';
+                const committee = [
+                    ['1.', 'Dosen Pembimbing I', panel.p1 || student.p1 || '........................................................'],
+                    ['2.', 'Dosen Pembimbing II', panel.p2 || student.p2 || '-'],
+                    ['3.', 'Dosen Penguji I', panel.u1 || student.u1 || '........................................................'],
+                    ['4.', 'Dosen Penguji II', panel.u2 || student.u2 || '-'],
+                ];
+                const notes = details.notes ? `<p style="margin:0 0 10px">${esc(details.notes)}</p>` : '';
                 const headerAddr = details.headerAddress ? `<p style="text-align:center;font-size:12px;margin:0 0 10px;color:#333">${esc(details.headerAddress)}</p>` : '';
                 return `<article class="letter-page">
                     <img class="letterhead-image" src="${KOP_URL}" alt="Kop surat resmi Fakultas Teknik Universitas Siliwangi">
                     ${headerAddr}
-                    <div class="letter-meta"><div>Nomor: ${esc(details.number || '................................')}<br>Lampiran: -<br>Perihal: ${esc(subject)}</div><div>${esc(details.issuePlace)}, ${esc(formatDateID(details.issueDate))}</div></div>
-                    Yth. Bapak/Ibu <b>${esc(recipient.name)}</b><br><i>${esc(roles)}</i><br>di Tempat
-                    <p style="margin:12px 0">Dengan hormat,</p>
-                    <p style="margin:0 0 12px">Sehubungan dengan pelaksanaan kegiatan akademik Program Studi Teknik Sipil Fakultas Teknik Universitas Siliwangi, kami mengundang Bapak/Ibu untuk hadir sebagai ${esc(roles)} pada kegiatan ${esc(type)} mahasiswa berikut:</p>
-                    <table>${rows.map(([k, v]) => `<tr><td style="width:125px">${esc(k)}</td><td style="width:12px">:</td><td>${esc(v)}</td></tr>`).join('')}</table>
-                    <p style="margin:12px 0">Demikian undangan ini kami sampaikan. Atas perhatian dan kesediaan Bapak/Ibu, kami mengucapkan terima kasih.</p>
+                    <table style="width:auto;margin:14px 0 18px">
+                        <tr><td style="padding:1px 10px 1px 0">Nomor</td><td style="padding:1px 6px">:</td><td style="padding:1px 0">${esc(details.number || '........................................')}</td></tr>
+                        <tr><td style="padding:1px 10px 1px 0">Lampiran</td><td style="padding:1px 6px">:</td><td style="padding:1px 0">${esc(details.attachment || '-')}</td></tr>
+                        <tr><td style="padding:1px 10px 1px 0">Perihal</td><td style="padding:1px 6px">:</td><td style="padding:1px 0"><b>${esc(subject)}</b></td></tr>
+                    </table>
+                    <p style="margin:0 0 14px">
+                        Yth. Bapak/Ibu <b>${esc(recipient.name || 'Dosen')}</b><br>
+                        Program Studi Teknik Sipil<br>
+                        Fakultas Teknik, Universitas Siliwangi<br>
+                        di Tempat
+                    </p>
+                    <p style="margin:0 0 12px">Dengan hormat,</p>
+                    <p style="margin:0 0 12px;text-align:justify">Sehubungan dengan pelaksanaan kegiatan akademik mahasiswa Program Studi Teknik Sipil Fakultas Teknik Universitas Siliwangi, kami mengundang Bapak/Ibu untuk menghadiri dan melaksanakan kegiatan <b>${esc(type)}</b> mahasiswa berikut:</p>
+                    <table style="margin:0 0 12px">${rows.map(([k, v]) => `<tr><td style="width:130px;padding:2px 4px"><b>${esc(k)}</b></td><td style="width:14px;padding:2px 4px">:</td><td style="padding:2px 4px">${esc(v)}</td></tr>`).join('')}</table>
+                    <p style="margin:0 0 8px">Adapun susunan dosen pembimbing dan dosen penguji adalah sebagai berikut:</p>
+                    <table style="margin:0 0 12px">${committee.map(([no, role, name]) => `<tr><td style="width:20px;padding:2px 4px">${no}</td><td style="width:165px;padding:2px 4px"><b>${esc(role)}</b></td><td style="width:14px;padding:2px 4px">:</td><td style="padding:2px 4px">${esc(name)}</td></tr>`).join('')}</table>
+                    <p style="margin:0 0 12px;text-align:justify">Demikian undangan ini kami sampaikan. Atas perhatian dan kesediaan Bapak/Ibu untuk hadir serta melaksanakan tugas akademik tersebut, kami mengucapkan terima kasih.</p>
                     ${notes}
-                    <div class="sign">${esc(details.issuePlace)}, ${esc(formatDateID(details.issueDate))}<br>${esc(details.position)},<br><br><br><br><b><u>${esc(details.signer)}</u></b></div>
+                    <div class="sign">${esc(details.issuePlace)}, ${esc(formatDateID(details.issueDate))}<br>${esc(details.position)}<br><br><br><br><b>${esc(details.signer)}</b><br>NIP. ${esc(details.nip || '........................................')}</div>
                 </article>`;
             }
 
@@ -1151,18 +1176,21 @@
 
                 const details = {
                     number: val('letterNumber'),
+                    attachment: val('letterAttachment') || '-',
                     date,
                     time,
                     place,
                     issueDate: val('letterIssueDate'),
                     issuePlace: val('letterIssuePlace') || 'Tasikmalaya',
                     signer: val('letterSigner') || 'Andhy Romdani, S.T., M.Eng., Ph.D.',
+                    nip: val('letterNip'),
                     position: val('letterPosition') || 'Ketua Program Studi Teknik Sipil',
                     notes: val('letterNotes'),
                     headerAddress: val('letterHeaderAddress'),
                 };
                 const type = val('letterType');
-                document.getElementById('letterPreview').innerHTML = recipients.map((r) => makeLetterPage(r, student, type, details)).join('');
+                const panel = resolvePanelFromRecipients(student, recipientsPool);
+                document.getElementById('letterPreview').innerHTML = recipients.map((r) => makeLetterPage(r, student, type, details, panel)).join('');
                 toast(`${recipients.length} surat undangan berhasil dibuat.`);
                 return { student, type, details, recipients };
             }
@@ -1232,6 +1260,7 @@
                     if (s.skripsi_monitoring_id) document.getElementById('letterStudent').value = String(s.skripsi_monitoring_id);
                     document.getElementById('letterType').value = s.jenis_kegiatan || 'Seminar Proposal';
                     document.getElementById('letterNumber').value = s.nomor_surat || '';
+                    document.getElementById('letterAttachment').value = s.lampiran || '-';
                     document.getElementById('letterDate').value = s.tanggal_kegiatan || '';
                     document.getElementById('letterTime').value = s.waktu_kegiatan || '';
                     document.getElementById('letterPlace').value = s.tempat_kegiatan || '';
@@ -1239,13 +1268,15 @@
                     document.getElementById('letterIssuePlace').value = s.kota_terbit || 'Tasikmalaya';
                     document.getElementById('letterHeaderAddress').value = s.alamat_kop || '';
                     document.getElementById('letterSigner').value = s.penandatangan_nama || '';
+                    document.getElementById('letterNip').value = s.penandatangan_nip || '';
                     document.getElementById('letterPosition').value = s.penandatangan_jabatan || '';
                     document.getElementById('letterNotes').value = s.catatan || '';
                     const recs = Array.isArray(s.penerima_dosen) && s.penerima_dosen.length ? s.penerima_dosen : null;
                     renderLetterRecipients(recs);
+                    const matchedStudent = db.students.find((x) => String(x.id) === String(s.skripsi_monitoring_id));
                     if (s.tanggal_kegiatan && s.waktu_kegiatan && s.tempat_kegiatan && s.nama_mahasiswa) {
                         generateLetters(
-                            { nama: s.nama_mahasiswa, npm: s.npm, angkatan: s.angkatan, judul: s.judul_skripsi },
+                            matchedStudent || { nama: s.nama_mahasiswa, npm: s.npm, angkatan: s.angkatan, judul: s.judul_skripsi },
                             recs || []
                         );
                     }
@@ -1424,6 +1455,7 @@
                             jenis: 'undangan',
                             skripsi_monitoring_id: data.student.id || null,
                             nomor_surat: data.details.number,
+                            lampiran: data.details.attachment,
                             tanggal_surat: data.details.issueDate || null,
                             jenis_kegiatan: data.type,
                             nama_mahasiswa: data.student.nama,
@@ -1436,6 +1468,7 @@
                             penerima_dosen: data.recipients,
                             alamat_kop: data.details.headerAddress,
                             penandatangan_nama: data.details.signer,
+                            penandatangan_nip: data.details.nip,
                             penandatangan_jabatan: data.details.position,
                             kota_terbit: data.details.issuePlace,
                             catatan: data.details.notes,
