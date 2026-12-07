@@ -120,6 +120,24 @@ class KknActivity extends Model
                 'berita_label' => 'Baca Berita Lengkap',
                 'photos' => [
                     [
+                        'image' => 'images/kkn-2026/poster.jpg',
+                        'alt' => 'Poster Peluncuran KKN UNSIL Gelombang ke-1 T.A. 2026/2027',
+                        'fit' => 'contain',
+                        'position' => '',
+                    ],
+                    [
+                        'image' => 'images/kkn-2026/foto-bimbingan-1.jpg',
+                        'alt' => 'Dokumentasi Mahasiswa KKN Teknik Sipil UNSIL',
+                        'fit' => 'cover',
+                        'position' => '50% 62%',
+                    ],
+                    [
+                        'image' => 'images/kkn-2026/foto-bimbingan-2.jpg',
+                        'alt' => 'Dokumentasi Mahasiswa KKN Teknik Sipil UNSIL',
+                        'fit' => 'cover',
+                        'position' => '',
+                    ],
+                    [
                         'image' => 'images/kkn-2026/zoom-pimpinan-daerah.jpg',
                         'alt' => 'Dokumentasi Pelepasan KKN Periode 1 T.A. 2026/2027 Universitas Siliwangi',
                         'fit' => 'cover',
@@ -140,24 +158,6 @@ class KknActivity extends Model
                     [
                         'image' => 'images/kkn-2026/zoom-peserta-2.jpg',
                         'alt' => 'Peserta KKN Periode 1 T.A. 2026/2027 Universitas Siliwangi',
-                        'fit' => 'cover',
-                        'position' => '',
-                    ],
-                    [
-                        'image' => 'images/kkn-2026/poster.jpg',
-                        'alt' => 'Poster Peluncuran KKN UNSIL Gelombang ke-1 T.A. 2026/2027',
-                        'fit' => 'contain',
-                        'position' => '',
-                    ],
-                    [
-                        'image' => 'images/kkn-2026/foto-bimbingan-1.jpg',
-                        'alt' => 'Dokumentasi Mahasiswa KKN Teknik Sipil UNSIL',
-                        'fit' => 'cover',
-                        'position' => '50% 62%',
-                    ],
-                    [
-                        'image' => 'images/kkn-2026/foto-bimbingan-2.jpg',
-                        'alt' => 'Dokumentasi Mahasiswa KKN Teknik Sipil UNSIL',
                         'fit' => 'cover',
                         'position' => '',
                     ],

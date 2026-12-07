@@ -267,6 +267,23 @@ class ArticleSeeder extends Seeder
     {
         $photos = [
             [
+                'src' => '/images/kkn-2026/poster.jpg',
+                'alt' => 'Poster Peluncuran KKN UNSIL Gelombang ke-1 Tahun Akademik 2026/2027',
+                'caption' => '',
+                'fit' => 'contain',
+            ],
+            [
+                'src' => '/images/kkn-2026/foto-bimbingan-1.jpg',
+                'alt' => 'Dokumentasi mahasiswa KKN Program Studi Teknik Sipil UNSIL bersama DPL',
+                'caption' => '',
+                'position' => '50% 62%',
+            ],
+            [
+                'src' => '/images/kkn-2026/foto-bimbingan-2.jpg',
+                'alt' => 'Dokumentasi pembekalan KKN Program Studi Teknik Sipil UNSIL',
+                'caption' => '',
+            ],
+            [
                 'src' => '/images/kkn-2026/zoom-pimpinan-daerah.jpg',
                 'alt' => 'Dokumentasi Pelepasan Peserta KKN Periode 1 T.A. 2026/2027 UNSIL secara daring',
                 'caption' => '',
@@ -284,23 +301,6 @@ class ArticleSeeder extends Seeder
             [
                 'src' => '/images/kkn-2026/zoom-peserta-2.jpg',
                 'alt' => 'Kelompok mahasiswa KKN UNSIL Periode 1 T.A. 2026/2027 pada sesi Zoom Meeting',
-                'caption' => '',
-            ],
-            [
-                'src' => '/images/kkn-2026/poster.jpg',
-                'alt' => 'Poster Peluncuran KKN UNSIL Gelombang ke-1 Tahun Akademik 2026/2027',
-                'caption' => '',
-                'fit' => 'contain',
-            ],
-            [
-                'src' => '/images/kkn-2026/foto-bimbingan-1.jpg',
-                'alt' => 'Dokumentasi mahasiswa KKN Program Studi Teknik Sipil UNSIL bersama DPL',
-                'caption' => '',
-                'position' => '50% 62%',
-            ],
-            [
-                'src' => '/images/kkn-2026/foto-bimbingan-2.jpg',
-                'alt' => 'Dokumentasi pembekalan KKN Program Studi Teknik Sipil UNSIL',
                 'caption' => '',
             ],
         ];
