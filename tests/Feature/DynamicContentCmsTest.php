@@ -2731,8 +2731,17 @@ class DynamicContentCmsTest extends TestCase
             'is_active' => true,
             'is_verified' => true,
         ]);
+        $admAdmin = User::factory()->create([
+            'email' => 'heading-admin@unsil.ac.id',
+            'role' => User::ROLE_ADMIN,
+            'is_active' => true,
+            'is_verified' => true,
+        ]);
 
         foreach ($expectedPageHeadings as $path => $heading) {
+            if ($path === '/administrasi') {
+                $this->actingAs($admAdmin, 'web');
+            }
             if (in_array(ltrim($path, '/'), \App\Http\Middleware\AutoLogoutLayanan::protectedPaths(), true)) {
                 $this->actingAs($layananStudent, 'layanan');
             }
@@ -2745,7 +2754,8 @@ class DynamicContentCmsTest extends TestCase
 
         $this->assertMatchesRegularExpression('/<h1\b[^>]*>[\s\S]*?Layanan Terpadu[\s\S]*?<\/h1>/u', view('pages.layanan')->render());
         $this->get('/layanan')->assertOk()->assertSee('Layanan Terpadu');
-        $this->get('/administrasi')
+        $this->actingAs($admAdmin, 'web')
+            ->get('/administrasi')
             ->assertOk()
             ->assertSee(route('administrasi'), false)
             ->assertSee('active-nav text-amber-400', false);
@@ -3252,51 +3262,29 @@ class DynamicContentCmsTest extends TestCase
     {
         $this->seed(\Database\Seeders\DosenSeeder::class);
 
-        // 1. Public /administrasi renders all 3 modules, Kop UNSIL, and fixed filter/sort selects
+        // 1. Nav Administrasi sits at the bottom of Akademik dropdown & requires Admin login menu
+        $homeHtml = $this->get('/')->assertOk()->getContent();
+        $pubPos = strpos($homeHtml, route('informasi-proses-publikasi'));
+        $admPos = strpos($homeHtml, route('administrasi'));
+        $this->assertNotFalse($pubPos);
+        $this->assertNotFalse($admPos);
+        $this->assertGreaterThan($pubPos, $admPos);
+
         $this->get('/administrasi')
+            ->assertRedirect(route('administrasi.login'));
+
+        $this->get(route('administrasi.login'))
             ->assertOk()
-            ->assertSee('Monitoring Skripsi')
-            ->assertSee('Surat Prodi Teknik Sipil')
-            ->assertSee('Surat Undangan')
-            ->assertSee('Data Mahasiswa')
-            ->assertSee('Rekap Dosen')
-            ->assertSee('Referensi')
-            ->assertSee('id="filterAngkatan"', false)
-            ->assertSee('id="sortAngkatan"', false)
-            ->assertSee('id="letterAttachment"', false)
-            ->assertSee('id="letterNip"', false)
-            ->assertSee('id="letterOutputMode"', false)
-            ->assertSee('id="letterRoleFilter"', false)
-            ->assertSee('id="letterRecipientSearch"', false)
-            ->assertSee('id="qStudent"', false)
-            ->assertSee('id="qYthFilter"', false)
-            ->assertSee('id="qPurpose"', false)
-            ->assertSee('syncQuickFieldsToGeneralLetter', false)
-            ->assertSee('id="generalTemplateSelect"', false)
-            ->assertSee('data-general-preset="undangan_ujian"', false)
-            ->assertSee('Isi identitas', false)
-            ->assertSee('Data mahasiswa', false)
-            ->assertSee('Undangan ujian', false)
-            ->assertSee('Penyesuaian', false)
-            ->assertSee('formatLetterRecipientBlock', false)
-            ->assertSee('Ujian Hasil Penelitian', false)
-            ->assertSee('198008032015041003', false)
-            ->assertSee('Penguji Utama', false)
-            ->assertSee('makeCollectiveLetterPage', false)
-            ->assertSee('CATATAN:', false)
-            ->assertSee('letter-preview-desk', false)
-            ->assertSee('renderLetterMetaHeader', false)
-            ->assertSee('formatGeneralLetterBody', false)
-            ->assertSee('Dosen Pembimbing I', false)
-            ->assertSee('Dosen Penguji II', false)
-            ->assertSee('kop-surat-unsil.png', false)
-            ->assertSee('Andhy Romdani')
-            ->assertDontSee('Muat dari Arsip Surat Prodi...')
-            ->assertDontSee('Izin Kerja Praktik (KP)')
-            ->assertDontSee('permohonan izin KP/PKL')
-            ->assertDontSee('Tersinkron Admin DB')
-            ->assertDontSee('Kelola di Admin')
-            ->assertDontSee('Mode Pratinjau');
+            ->assertSee('Masuk ke Administrasi')
+            ->assertSee('Administrasi Prodi Teknik Sipil');
+
+        $admin = User::factory()->create([
+            'email' => 'kaprodi-adm@unsil.ac.id',
+            'role' => User::ROLE_ADMIN,
+            'password' => 'rahasia123',
+            'is_active' => true,
+            'is_verified' => true,
+        ]);
 
         // 2. Write endpoints under /administrasi reject guests and non-admin users with 403
         $studentPayload = [
@@ -3334,6 +3322,7 @@ class DynamicContentCmsTest extends TestCase
 
         $regularUser = User::factory()->create([
             'role' => User::ROLE_MAHASISWA,
+            'password' => 'mhs12345',
             'is_active' => true,
             'is_verified' => true,
         ]);
@@ -3345,13 +3334,65 @@ class DynamicContentCmsTest extends TestCase
             ])
             ->assertForbidden();
 
-        // 3. Admin CRUD in Filament SkripsiMonitoringResource syncs directly to /administrasi
-        $admin = User::factory()->create([
-            'role' => User::ROLE_ADMIN,
-            'is_active' => true,
-            'is_verified' => true,
-        ]);
-        $this->actingAs($admin);
+        // Non-admin user on web guard cannot access /administrasi and gets redirected to login
+        $this->actingAs($regularUser)
+            ->get('/administrasi')
+            ->assertRedirect(route('administrasi.login'));
+        $this->assertGuest('web');
+
+        // 3. Authenticated admin signs in via /administrasi/login and opens full /administrasi modules
+        $this->post(route('administrasi.login.submit'), [
+            'login' => 'kaprodi-adm@unsil.ac.id',
+            'password' => 'rahasia123',
+        ])->assertRedirect(route('administrasi'));
+        $this->assertAuthenticatedAs($admin, 'web');
+
+        $this->get('/administrasi')
+            ->assertOk()
+            ->assertSee('Monitoring Skripsi')
+            ->assertSee('Surat Prodi Teknik Sipil')
+            ->assertSee('Surat Undangan')
+            ->assertSee('Data Mahasiswa')
+            ->assertSee('Rekap Dosen')
+            ->assertSee('Referensi')
+            ->assertSee('Keluar')
+            ->assertSee('id="filterAngkatan"', false)
+            ->assertSee('id="sortAngkatan"', false)
+            ->assertSee('id="letterAttachment"', false)
+            ->assertSee('id="letterNip"', false)
+            ->assertSee('id="letterOutputMode"', false)
+            ->assertSee('id="letterRoleFilter"', false)
+            ->assertSee('id="letterRecipientSearch"', false)
+            ->assertSee('id="qStudent"', false)
+            ->assertSee('id="qYthFilter"', false)
+            ->assertSee('id="qPurpose"', false)
+            ->assertSee('syncQuickFieldsToGeneralLetter', false)
+            ->assertSee('id="generalTemplateSelect"', false)
+            ->assertSee('data-general-preset="undangan_ujian"', false)
+            ->assertSee('Isi identitas', false)
+            ->assertSee('Data mahasiswa', false)
+            ->assertSee('Undangan ujian', false)
+            ->assertSee('Penyesuaian', false)
+            ->assertSee('formatLetterRecipientBlock', false)
+            ->assertSee('Ujian Hasil Penelitian', false)
+            ->assertSee('198008032015041003', false)
+            ->assertSee('Penguji Utama', false)
+            ->assertSee('makeCollectiveLetterPage', false)
+            ->assertSee('CATATAN:', false)
+            ->assertSee('letter-preview-desk', false)
+            ->assertSee('renderLetterMetaHeader', false)
+            ->assertSee('formatGeneralLetterBody', false)
+            ->assertSee('Dosen Pembimbing I', false)
+            ->assertSee('Dosen Penguji II', false)
+            ->assertSee('kop-surat-unsil.png', false)
+            ->assertSee('Andhy Romdani')
+            ->assertDontSee('Muat dari Arsip Surat Prodi...')
+            ->assertDontSee('Izin Kerja Praktik (KP)')
+            ->assertDontSee('permohonan izin KP/PKL')
+            ->assertDontSee('Tersinkron Admin DB')
+            ->assertDontSee('Kelola di Admin')
+            ->assertDontSee('Mode Pratinjau');
+
         app()->setLocale('id');
 
         Livewire::test(CreateSkripsiMonitoring::class)

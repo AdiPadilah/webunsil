@@ -225,4 +225,47 @@ class LayananAuthIsolationTest extends TestCase
             ->assertRedirect(route('layanan'));
         $this->assertGuest('layanan');
     }
+
+    public function test_administrasi_requires_admin_login_and_isolates_mahasiswa(): void
+    {
+        $mahasiswa = User::factory()->create([
+            'email' => 'mhs-adm@student.unsil.ac.id',
+            'npm' => '217002199',
+            'role' => User::ROLE_MAHASISWA,
+            'password' => 'rahasia123',
+            'is_active' => true,
+            'is_verified' => true,
+        ]);
+
+        $admin = User::factory()->create([
+            'email' => 'admin-adm@unsil.ac.id',
+            'role' => User::ROLE_ADMIN,
+            'password' => 'admin12345',
+            'is_active' => true,
+        ]);
+
+        $this->get('/administrasi')->assertRedirect(route('administrasi.login'));
+
+        $this->post(route('administrasi.login.submit'), [
+            'login' => 'mhs-adm@student.unsil.ac.id',
+            'password' => 'rahasia123',
+        ])->assertRedirect();
+        $this->assertGuest('web');
+
+        $this->actingAs($mahasiswa, 'layanan')
+            ->get('/administrasi')
+            ->assertRedirect(route('administrasi.login'));
+        $this->assertGuest('web');
+
+        $this->post(route('administrasi.login.submit'), [
+            'login' => 'admin-adm@unsil.ac.id',
+            'password' => 'admin12345',
+        ])->assertRedirect(route('administrasi'));
+        $this->assertAuthenticatedAs($admin, 'web');
+
+        $this->get('/administrasi')->assertOk()->assertSee('Monitoring Skripsi');
+
+        $this->post(route('administrasi.logout'))->assertRedirect(route('administrasi.login'));
+        $this->assertGuest('web');
+    }
 }

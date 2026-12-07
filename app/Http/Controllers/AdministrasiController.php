@@ -5,18 +5,94 @@ namespace App\Http\Controllers;
 use App\Models\AdministrasiSurat;
 use App\Models\SiteSetting;
 use App\Models\SkripsiMonitoring;
+use App\Models\User;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 class AdministrasiController extends Controller
 {
-    public function index(Request $request): Response
+    public function showLogin(Request $request): Response|RedirectResponse
     {
+        $user = Auth::guard('web')->user();
+
+        if (Auth::guard('web')->check() && $user instanceof User && $user->isAdmin() && $user->is_active) {
+            return redirect()->route('administrasi');
+        }
+
+        return response()
+            ->view('pages.administrasi-login')
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
+            ->header('Pragma', 'no-cache');
+    }
+
+    public function login(Request $request): RedirectResponse
+    {
+        $credentials = $request->validate([
+            'login' => ['required', 'string'],
+            'password' => ['required', 'string'],
+        ]);
+
+        $login = trim($credentials['login']);
+        $user = User::query()
+            ->where('email', $login)
+            ->orWhere('name', $login)
+            ->first();
+
+        if (! $user || ! Hash::check($credentials['password'], $user->password)) {
+            return back()
+                ->withInput()
+                ->with('login_error', 'Email / nama atau kata sandi tidak sesuai.');
+        }
+
+        if (! $user->is_active) {
+            return back()
+                ->withInput()
+                ->with('login_error', 'Akun Anda dinonaktifkan. Hubungi Administrator Prodi.');
+        }
+
+        if (! $user->isAdmin()) {
+            return back()
+                ->withInput()
+                ->with('login_error', 'Hanya akun Admin / Pengelola Prodi yang dapat mengakses menu Administrasi.');
+        }
+
+        Auth::guard('web')->login($user, (bool) $request->boolean('remember'));
+        $request->session()->regenerate();
+
+        return redirect()->intended(route('administrasi'));
+    }
+
+    public function logout(Request $request): RedirectResponse
+    {
+        Auth::guard('web')->logout();
+        $request->session()->regenerateToken();
+
+        return redirect()
+            ->route('administrasi.login')
+            ->with('info', 'Anda telah keluar dari sesi Administrasi.');
+    }
+
+    public function index(Request $request): Response|RedirectResponse
+    {
+        $user = Auth::guard('web')->user();
+
+        if (! Auth::guard('web')->check() || ! $user instanceof User || ! $user->isAdmin() || ! $user->is_active) {
+            if (Auth::guard('web')->check()) {
+                Auth::guard('web')->logout();
+            }
+
+            return redirect()
+                ->guest(route('administrasi.login'))
+                ->with('info', 'Silakan masuk terlebih dahulu untuk mengakses Administrasi.');
+        }
+
         $setting = SiteSetting::current();
-        $canManageDb = Auth::guard('web')->check() && (bool) Auth::guard('web')->user()?->isAdmin();
+        $canManageDb = true;
 
         $students = SkripsiMonitoring::published()
             ->orderBy('urutan')

@@ -388,7 +388,6 @@
                         <div class="dropdown-menu hidden absolute top-full left-0 min-w-60 w-max bg-white border border-slate-200 shadow-2xl rounded-xl py-2 z-50 text-slate-800">
                             <a href="{{ route('kurikulum') }}" class="nav-link block px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('kurikulum') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">Kurikulum</a>
                             <a href="{{ route('kalender-akademik') }}" class="nav-link block px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('kalender-akademik') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">Kalender Akademik</a>
-                            <a href="{{ route('administrasi') }}" class="nav-link block px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('administrasi') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">Administrasi</a>
                             <a href="{{ route('layanan') }}" class="nav-link block px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('layanan') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">Layanan Terpadu</a>
                             <div class="border-t border-slate-100 my-1"></div>
                             <div class="relative sub-dropdown">
@@ -426,6 +425,11 @@
                                     <a href="{{ route('informasi-proses-publikasi') }}" class="nav-link block px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('informasi-proses-publikasi') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">Informasi Proses Publikasi</a>
                                 </div>
                             </div>
+                            <div class="border-t border-slate-100 my-1"></div>
+                            <a href="{{ route('administrasi') }}" class="nav-link flex items-center justify-between gap-3 px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('administrasi', 'administrasi.login') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">
+                                <span>Administrasi</span>
+                                <i class="fa-solid fa-lock text-[10px] text-slate-400"></i>
+                            </a>
                         </div>
                     </div>
 
@@ -540,10 +544,9 @@
             <a href="{{ route('dosen') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('dosen') ? 'text-amber-400 font-bold' : '' }}">&mdash; Dosen</a>
             <a href="{{ route('tenaga-kependidikan') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('tenaga-kependidikan', 'tenaga-kependidikan.show') ? 'text-amber-400 font-bold' : '' }}">&mdash; Tenaga Kependidikan</a>
 
-            <span class="block py-2 border-b border-slate-800 cursor-default select-none {{ request()->routeIs('kurikulum', 'kalender-akademik', 'administrasi', 'layanan', 'kerja-praktik', 'daftar-kerja-praktik', 'dokumentasi-kerja-praktik', 'alur-pengurusan-kp-skripsi', 'alur-pengurusan-kerja-praktik', 'alur-pengurusan-skripsi', 'jadwal-sidang-skripsi', 'seminar-proposal', 'seminar-hasil', 'sidang-akhir', 'alur-kelulusan-jalur-publikasi', 'naskah-akademik-kelulusan-jalur-publikasi', 'informasi-proses-publikasi') ? 'text-amber-400 font-bold' : '' }}">Akademik</span>
+            <span class="block py-2 border-b border-slate-800 cursor-default select-none {{ request()->routeIs('kurikulum', 'kalender-akademik', 'administrasi', 'administrasi.login', 'layanan', 'kerja-praktik', 'daftar-kerja-praktik', 'dokumentasi-kerja-praktik', 'alur-pengurusan-kp-skripsi', 'alur-pengurusan-kerja-praktik', 'alur-pengurusan-skripsi', 'jadwal-sidang-skripsi', 'seminar-proposal', 'seminar-hasil', 'sidang-akhir', 'alur-kelulusan-jalur-publikasi', 'naskah-akademik-kelulusan-jalur-publikasi', 'informasi-proses-publikasi') ? 'text-amber-400 font-bold' : '' }}">Akademik</span>
             <a href="{{ route('kurikulum') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('kurikulum') ? 'text-amber-400 font-bold' : '' }}">&mdash; Kurikulum</a>
             <a href="{{ route('kalender-akademik') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('kalender-akademik') ? 'text-amber-400 font-bold' : '' }}">&mdash; Kalender Akademik</a>
-            <a href="{{ route('administrasi') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('administrasi') ? 'text-amber-400 font-bold' : '' }}">&mdash; Administrasi</a>
             <a href="{{ route('layanan') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('layanan') ? 'text-amber-400 font-bold' : '' }}">&mdash; Layanan Terpadu</a>
             <span class="block py-1.5 pl-4 border-b border-slate-800 text-xs cursor-default select-none {{ request()->routeIs('kerja-praktik', 'daftar-kerja-praktik', 'dokumentasi-kerja-praktik', 'alur-pengurusan-kerja-praktik') ? 'text-amber-400 font-bold' : 'text-slate-400' }}">&mdash; Kerja Praktik</span>
             <a href="{{ route('alur-pengurusan-kerja-praktik') }}" class="nav-link block py-1.5 pl-8 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('alur-pengurusan-kerja-praktik') ? 'text-amber-400 font-bold' : '' }}">&bull; Alur Pengurusan Kerja Praktik</a>
@@ -559,6 +562,7 @@
             <a href="{{ route('alur-kelulusan-jalur-publikasi') }}" class="nav-link block py-1.5 pl-8 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('alur-kelulusan-jalur-publikasi') ? 'text-amber-400 font-bold' : '' }}">&bull; Alur Kelulusan Jalur Publikasi</a>
             <a href="{{ route('naskah-akademik-kelulusan-jalur-publikasi') }}" class="nav-link block py-1.5 pl-8 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('naskah-akademik-kelulusan-jalur-publikasi') ? 'text-amber-400 font-bold' : '' }}">&bull; Naskah Akademik Kelulusan Jalur Publikasi</a>
             <a href="{{ route('informasi-proses-publikasi') }}" class="nav-link block py-1.5 pl-8 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('informasi-proses-publikasi') ? 'text-amber-400 font-bold' : '' }}">&bull; Informasi Proses Publikasi</a>
+            <a href="{{ route('administrasi') }}" class="nav-link flex items-center justify-between py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('administrasi', 'administrasi.login') ? 'text-amber-400 font-bold' : '' }}"><span>&mdash; Administrasi</span><i class="fa-solid fa-lock text-[10px]"></i></a>
 
             <span class="block py-2 border-b border-slate-800 cursor-default select-none {{ request()->routeIs('laboratorium', 'kelas', 'aula', 'auditorium', 'ruang-seminar', 'ruang-sidang', 'ruang-rapat', 'ruang-konsentrasi-keahlian', 'ruang-komunal-mahasiswa', 'kantin') ? 'text-amber-400 font-bold' : '' }}">Fasilitas</span>
             <a href="{{ route('laboratorium') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('laboratorium') ? 'text-amber-400 font-bold' : '' }}">&mdash; Laboratorium</a>

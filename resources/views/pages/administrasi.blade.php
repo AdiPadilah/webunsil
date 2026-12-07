@@ -333,19 +333,40 @@
 
 @section('content')
     <section class="adm-hero bg-[#0B2A4A] text-white py-12 md:py-16 border-b border-blue-950 no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav class="flex items-center gap-2 text-xs text-amber-400 mb-3 font-medium">
-                <a href="{{ route('home') }}" class="hover:underline flex items-center gap-1.5 text-slate-300 hover:text-amber-400 transition">
-                    <i class="fa-solid fa-house text-[10px]"></i> Beranda
-                </a>
-                <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
-                <a href="{{ route('akademik') }}" class="hover:underline text-slate-300 hover:text-amber-400 transition">Akademik</a>
-                <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
-                <span class="text-slate-200">Administrasi</span>
-            </nav>
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white">
-                Administrasi
-            </h1>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+                <nav class="flex items-center gap-2 text-xs text-amber-400 mb-3 font-medium">
+                    <a href="{{ route('home') }}" class="hover:underline flex items-center gap-1.5 text-slate-300 hover:text-amber-400 transition">
+                        <i class="fa-solid fa-house text-[10px]"></i> Beranda
+                    </a>
+                    <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
+                    <a href="{{ route('akademik') }}" class="hover:underline text-slate-300 hover:text-amber-400 transition">Akademik</a>
+                    <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
+                    <span class="text-slate-200">Administrasi</span>
+                </nav>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white">
+                    Administrasi
+                </h1>
+            </div>
+            @php($admUser = Auth::guard('web')->user())
+            @if ($admUser)
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-slate-100 font-semibold">
+                        <i class="fa-solid fa-user-shield text-amber-400"></i>
+                        <span>{{ $admUser->name }}</span>
+                        <span class="px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 text-[10px] font-bold">{{ $admUser->role_label }}</span>
+                    </span>
+                    <a href="{{ url('/admin') }}" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold transition">
+                        Panel Admin
+                    </a>
+                    <form action="{{ route('administrasi.logout') }}" method="POST" class="inline">
+                        @csrf
+                        <button type="submit" class="px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-300/30 text-rose-100 font-semibold transition">
+                            Keluar
+                        </button>
+                    </form>
+                </div>
+            @endif
         </div>
     </section>
 
