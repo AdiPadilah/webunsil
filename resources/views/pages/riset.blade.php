@@ -4,6 +4,17 @@
 @section('meta_description', 'Kemitraan strategis industri BUMN, instansi pemerintah PUPR, asosiasi profesi PII, riset unggulan dosen, dan PKM Teknik Sipil FT UNSIL.')
 
 @section('content')
+@php
+    $setting = $siteSetting ?? \App\Models\SiteSetting::current();
+    $kolaborasiCards = $setting->resolvedRepeater('riset_kolaborasi_cards', 'judul');
+    $penelitianPoin = $setting->resolvedRepeater('riset_penelitian_poin', 'poin');
+    $pkmPoin = $setting->resolvedRepeater('riset_pkm_poin', 'poin');
+    $kolabBadge = static fn (string $color): string => match ($color) {
+        'amber' => 'bg-amber-100 text-amber-700',
+        'emerald' => 'bg-emerald-100 text-emerald-700',
+        default => 'bg-blue-100 text-[#0070BA]',
+    };
+@endphp
 
     {{-- Hero --}}
     <section class="bg-[#0B2A4A] text-white py-12 md:py-16 border-b border-blue-950">
@@ -37,44 +48,28 @@
 
                 {{-- Foto kiri --}}
                 <div class="relative rounded-xl overflow-hidden min-h-[320px] bg-slate-100 border border-slate-200">
-                    <img loading="lazy" src="{{ asset('images/unsil-kunjungan-leuwikeris.jpeg') }}" alt="Kerja Sama Industri"
+                    <img loading="lazy" src="{{ $setting->resolvedMediaUrl('riset_kolaborasi_foto', 'images/unsil-kunjungan-leuwikeris.jpeg') }}" alt="Kerja Sama Industri"
                          class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-t from-[#0B2A4A]/90 via-[#0B2A4A]/30 to-transparent"></div>
                     <div class="absolute bottom-6 left-6 right-6 text-white">
-                        <h3 class="text-xl font-bold leading-tight">Kunjungan &amp; Studi Lapangan Bersama Industri</h3>
-                        <p class="text-slate-300 text-xs mt-1.5 leading-relaxed">Sinergi perkuliahan dengan proyek infrastruktur nyata bersama kontraktor dan pengelola bendungan.</p>
+                        <h3 class="text-xl font-bold leading-tight">{{ $setting->resolvedText('riset_kolaborasi_judul') }}</h3>
+                        <p class="text-slate-300 text-xs mt-1.5 leading-relaxed">{{ $setting->resolvedText('riset_kolaborasi_deskripsi') }}</p>
                     </div>
                 </div>
 
                 {{-- 3 kartu kanan --}}
                 <div class="flex flex-col gap-4">
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 flex items-start gap-4 hover-lift">
-                        <div class="w-10 h-10 rounded-lg bg-blue-100 text-[#0070BA] flex items-center justify-center text-lg shrink-0">
-                            <i class="fa-solid fa-building-flag"></i>
+                    @foreach ($kolaborasiCards as $card)
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 flex items-start gap-4 hover-lift">
+                            <div class="w-10 h-10 rounded-lg {{ $kolabBadge((string) ($card['warna'] ?? 'blue')) }} flex items-center justify-center text-lg shrink-0">
+                                <i class="{{ $card['ikon'] ?? 'fa-solid fa-building-flag' }}"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-sm">{{ $card['judul'] }}</h3>
+                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">{{ $card['deskripsi'] ?? '' }}</p>
+                            </div>
                         </div>
-                        <div>
-                            <h3 class="font-bold text-slate-900 text-sm">BUMN &amp; Kontraktor Nasional</h3>
-                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Program magang industri bersertifikat MBKM, rekrutmen lulusan, serta kuliah tamu pakar konstruksi nasional.</p>
-                        </div>
-                    </div>
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 flex items-start gap-4 hover-lift">
-                        <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-lg shrink-0">
-                            <i class="fa-solid fa-landmark"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-slate-900 text-sm">Instansi Pemerintah &amp; Dinas PUPR</h3>
-                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Sinergi bersama Dinas Bina Marga & Penataan Ruang, BBWS Citanduy, dan Pemda dalam kajian infrastruktur dan mitigasi SDA.</p>
-                        </div>
-                    </div>
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 flex items-start gap-4 hover-lift">
-                        <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg shrink-0">
-                            <i class="fa-solid fa-certificate"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-slate-900 text-sm">Asosiasi Profesi PII &amp; LPJK</h3>
-                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Dukungan pembinaan sertifikasi kompetensi keinsinyuran dan sertifikat keahlian kerja konstruksi bagi lulusan.</p>
-                        </div>
-                    </div>
+                    @endforeach
                 </div>
             </div>
         </div>
@@ -96,28 +91,18 @@
                 <div id="penelitian" class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm flex flex-col justify-between hover-lift">
                     <div>
                         <div class="h-48 overflow-hidden bg-slate-100">
-                            <img loading="lazy" src="{{ asset('images/unsil-seminar-hathi-air.jpg') }}" alt="Fokus Penelitian Dosen"
+                            <img loading="lazy" src="{{ $setting->resolvedMediaUrl('riset_penelitian_foto', 'images/unsil-seminar-hathi-air.jpg') }}" alt="Fokus Penelitian Dosen"
                                  class="w-full h-full object-cover">
                         </div>
                         <div class="p-6">
                             <h3 class="text-lg font-bold text-slate-900 mb-3">Fokus Penelitian Dosen</h3>
                             <ul class="space-y-2.5 text-xs text-slate-600">
-                                <li class="flex items-start gap-2.5">
-                                    <span class="text-[#0070BA] font-bold">&bull;</span>
-                                    <span>Pemanfaatan fly ash dan geopolimer untuk beton berkelanjutan ramah lingkungan beremisi karbon rendah.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="text-[#0070BA] font-bold">&bull;</span>
-                                    <span>Stabilisasi tanah lempung ekspansif dengan bahan tambah mineral lokal untuk fondasi dan perkuatan lereng.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="text-[#0070BA] font-bold">&bull;</span>
-                                    <span>Kajian kinerja campuran aspal panas daur ulang (Reclaimed Asphalt Pavement) untuk konstruksi jalan raya.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="text-[#0070BA] font-bold">&bull;</span>
-                                    <span>Pemodelan hidraulik limpasan hujan dan tata kelola drainase perkotaan adaptif terhadap perubahan iklim.</span>
-                                </li>
+                                @foreach ($penelitianPoin as $item)
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="text-[#0070BA] font-bold">&bull;</span>
+                                        <span>{{ $item['poin'] }}</span>
+                                    </li>
+                                @endforeach
                             </ul>
                         </div>
                     </div>
@@ -133,28 +118,18 @@
                 <div id="pengabdian" class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm flex flex-col justify-between hover-lift">
                     <div>
                         <div class="h-48 overflow-hidden bg-slate-100">
-                            <img loading="lazy" src="{{ asset('images/event-1.jpg') }}" alt="Pengabdian Kepada Masyarakat"
+                            <img loading="lazy" src="{{ $setting->resolvedMediaUrl('riset_pkm_foto', 'images/event-1.jpg') }}" alt="Pengabdian Kepada Masyarakat"
                                  class="w-full h-full object-cover">
                         </div>
                         <div class="p-6">
                             <h3 class="text-lg font-bold text-slate-900 mb-3">Pengabdian Kepada Masyarakat (PKM)</h3>
                             <ul class="space-y-2.5 text-xs text-slate-600">
-                                <li class="flex items-start gap-2.5">
-                                    <span class="text-amber-600 font-bold">&bull;</span>
-                                    <span>Pendampingan teknis pembangunan dan pemeliharaan sarana jembatan perintis dan jalan desa.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="text-amber-600 font-bold">&bull;</span>
-                                    <span>Sosialisasi dan pelatihan konstruksi rumah sederhana tahan gempa bagi tukang bangunan dan warga.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="text-amber-600 font-bold">&bull;</span>
-                                    <span>Perencanaan saluran drainase penanggulangan genangan air dan penataan sanitasi pemukiman warga.</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="text-amber-600 font-bold">&bull;</span>
-                                    <span>Edukasi mitigasi risiko tanah longsor bagi warga di perbukitan rawan bencana Priangan Timur.</span>
-                                </li>
+                                @foreach ($pkmPoin as $item)
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="text-amber-600 font-bold">&bull;</span>
+                                        <span>{{ $item['poin'] }}</span>
+                                    </li>
+                                @endforeach
                             </ul>
                         </div>
                     </div>

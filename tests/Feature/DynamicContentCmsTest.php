@@ -3016,4 +3016,183 @@ class DynamicContentCmsTest extends TestCase
         $this->assertFileExists(public_path('documents/kalender-akademik/sk-kalender-akademik-2016-2017.pdf'));
         $this->assertFileExists(public_path('documents/pedoman-akademik/peraturan-rektor-8-tahun-2026-pedoman-akademik-unsil.pdf'));
     }
+
+    public function test_kalender_kkn_homepage_and_hub_pages_sync_with_admin_cms(): void
+    {
+        Storage::fake('public');
+
+        $admin = User::factory()->create([
+            'role' => User::ROLE_ADMIN,
+            'is_active' => true,
+            'is_verified' => true,
+        ]);
+        $this->actingAs($admin);
+        app()->setLocale('id');
+
+        // 1. Kalender & Pedoman Akademik CRUD + Real-Time Sync
+        $this->assertSame(12, KalenderAkademik::count());
+
+        Livewire::test(CreateKalenderAkademik::class)
+            ->assertOk()
+            ->fillForm([
+                'kategori' => KalenderAkademik::KATEGORI_KALENDER,
+                'tahun_akademik' => '2027/2028',
+                'judul' => 'Kalender Akademik UNSIL TA 2027/2028',
+                'nomor_dokumen' => 'SK Rektor Terbaru 2027',
+                'status_label' => 'Rancangan',
+                'is_active' => false,
+                'file_pdf' => [UploadedFile::fake()->create('kalender-2027.pdf', 128, 'application/pdf')],
+                'urutan' => 0,
+                'is_published' => false,
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(KalenderAkademikResource::getUrl('index'));
+
+        $kalender = KalenderAkademik::where('tahun_akademik', '2027/2028')->firstOrFail();
+
+        $this->get('/kalender-akademik')
+            ->assertOk()
+            ->assertDontSee('Kalender Akademik UNSIL TA 2027/2028');
+
+        Livewire::test(EditKalenderAkademik::class, ['record' => $kalender->getKey()])
+            ->assertOk()
+            ->fillForm([
+                'is_published' => true,
+                'is_active' => true,
+            ])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->get('/kalender-akademik')
+            ->assertOk()
+            ->assertSee('Kalender Akademik UNSIL TA 2027/2028')
+            ->assertSee('SK Rektor Terbaru 2027');
+
+        Livewire::test(ListKalenderAkademiks::class)
+            ->assertOk()
+            ->assertCanSeeTableRecords([$kalender])
+            ->callTableAction('delete', $kalender);
+
+        $this->assertDatabaseMissing('kalender_akademiks', ['id' => $kalender->id]);
+
+        // 2. Program KKN CRUD + Pre-Seeded Photo Focus Preservation
+        $seededKkn = KknActivity::firstOrFail();
+        $this->assertSame(1, KknActivity::count());
+
+        Livewire::test(EditKknActivity::class, ['record' => $seededKkn->getKey()])
+            ->assertOk()
+            ->fillForm([
+                'meta_info' => 'Tasikmalaya, 5 Desember 2026 · Daring LPPM UNSIL',
+            ])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->get('/kkn')
+            ->assertOk()
+            ->assertSee('Tasikmalaya, 5 Desember 2026 · Daring LPPM UNSIL')
+            ->assertSee('images/kkn-2026/foto-bimbingan-1.jpg')
+            ->assertSee('object-position: 50% 62%;');
+
+        Livewire::test(CreateKknActivity::class)
+            ->assertOk()
+            ->fillForm([
+                'periode' => 'Periode 2 T.A. 2026/2027',
+                'meta_info' => 'Tasikmalaya, 10 Maret 2027',
+                'judul' => 'Pembekalan KKN Tematik Infrastruktur Desa 2027',
+                'ringkasan' => '<p>Kegiatan pembekalan mahasiswa Teknik Sipil sebelum penerjunan ke lapangan.</p>',
+                'urutan' => 2,
+                'is_published' => false,
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(KknActivityResource::getUrl('index'));
+
+        $newKkn = KknActivity::where('periode', 'Periode 2 T.A. 2026/2027')->firstOrFail();
+
+        $this->get('/kkn')
+            ->assertOk()
+            ->assertDontSee('Pembekalan KKN Tematik Infrastruktur Desa 2027');
+
+        Livewire::test(EditKknActivity::class, ['record' => $newKkn->getKey()])
+            ->assertOk()
+            ->fillForm(['is_published' => true])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->get('/kkn')
+            ->assertOk()
+            ->assertSee('Pembekalan KKN Tematik Infrastruktur Desa 2027');
+
+        Livewire::test(ListKknActivities::class)
+            ->assertOk()
+            ->assertCanSeeTableRecords([$newKkn])
+            ->callTableAction('delete', $newKkn);
+
+        $this->assertDatabaseMissing('kkn_activities', ['id' => $newKkn->id]);
+
+        // 3. SiteSetting (Beranda Hero/Kartu, Lokasi, Footer, Halaman Hub, & Ikatan Alumni)
+        $setting = SiteSetting::firstOrCreate([], SiteSetting::defaults());
+
+        Livewire::test(EditSiteSetting::class, ['record' => $setting->getKey()])
+            ->assertOk()
+            ->fillForm([
+                'hero_subjudul' => 'Fakultas Teknik UNSIL Tasikmalaya',
+                'lokasi_judul' => 'Kampus 2 Mugarsari FT UNSIL',
+                'footer_alamat' => 'Mugarsari Tamansari Tasikmalaya 46196',
+                'akademik_bidang_intro' => 'Lima pilar keahlian utama kurikulum OBE Teknik Sipil UNSIL.',
+                'riset_kolaborasi_judul' => 'Kolaborasi Riset & Praktisi Industri Terpadu',
+                'mahasiswa_alumni_hms_sorotan' => 'Prestasi kejuaraan jembatan balsa, beton nasional, dan PKM.',
+                'alumni_judul' => 'Jejaring Alumni Profesional IKATSI UNSIL',
+            ])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Fakultas Teknik UNSIL Tasikmalaya')
+            ->assertSee('Capaian Pembelajaran Lulusan')
+            ->assertSee('SCIENCE: Bridge Competition')
+            ->assertSee('Kampus 2 Mugarsari FT UNSIL')
+            ->assertSee('Mugarsari Tamansari Tasikmalaya 46196');
+
+        $this->get('/akademik')
+            ->assertOk()
+            ->assertSee('Lima pilar keahlian utama kurikulum OBE Teknik Sipil UNSIL.')
+            ->assertSee('Rekayasa Struktur dan Bahan');
+
+        $this->get('/fasilitas')
+            ->assertOk()
+            ->assertSee('Sarana Kampus Terpadu')
+            ->assertSee('Konsentrasi Bidang Keahlian (KBK)');
+
+        $this->get('/riset')
+            ->assertOk()
+            ->assertSee('Kolaborasi Riset &amp; Praktisi Industri Terpadu', false)
+            ->assertSee('BUMN &amp; Kontraktor Nasional', false);
+
+        $this->get('/mahasiswa-alumni')
+            ->assertOk()
+            ->assertSee('Prestasi kejuaraan jembatan balsa, beton nasional, dan PKM.');
+
+        $this->get('/ikatan-alumni')
+            ->assertOk()
+            ->assertSee('Jejaring Alumni Profesional IKATSI UNSIL');
+
+        // 4. Legacy /berita/{slug} Route Synchronizes with DB Article Record
+        $this->seed(\Database\Seeders\ArticleSeeder::class);
+        $taiwanArticle = Article::where('slug', 'seminar-internasional-indonesia-taiwan-2026')->firstOrFail();
+
+        $taiwanArticle->update([
+            'title' => 'Seminar Internasional Indonesia - Taiwan NCKU (Edisi Diperbarui Admin)',
+        ]);
+
+        $this->get('/berita/seminar-internasional-indonesia-taiwan-2026')
+            ->assertOk()
+            ->assertSee('Seminar Internasional Indonesia - Taiwan NCKU (Edisi Diperbarui Admin)');
+
+        $taiwanArticle->update(['is_published' => false]);
+
+        $this->get('/berita/seminar-internasional-indonesia-taiwan-2026')->assertNotFound();
+    }
 }

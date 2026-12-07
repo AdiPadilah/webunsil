@@ -38,27 +38,26 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm reveal">
                 <div class="lg:col-span-5">
                     <div class="rounded-xl overflow-hidden bg-slate-100 border border-slate-200 aspect-[4/3]">
-                        <img loading="lazy" src="{{ asset('images/wisuda-unsil.jpg') }}"
-                             alt="Ikatan Alumni Teknik Sipil (IKATSI) Universitas Siliwangi"
+                        <img loading="lazy" src="{{ $setting->resolvedMediaUrl('alumni_foto', 'images/wisuda-unsil.jpg') }}"
+                             alt="{{ $setting->resolvedText('alumni_label') }}"
                              class="w-full h-full object-cover"
                              onerror="this.src='{{ asset('images/gedung-rektorat-unsil.jpg') }}'">
                     </div>
                 </div>
                 <div class="lg:col-span-7 space-y-4">
                     <span class="text-xs text-[#0070BA] font-semibold uppercase tracking-wider block">
-                        IKATSI Universitas Siliwangi
+                        {{ $setting->resolvedText('alumni_label') }}
                     </span>
                     <h2 class="text-2xl sm:text-3xl font-bold text-[#0B2A4A] font-heading">
-                        Menghubungkan Lulusan di Industri Konstruksi &amp; Pemerintahan
+                        {{ $setting->resolvedText('alumni_judul') }}
                     </h2>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Ikatan Alumni Teknik Sipil (IKATSI) UNSIL mewadahi jejaring lulusan Sarjana Teknik (S.T.) yang berkarier di BUMN konstruksi nasional (Wika, PT PP, Adhi Karya, Waskita, Hutama Karya), instansi pemerintah dan Kementerian PUPR, konsultan perencana maupun pengawas, perbankan, serta kontraktor mandiri.
-                    </p>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Sinergi antara alumni dan Program Studi berperan aktif dalam pembekalan karier lulusan baru serta penyelarasan kompetensi akademik dengan kebutuhan industri jasa konstruksi.
-                    </p>
+                    @foreach ($setting->alumniDeskripsiParagraphs() as $paragraph)
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            {{ $paragraph }}
+                        </p>
+                    @endforeach
                     <div class="pt-2 flex flex-wrap items-center gap-3">
-                        <a href="{{ route('berita.wisuda-sarjana') }}"
+                        <a href="{{ $setting->resolvedUrlPath($setting->resolvedText('alumni_berita_url'), '/berita/pelepasan-calon-wisudawan-teknik-sipil') }}"
                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0070BA] hover:bg-[#005a96] text-white text-xs font-semibold transition shadow-sm">
                             <i class="fa-solid fa-graduation-cap text-[11px] text-amber-300"></i>
                             <span>Berita Pelepasan Wisudawan</span>

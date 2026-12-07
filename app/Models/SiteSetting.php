@@ -22,6 +22,15 @@ class SiteSetting extends Model
             'misi_items' => 'array',
             'sejarah_stats' => 'array',
             'sejarah_tonggak' => 'array',
+            'home_prodi_cards' => 'array',
+            'home_kegiatan_cards' => 'array',
+            'lokasi_transportasi' => 'array',
+            'akademik_menu_cards' => 'array',
+            'akademik_bidang_cards' => 'array',
+            'fasilitas_items' => 'array',
+            'riset_kolaborasi_cards' => 'array',
+            'riset_penelitian_poin' => 'array',
+            'riset_pkm_poin' => 'array',
         ];
     }
 
@@ -130,6 +139,265 @@ class SiteSetting extends Model
                     'gaya' => 'gold',
                 ],
             ],
+            'hero_foto' => 'images/gedung-rektorat-unsil.jpg',
+            'hero_judul' => 'Program Studi',
+            'hero_judul_sorotan' => 'Teknik Sipil',
+            'hero_subjudul' => 'Fakultas Teknik Universitas Siliwangi',
+            'hero_deskripsi' => 'Mengembangkan ilmu pengetahuan, teknologi, dan inovasi untuk menjawab tantangan di bidang infrastruktur, teknologi, dan lingkungan. Menghadirkan gagasan, penelitian, dan karya rekayasa yang mendorong terciptanya infrastruktur yang tangguh, cerdas, dan berkelanjutan.',
+            'home_prodi_cards' => [
+                [
+                    'judul' => 'Capaian Pembelajaran Lulusan',
+                    'deskripsi' => 'Capaian Pembelajaran Lulusan mahasiswa Program Studi Teknik Sipil Universitas Siliwangi.',
+                    'foto' => 'images/unsil-campus-hd.jpg',
+                    'fallback' => 'https://images.unsplash.com/photo-1541888946425-d0fbb18615f8?q=80&w=600',
+                    'tautan_url' => '/kurikulum',
+                ],
+                [
+                    'judul' => 'Profil Profesional Mandiri',
+                    'deskripsi' => 'Cerminan pencapaian kualitas yang diharapkan dari lulusan Teknik Sipil UNSIL.',
+                    'foto' => 'images/wisuda-unsil.jpg',
+                    'fallback' => 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=600',
+                    'tautan_url' => '/visi-misi',
+                ],
+                [
+                    'judul' => 'Prestasi Mahasiswa',
+                    'deskripsi' => 'Prestasi dan capaian membanggakan mahasiswa Teknik Sipil di tingkat nasional dan regional.',
+                    'foto' => 'images/hms-unsil.jpg',
+                    'fallback' => 'images/event-2.jpg',
+                    'tautan_url' => '/prestasi-mahasiswa',
+                ],
+            ],
+            'home_kegiatan_cards' => [
+                [
+                    'tanggal' => '',
+                    'judul' => 'SCIENCE: Bridge Competition',
+                    'deskripsi' => 'Ajang tahunan bergengsi National Bridge Design Competition & Lomba Kuat Tekan Beton.',
+                    'foto' => 'images/event-1.jpg',
+                    'fallback' => 'https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?q=80&w=600',
+                    'tautan_url' => '/himpunan-mahasiswa',
+                ],
+                [
+                    'tanggal' => '',
+                    'judul' => 'Organisasi HMS FT UNSIL',
+                    'deskripsi' => 'Wadah pengembangan kepemimpinan, keprofesian, dan solidaritas mahasiswa Teknik Sipil UNSIL.',
+                    'foto' => 'images/hms-unsil.jpg',
+                    'fallback' => 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=600',
+                    'tautan_url' => '/himpunan-mahasiswa',
+                ],
+                [
+                    'tanggal' => '12 Oktober 2026',
+                    'judul' => 'Seminar Internasional Indonesia-Taiwan',
+                    'deskripsi' => '"Bridging Futures" — Peluang studi S2 & S3 di Taiwan bersama Yanuar Haryanto, Ph.D. dari NCKU.',
+                    'foto' => 'images/seminar-taiwan-ncku.jpg',
+                    'fallback' => 'images/seminar-taiwan-ncku.jpg',
+                    'tautan_url' => '/berita/seminar-internasional-indonesia-taiwan-2026',
+                ],
+            ],
+            'lokasi_judul' => 'UNSIL Kampus 2 Mugarsari — Fakultas Teknik',
+            'lokasi_subjudul' => 'Universitas Siliwangi, Tasikmalaya, Jawa Barat',
+            'lokasi_alamat' => 'Jl. Mugarsari, Kelurahan Mugarsari, Kec. Tamansari, Kota Tasikmalaya, Jawa Barat 46196',
+            'lokasi_maps_url' => 'https://maps.app.goo.gl/szSbqfg9FWsZnMc67',
+            'lokasi_maps_embed' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3956.883726715206!2d108.24907807499997!3d-7.379663392629738!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6f5817bf80530b%3A0x170d075986c8ed42!2sUNIVERSITAS%20SILIWANGI%20-%20KAMPUS%202%20MUGARSARI!5e0!3m2!1sid!2sid!4v1731900000000!5m2!1sid!2sid',
+            'lokasi_transportasi' => [
+                ['poin' => '±3 km dari Stasiun Tasikmalaya'],
+                ['poin' => '±1 km dari Terminal Indihiang'],
+                ['poin' => 'Area parkir kendaraan tersedia di dalam kampus'],
+            ],
+            'footer_deskripsi' => 'Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi menghasilkan lulusan insinyur sipil yang profesional, inovatif, berwawasan kebangsaan, dan berjiwa wirausaha.',
+            'footer_alamat' => 'Kampus 2 Mugarsari, Kec. Tamansari, Kota Tasikmalaya, Jawa Barat 46196',
+            'tentang_sejarah_foto' => 'images/gedung-rektorat-unsil.jpg',
+            'tentang_dosen_foto' => 'images/workshop-obe.jpg',
+            'akademik_menu_cards' => [
+                [
+                    'judul' => 'Program',
+                    'foto' => 'images/lab-civil.jpg',
+                    'fallback' => 'images/gedung-rektorat-unsil.jpg',
+                    'tautan_url' => '/kurikulum',
+                ],
+                [
+                    'judul' => 'Peraturan & Informasi',
+                    'foto' => 'images/tugu-fakultas-teknik-unsil.jpg',
+                    'fallback' => 'images/tugu-fakultas-teknik-unsil.jpg',
+                    'tautan_url' => '/layanan',
+                ],
+                [
+                    'judul' => 'Pengumuman Akademik',
+                    'foto' => 'images/wisuda-unsil.jpg',
+                    'fallback' => 'images/wisuda-unsil.jpg',
+                    'tautan_url' => '/berita',
+                ],
+            ],
+            'akademik_bidang_intro' => 'Kurikulum S-1 Teknik Sipil FT UNSIL mencakup lima pilar utama rekayasa sipil yang memadukan teori fundamental, komputasi terapan, dan pengujian laboratorium modern.',
+            'akademik_bidang_cards' => [
+                [
+                    'judul' => 'Rekayasa Struktur dan Bahan',
+                    'foto' => 'images/unsil-final-bridge-competition.jpeg',
+                    'fallback' => 'images/unsil-final-bridge-competition.jpeg',
+                    'hover_color' => 'amber',
+                ],
+                [
+                    'judul' => 'Rekayasa Sumber Daya Air',
+                    'foto' => 'images/unsil-kunjungan-leuwikeris.jpeg',
+                    'fallback' => 'images/unsil-kunjungan-leuwikeris.jpeg',
+                    'hover_color' => 'cyan',
+                ],
+                [
+                    'judul' => 'Rekayasa Geoteknik',
+                    'foto' => 'images/tugu-fakultas-teknik-unsil.jpg',
+                    'fallback' => 'images/tugu-fakultas-teknik-unsil.jpg',
+                    'hover_color' => 'amber',
+                ],
+                [
+                    'judul' => 'Rekayasa Transportasi dan Jalan Raya',
+                    'foto' => 'images/unsil-seminar-jalan-tol.jpeg',
+                    'fallback' => 'images/unsil-seminar-jalan-tol.jpeg',
+                    'hover_color' => 'amber',
+                ],
+                [
+                    'judul' => 'Manajemen Rekayasa Konstruksi',
+                    'foto' => 'images/gedung-rektorat-unsil.jpg',
+                    'fallback' => 'images/gedung-unsil.jpg',
+                    'hover_color' => 'emerald',
+                ],
+            ],
+            'fasilitas_items' => [
+                [
+                    'key' => 'laboratorium',
+                    'anchor' => 'laboratorium',
+                    'route_name' => 'laboratorium',
+                    'judul' => 'Laboratorium',
+                    'deskripsi' => 'Pusat pengujian material beton & baja, mekanika tanah, hidraulika, aspal transportasi, pemodelan struktur SAP2000, dan pengukuran topografi.',
+                    'fallback' => 'images/laboratorium/lab-struktur-utm-2.jpg',
+                    'tautan_label' => 'Lihat Detail Laboratorium',
+                ],
+                [
+                    'key' => 'kelas',
+                    'anchor' => 'kelas',
+                    'route_name' => 'kelas',
+                    'judul' => 'Ruang Kelas',
+                    'deskripsi' => 'Ruang perkuliahan nyaman berpenyejuk udara, proyektor multimedia, kursi kuliah ergonomis, dan akses internet nirkabel Eduroam.',
+                    'fallback' => 'images/kelas-1.jpg',
+                    'tautan_label' => 'Lihat Detail Ruang Kelas',
+                ],
+                [
+                    'key' => 'aula',
+                    'anchor' => 'aula',
+                    'route_name' => 'aula',
+                    'judul' => 'Ruang Aula',
+                    'deskripsi' => 'Gedung pertemuan serbaguna untuk penyelenggaraan seminar nasional, kuliah tamu praktisi BUMN, yudisium, dan acara kemahasiswaan.',
+                    'fallback' => 'images/event-1.jpg',
+                    'tautan_label' => 'Lihat Detail Ruang Aula',
+                ],
+                [
+                    'key' => 'auditorium',
+                    'anchor' => 'auditorium',
+                    'route_name' => 'auditorium',
+                    'judul' => 'Ruang Auditorium',
+                    'deskripsi' => 'Ruang teater dan seminar skala besar untuk kuliah umum keinsinyuran, presentasi ilmiah, dan seremonial akademik program studi.',
+                    'fallback' => 'images/event-2.jpg',
+                    'tautan_label' => 'Lihat Detail Ruang Auditorium',
+                ],
+                [
+                    'key' => 'ruang-seminar',
+                    'anchor' => 'ruang-seminar',
+                    'route_name' => 'ruang-seminar',
+                    'judul' => 'Ruang Seminar',
+                    'deskripsi' => 'Ruang presentasi dan seminar akademik Program Studi S-1 Teknik Sipil untuk seminar keilmuan, kuliah tamu, dan pemaparan karya ilmiah.',
+                    'fallback' => '',
+                    'tautan_label' => 'Lihat Detail Ruang Seminar',
+                ],
+                [
+                    'key' => 'ruang-sidang',
+                    'anchor' => 'ruang-sidang',
+                    'route_name' => 'ruang-sidang',
+                    'judul' => 'Ruang Sidang',
+                    'deskripsi' => 'Ruang pelaksanaan seminar proposal, seminar hasil, dan sidang akhir skripsi lengkap dengan proyektor, papan tulis, dan tata kursi peserta.',
+                    'fallback' => 'images/ruang-sidang-1.jpg',
+                    'tautan_label' => 'Lihat Detail Ruang Sidang',
+                ],
+                [
+                    'key' => 'ruang-rapat',
+                    'anchor' => 'ruang-rapat',
+                    'route_name' => 'ruang-rapat',
+                    'judul' => 'Ruang Rapat',
+                    'deskripsi' => 'Sarana ruang rapat boardroom representatif dengan fasilitas hybrid meeting, smart display, pendingin udara, dan koneksi internet stabil untuk koordinasi prodi.',
+                    'fallback' => 'images/ruang-rapat-1.jpg',
+                    'tautan_label' => 'Lihat Detail Ruang Rapat',
+                ],
+                [
+                    'key' => 'ruang-kbk',
+                    'anchor' => 'ruang-konsentrasi-keahlian',
+                    'route_name' => 'ruang-konsentrasi-keahlian',
+                    'judul' => 'Konsentrasi Bidang Keahlian (KBK)',
+                    'deskripsi' => 'Pusat kolaborasi riset 5 Kelompok Bidang Keahlian, koordinasi keilmuan dosen, bimbingan tugas akhir, dan asistensi kepakaran mahasiswa.',
+                    'fallback' => 'images/ruang-kbk-1.jpg',
+                    'tautan_label' => 'Lihat Detail Konsentrasi Bidang Keahlian (KBK)',
+                ],
+                [
+                    'key' => 'ruang-komunal',
+                    'anchor' => 'ruang-komunal-mahasiswa',
+                    'route_name' => 'ruang-komunal-mahasiswa',
+                    'judul' => 'Ruang Komunal Mahasiswa',
+                    'deskripsi' => 'Area komunal mahasiswa dilengkapi meja belajar bersama, stopkontak, dan papan informasi untuk diskusi kelompok serta kegiatan kemahasiswaan.',
+                    'fallback' => 'images/ruang-komunal-2.jpg',
+                    'tautan_label' => 'Lihat Detail Ruang Komunal',
+                ],
+                [
+                    'key' => 'kantin',
+                    'anchor' => 'kantin',
+                    'route_name' => 'kantin',
+                    'judul' => 'Kantin',
+                    'deskripsi' => 'Pusat santap kuliner mahasiswa dengan sajian higienis terjangkau dan area semi-outdoor untuk bersantai di sela perkuliahan.',
+                    'fallback' => 'images/kantin-1.jpg',
+                    'tautan_label' => 'Lihat Detail Kantin',
+                ],
+            ],
+            'riset_kolaborasi_foto' => 'images/unsil-kunjungan-leuwikeris.jpeg',
+            'riset_kolaborasi_judul' => 'Kunjungan & Studi Lapangan Bersama Industri',
+            'riset_kolaborasi_deskripsi' => 'Sinergi perkuliahan dengan proyek infrastruktur nyata bersama kontraktor dan pengelola bendungan.',
+            'riset_kolaborasi_cards' => [
+                [
+                    'judul' => 'BUMN & Kontraktor Nasional',
+                    'deskripsi' => 'Program magang industri bersertifikat MBKM, rekrutmen lulusan, serta kuliah tamu pakar konstruksi nasional.',
+                    'ikon' => 'fa-solid fa-building-flag',
+                    'warna' => 'blue',
+                ],
+                [
+                    'judul' => 'Instansi Pemerintah & Dinas PUPR',
+                    'deskripsi' => 'Sinergi bersama Dinas Bina Marga & Penataan Ruang, BBWS Citanduy, dan Pemda dalam kajian infrastruktur dan mitigasi SDA.',
+                    'ikon' => 'fa-solid fa-landmark',
+                    'warna' => 'amber',
+                ],
+                [
+                    'judul' => 'Asosiasi Profesi PII & LPJK',
+                    'deskripsi' => 'Dukungan pembinaan sertifikasi kompetensi keinsinyuran dan sertifikat keahlian kerja konstruksi bagi lulusan.',
+                    'ikon' => 'fa-solid fa-certificate',
+                    'warna' => 'emerald',
+                ],
+            ],
+            'riset_penelitian_foto' => 'images/unsil-seminar-hathi-air.jpg',
+            'riset_penelitian_poin' => [
+                ['poin' => 'Pemanfaatan fly ash dan geopolimer untuk beton berkelanjutan ramah lingkungan beremisi karbon rendah.'],
+                ['poin' => 'Stabilisasi tanah lempung ekspansif dengan bahan tambah mineral lokal untuk fondasi dan perkuatan lereng.'],
+                ['poin' => 'Kajian kinerja campuran aspal panas daur ulang (Reclaimed Asphalt Pavement) untuk konstruksi jalan raya.'],
+                ['poin' => 'Pemodelan hidraulik limpasan hujan dan tata kelola drainase perkotaan adaptif terhadap perubahan iklim.'],
+            ],
+            'riset_pkm_foto' => 'images/event-1.jpg',
+            'riset_pkm_poin' => [
+                ['poin' => 'Pendampingan teknis pembangunan dan pemeliharaan sarana jembatan perintis dan jalan desa.'],
+                ['poin' => 'Sosialisasi dan pelatihan konstruksi rumah sederhana tahan gempa bagi tukang bangunan dan warga.'],
+                ['poin' => 'Perencanaan saluran drainase penanggulangan genangan air dan penataan sanitasi pemukiman warga.'],
+                ['poin' => 'Edukasi mitigasi risiko tanah longsor bagi warga di perbukitan rawan bencana Priangan Timur.'],
+            ],
+            'mahasiswa_alumni_hms_deskripsi' => 'Organisasi kemahasiswaan tingkat program studi yang aktif mengembangkan kepemimpinan, kompetensi teknis, dan kebersamaan mahasiswa. HMS rutin menyelenggarakan seminar rekayasa infrastruktur, kegiatan pengabdian masyarakat, dan kompetisi rancang jembatan nasional (SCIENCE).',
+            'mahasiswa_alumni_hms_sorotan' => 'Keikutsertaan dan raihan finalis dalam Lomba Kuat Tekan Beton Nasional, Bridge Design Competition, dan Program Kreativitas Mahasiswa (PKM).',
+            'mahasiswa_alumni_alumni_deskripsi' => 'Jejaring alumni Sarjana Teknik Sipil UNSIL yang berkarier di BUMN konstruksi nasional (Wika, PT PP, Adhi Karya, Waskita, Hutama Karya), instansi pemerintah dan Kementerian PUPR, konsultan perencana/pengawas, perbankan, dan kontraktor mandiri.',
+            'mahasiswa_alumni_alumni_sorotan' => 'Pendataan masa tunggu kerja dan umpan balik pengguna lulusan untuk penyelarasan kurikulum dengan kebutuhan industri konstruksi modern.',
+            'alumni_foto' => 'images/wisuda-unsil.jpg',
+            'alumni_label' => 'IKATSI Universitas Siliwangi',
+            'alumni_judul' => 'Menghubungkan Lulusan di Industri Konstruksi & Pemerintahan',
+            'alumni_deskripsi' => "Ikatan Alumni Teknik Sipil (IKATSI) UNSIL mewadahi jejaring lulusan Sarjana Teknik (S.T.) yang berkarier di BUMN konstruksi nasional (Wika, PT PP, Adhi Karya, Waskita, Hutama Karya), instansi pemerintah dan Kementerian PUPR, konsultan perencana maupun pengawas, perbankan, serta kontraktor mandiri.\n\nSinergi antara alumni dan Program Studi berperan aktif dalam pembekalan karier lulusan baru serta penyelarasan kompetensi akademik dengan kebutuhan industri jasa konstruksi.",
+            'alumni_berita_url' => '/berita/pelepasan-calon-wisudawan-teknik-sipil',
         ];
     }
 
@@ -309,5 +577,64 @@ class SiteSetting extends Model
             $items,
             static fn ($item): bool => is_array($item) && trim((string) ($item['judul'] ?? '')) !== ''
         ));
+    }
+
+    public function resolvedText(string $attribute): string
+    {
+        $value = trim((string) $this->getAttribute($attribute));
+
+        return $value !== '' ? $value : (string) (static::defaults()[$attribute] ?? '');
+    }
+
+    public function resolvedUrlPath(?string $path, string $defaultPath = '/'): string
+    {
+        $value = trim((string) $path);
+        if ($value === '') {
+            $value = $defaultPath;
+        }
+
+        if (str_starts_with($value, 'http://') || str_starts_with($value, 'https://') || str_starts_with($value, 'mailto:')) {
+            return $value;
+        }
+
+        return url('/' . ltrim($value, '/'));
+    }
+
+    public function resolvedMediaUrl(string $attribute, ?string $fallbackAsset = null): string
+    {
+        $default = (string) (static::defaults()[$attribute] ?? $fallbackAsset ?? 'images/gedung-rektorat-unsil.jpg');
+
+        return static::resolvePublicUrl($this->getAttribute($attribute))
+            ?? ($default !== '' ? asset($default) : '');
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    public function resolvedRepeater(string $attribute, string $requiredKey): array
+    {
+        $items = $this->getAttribute($attribute);
+
+        if (! is_array($items) || $items === []) {
+            return static::defaults()[$attribute];
+        }
+
+        $filtered = array_values(array_filter(
+            $items,
+            static fn ($item): bool => is_array($item) && trim((string) ($item[$requiredKey] ?? '')) !== ''
+        ));
+
+        return $filtered !== [] ? $filtered : static::defaults()[$attribute];
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function alumniDeskripsiParagraphs(): array
+    {
+        $raw = $this->resolvedText('alumni_deskripsi');
+        $parts = preg_split("/\r?\n\s*\r?\n/", $raw) ?: [];
+
+        return array_values(array_filter(array_map('trim', $parts), static fn (string $p): bool => $p !== ''));
     }
 }

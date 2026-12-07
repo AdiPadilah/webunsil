@@ -38,7 +38,9 @@ class DatabaseSeeder extends Seeder
             AgendaSeeder::class,
             KemahasiswaanItemSeeder::class,
             KurikulumItemSeeder::class,
+            KalenderAkademikSeeder::class,
             HmsActivitySeeder::class,
+            KknActivitySeeder::class,
         ]);
     }
 }

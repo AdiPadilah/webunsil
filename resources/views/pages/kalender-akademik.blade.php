@@ -5,105 +5,48 @@
 
 @section('content')
 @php
-    $calendarDocuments = [
-        [
-            'tahun' => '2026/2027',
-            'judul' => 'Kalender Akademik UNSIL TA 2026/2027',
-            'nomor' => 'Keputusan Rektor Nomor 964/UN58/P/2026 (28 April 2026)',
-            'pdf' => 'documents/kalender-akademik/sk-kalender-akademik-2026-2027.pdf',
-            'poster' => 'documents/kalender-akademik/poster-kalender-akademik-2026-2027.png',
-            'active' => true,
-        ],
-        [
-            'tahun' => '2025/2026',
-            'judul' => 'Kalender Akademik UNSIL TA 2025/2026',
-            'nomor' => 'Keputusan Rektor Nomor 686 Tahun 2025',
-            'pdf' => 'documents/kalender-akademik/sk-kalender-akademik-2025-2026.pdf',
-            'poster' => 'documents/kalender-akademik/poster-kalender-akademik-2025-2026.png',
-            'active' => false,
-        ],
-        [
-            'tahun' => '2024/2025',
-            'judul' => 'Kalender Akademik UNSIL TA 2024/2025',
-            'nomor' => 'Surat Pengantar & SK Kalender Akademik TA 2024/2025',
-            'pdf' => 'documents/kalender-akademik/sk-kalender-akademik-2024-2025.pdf',
-            'poster' => null,
-            'active' => false,
-        ],
-        [
-            'tahun' => '2023/2024',
-            'judul' => 'Kalender Akademik UNSIL TA 2023/2024',
-            'nomor' => 'SK Rektor tentang Kalender Akademik TA 2023/2024',
-            'pdf' => 'documents/kalender-akademik/sk-kalender-akademik-2023-2024.pdf',
-            'poster' => null,
-            'active' => false,
-        ],
-        [
-            'tahun' => '2022/2023',
-            'judul' => 'Kalender Akademik UNSIL TA 2022/2023',
-            'nomor' => 'Dokumen Kalender Akademik TA 2022/2023',
-            'pdf' => 'documents/kalender-akademik/sk-kalender-akademik-2022-2023.pdf',
-            'poster' => null,
-            'active' => false,
-        ],
-        [
-            'tahun' => '2021/2022',
-            'judul' => 'Kalender Akademik UNSIL TA 2021/2022',
-            'nomor' => 'Dokumen Kalender Akademik TA 2021/2022',
-            'pdf' => 'documents/kalender-akademik/sk-kalender-akademik-2021-2022.pdf',
-            'poster' => null,
-            'active' => false,
-        ],
-        [
-            'tahun' => '2020/2021',
-            'judul' => 'Kalender Akademik UNSIL TA 2020/2021',
-            'nomor' => 'Dokumen Kalender Akademik TA 2020/2021',
-            'pdf' => 'documents/kalender-akademik/sk-kalender-akademik-2020-2021.pdf',
-            'poster' => null,
-            'active' => false,
-        ],
-        [
-            'tahun' => '2019/2020',
-            'judul' => 'Kalender Akademik UNSIL TA 2019/2020',
-            'nomor' => 'SK Kalender Akademik TA 2019/2020',
-            'pdf' => 'documents/kalender-akademik/sk-kalender-akademik-2019-2020.pdf',
-            'poster' => null,
-            'active' => false,
-        ],
-        [
-            'tahun' => '2018/2019',
-            'judul' => 'Kalender Akademik UNSIL TA 2018/2019',
-            'nomor' => 'SK Kalender Akademik TA 2018/2019',
-            'pdf' => 'documents/kalender-akademik/sk-kalender-akademik-2018-2019.pdf',
-            'poster' => null,
-            'active' => false,
-        ],
-        [
-            'tahun' => '2017/2018',
-            'judul' => 'Kalender Akademik UNSIL TA 2017/2018',
-            'nomor' => 'SK Kalender Akademik TA 2017/2018',
-            'pdf' => 'documents/kalender-akademik/sk-kalender-akademik-2017-2018.pdf',
-            'poster' => null,
-            'active' => false,
-        ],
-        [
-            'tahun' => '2016/2017',
-            'judul' => 'Kalender Akademik UNSIL TA 2016/2017',
-            'nomor' => 'SK Kalender Akademik TA 2016/2017',
-            'pdf' => 'documents/kalender-akademik/sk-kalender-akademik-2016-2017.pdf',
-            'poster' => null,
-            'active' => false,
-        ],
-    ];
+    $calendarDocuments = \App\Models\KalenderAkademik::published()
+        ->kalender()
+        ->orderBy('urutan')
+        ->orderBy('id')
+        ->get();
 
-    $pedomanDocuments = [
-        [
-            'judul' => 'Peraturan Rektor UNSIL Nomor 8 Tahun 2026 tentang Pedoman Akademik di Universitas Siliwangi',
-            'keterangan' => 'Ditetapkan 11 September 2026 (69 halaman, 22 Bab, 140 Pasal). Menggantikan Peraturan Rektor Nomor 7 dan Nomor 8 Tahun 2023.',
-            'pdf' => 'documents/pedoman-akademik/peraturan-rektor-8-tahun-2026-pedoman-akademik-unsil.pdf',
-            'status' => 'Berlaku',
-        ],
-    ];
+    $pedomanDocuments = \App\Models\KalenderAkademik::published()
+        ->pedoman()
+        ->orderBy('urutan')
+        ->orderBy('id')
+        ->get();
+
+    $extractYears = static function ($docs): array {
+        $years = [];
+        foreach ($docs as $doc) {
+            if (preg_match_all('/\b(20\d{2})\b/', (string) $doc->tahun_akademik, $matches)) {
+                foreach ($matches[1] as $yr) {
+                    $years[] = (int) $yr;
+                }
+            }
+        }
+
+        return $years;
+    };
+
+    $recentYears = $extractYears($calendarDocuments->take(3));
+    $allYears = $extractYears($calendarDocuments);
+    $archiveDocs = $calendarDocuments->slice(3);
+    $archiveYears = $extractYears($archiveDocs);
+
+    $recentRangeLabel = count($recentYears) >= 2
+        ? min($recentYears) . ' - ' . max($recentYears)
+        : 'Terbaru';
+    $allRangeLabel = count($allYears) >= 2
+        ? min($allYears) . ' - ' . max($allYears)
+        : 'Semua';
+
+    $firstArchiveYear = trim((string) ($archiveDocs->last()?->tahun_akademik ?? ''));
+    $lastArchiveYear = trim((string) ($archiveDocs->first()?->tahun_akademik ?? ''));
+    $archiveLabel = ($firstArchiveYear !== '' && $lastArchiveYear !== '')
+        ? "Tampilkan Arsip TA {$firstArchiveYear} - {$lastArchiveYear} ({$archiveDocs->count()} SK)"
+        : "Tampilkan Arsip Sebelumnya ({$archiveDocs->count()} SK)";
 @endphp
 
     {{-- Header --}}
@@ -147,69 +90,82 @@
                                 <select id="calendar-year-filter"
                                         onchange="filterCalendarYear(this.value)"
                                         class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-[#0B2A4A] focus:outline-none focus:border-[#0070BA] focus:ring-2 focus:ring-blue-100 transition">
-                                    <option value="recent" selected>3 Tahun Terbaru (2024 - 2027)</option>
-                                    <option value="all">Semua Tahun (2016 - 2027)</option>
+                                    <option value="recent" selected>3 Tahun Terbaru ({{ $recentRangeLabel }})</option>
+                                    <option value="all">Semua Tahun ({{ $allRangeLabel }})</option>
                                     @foreach ($calendarDocuments as $doc)
-                                        <option value="{{ $doc['tahun'] }}">TA {{ $doc['tahun'] }}</option>
+                                        @if (filled($doc->tahun_akademik))
+                                            <option value="{{ $doc->tahun_akademik }}">TA {{ $doc->tahun_akademik }}</option>
+                                        @endif
                                     @endforeach
                                 </select>
                             </div>
                         </div>
 
                         <div class="divide-y divide-slate-200" id="calendar-doc-list">
-                            @foreach ($calendarDocuments as $doc)
+                            @forelse ($calendarDocuments as $doc)
                                 @php
-                                    $filePath = public_path($doc['pdf']);
-                                    $sizeLabel = is_file($filePath) ? number_format(filesize($filePath) / 1048576, 1) . ' MB' : 'PDF';
+                                    $sizeLabel = $doc->file_size_label;
                                     $isArchive = $loop->index >= 3;
+                                    $activeBadge = trim((string) ($doc->status_label ?: 'Berlaku'));
                                 @endphp
-                                <div data-tahun="{{ $doc['tahun'] }}"
+                                <div data-tahun="{{ $doc->tahun_akademik }}"
                                      data-archive="{{ $isArchive ? '1' : '0' }}"
-                                     class="calendar-doc-row px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 {{ $doc['active'] ? 'bg-blue-50/40' : 'hover:bg-slate-50/80' }} {{ $isArchive ? 'hidden' : '' }} transition-colors">
+                                     class="calendar-doc-row px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 {{ $doc->is_active ? 'bg-blue-50/40' : 'hover:bg-slate-50/80' }} {{ $isArchive ? 'hidden' : '' }} transition-colors">
                                     <div class="min-w-0 space-y-0.5">
                                         <div class="flex flex-wrap items-center gap-2">
                                             <span class="text-sm font-bold text-[#0B2A4A] tabular-nums">
-                                                {{ $doc['judul'] }}
+                                                {{ $doc->judul }}
                                             </span>
-                                            @if ($doc['active'])
+                                            @if ($doc->is_active)
                                                 <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-100 text-amber-900">
-                                                    Berlaku
+                                                    {{ $activeBadge }}
                                                 </span>
                                             @endif
                                         </div>
                                         <p class="text-xs text-slate-600">
-                                            {{ $doc['nomor'] }} &middot; PDF ({{ $sizeLabel }})
+                                            {{ $doc->nomor_dokumen ?: 'Dokumen Kalender Akademik' }} &middot; PDF ({{ $sizeLabel }})
                                         </p>
                                     </div>
 
                                     <div class="flex items-center gap-2 shrink-0">
-                                        @if ($doc['poster'])
+                                        @if ($doc->poster_image_url)
                                             <button type="button"
-                                                    onclick="openPosterModal('{{ asset($doc['poster']) }}', 'Poster {{ $doc['judul'] }}')"
+                                                    onclick="openPosterModal('{{ $doc->poster_image_url }}', 'Poster {{ e($doc->judul) }}')"
                                                     class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 hover:border-[#0070BA] hover:text-[#0070BA] text-xs font-semibold transition">
                                                 <i class="fa-regular fa-image"></i>
                                                 <span>Infografis</span>
                                             </button>
                                         @endif
-                                        <a href="{{ asset($doc['pdf']) }}"
-                                           download
-                                           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg {{ $doc['active'] ? 'bg-[#0B2A4A] text-white hover:bg-[#123d69]' : 'border border-slate-300 bg-white text-[#0B2A4A] hover:bg-[#0B2A4A] hover:text-white hover:border-[#0B2A4A]' }} text-xs font-semibold transition">
-                                            <i class="fa-solid fa-download text-[11px]"></i>
-                                            <span>Unduh PDF</span>
-                                        </a>
+                                        @if ($doc->file_pdf_url)
+                                            <a href="{{ $doc->file_pdf_url }}"
+                                               download
+                                               class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg {{ $doc->is_active ? 'bg-[#0B2A4A] text-white hover:bg-[#123d69]' : 'border border-slate-300 bg-white text-[#0B2A4A] hover:bg-[#0B2A4A] hover:text-white hover:border-[#0B2A4A]' }} text-xs font-semibold transition">
+                                                <i class="fa-solid fa-download text-[11px]"></i>
+                                                <span>Unduh PDF</span>
+                                            </a>
+                                        @endif
                                     </div>
                                 </div>
-                            @endforeach
+                            @empty
+                                <div class="px-5 sm:px-6 py-8 text-center text-xs text-slate-500">
+                                    Belum ada dokumen kalender akademik yang ditayangkan.
+                                </div>
+                            @endforelse
                         </div>
 
                         <div id="calendar-archive-toggle-wrap" class="px-5 sm:px-6 py-3 border-t border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                            <button type="button"
-                                    id="calendar-archive-toggle-btn"
-                                    onclick="toggleCalendarArchive()"
-                                    class="inline-flex items-center gap-2 text-xs font-semibold text-[#0070BA] hover:text-[#0B2A4A] transition">
-                                <i class="fa-solid fa-chevron-down text-[10px]"></i>
-                                <span>Tampilkan Arsip TA 2016/2017 - 2023/2024 (8 SK)</span>
-                            </button>
+                            @if ($archiveDocs->isNotEmpty())
+                                <button type="button"
+                                        id="calendar-archive-toggle-btn"
+                                        data-default-label="{{ $archiveLabel }}"
+                                        onclick="toggleCalendarArchive()"
+                                        class="inline-flex items-center gap-2 text-xs font-semibold text-[#0070BA] hover:text-[#0B2A4A] transition">
+                                    <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                                    <span>{{ $archiveLabel }}</span>
+                                </button>
+                            @else
+                                <span></span>
+                            @endif
                             <span class="text-[11px] text-slate-500">
                                 *) Konten diperbarui sesuai ketetapan resmi UNSIL.
                             </span>
@@ -228,41 +184,47 @@
                         </div>
 
                         <div class="divide-y divide-slate-200">
-                            @foreach ($pedomanDocuments as $pedoman)
-                                @php
-                                    $pedomanPath = public_path($pedoman['pdf']);
-                                    $pedomanSize = is_file($pedomanPath) ? number_format(filesize($pedomanPath) / 1048576, 1) . ' MB' : 'PDF';
-                                @endphp
-                                <div class="px-5 sm:px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-blue-50/40">
+                            @forelse ($pedomanDocuments as $pedoman)
+                                <div class="px-5 sm:px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 {{ $pedoman->is_active ? 'bg-blue-50/40' : '' }}">
                                     <div class="space-y-1 max-w-2xl">
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-100 text-amber-900">
-                                            {{ $pedoman['status'] }}
-                                        </span>
+                                        @if (filled($pedoman->status_label))
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-100 text-amber-900">
+                                                {{ $pedoman->status_label }}
+                                            </span>
+                                        @endif
                                         <h3 class="text-sm sm:text-base font-bold text-[#0B2A4A] leading-snug">
-                                            {{ $pedoman['judul'] }}
+                                            {{ $pedoman->judul }}
                                         </h3>
-                                        <p class="text-xs text-slate-600 leading-relaxed">
-                                            {{ $pedoman['keterangan'] }}
-                                        </p>
+                                        @if (filled($pedoman->keterangan))
+                                            <p class="text-xs text-slate-600 leading-relaxed">
+                                                {{ $pedoman->keterangan }}
+                                            </p>
+                                        @endif
                                     </div>
 
-                                    <div class="flex flex-wrap items-center gap-2 shrink-0">
-                                        <a href="{{ asset($pedoman['pdf']) }}"
-                                           target="_blank"
-                                           rel="noopener noreferrer"
-                                           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 hover:border-[#0070BA] hover:text-[#0070BA] text-xs font-semibold transition">
-                                            <i class="fa-regular fa-eye"></i>
-                                            <span>Lihat PDF</span>
-                                        </a>
-                                        <a href="{{ asset($pedoman['pdf']) }}"
-                                           download
-                                           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0B2A4A] text-white hover:bg-[#123d69] text-xs font-semibold transition">
-                                            <i class="fa-solid fa-download text-[11px]"></i>
-                                            <span>Unduh ({{ $pedomanSize }})</span>
-                                        </a>
-                                    </div>
+                                    @if ($pedoman->file_pdf_url)
+                                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                            <a href="{{ $pedoman->file_pdf_url }}"
+                                               target="_blank"
+                                               rel="noopener noreferrer"
+                                               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 hover:border-[#0070BA] hover:text-[#0070BA] text-xs font-semibold transition">
+                                                <i class="fa-regular fa-eye"></i>
+                                                <span>Lihat PDF</span>
+                                            </a>
+                                            <a href="{{ $pedoman->file_pdf_url }}"
+                                               download
+                                               class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0B2A4A] text-white hover:bg-[#123d69] text-xs font-semibold transition">
+                                                <i class="fa-solid fa-download text-[11px]"></i>
+                                                <span>Unduh ({{ $pedoman->file_size_label }})</span>
+                                            </a>
+                                        </div>
+                                    @endif
                                 </div>
-                            @endforeach
+                            @empty
+                                <div class="px-5 sm:px-6 py-8 text-center text-xs text-slate-500">
+                                    Belum ada dokumen pedoman akademik yang ditayangkan.
+                                </div>
+                            @endforelse
                         </div>
 
                         <div class="px-5 sm:px-6 py-3 bg-slate-50 border-t border-slate-200 text-xs text-slate-500">
@@ -356,8 +318,9 @@
 
         if (toggleBtn) {
             if (value === 'recent') {
+                const defaultLabel = toggleBtn.getAttribute('data-default-label') || 'Tampilkan Arsip Sebelumnya';
                 toggleBtn.classList.remove('hidden');
-                toggleBtn.innerHTML = '<i class="fa-solid fa-chevron-down text-[10px]"></i><span>Tampilkan Arsip TA 2016/2017 - 2023/2024 (8 SK)</span>';
+                toggleBtn.innerHTML = '<i class="fa-solid fa-chevron-down text-[10px]"></i><span>' + defaultLabel + '</span>';
             } else if (value === 'all') {
                 toggleBtn.classList.remove('hidden');
                 toggleBtn.innerHTML = '<i class="fa-solid fa-chevron-up text-[10px]"></i><span>Sembunyikan Arsip Lama</span>';

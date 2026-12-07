@@ -4,30 +4,37 @@
 @section('meta_description', 'Website Resmi Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi (UNSIL) Tasikmalaya. Akreditasi BAIK LAM Teknik.')
 
 @push('head')
-    <link rel="preload" as="image" href="{{ asset('images/gedung-rektorat-unsil.jpg') }}">
+    @php
+        $headSetting = $siteSetting ?? \App\Models\SiteSetting::current();
+    @endphp
+    <link rel="preload" as="image" href="{{ $headSetting->resolvedMediaUrl('hero_foto', 'images/gedung-rektorat-unsil.jpg') }}">
 @endpush
 
 @section('content')
     @php
         $setting = $siteSetting ?? \App\Models\SiteSetting::current();
+        $heroFotoUrl = $setting->resolvedMediaUrl('hero_foto', 'images/gedung-rektorat-unsil.jpg');
         $sambutanParagraphs = collect(preg_split('/\R{2,}/', trim((string) $setting->kaprodi_sambutan)))->filter();
         $homeLabs = $homeLabs ?? \App\Models\Laboratorium::featuredHome()->take(3)->get();
         $homeLabCount = $homeLabCount ?? \App\Models\Laboratorium::published()->count();
+        $prodiCards = $setting->resolvedRepeater('home_prodi_cards', 'judul');
+        $kegiatanCards = $setting->resolvedRepeater('home_kegiatan_cards', 'judul');
+        $transportList = $setting->resolvedRepeater('lokasi_transportasi', 'poin');
     @endphp
     
-    <section id="beranda" class="hero-banner relative min-h-[560px] lg:min-h-[640px] flex items-center py-20 lg:py-28 border-b border-slate-800 overflow-hidden">
+    <section id="beranda" class="hero-banner relative min-h-[560px] lg:min-h-[640px] flex items-center py-20 lg:py-28 border-b border-slate-800 overflow-hidden" style="background-image: linear-gradient(to right, rgba(11,42,74,0.92) 0%, rgba(11,42,74,0.65) 50%, rgba(11,42,74,0.15) 100%), url('{{ $heroFotoUrl }}');">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
             <div class="max-w-2xl lg:max-w-3xl space-y-4 reveal">
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white font-heading tracking-tight leading-tight drop-shadow-lg">
-                    Program Studi<br><span class="text-amber-400">Teknik Sipil</span>
+                    {{ $setting->resolvedText('hero_judul') }}<br><span class="text-amber-400">{{ $setting->resolvedText('hero_judul_sorotan') }}</span>
                 </h1>
 
                 <p class="text-xl sm:text-2xl text-slate-100 font-bold drop-shadow-md pb-1">
-                    Fakultas Teknik Universitas Siliwangi
+                    {{ $setting->resolvedText('hero_subjudul') }}
                 </p>
 
                 <p class="text-slate-100 text-base sm:text-lg leading-relaxed text-justify sm:text-left font-normal pt-2 drop-shadow-md max-w-2xl">
-                    Mengembangkan ilmu pengetahuan, teknologi, dan inovasi untuk menjawab tantangan di bidang infrastruktur, teknologi, dan lingkungan. Menghadirkan gagasan, penelitian, dan karya rekayasa yang mendorong terciptanya infrastruktur yang tangguh, cerdas, dan berkelanjutan.
+                    {{ $setting->resolvedText('hero_deskripsi') }}
                 </p>
             </div>
         </div>
@@ -117,59 +124,30 @@
                         </h2>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                            
-                            <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-200 bg-white group reveal reveal-delay-1 hover-lift">
-                                <div class="h-44 overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/unsil-campus-hd.jpg') }}" alt="Capaian Pembelajaran Lulusan" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1541888946425-d0fbb18615f8?q=80&w=600'">
+                            @foreach ($prodiCards as $cardIndex => $card)
+                                @php
+                                    $cardPhoto = \App\Models\SiteSetting::resolvePublicUrl($card['foto'] ?? null) ?? asset($card['fallback'] ?? 'images/unsil-campus-hd.jpg');
+                                    $cardFallback = trim((string) ($card['fallback'] ?? ''));
+                                    $fallbackSrc = str_starts_with($cardFallback, 'http') ? $cardFallback : asset($cardFallback !== '' ? $cardFallback : 'images/unsil-campus-hd.jpg');
+                                    $cardHref = $setting->resolvedUrlPath($card['tautan_url'] ?? '/kurikulum');
+                                @endphp
+                                <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-200 bg-white group reveal reveal-delay-{{ ($cardIndex % 3) + 1 }} hover-lift">
+                                    <div class="h-44 overflow-hidden bg-slate-100">
+                                        <img src="{{ $cardPhoto }}" alt="{{ $card['judul'] }}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ $fallbackSrc }}'">
+                                    </div>
+                                    <div class="p-4">
+                                        <h3 class="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0070BA] transition-colors">
+                                            {{ $card['judul'] }}
+                                        </h3>
+                                        <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
+                                            {{ $card['deskripsi'] ?? '' }}
+                                        </p>
+                                        <a href="{{ $cardHref }}" class="inline-block text-xs font-semibold text-[#0070BA] hover:underline mt-3">
+                                            Selengkapnya →
+                                        </a>
+                                    </div>
                                 </div>
-                                <div class="p-4">
-                                    <h3 class="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0070BA] transition-colors">
-                                        Capaian Pembelajaran Lulusan
-                                    </h3>
-                                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
-                                        Capaian Pembelajaran Lulusan mahasiswa Program Studi Teknik Sipil Universitas Siliwangi.
-                                    </p>
-                                    <a href="{{ route('kurikulum') }}" class="inline-block text-xs font-semibold text-[#0070BA] hover:underline mt-3">
-                                        Selengkapnya →
-                                    </a>
-                                </div>
-                            </div>
-
-                            
-                            <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-200 bg-white group reveal reveal-delay-2 hover-lift">
-                                <div class="h-44 overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/wisuda-unsil.jpg') }}" alt="Profil Profesional Mandiri" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=600'">
-                                </div>
-                                <div class="p-4">
-                                    <h3 class="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0070BA] transition-colors">
-                                        Profil Profesional Mandiri
-                                    </h3>
-                                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
-                                        Cerminan pencapaian kualitas yang diharapkan dari lulusan Teknik Sipil UNSIL.
-                                    </p>
-                                    <a href="{{ route('visi-misi') }}" class="inline-block text-xs font-semibold text-[#0070BA] hover:underline mt-3">
-                                        Selengkapnya →
-                                    </a>
-                                </div>
-                            </div>
-
-                            
-                            <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-200 bg-white group reveal reveal-delay-3 hover-lift">
-                                <div class="h-44 overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/hms-unsil.jpg') }}" alt="Prestasi Mahasiswa" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ asset('images/event-2.jpg') }}'">
-                                </div>
-                                <div class="p-4">
-                                    <h3 class="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0070BA] transition-colors">
-                                        Prestasi Mahasiswa
-                                    </h3>
-                                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
-                                        Prestasi dan capaian membanggakan mahasiswa Teknik Sipil di tingkat nasional dan regional.
-                                    </p>
-                                    <a href="{{ route('prestasi-mahasiswa') }}" class="inline-block text-xs font-semibold text-[#0070BA] hover:underline mt-3">
-                                        Selengkapnya →
-                                    </a>
-                                </div>
-                            </div>
+                            @endforeach
                         </div>
                     </div>
 
@@ -187,60 +165,34 @@
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                            
-                            <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-200 bg-white group reveal reveal-delay-1 hover-lift">
-                                <div class="h-44 overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/event-1.jpg') }}" alt="Kompetisi Jembatan Nasional SCIENCE" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?q=80&w=600'">
+                            @foreach ($kegiatanCards as $kegIndex => $card)
+                                @php
+                                    $kegPhoto = \App\Models\SiteSetting::resolvePublicUrl($card['foto'] ?? null) ?? asset($card['fallback'] ?? 'images/event-1.jpg');
+                                    $kegFallback = trim((string) ($card['fallback'] ?? ''));
+                                    $kegFallbackSrc = str_starts_with($kegFallback, 'http') ? $kegFallback : asset($kegFallback !== '' ? $kegFallback : 'images/event-1.jpg');
+                                    $kegHref = $setting->resolvedUrlPath($card['tautan_url'] ?? '/himpunan-mahasiswa');
+                                    $kegTanggal = trim((string) ($card['tanggal'] ?? ''));
+                                @endphp
+                                <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-200 bg-white group reveal reveal-delay-{{ ($kegIndex % 3) + 1 }} hover-lift">
+                                    <div class="h-44 overflow-hidden bg-slate-100">
+                                        <img src="{{ $kegPhoto }}" alt="{{ $card['judul'] }}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ $kegFallbackSrc }}'">
+                                    </div>
+                                    <div class="p-4">
+                                        @if ($kegTanggal !== '')
+                                            <span class="text-[11px] font-semibold text-slate-400">{{ $kegTanggal }}</span>
+                                        @endif
+                                        <h3 class="text-sm font-bold text-slate-900 leading-snug {{ $kegTanggal !== '' ? 'mt-0.5 ' : '' }}group-hover:text-[#0070BA] transition-colors">
+                                            {{ $card['judul'] }}
+                                        </h3>
+                                        <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
+                                            {{ $card['deskripsi'] ?? '' }}
+                                        </p>
+                                        <a href="{{ $kegHref }}" class="inline-block text-xs font-semibold text-[#0070BA] hover:underline mt-3">
+                                            Selengkapnya →
+                                        </a>
+                                    </div>
                                 </div>
-                                <div class="p-4">
-                                    <h3 class="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0070BA] transition-colors">
-                                        SCIENCE: Bridge Competition
-                                    </h3>
-                                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
-                                        Ajang tahunan bergengsi National Bridge Design Competition & Lomba Kuat Tekan Beton.
-                                    </p>
-                                    <a href="{{ route('himpunan-mahasiswa') }}" class="inline-block text-xs font-semibold text-[#0070BA] hover:underline mt-3">
-                                        Selengkapnya →
-                                    </a>
-                                </div>
-                            </div>
-
-                            
-                            <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-200 bg-white group reveal reveal-delay-2 hover-lift">
-                                <div class="h-44 overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/hms-unsil.jpg') }}" alt="Himpunan Mahasiswa Sipil FT UNSIL" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=600'">
-                                </div>
-                                <div class="p-4">
-                                    <h3 class="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0070BA] transition-colors">
-                                        Organisasi HMS FT UNSIL
-                                    </h3>
-                                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
-                                        Wadah pengembangan kepemimpinan, keprofesian, dan solidaritas mahasiswa Teknik Sipil UNSIL.
-                                    </p>
-                                    <a href="{{ route('himpunan-mahasiswa') }}" class="inline-block text-xs font-semibold text-[#0070BA] hover:underline mt-3">
-                                        Selengkapnya →
-                                    </a>
-                                </div>
-                            </div>
-
-                            
-                            <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-200 bg-white group reveal reveal-delay-3 hover-lift">
-                                <div class="h-44 overflow-hidden bg-slate-100">
-                                    <img src="{{ asset('images/seminar-taiwan-ncku.jpg') }}" alt="Seminar Internasional Indonesia-Taiwan NCKU" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                                </div>
-                                <div class="p-4">
-                                    <span class="text-[11px] font-semibold text-slate-400">12 Oktober 2026</span>
-                                    <h3 class="text-sm font-bold text-slate-900 leading-snug mt-0.5 group-hover:text-[#0070BA] transition-colors">
-                                        Seminar Internasional Indonesia-Taiwan
-                                    </h3>
-                                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
-                                        "Bridging Futures" — Peluang studi S2 & S3 di Taiwan bersama Yanuar Haryanto, Ph.D. dari NCKU.
-                                    </p>
-                                    <a href="{{ route('berita.seminar-taiwan') }}" class="inline-block text-xs font-semibold text-[#0070BA] hover:underline mt-3">
-                                        Selengkapnya →
-                                    </a>
-                                </div>
-                            </div>
+                            @endforeach
                         </div>
                     </div>
 
@@ -380,11 +332,11 @@
                         Lokasi Kampus
                     </p>
                     <h2 class="text-2xl sm:text-3xl font-bold text-[#0B2A4A] mt-1 font-heading">
-                        UNSIL Kampus 2 Mugarsari &mdash; Fakultas Teknik
+                        {{ $setting->resolvedText('lokasi_judul') }}
                     </h2>
-                    <p class="text-slate-500 text-sm mt-1">Universitas Siliwangi, Tasikmalaya, Jawa Barat</p>
+                    <p class="text-slate-500 text-sm mt-1">{{ $setting->resolvedText('lokasi_subjudul') }}</p>
                 </div>
-                <a href="https://maps.app.goo.gl/szSbqfg9FWsZnMc67" target="_blank"
+                <a href="{{ $setting->resolvedText('lokasi_maps_url') }}" target="_blank"
                    class="inline-flex items-center gap-2 bg-[#0B2A4A] hover:bg-[#133E6C] text-white text-xs font-semibold px-4 py-2 rounded-lg shadow-sm transition whitespace-nowrap self-start md:self-auto">
                     <i class="fa-solid fa-location-arrow text-amber-400"></i>
                     Buka Google Maps
@@ -394,14 +346,14 @@
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-0 rounded-xl overflow-hidden shadow-sm border border-slate-200">
                 <div class="lg:col-span-2 h-72 lg:h-[380px]">
                     <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3956.883726715206!2d108.24907807499997!3d-7.379663392629738!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6f5817bf80530b%3A0x170d075986c8ed42!2sUNIVERSITAS%20SILIWANGI%20-%20KAMPUS%202%20MUGARSARI!5e0!3m2!1sid!2sid!4v1731900000000!5m2!1sid!2sid"
+                        src="{{ $setting->resolvedText('lokasi_maps_embed') }}"
                         width="100%"
                         height="100%"
                         style="border:0;"
                         allowfullscreen=""
                         loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade"
-                        title="Lokasi Kampus 2 Universitas Siliwangi Mugarsari - Fakultas Teknik">
+                        title="{{ $setting->resolvedText('lokasi_judul') }}">
                     </iframe>
                 </div>
 
@@ -412,7 +364,7 @@
                             <div>
                                 <p class="text-[#0B2A4A] font-semibold text-xs uppercase tracking-wide mb-0.5">Alamat</p>
                                 <p class="text-slate-600 text-xs leading-relaxed">
-                                    Jl. Mugarsari, Kelurahan Mugarsari, Kec. Tamansari, Kota Tasikmalaya, Jawa Barat 46196
+                                    {{ $setting->resolvedText('lokasi_alamat') }}
                                 </p>
                             </div>
                         </div>
@@ -439,9 +391,9 @@
                     <div class="border-t border-slate-200 pt-4">
                         <p class="text-slate-500 text-[11px] font-semibold uppercase tracking-wider mb-2">Akses Transportasi</p>
                         <ul class="text-xs text-slate-600 space-y-1">
-                            <li>&bull; &plusmn;3 km dari Stasiun Tasikmalaya</li>
-                            <li>&bull; &plusmn;1 km dari Terminal Indihiang</li>
-                            <li>&bull; Area parkir kendaraan tersedia di dalam kampus</li>
+                            @foreach ($transportList as $transportItem)
+                                <li>&bull; {{ $transportItem['poin'] }}</li>
+                            @endforeach
                         </ul>
                     </div>
                 </div>

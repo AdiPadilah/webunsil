@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\SiteSettings\Schemas;
 
+use App\Models\Concerns\ResolvesPublicImage;
 use App\Models\SiteSetting;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
@@ -51,13 +52,14 @@ class SiteSettingForm
             Section::make('Ketua Program Studi & Sambutan')
                 ->description('Identitas pimpinan, foto, dan teks sambutan di Beranda serta halaman Tentang Kami.')
                 ->schema([
-                    FileUpload::make('kaprodi_foto')
-                        ->label('Foto Ketua Program Studi')
-                        ->image()
-                        ->disk('public')
-                        ->directory('settings')
-                        ->imageEditor()
-                        ->columnSpanFull(),
+                    SiteSetting::configureFileUpload(
+                        FileUpload::make('kaprodi_foto')
+                            ->label('Foto Ketua Program Studi')
+                            ->image()
+                            ->imageEditor()
+                            ->columnSpanFull(),
+                        'settings'
+                    ),
                     TextInput::make('kaprodi_nama')
                         ->label('Nama Lengkap & Gelar')
                         ->default($defaults['kaprodi_nama'])
@@ -162,13 +164,14 @@ class SiteSettingForm
                 ->description('Statistik ringkas, narasi sejarah, foto arsip, dan linimasa pada halaman Sejarah (/sejarah).')
                 ->collapsed()
                 ->schema([
-                    FileUpload::make('sejarah_foto')
-                        ->label('Foto Arsip Historis')
-                        ->image()
-                        ->disk('public')
-                        ->directory('settings')
-                        ->imageEditor()
-                        ->columnSpanFull(),
+                    SiteSetting::configureFileUpload(
+                        FileUpload::make('sejarah_foto')
+                            ->label('Foto Arsip Historis')
+                            ->image()
+                            ->imageEditor()
+                            ->columnSpanFull(),
+                        'settings'
+                    ),
                     Textarea::make('sejarah_kutipan')
                         ->label('Kutipan Dasar Hukum / SK Pendirian')
                         ->rows(3)
@@ -248,6 +251,409 @@ class SiteSettingForm
                         ->addActionLabel('Tambah Tonggak Sejarah')
                         ->columnSpanFull(),
                 ]),
+
+            Section::make('Hero & Kartu Highlight Beranda')
+                ->description('Mengatur banner atas, 3 kartu Program Studi, dan 3 kartu Kegiatan Mahasiswa di halaman Beranda (/).')
+                ->collapsed()
+                ->schema([
+                    SiteSetting::configureFileUpload(
+                        FileUpload::make('hero_foto')
+                            ->label('Foto Latar Hero Beranda')
+                            ->image()
+                            ->imageEditor()
+                            ->columnSpanFull(),
+                        'settings'
+                    ),
+                    TextInput::make('hero_judul')
+                        ->label('Judul Utama Baris 1')
+                        ->default($defaults['hero_judul'])
+                        ->required(),
+                    TextInput::make('hero_judul_sorotan')
+                        ->label('Judul Utama Sorotan Emas')
+                        ->default($defaults['hero_judul_sorotan'])
+                        ->required(),
+                    TextInput::make('hero_subjudul')
+                        ->label('Subjudul Fakultas / Universitas')
+                        ->default($defaults['hero_subjudul'])
+                        ->required()
+                        ->columnSpanFull(),
+                    Textarea::make('hero_deskripsi')
+                        ->label('Deskripsi Hero Beranda')
+                        ->rows(3)
+                        ->default($defaults['hero_deskripsi'])
+                        ->required()
+                        ->columnSpanFull(),
+                    Repeater::make('home_prodi_cards')
+                        ->label('Kartu Sorotan Program Studi (Beranda)')
+                        ->schema([
+                            TextInput::make('judul')
+                                ->label('Judul Kartu')
+                                ->required(),
+                            TextInput::make('tautan_url')
+                                ->label('URL Tujuan')
+                                ->default('/kurikulum')
+                                ->required(),
+                            Textarea::make('deskripsi')
+                                ->label('Deskripsi Singkat')
+                                ->rows(2)
+                                ->required()
+                                ->columnSpanFull(),
+                            SiteSetting::configureFileUpload(
+                                FileUpload::make('foto')
+                                    ->label('Foto Kartu')
+                                    ->image()
+                                    ->imageEditor()
+                                    ->columnSpanFull(),
+                                'settings'
+                            ),
+                        ])
+                        ->columns(2)
+                        ->defaultItems(0)
+                        ->collapsible()
+                        ->collapsed()
+                        ->itemLabel(fn (array $state): string => (string) ($state['judul'] ?? 'Kartu Prodi'))
+                        ->addActionLabel('Tambah Kartu Prodi')
+                        ->columnSpanFull(),
+                    Repeater::make('home_kegiatan_cards')
+                        ->label('Kartu Kegiatan Mahasiswa (Beranda)')
+                        ->schema([
+                            TextInput::make('judul')
+                                ->label('Judul Kegiatan')
+                                ->required(),
+                            TextInput::make('tanggal')
+                                ->label('Tanggal Singkat (Opsional)')
+                                ->placeholder('Contoh: 12 Oktober 2026'),
+                            TextInput::make('tautan_url')
+                                ->label('URL Tujuan')
+                                ->default('/himpunan-mahasiswa')
+                                ->required()
+                                ->columnSpanFull(),
+                            Textarea::make('deskripsi')
+                                ->label('Deskripsi Singkat')
+                                ->rows(2)
+                                ->required()
+                                ->columnSpanFull(),
+                            SiteSetting::configureFileUpload(
+                                FileUpload::make('foto')
+                                    ->label('Foto Kegiatan')
+                                    ->image()
+                                    ->imageEditor()
+                                    ->columnSpanFull(),
+                                'settings'
+                            ),
+                        ])
+                        ->columns(2)
+                        ->defaultItems(0)
+                        ->collapsible()
+                        ->collapsed()
+                        ->itemLabel(fn (array $state): string => (string) ($state['judul'] ?? 'Kegiatan Mahasiswa'))
+                        ->addActionLabel('Tambah Kartu Kegiatan')
+                        ->columnSpanFull(),
+                ])
+                ->columns(2),
+
+            Section::make('Lokasi Kampus & Footer Global')
+                ->description('Informasi alamat Kampus 2 Mugarsari, tautan Google Maps, transportasi, dan deskripsi Footer seluruh halaman.')
+                ->collapsed()
+                ->schema([
+                    TextInput::make('lokasi_judul')
+                        ->label('Judul Lokasi Kampus')
+                        ->default($defaults['lokasi_judul'])
+                        ->required(),
+                    TextInput::make('lokasi_subjudul')
+                        ->label('Subjudul Kota / Provinsi')
+                        ->default($defaults['lokasi_subjudul'])
+                        ->required(),
+                    Textarea::make('lokasi_alamat')
+                        ->label('Alamat Lengkap Lokasi Kampus')
+                        ->rows(2)
+                        ->default($defaults['lokasi_alamat'])
+                        ->required()
+                        ->columnSpanFull(),
+                    TextInput::make('lokasi_maps_url')
+                        ->label('Tautan Tombol Google Maps')
+                        ->url()
+                        ->default($defaults['lokasi_maps_url'])
+                        ->required()
+                        ->columnSpanFull(),
+                    Textarea::make('lokasi_maps_embed')
+                        ->label('URL Iframe Embed Google Maps')
+                        ->rows(2)
+                        ->default($defaults['lokasi_maps_embed'])
+                        ->required()
+                        ->columnSpanFull(),
+                    Repeater::make('lokasi_transportasi')
+                        ->label('Daftar Akses Transportasi')
+                        ->schema([
+                            TextInput::make('poin')
+                                ->label('Keterangan Akses')
+                                ->required(),
+                        ])
+                        ->default($defaults['lokasi_transportasi'])
+                        ->collapsible()
+                        ->collapsed()
+                        ->itemLabel(fn (array $state): string => (string) ($state['poin'] ?? 'Akses Transportasi'))
+                        ->addActionLabel('Tambah Poin Transportasi')
+                        ->columnSpanFull(),
+                    Textarea::make('footer_deskripsi')
+                        ->label('Deskripsi Singkat Prodi di Footer')
+                        ->rows(2)
+                        ->default($defaults['footer_deskripsi'])
+                        ->required()
+                        ->columnSpanFull(),
+                    TextInput::make('footer_alamat')
+                        ->label('Alamat Ringkas di Footer')
+                        ->default($defaults['footer_alamat'])
+                        ->required()
+                        ->columnSpanFull(),
+                ])
+                ->columns(2),
+
+            Section::make('Halaman Tentang Kami & Akademik')
+                ->description('Kartu penghubung Sejarah/Dosen di /tentang-kami serta menu dan 5 Bidang Keahlian di /akademik.')
+                ->collapsed()
+                ->schema([
+                    SiteSetting::configureFileUpload(
+                        FileUpload::make('tentang_sejarah_foto')
+                            ->label('Foto Kartu Sejarah (/tentang-kami)')
+                            ->image()
+                            ->imageEditor(),
+                        'settings'
+                    ),
+                    SiteSetting::configureFileUpload(
+                        FileUpload::make('tentang_dosen_foto')
+                            ->label('Foto Kartu Dosen (/tentang-kami)')
+                            ->image()
+                            ->imageEditor(),
+                        'settings'
+                    ),
+                    Repeater::make('akademik_menu_cards')
+                        ->label('Kartu Menu Utama Akademik (/akademik)')
+                        ->schema([
+                            TextInput::make('judul')
+                                ->label('Judul Kartu')
+                                ->required(),
+                            TextInput::make('tautan_url')
+                                ->label('URL Tujuan')
+                                ->required(),
+                            SiteSetting::configureFileUpload(
+                                FileUpload::make('foto')
+                                    ->label('Foto Kartu')
+                                    ->image()
+                                    ->imageEditor()
+                                    ->columnSpanFull(),
+                                'settings'
+                            ),
+                        ])
+                        ->columns(2)
+                        ->defaultItems(0)
+                        ->collapsible()
+                        ->collapsed()
+                        ->itemLabel(fn (array $state): string => (string) ($state['judul'] ?? 'Menu Akademik'))
+                        ->addActionLabel('Tambah Menu Akademik')
+                        ->columnSpanFull(),
+                    Textarea::make('akademik_bidang_intro')
+                        ->label('Pengantar 5 Bidang Keahlian (/akademik)')
+                        ->rows(2)
+                        ->default($defaults['akademik_bidang_intro'])
+                        ->required()
+                        ->columnSpanFull(),
+                    Repeater::make('akademik_bidang_cards')
+                        ->label('Kartu Bidang Keahlian (/akademik)')
+                        ->schema([
+                            TextInput::make('judul')
+                                ->label('Nama Bidang Keahlian')
+                                ->required(),
+                            Select::make('hover_color')
+                                ->label('Warna Sorotan Judul')
+                                ->options([
+                                    'amber' => 'Emas / Amber',
+                                    'cyan' => 'Biru Cyan',
+                                    'emerald' => 'Hijau Emerald',
+                                ])
+                                ->default('amber'),
+                            SiteSetting::configureFileUpload(
+                                FileUpload::make('foto')
+                                    ->label('Foto Latar Bidang')
+                                    ->image()
+                                    ->imageEditor()
+                                    ->columnSpanFull(),
+                                'settings'
+                            ),
+                        ])
+                        ->columns(2)
+                        ->defaultItems(0)
+                        ->collapsible()
+                        ->collapsed()
+                        ->itemLabel(fn (array $state): string => (string) ($state['judul'] ?? 'Bidang Keahlian'))
+                        ->addActionLabel('Tambah Bidang Keahlian')
+                        ->columnSpanFull(),
+                ])
+                ->columns(2),
+
+            Section::make('Halaman Fasilitas (Deskripsi Kartu)')
+                ->description('Judul dan deskripsi 10 kartu pada halaman /fasilitas. Foto cover tetap sinkron otomatis dari menu Galeri Fasilitas.')
+                ->collapsed()
+                ->schema([
+                    Repeater::make('fasilitas_items')
+                        ->label('Daftar Kartu Fasilitas')
+                        ->schema([
+                            TextInput::make('judul')
+                                ->label('Nama Fasilitas')
+                                ->required(),
+                            TextInput::make('tautan_label')
+                                ->label('Teks Tautan')
+                                ->required(),
+                            Textarea::make('deskripsi')
+                                ->label('Deskripsi Fasilitas')
+                                ->rows(2)
+                                ->required()
+                                ->columnSpanFull(),
+                        ])
+                        ->columns(2)
+                        ->default($defaults['fasilitas_items'])
+                        ->collapsible()
+                        ->collapsed()
+                        ->itemLabel(fn (array $state): string => (string) ($state['judul'] ?? 'Fasilitas'))
+                        ->addActionLabel('Tambah Kartu Fasilitas')
+                        ->columnSpanFull(),
+                ]),
+
+            Section::make('Halaman Riset & Kolaborasi (/riset)')
+                ->description('Foto sampul, kartu jejaring kerja sama industri, fokus penelitian dosen, dan poin pengabdian masyarakat.')
+                ->collapsed()
+                ->schema([
+                    SiteSetting::configureFileUpload(
+                        FileUpload::make('riset_kolaborasi_foto')
+                            ->label('Foto Jejaring Kerja Sama')
+                            ->image()
+                            ->imageEditor()
+                            ->columnSpanFull(),
+                        'settings'
+                    ),
+                    TextInput::make('riset_kolaborasi_judul')
+                        ->label('Judul Foto Jejaring')
+                        ->default($defaults['riset_kolaborasi_judul'])
+                        ->required(),
+                    TextInput::make('riset_kolaborasi_deskripsi')
+                        ->label('Keterangan Foto Jejaring')
+                        ->default($defaults['riset_kolaborasi_deskripsi'])
+                        ->required(),
+                    Repeater::make('riset_kolaborasi_cards')
+                        ->label('Kartu Mitra Industri / Pemerintah / Profesi')
+                        ->schema([
+                            TextInput::make('judul')
+                                ->label('Judul Mitra')
+                                ->required(),
+                            Select::make('warna')
+                                ->label('Warna Ikon')
+                                ->options([
+                                    'blue' => 'Biru',
+                                    'amber' => 'Emas',
+                                    'emerald' => 'Hijau',
+                                ])
+                                ->default('blue'),
+                            Textarea::make('deskripsi')
+                                ->label('Deskripsi Kolaborasi')
+                                ->rows(2)
+                                ->required()
+                                ->columnSpanFull(),
+                        ])
+                        ->columns(2)
+                        ->default($defaults['riset_kolaborasi_cards'])
+                        ->collapsible()
+                        ->collapsed()
+                        ->itemLabel(fn (array $state): string => (string) ($state['judul'] ?? 'Mitra'))
+                        ->columnSpanFull(),
+                    SiteSetting::configureFileUpload(
+                        FileUpload::make('riset_penelitian_foto')
+                            ->label('Foto Fokus Penelitian')
+                            ->image()
+                            ->imageEditor(),
+                        'settings'
+                    ),
+                    SiteSetting::configureFileUpload(
+                        FileUpload::make('riset_pkm_foto')
+                            ->label('Foto Pengabdian Masyarakat (PKM)')
+                            ->image()
+                            ->imageEditor(),
+                        'settings'
+                    ),
+                    Repeater::make('riset_penelitian_poin')
+                        ->label('Poin Fokus Penelitian Dosen')
+                        ->schema([
+                            Textarea::make('poin')
+                                ->label('Topik Riset')
+                                ->rows(2)
+                                ->required(),
+                        ])
+                        ->default($defaults['riset_penelitian_poin'])
+                        ->collapsible()
+                        ->collapsed()
+                        ->itemLabel(fn (array $state): string => (string) ($state['poin'] ?? 'Poin Riset'))
+                        ->columnSpanFull(),
+                    Repeater::make('riset_pkm_poin')
+                        ->label('Poin Pengabdian Masyarakat (PKM)')
+                        ->schema([
+                            Textarea::make('poin')
+                                ->label('Program Pengabdian')
+                                ->rows(2)
+                                ->required(),
+                        ])
+                        ->default($defaults['riset_pkm_poin'])
+                        ->collapsible()
+                        ->collapsed()
+                        ->itemLabel(fn (array $state): string => (string) ($state['poin'] ?? 'Poin PKM'))
+                        ->columnSpanFull(),
+                ])
+                ->columns(2),
+
+            Section::make('Halaman Mahasiswa & Ikatan Alumni (/mahasiswa-alumni & /ikatan-alumni)')
+                ->description('Narasi penghubung organisasi mahasiswa & alumni serta blok profil pembuka IKATSI UNSIL.')
+                ->collapsed()
+                ->schema([
+                    Textarea::make('mahasiswa_alumni_hms_deskripsi')
+                        ->label('Deskripsi HMS (/mahasiswa-alumni)')
+                        ->rows(3)
+                        ->default($defaults['mahasiswa_alumni_hms_deskripsi']),
+                    Textarea::make('mahasiswa_alumni_hms_sorotan')
+                        ->label('Sorotan Prestasi HMS (/mahasiswa-alumni)')
+                        ->rows(2)
+                        ->default($defaults['mahasiswa_alumni_hms_sorotan']),
+                    Textarea::make('mahasiswa_alumni_alumni_deskripsi')
+                        ->label('Deskripsi Alumni (/mahasiswa-alumni)')
+                        ->rows(3)
+                        ->default($defaults['mahasiswa_alumni_alumni_deskripsi']),
+                    Textarea::make('mahasiswa_alumni_alumni_sorotan')
+                        ->label('Sorotan Tracer & Rekrutmen (/mahasiswa-alumni)')
+                        ->rows(2)
+                        ->default($defaults['mahasiswa_alumni_alumni_sorotan']),
+                    SiteSetting::configureFileUpload(
+                        FileUpload::make('alumni_foto')
+                            ->label('Foto Utama IKATSI (/ikatan-alumni)')
+                            ->image()
+                            ->imageEditor()
+                            ->columnSpanFull(),
+                        'settings'
+                    ),
+                    TextInput::make('alumni_label')
+                        ->label('Label Atas (/ikatan-alumni)')
+                        ->default($defaults['alumni_label']),
+                    TextInput::make('alumni_judul')
+                        ->label('Judul Profil IKATSI (/ikatan-alumni)')
+                        ->default($defaults['alumni_judul']),
+                    Textarea::make('alumni_deskripsi')
+                        ->label('Narasi Profil IKATSI (/ikatan-alumni)')
+                        ->rows(4)
+                        ->default($defaults['alumni_deskripsi'])
+                        ->helperText('Pisahkan antar-paragraf dengan satu baris kosong.')
+                        ->columnSpanFull(),
+                    TextInput::make('alumni_berita_url')
+                        ->label('Tautan Tombol Berita Wisudawan')
+                        ->default($defaults['alumni_berita_url'])
+                        ->columnSpanFull(),
+                ])
+                ->columns(2),
         ]);
     }
 }

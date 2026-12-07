@@ -46,12 +46,12 @@
                             <h3 class="text-xl font-bold text-slate-900 mt-0.5">Himpunan Mahasiswa Sipil (HMS)</h3>
                         </div>
                         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                            Organisasi kemahasiswaan tingkat program studi yang aktif mengembangkan kepemimpinan, kompetensi teknis, dan kebersamaan mahasiswa. HMS rutin menyelenggarakan seminar rekayasa infrastruktur, kegiatan pengabdian masyarakat, dan kompetisi rancang jembatan nasional (SCIENCE).
+                            {{ $setting->resolvedText('mahasiswa_alumni_hms_deskripsi') }}
                         </p>
                         <div class="mt-5 p-4 bg-slate-50 rounded-lg border border-slate-200 text-xs">
                             <span class="font-bold text-slate-800 block mb-1">Kegiatan &amp; Prestasi:</span>
                             <p class="text-slate-600 leading-relaxed">
-                                Keikutsertaan dan raihan finalis dalam Lomba Kuat Tekan Beton Nasional, Bridge Design Competition, dan Program Kreativitas Mahasiswa (PKM).
+                                {{ $setting->resolvedText('mahasiswa_alumni_hms_sorotan') }}
                             </p>
                         </div>
                     </div>
@@ -77,12 +77,12 @@
                             </span>
                         </div>
                         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                            Jejaring alumni Sarjana Teknik Sipil UNSIL yang berkarier di BUMN konstruksi nasional (Wika, PT PP, Adhi Karya, Waskita, Hutama Karya), instansi pemerintah dan Kementerian PUPR, konsultan perencana/pengawas, perbankan, dan kontraktor mandiri.
+                            {{ $setting->resolvedText('mahasiswa_alumni_alumni_deskripsi') }}
                         </p>
                         <div class="mt-5 p-4 bg-slate-50 rounded-lg border border-slate-200 text-xs">
                             <span class="font-bold text-slate-800 block mb-1">Tracer Study &amp; Rekrutmen:</span>
                             <p class="text-slate-600 leading-relaxed">
-                                Pendataan masa tunggu kerja dan umpan balik pengguna lulusan untuk penyelarasan kurikulum dengan kebutuhan industri konstruksi modern.
+                                {{ $setting->resolvedText('mahasiswa_alumni_alumni_sorotan') }}
                             </p>
                         </div>
                     </div>

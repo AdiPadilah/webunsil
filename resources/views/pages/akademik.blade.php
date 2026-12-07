@@ -4,6 +4,18 @@
 @section('meta_description', 'Pusat informasi akademik Program Studi S-1 Teknik Sipil FT Universitas Siliwangi.')
 
 @section('content')
+@php
+    $setting = $siteSetting ?? \App\Models\SiteSetting::current();
+    $menuCards = collect($setting->resolvedRepeater('akademik_menu_cards', 'judul'))->values();
+    $primaryMenu = $menuCards->first();
+    $secondaryMenus = $menuCards->slice(1);
+    $bidangCards = collect($setting->resolvedRepeater('akademik_bidang_cards', 'judul'))->values();
+    $hoverTextClass = static fn (string $color): string => match ($color) {
+        'cyan' => 'group-hover:text-cyan-300',
+        'emerald' => 'group-hover:text-emerald-300',
+        default => 'group-hover:text-amber-300',
+    };
+@endphp
     
     {{-- Hero Header --}}
     <section class="bg-[#0B2A4A] text-white py-10 md:py-14 border-b border-blue-950">
@@ -33,57 +45,46 @@
             {{-- Layout Bento Grid Persis Gambar Pertama (1 Kartu Tinggi Kiri, 2 Kartu Ditumpuk Kanan) --}}
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7 items-stretch reveal">
 
-                {{-- Kolom Kiri: 1 Kartu Tinggi (Program) --}}
-                <a href="{{ route('kurikulum') }}" class="group relative rounded-3xl overflow-hidden block min-h-[380px] sm:min-h-[460px] lg:min-h-[500px] shadow-sm hover:shadow-xl transition-all duration-300 bg-slate-900 flex flex-col justify-end hover-lift">
-                    <img loading="lazy" src="{{ asset('images/lab-civil.jpg') }}" alt="Program" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ asset('images/gedung-rektorat-unsil.jpg') }}'">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 via-50% to-transparent"></div>
-                    <div class="relative z-10 p-6 sm:p-8">
-                        <h3 class="text-2xl sm:text-3xl font-bold text-white font-heading leading-tight group-hover:text-amber-300 transition-colors">
-                            Program
-                        </h3>
-                        <div class="mt-4">
-                            <span class="inline-flex items-center justify-center px-5 py-2 rounded-full bg-[#EAA315] hover:bg-[#d4910b] text-slate-950 font-bold text-xs sm:text-sm shadow transition-all duration-200">
-                                Lihat semua
-                            </span>
+                @if ($primaryMenu)
+                    @php
+                        $primaryImg = \App\Models\SiteSetting::resolvePublicUrl($primaryMenu['foto'] ?? null) ?? asset($primaryMenu['fallback'] ?? 'images/lab-civil.jpg');
+                    @endphp
+                    <a href="{{ $setting->resolvedUrlPath($primaryMenu['tautan_url'] ?? '/kurikulum') }}" class="group relative rounded-3xl overflow-hidden block min-h-[380px] sm:min-h-[460px] lg:min-h-[500px] shadow-sm hover:shadow-xl transition-all duration-300 bg-slate-900 flex flex-col justify-end hover-lift">
+                        <img loading="lazy" src="{{ $primaryImg }}" alt="{{ $primaryMenu['judul'] }}" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ asset($primaryMenu['fallback'] ?? 'images/gedung-rektorat-unsil.jpg') }}'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 via-50% to-transparent"></div>
+                        <div class="relative z-10 p-6 sm:p-8">
+                            <h3 class="text-2xl sm:text-3xl font-bold text-white font-heading leading-tight group-hover:text-amber-300 transition-colors">
+                                {{ $primaryMenu['judul'] }}
+                            </h3>
+                            <div class="mt-4">
+                                <span class="inline-flex items-center justify-center px-5 py-2 rounded-full bg-[#EAA315] hover:bg-[#d4910b] text-slate-950 font-bold text-xs sm:text-sm shadow transition-all duration-200">
+                                    Lihat semua
+                                </span>
+                            </div>
                         </div>
-                    </div>
-                </a>
+                    </a>
+                @endif
 
-                {{-- Kolom Kanan: 2 Kartu Ditumpuk Vertikal --}}
                 <div class="grid grid-rows-2 gap-6 sm:gap-7">
-
-                    {{-- Kanan Atas: Peraturan & Informasi --}}
-                    <a href="{{ route('layanan') }}" class="group relative rounded-3xl overflow-hidden block min-h-[220px] sm:min-h-[238px] shadow-sm hover:shadow-xl transition-all duration-300 bg-slate-900 flex flex-col justify-end hover-lift">
-                        <img loading="lazy" src="{{ asset('images/tugu-fakultas-teknik-unsil.jpg') }}" alt="Peraturan & Informasi" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 via-50% to-transparent"></div>
-                        <div class="relative z-10 p-5 sm:p-6">
-                            <h3 class="text-xl sm:text-2xl font-bold text-white font-heading leading-tight group-hover:text-amber-300 transition-colors">
-                                Peraturan &amp; Informasi
-                            </h3>
-                            <div class="mt-3">
-                                <span class="inline-flex items-center justify-center px-5 py-2 rounded-full bg-[#EAA315] hover:bg-[#d4910b] text-slate-950 font-bold text-xs sm:text-sm shadow transition-all duration-200">
-                                    Lihat semua
-                                </span>
+                    @foreach ($secondaryMenus as $menuCard)
+                        @php
+                            $menuImg = \App\Models\SiteSetting::resolvePublicUrl($menuCard['foto'] ?? null) ?? asset($menuCard['fallback'] ?? 'images/tugu-fakultas-teknik-unsil.jpg');
+                        @endphp
+                        <a href="{{ $setting->resolvedUrlPath($menuCard['tautan_url'] ?? '/layanan') }}" class="group relative rounded-3xl overflow-hidden block min-h-[220px] sm:min-h-[238px] shadow-sm hover:shadow-xl transition-all duration-300 bg-slate-900 flex flex-col justify-end hover-lift">
+                            <img loading="lazy" src="{{ $menuImg }}" alt="{{ $menuCard['judul'] }}" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 via-50% to-transparent"></div>
+                            <div class="relative z-10 p-5 sm:p-6">
+                                <h3 class="text-xl sm:text-2xl font-bold text-white font-heading leading-tight group-hover:text-amber-300 transition-colors">
+                                    {{ $menuCard['judul'] }}
+                                </h3>
+                                <div class="mt-3">
+                                    <span class="inline-flex items-center justify-center px-5 py-2 rounded-full bg-[#EAA315] hover:bg-[#d4910b] text-slate-950 font-bold text-xs sm:text-sm shadow transition-all duration-200">
+                                        Lihat semua
+                                    </span>
+                                </div>
                             </div>
-                        </div>
-                    </a>
-
-                    {{-- Kanan Bawah: Pengumuman Akademik --}}
-                    <a href="{{ route('berita.index') }}" class="group relative rounded-3xl overflow-hidden block min-h-[220px] sm:min-h-[238px] shadow-sm hover:shadow-xl transition-all duration-300 bg-slate-900 flex flex-col justify-end hover-lift">
-                        <img loading="lazy" src="{{ asset('images/wisuda-unsil.jpg') }}" alt="Pengumuman Akademik" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 via-50% to-transparent"></div>
-                        <div class="relative z-10 p-5 sm:p-6">
-                            <h3 class="text-xl sm:text-2xl font-bold text-white font-heading leading-tight group-hover:text-amber-300 transition-colors">
-                                Pengumuman Akademik
-                            </h3>
-                            <div class="mt-3">
-                                <span class="inline-flex items-center justify-center px-5 py-2 rounded-full bg-[#EAA315] hover:bg-[#d4910b] text-slate-950 font-bold text-xs sm:text-sm shadow transition-all duration-200">
-                                    Lihat semua
-                                </span>
-                            </div>
-                        </div>
-                    </a>
-
+                        </a>
+                    @endforeach
                 </div>
 
             </div>
@@ -95,82 +96,57 @@
                         Disiplin Ilmu &amp; Peminatan
                     </p>
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-heading tracking-tight">
-                        5 Bidang Keahlian Teknik Sipil UNSIL
+                        {{ $bidangCards->count() }} Bidang Keahlian Teknik Sipil UNSIL
                     </h2>
                     <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
-                        Kurikulum S-1 Teknik Sipil FT UNSIL mencakup lima pilar utama rekayasa sipil yang memadukan teori fundamental, komputasi terapan, dan pengujian laboratorium modern.
+                        {{ $setting->resolvedText('akademik_bidang_intro') }}
                     </p>
                 </div>
 
-                {{-- Bagian Atas: Bento Grid 1 Tinggi Kiri, 2 Tumpuk Kanan (Persis Image 1 UNPAD) --}}
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7 items-stretch reveal">
-
-                    {{-- Kolom Kiri: 1 Kartu Tinggi (Pilar 01: Rekayasa Struktur dan Bahan) --}}
-                    <div class="group relative rounded-3xl overflow-hidden min-h-[380px] sm:min-h-[460px] lg:min-h-[500px] shadow-sm hover:shadow-xl transition-all duration-300 bg-slate-900 flex flex-col justify-end p-6 sm:p-8 hover-lift">
-                        <img loading="lazy" src="{{ asset('images/unsil-final-bridge-competition.jpeg') }}" alt="Rekayasa Struktur dan Bahan" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 via-50% to-transparent"></div>
-                        <div class="relative z-10">
-                            <h3 class="text-2xl sm:text-3xl font-bold text-white font-heading leading-tight group-hover:text-amber-300 transition-colors">
-                                Rekayasa Struktur dan Bahan
-                            </h3>
+                    @if ($bidangCards->get(0))
+                        @php $p1 = $bidangCards->get(0); @endphp
+                        <div class="group relative rounded-3xl overflow-hidden min-h-[380px] sm:min-h-[460px] lg:min-h-[500px] shadow-sm hover:shadow-xl transition-all duration-300 bg-slate-900 flex flex-col justify-end p-6 sm:p-8 hover-lift">
+                            <img loading="lazy" src="{{ \App\Models\SiteSetting::resolvePublicUrl($p1['foto'] ?? null) ?? asset($p1['fallback'] ?? 'images/unsil-final-bridge-competition.jpeg') }}" alt="{{ $p1['judul'] }}" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 via-50% to-transparent"></div>
+                            <div class="relative z-10">
+                                <h3 class="text-2xl sm:text-3xl font-bold text-white font-heading leading-tight {{ $hoverTextClass((string) ($p1['hover_color'] ?? 'amber')) }} transition-colors">
+                                    {{ $p1['judul'] }}
+                                </h3>
+                            </div>
                         </div>
-                    </div>
+                    @endif
 
-                    {{-- Kolom Kanan: 2 Kartu Ditumpuk Vertikal --}}
                     <div class="grid grid-rows-2 gap-6 sm:gap-7">
-
-                        {{-- Pilar 02: Rekayasa Sumber Daya Air --}}
-                        <div class="group relative rounded-3xl overflow-hidden min-h-[220px] sm:min-h-[238px] shadow-sm hover:shadow-xl transition-all duration-300 bg-slate-900 flex flex-col justify-end p-5 sm:p-6 hover-lift">
-                            <img loading="lazy" src="{{ asset('images/unsil-kunjungan-leuwikeris.jpeg') }}" alt="Rekayasa Sumber Daya Air" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 via-50% to-transparent"></div>
-                            <div class="relative z-10">
-                                <h3 class="text-xl sm:text-2xl font-bold text-white font-heading leading-tight group-hover:text-cyan-300 transition-colors">
-                                    Rekayasa Sumber Daya Air
-                                </h3>
+                        @foreach ($bidangCards->slice(1, 2) as $pStack)
+                            <div class="group relative rounded-3xl overflow-hidden min-h-[220px] sm:min-h-[238px] shadow-sm hover:shadow-xl transition-all duration-300 bg-slate-900 flex flex-col justify-end p-5 sm:p-6 hover-lift">
+                                <img loading="lazy" src="{{ \App\Models\SiteSetting::resolvePublicUrl($pStack['foto'] ?? null) ?? asset($pStack['fallback'] ?? 'images/tugu-fakultas-teknik-unsil.jpg') }}" alt="{{ $pStack['judul'] }}" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 via-50% to-transparent"></div>
+                                <div class="relative z-10">
+                                    <h3 class="text-xl sm:text-2xl font-bold text-white font-heading leading-tight {{ $hoverTextClass((string) ($pStack['hover_color'] ?? 'amber')) }} transition-colors">
+                                        {{ $pStack['judul'] }}
+                                    </h3>
+                                </div>
                             </div>
-                        </div>
-
-                        {{-- Pilar 03: Rekayasa Geoteknik --}}
-                        <div class="group relative rounded-3xl overflow-hidden min-h-[220px] sm:min-h-[238px] shadow-sm hover:shadow-xl transition-all duration-300 bg-slate-900 flex flex-col justify-end p-5 sm:p-6 hover-lift">
-                            <img loading="lazy" src="{{ asset('images/tugu-fakultas-teknik-unsil.jpg') }}" alt="Rekayasa Geoteknik" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 via-50% to-transparent"></div>
-                            <div class="relative z-10">
-                                <h3 class="text-xl sm:text-2xl font-bold text-white font-heading leading-tight group-hover:text-amber-300 transition-colors">
-                                    Rekayasa Geoteknik
-                                </h3>
-                            </div>
-                        </div>
-
+                        @endforeach
                     </div>
-
                 </div>
 
-                {{-- Bagian Bawah: 2 Kartu Berdampingan (Persis Image 2, Tanpa Tulisan Selengkapnya) --}}
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7 mt-6 sm:mt-7">
-
-                    {{-- Pilar 04: Rekayasa Transportasi dan Jalan Raya --}}
-                    <div class="group relative rounded-3xl overflow-hidden min-h-[220px] sm:min-h-[240px] shadow-sm hover:shadow-xl transition-all duration-300 bg-slate-900 flex flex-col justify-end p-6 hover-lift">
-                        <img loading="lazy" src="{{ asset('images/unsil-seminar-jalan-tol.jpeg') }}" alt="Rekayasa Transportasi dan Jalan Raya" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 via-50% to-transparent"></div>
-                        <div class="relative z-10">
-                            <h3 class="text-xl sm:text-2xl font-bold text-white font-heading leading-tight group-hover:text-amber-300 transition-colors">
-                                Rekayasa Transportasi dan Jalan Raya
-                            </h3>
-                        </div>
+                @if ($bidangCards->slice(3)->isNotEmpty())
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7 mt-6 sm:mt-7">
+                        @foreach ($bidangCards->slice(3) as $pBottom)
+                            <div class="group relative rounded-3xl overflow-hidden min-h-[220px] sm:min-h-[240px] shadow-sm hover:shadow-xl transition-all duration-300 bg-slate-900 flex flex-col justify-end p-6 hover-lift">
+                                <img loading="lazy" src="{{ \App\Models\SiteSetting::resolvePublicUrl($pBottom['foto'] ?? null) ?? asset($pBottom['fallback'] ?? 'images/gedung-rektorat-unsil.jpg') }}" alt="{{ $pBottom['judul'] }}" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ asset('images/gedung-unsil.jpg') }}'">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 via-50% to-transparent"></div>
+                                <div class="relative z-10">
+                                    <h3 class="text-xl sm:text-2xl font-bold text-white font-heading leading-tight {{ $hoverTextClass((string) ($pBottom['hover_color'] ?? 'amber')) }} transition-colors">
+                                        {{ $pBottom['judul'] }}
+                                    </h3>
+                                </div>
+                            </div>
+                        @endforeach
                     </div>
-
-                    {{-- Pilar 05: Manajemen Rekayasa Konstruksi --}}
-                    <div class="group relative rounded-3xl overflow-hidden min-h-[220px] sm:min-h-[240px] shadow-sm hover:shadow-xl transition-all duration-300 bg-slate-900 flex flex-col justify-end p-6 hover-lift">
-                        <img loading="lazy" src="{{ asset('images/gedung-rektorat-unsil.jpg') }}" alt="Manajemen Rekayasa Konstruksi" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ asset('images/gedung-unsil.jpg') }}'">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 via-50% to-transparent"></div>
-                        <div class="relative z-10">
-                            <h3 class="text-xl sm:text-2xl font-bold text-white font-heading leading-tight group-hover:text-emerald-300 transition-colors">
-                                Manajemen Rekayasa Konstruksi
-                            </h3>
-                        </div>
-                    </div>
-
-                </div>
+                @endif
             </div>
 
         </div>

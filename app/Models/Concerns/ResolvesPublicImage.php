@@ -2,12 +2,13 @@
 
 namespace App\Models\Concerns;
 
+use Filament\Forms\Components\FileUpload;
 use Illuminate\Support\Facades\Storage;
 
 trait ResolvesPublicImage
 {
     /**
-     * Resolve relative paths under public/images, storage/app/public, or external URLs.
+     * Resolve relative paths under public/images, public/documents, public/videos, storage/app/public, or external URLs.
      */
     public static function resolvePublicUrl(?string $path): ?string
     {
@@ -19,11 +20,19 @@ trait ResolvesPublicImage
             return $path;
         }
 
-        if (str_starts_with($path, 'images/')) {
-            return asset(static::existingPublicPathOrFallback($path) ?? $path);
+        $cleanPath = ltrim(str_replace('\\', '/', $path), '/');
+
+        if (str_starts_with($cleanPath, 'images/') || str_starts_with($cleanPath, 'documents/') || str_starts_with($cleanPath, 'videos/')) {
+            $localPublic = static::existingPublicPathOrFallback($cleanPath);
+            if ($localPublic !== null) {
+                return asset($localPublic);
+            }
+
+            if (str_starts_with($cleanPath, 'images/')) {
+                return asset($cleanPath);
+            }
         }
 
-        $cleanPath = ltrim(str_replace('\\', '/', $path), '/');
         $hasServableStorage = Storage::disk('public')->exists($cleanPath)
             && (app()->runningUnitTests() || is_file(public_path('storage/' . $cleanPath)));
 
@@ -37,6 +46,99 @@ trait ResolvesPublicImage
         }
 
         return asset('storage/' . $cleanPath);
+    }
+
+    /**
+     * Resolve the absolute local path on public/ or storage/app/public for metadata lookups.
+     */
+    public static function resolvePublicLocalPath(?string $path): ?string
+    {
+        if (blank($path) || str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+            return null;
+        }
+
+        $cleanPath = ltrim(str_replace('\\', '/', $path), '/');
+        if ($cleanPath === '' || str_contains($cleanPath, '..')) {
+            return null;
+        }
+
+        $publicMatch = static::existingPublicPathOrFallback($cleanPath);
+        if ($publicMatch !== null) {
+            return public_path($publicMatch);
+        }
+
+        if (Storage::disk('public')->exists($cleanPath)) {
+            return Storage::disk('public')->path($cleanPath);
+        }
+
+        $committed = static::committedPublicImagePath($cleanPath);
+
+        return $committed !== null ? public_path($committed) : null;
+    }
+
+    /**
+     * Configure a Filament FileUpload that preserves pre-seeded public assets while allowing public disk uploads.
+     */
+    public static function configureFileUpload(FileUpload $component, string $directory): FileUpload
+    {
+        return $component
+            ->disk('public')
+            ->directory($directory)
+            ->fetchFileInformation(false)
+            ->getUploadedFileUsing(static function (FileUpload $upload, string $file, string | array | null $storedFileNames): ?array {
+                $storage = $upload->getDisk();
+
+                if ($storage->exists($file)) {
+                    try {
+                        return [
+                            'name' => ($upload->isMultiple() ? ($storedFileNames[$file] ?? null) : $storedFileNames) ?? basename($file),
+                            'size' => (int) ($storage->size($file) ?? 0),
+                            'type' => $storage->mimeType($file) ?: static::guessMimeTypeFromExtension($file),
+                            'url' => $storage->url($file),
+                        ];
+                    } catch (\Throwable) {
+                        return [
+                            'name' => basename($file),
+                            'size' => 0,
+                            'type' => static::guessMimeTypeFromExtension($file),
+                            'url' => $storage->url($file),
+                        ];
+                    }
+                }
+
+                $cleanPath = ltrim(str_replace('\\', '/', $file), '/');
+                $localPublic = static::existingPublicPathOrFallback($cleanPath)
+                    ?? static::committedPublicImagePath($cleanPath);
+
+                if ($localPublic !== null) {
+                    $fullPath = public_path($localPublic);
+
+                    return [
+                        'name' => basename($localPublic),
+                        'size' => is_file($fullPath) ? (int) (filesize($fullPath) ?: 0) : 0,
+                        'type' => static::guessMimeTypeFromExtension($localPublic),
+                        'url' => asset($localPublic),
+                    ];
+                }
+
+                return null;
+            });
+    }
+
+    private static function guessMimeTypeFromExtension(string $path): ?string
+    {
+        return match (strtolower(pathinfo($path, PATHINFO_EXTENSION))) {
+            'jpg', 'jpeg' => 'image/jpeg',
+            'png' => 'image/png',
+            'webp' => 'image/webp',
+            'gif' => 'image/gif',
+            'svg' => 'image/svg+xml',
+            'pdf' => 'application/pdf',
+            'mp4' => 'video/mp4',
+            'webm' => 'video/webm',
+            'mov' => 'video/quicktime',
+            default => null,
+        };
     }
 
     /**
