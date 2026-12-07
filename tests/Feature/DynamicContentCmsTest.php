@@ -149,7 +149,7 @@ class DynamicContentCmsTest extends TestCase
             KemahasiswaanItemSeeder::class,
         ]);
 
-        $this->assertSame(16, Article::count());
+        $this->assertSame(17, Article::count());
         $this->assertSame(1, SiteSetting::count());
         $this->assertSame(24, Penelitian::count());
         $this->assertSame(9, Pengabdian::count());
@@ -215,9 +215,13 @@ class DynamicContentCmsTest extends TestCase
         $this->assertSame(8, substr_count($beritaPage1->getContent(), '<article class="bg-white rounded-xl'));
 
         $beritaPage2 = $this->get('/berita?page=2')->assertOk();
-        $beritaPage2->assertSee('Tim Tirta Adhipermana Teknik Sipil UNSIL Menyabet Juara 1');
         $beritaPage2->assertSee('Workshop Penulisan Artikel Submit to Journal International Q1 (PASTI-Q1) Tahun 2026, Universitas Pakuan, Bogor, 29 September - 2 Oktober 2026');
+        $beritaPage2->assertSee('Seminar Studi dan Bekerja di Jepang: Program Beasiswa Studi Jepang di Auditorium Fakultas Teknik UNSIL');
         $this->assertSame(8, substr_count($beritaPage2->getContent(), '<article class="bg-white rounded-xl'));
+
+        $beritaPage3 = $this->get('/berita?page=3')->assertOk();
+        $beritaPage3->assertSee('Tim Tirta Adhipermana Teknik Sipil UNSIL Menyabet Juara 1');
+        $this->assertSame(1, substr_count($beritaPage3->getContent(), '<article class="bg-white rounded-xl'));
 
         $this->get('/berita/detail/peluncuran-kkn-unsil-periode-1-tahun-akademik-2026-2027')
             ->assertOk()
@@ -277,6 +281,16 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('images/workshop-jurnal-q1/foto-3.jpg')
             ->assertSee('images/workshop-jurnal-q1/foto-8.jpg')
             ->assertDontSee('saat registrasi peserta Workshop PASTI-Q1 di Bogor.');
+
+        $this->get('/berita/detail/seminar-studi-dan-bekerja-di-jepang-ft-unsil-2026')
+            ->assertOk()
+            ->assertSee('Seminar Studi dan Bekerja di Jepang')
+            ->assertSee('Mr. Yokoyama Arata')
+            ->assertSee('First Study Osaka, Japan')
+            ->assertSee('25 September 2026')
+            ->assertSee('images/seminar-jepang-2026/foto-1.jpg')
+            ->assertSee('images/seminar-jepang-2026/foto-2.jpg')
+            ->assertSee('images/seminar-jepang-2026/foto-3.jpg');
 
         $this->get('/berita/seminar-internasional-indonesia-taiwan-2026')
             ->assertOk()

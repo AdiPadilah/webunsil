@@ -14,6 +14,7 @@ class ArticleSeeder extends Seeder
         $articles = [
             static::kknPeluncuran2026ArticleData(),
             static::amiLpmppArticleData(),
+            static::seminarJepang2026ArticleData(),
             [
                 'title' => 'Workshop Penguatan Kurikulum Teknik Sipil Berbasis Outcome-Based Education (OBE)',
                 'slug' => 'workshop-penguatan-kurikulum-obe-2026',
@@ -423,6 +424,51 @@ class ArticleSeeder extends Seeder
             'excerpt' => 'Delegasi dosen Teknik Sipil UNSIL mengikuti pendampingan intensif penulisan naskah ilmiah bereputasi global pada program PASTI-Q1 Kemendiktisaintek di Universitas Pakuan, Bogor.',
             'content' => '<p>Dosen sekaligus Ketua Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi (UNSIL), <strong>Andhy Romdani, S.T., M.Eng., Ph.D.</strong>, berhasil lolos seleksi nasional dan terpilih sebagai peserta dalam kegiatan bergengsi <strong>Workshop Penulisan Artikel Submit to Journal International Q1 (PASTI-Q1) Tahun 2026</strong> yang diselenggarakan di Universitas Pakuan, Bogor pada 29 September hingga 2 Oktober 2026.</p><p>Kegiatan ini diinisiasi secara resmi oleh <strong>Direktorat Bina Talenta Penelitian dan Pengembangan, Direktorat Jenderal Riset dan Pengembangan, Kementerian Pendidikan Tinggi, Sains, dan Teknologi (Kemendiktisaintek)</strong> yang bekerja sama dengan <strong>Universitas Pakuan</strong> sebagai mitra pelaksana.</p><p>Program PASTI-Q1 merupakan program akselerasi nasional yang dirancang khusus untuk membina dan mendampingi para akademisi terpilih dari berbagai perguruan tinggi di Indonesia agar mampu menembus publikasi naskah ilmiah pada jurnal internasional bereputasi kuartil tertinggi (Scopus Q1).</p><p>Selama empat hari pelaksanaan intensif, para peserta mendapatkan pendampingan tatap muka (mentoring) langsung dari para editor jurnal internasional ternama dan pakar publikasi global. Materi yang diberikan mencakup teknik penyusunan manuskrip berstandar tinggi, penguatan state-of-the-art dan novelty riset, strategi visualisasi data keteknikan, hingga kiat merespons telaah reviewer (peer review response) secara tepat.</p><p>Keikutsertaan perwakilan dosen Program Studi Teknik Sipil UNSIL dalam forum ini diharapkan dapat memacu peningkatan iklim publikasi ilmiah internasional bereputasi tinggi di lingkungan Fakultas Teknik UNSIL, serta menjadi motivasi bagi dosen muda dan mahasiswa untuk terus berkontribusi dalam riset rekayasa sipil berdaya saing global.</p>' . $galleryBlock,
             'published_at' => Carbon::parse('2026-10-02 09:00:00'),
+            'is_published' => true,
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function seminarJepang2026ArticleData(): array
+    {
+        $photos = [
+            [
+                'src' => '/images/seminar-jepang-2026/foto-1.jpg',
+                'alt' => 'Peserta dan narasumber Seminar Studi dan Bekerja di Jepang di Gedung Auditorium Fakultas Teknik UNSIL',
+                'caption' => '',
+            ],
+            [
+                'src' => '/images/seminar-jepang-2026/foto-2.jpg',
+                'alt' => 'Foto bersama Seminar Studi dan Bekerja di Jepang bersama Mr. Yokoyama Arata di Auditorium Fakultas Teknik UNSIL',
+                'caption' => '',
+            ],
+            [
+                'src' => '/images/seminar-jepang-2026/foto-3.jpg',
+                'alt' => 'Spanduk resmi Seminar Studi dan Bekerja di Jepang tanggal 25 September 2026 di Auditorium Fakultas Teknik UNSIL',
+                'caption' => '',
+                'fit' => 'contain',
+            ],
+        ];
+
+        $galleryBlock = static::renderPhotoGallery(
+            'Dokumentasi Seminar Studi dan Bekerja di Jepang di Gedung Auditorium Fakultas Teknik UNSIL, 25 September 2026:',
+            $photos
+        );
+
+        $content = '<p>Mahasiswa Universitas Siliwangi mengikuti kegiatan <strong>Seminar Studi dan Bekerja di Jepang: Program Beasiswa Studi Jepang</strong> pada <strong>Jumat, 25 September 2026</strong>, mulai pukul <strong>08.00 WIB hingga selesai</strong> di <strong>Gedung Auditorium Fakultas Teknik Universitas Siliwangi</strong>.</p>'
+            . '<p>Seminar ini terselenggara melalui kerja sama dengan <strong>Yurinoki</strong> dan menghadirkan narasumber utama <strong>Mr. Yokoyama Arata</strong> (<em>General Manager First Study Osaka, Japan</em>) yang memaparkan informasi mengenai program beasiswa studi serta peluang bekerja di Jepang.</p>'
+            . '<p>Kegiatan berlangsung bersama sivitas akademika dan dosen di lingkungan Fakultas Teknik UNSIL serta diikuti secara antusias oleh para peserta yang memenuhi ruang auditorium untuk memperoleh gambaran persiapan studi lanjut dan peluang karier internasional di Jepang.</p>';
+
+        return [
+            'title' => 'Seminar Studi dan Bekerja di Jepang: Program Beasiswa Studi Jepang di Auditorium Fakultas Teknik UNSIL',
+            'slug' => 'seminar-studi-dan-bekerja-di-jepang-ft-unsil-2026',
+            'category' => 'Berita',
+            'thumbnail' => 'images/seminar-jepang-2026/foto-2.jpg',
+            'excerpt' => 'Program Beasiswa Studi Jepang bersama Mr. Yokoyama Arata (General Manager First Study Osaka, Japan) digelar di Gedung Auditorium Fakultas Teknik UNSIL pada Jumat, 25 September 2026.',
+            'content' => $content . $galleryBlock,
+            'published_at' => Carbon::parse('2026-09-25 14:00:00'),
             'is_published' => true,
         ];
     }
