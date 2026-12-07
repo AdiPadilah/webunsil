@@ -166,7 +166,7 @@ class DynamicContentCmsTest extends TestCase
         $this->assertSame(28, Buku::count());
         $this->assertSame(5, Prestasi::count());
         $this->assertSame(24, Dosen::count());
-        $this->assertSame(38, FacilityPhoto::count());
+        $this->assertSame(39, FacilityPhoto::count());
         $this->assertSame(5, Agenda::count());
         $this->assertSame(2, KemahasiswaanItem::count());
 
@@ -2937,6 +2937,8 @@ class DynamicContentCmsTest extends TestCase
             ->assertOk()
             ->assertSee('6 Unit Laboratorium Teknik Sipil UNSIL')
             ->assertSee('images/laboratorium/lab-struktur-utm-2.jpg')
+            ->assertSee('images/laboratorium/lab-transportasi-praktikum.jpg')
+            ->assertDontSee('images/unsil-seminar-jalan-tol.jpeg')
             ->assertSee('images/laboratorium/alat-utm-vts.jpg')
             ->assertSee('images/laboratorium/alat-core-drill.jpg')
             ->assertSee('openLabToolModal(this)', false);

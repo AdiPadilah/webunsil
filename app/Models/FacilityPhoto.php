@@ -129,6 +129,7 @@ class FacilityPhoto extends Model
                 ['title' => 'Lab Rekayasa Sumber Daya Air: Demonstrasi Kontrol Gelombang', 'image' => 'images/laboratorium/lab-sda-flume-panel.jpg'],
                 ['title' => 'Lab Rekayasa Geoteknik: Pengujian Triaxial', 'image' => 'images/laboratorium/lab-geoteknik-triaxial.jpg'],
                 ['title' => 'Lab Rekayasa Geoteknik: Ruang Praktikum Tanah', 'image' => 'images/laboratorium/lab-geoteknik-ruang.jpg'],
+                ['title' => 'Lab Rekayasa Transportasi & Jalan Raya: Ruang Uji Perkerasan & Agregat', 'image' => 'images/laboratorium/lab-transportasi-praktikum.jpg'],
                 ['title' => 'Studio Komputasi & BIM: Ruang Kuliah Smart Display', 'image' => 'images/laboratorium/lab-mrk-bim-kelas.jpg'],
             ],
         ];

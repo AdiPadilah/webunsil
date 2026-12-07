@@ -144,8 +144,8 @@ class Laboratorium extends Model
                 'slug' => 'lab-transportasi',
                 'nama' => 'Laboratorium Rekayasa Transportasi dan Jalan Raya',
                 'deskripsi' => 'Pusat praktikum pengujian bahan perkerasan jalan raya, campuran aspal, dan analisis rekayasa lalu lintas di Kampus 2 Mugarsari. Memfasilitasi pengujian mutu perkerasan seperti Marshall Test, survei lalu lintas, serta kajian kinerja geometrik jalan dan transportasi berkelanjutan.',
-                'foto' => 'images/unsil-seminar-jalan-tol.jpeg',
-                'fallback_foto' => 'images/gedung-unsil.jpg',
+                'foto' => 'images/laboratorium/lab-transportasi-praktikum.jpg',
+                'fallback_foto' => 'images/laboratorium/alat-core-drill.jpg',
                 'alat_uji' => [
                     ['judul' => 'Mesin Core Drill Perkerasan Jalan', 'gambar' => 'images/laboratorium/alat-core-drill.jpg'],
                 ],
