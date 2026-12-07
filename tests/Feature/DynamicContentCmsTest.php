@@ -1810,6 +1810,25 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('aspect-[16/9]', false);
         $herminaKpVideo->delete();
 
+        $patimbanKpVideo = DokumentasiKerjaPraktik::create([
+            'angkatan' => '2023',
+            'media_type' => 'video',
+            'judul' => 'Kelompok KP 16_Jalan Tol Patimban Paket 3 & 4',
+            'media_file' => 'dokumentasi-kp/kp-kelompok-16-jalan-tol-patimban.mp4',
+            'caption' => 'Video dokumentasi kegiatan Kerja Praktik mahasiswa Program Studi S-1 Teknik Sipil UNSIL Kelompok 16 pada proyek Jalan Tol Patimban Paket 3 & 4.',
+            'urutan' => 5,
+            'is_published' => true,
+        ]);
+
+        $this->assertSame(['width' => 464, 'height' => 832], $patimbanKpVideo->videoDimensions());
+        $this->assertFalse($patimbanKpVideo->isLandscapeVideo());
+        $this->get('/dokumentasi-kerja-praktik')
+            ->assertOk()
+            ->assertSee('Kelompok KP 16_Jalan Tol Patimban Paket 3 &amp; 4', false)
+            ->assertSee('videos/kp/kp-kelompok-16-jalan-tol-patimban.mp4')
+            ->assertSee('h-[350px]', false);
+        $patimbanKpVideo->delete();
+
         // 9c. Informasi Proses Publikasi - Create, Hide Unpublished, Read, Update, Delete
         Livewire::test(CreateProsesPublikasi::class)
             ->fillForm([
