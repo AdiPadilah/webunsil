@@ -122,13 +122,13 @@ class LayananAuthIsolationTest extends TestCase
 
     public function test_kp_and_skripsi_submenus_require_layanan_login_and_redirect_back(): void
     {
-        // Alur Pengurusan KP & Skripsi stay publicly accessible without login.
+        // Alur Pengurusan KP, Dokumentasi KP & Alur Pengurusan Skripsi stay publicly accessible without login.
         $this->get('/alur-pengurusan-kerja-praktik')->assertOk();
+        $this->get('/dokumentasi-kerja-praktik')->assertOk()->assertSee('Dokumentasi Kerja Praktik');
         $this->get('/alur-pengurusan-skripsi')->assertOk();
 
         $protectedRoutes = [
             '/daftar-kerja-praktik' => 'Daftar Kerja Praktik',
-            '/dokumentasi-kerja-praktik' => 'Dokumentasi Kerja Praktik',
             '/jadwal-sidang-skripsi' => 'Jadwal Sidang Skripsi',
             '/seminar-proposal' => 'Seminar Proposal',
             '/seminar-hasil' => 'Seminar Hasil',

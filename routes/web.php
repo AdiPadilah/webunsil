@@ -464,9 +464,6 @@ Route::middleware(\App\Http\Middleware\EnsureLayananAuthenticated::class)->group
         return view('pages.daftar-kerja-praktik', compact('pesertaList'));
     })->name('daftar-kerja-praktik');
 
-    Route::get('/dokumentasi-kerja-praktik', fn () => view('pages.dokumentasi-kerja-praktik'))
-        ->name('dokumentasi-kerja-praktik');
-
     // 11b. Jadwal Sidang Skripsi
     Route::get('/jadwal-sidang-skripsi', function () {
         $schedules = \App\Models\DefenseSchedule::orderBy('date_time', 'asc')->get();
@@ -494,6 +491,9 @@ Route::middleware(\App\Http\Middleware\EnsureLayananAuthenticated::class)->group
         return view('pages.sidang-akhir', compact('schedules'));
     })->name('sidang-akhir');
 });
+
+Route::get('/dokumentasi-kerja-praktik', fn () => view('pages.dokumentasi-kerja-praktik'))
+    ->name('dokumentasi-kerja-praktik');
 
 Route::get('/alur-pengurusan-kerja-praktik', fn () => $renderPanduanPage('alur-kerja-praktik', 'pages.alur-pengurusan-kerja-praktik'))
     ->name('alur-pengurusan-kerja-praktik');
