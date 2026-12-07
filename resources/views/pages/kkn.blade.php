@@ -117,25 +117,6 @@
                     </div>
                 </div>
 
-                {{-- Ringkasan Info Utama --}}
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
-                    <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Penyelenggara</p>
-                        <p class="font-semibold text-[#0B2A4A] mt-1">LPPM Universitas Siliwangi</p>
-                        <p class="text-slate-600 mt-0.5">Ribuan peserta lintas desa &amp; kelurahan bersama DPL</p>
-                    </div>
-                    <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Wilayah Penyerahan</p>
-                        <p class="font-semibold text-[#0B2A4A] mt-1">Kab. Tasikmalaya &amp; Kota Tasikmalaya</p>
-                        <p class="text-slate-600 mt-0.5">Sinergi perguruan tinggi &amp; pemerintah daerah</p>
-                    </div>
-                    <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Fokus Program Kerja</p>
-                        <p class="font-semibold text-[#0B2A4A] mt-1">Pendidikan, Ekonomi, Kesehatan, Lingkungan &amp; Digital</p>
-                        <p class="text-slate-600 mt-0.5">Berorientasi pencapaian SDGs desa</p>
-                    </div>
-                </div>
-
                 {{-- Galeri 11 Foto --}}
                 <div class="space-y-3">
                     <h3 class="text-sm font-bold text-[#0B2A4A] font-heading">Dokumentasi Foto</h3>

@@ -243,6 +243,8 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('UNSIL Lepas Peserta KKN Periode 1 T.A. 2026/2027 Secara Daring, Usung Tema Pemberdayaan Masyarakat Desa di Era Industri 4.0')
             ->assertDontSee('Suasana Zoom Meeting pelepasan peserta KKN')
             ->assertDontSee('Pemandu acara Pelepasan Peserta KKN')
+            ->assertDontSee('Wilayah Penyerahan')
+            ->assertDontSee('Fokus Program Kerja')
             ->assertSee('images/kkn-2026/zoom-pimpinan-daerah.jpg')
             ->assertSee('images/kkn-2026/banner-tema.jpg')
             ->assertSee('images/kkn-2026/zoom-pelepasan.jpg')
