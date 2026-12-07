@@ -8,9 +8,11 @@
     use App\Filament\Resources\KurikulumItems\KurikulumItemResource;
     use App\Filament\Resources\Laboratoriums\LaboratoriumResource;
     use App\Filament\Resources\Mitras\MitraResource;
+    use App\Filament\Resources\AdministrasiSurats\AdministrasiSuratResource;
     use App\Filament\Resources\PesertaKerjaPraktiks\PesertaKerjaPraktikResource;
     use App\Filament\Resources\ProsesPublikasis\ProsesPublikasiResource;
     use App\Filament\Resources\SiteSettings\SiteSettingResource;
+    use App\Filament\Resources\SkripsiMonitorings\SkripsiMonitoringResource;
     use App\Filament\Resources\TenagaKependidikans\TenagaKependidikanResource;
     use App\Filament\Resources\Users\UserResource;
     use Filament\Support\Icons\Heroicon;
@@ -159,6 +161,22 @@
             'icon' => Heroicon::OutlinedAcademicCap,
             'bg' => 'linear-gradient(145deg, #ede9fe 0%, #ddd6fe 100%)',
             'color' => '#6d28d9',
+        ],
+        [
+            'label' => 'Monitoring Skripsi',
+            'sub' => 'Mahasiswa, Dosen & Referensi',
+            'href' => SkripsiMonitoringResource::getUrl(),
+            'icon' => Heroicon::OutlinedClipboardDocumentList,
+            'bg' => 'linear-gradient(145deg, #dbeafe 0%, #bfdbfe 100%)',
+            'color' => '#1d4ed8',
+        ],
+        [
+            'label' => 'Surat Administrasi Prodi',
+            'sub' => 'Surat Umum & Undangan A4',
+            'href' => AdministrasiSuratResource::getUrl(),
+            'icon' => Heroicon::OutlinedDocumentCheck,
+            'bg' => 'linear-gradient(145deg, #fef3c7 0%, #fde68a 100%)',
+            'color' => '#b45309',
         ],
         [
             'label' => 'Laboratorium & Alat Lab',

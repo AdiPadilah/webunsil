@@ -1,0 +1,372 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\AdministrasiSurat;
+use App\Models\SiteSetting;
+use App\Models\SkripsiMonitoring;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\View\View;
+
+class AdministrasiController extends Controller
+{
+    public function index(Request $request): View
+    {
+        $setting = SiteSetting::current();
+        $canManageDb = Auth::guard('web')->check() && (bool) Auth::guard('web')->user()?->isAdmin();
+
+        $students = SkripsiMonitoring::published()
+            ->orderBy('urutan')
+            ->orderBy('id')
+            ->get()
+            ->map(static fn (SkripsiMonitoring $item): array => [
+                'id' => (int) $item->id,
+                'nama' => $item->nama_mahasiswa,
+                'npm' => $item->npm,
+                'angkatan' => $item->angkatan,
+                'judul' => (string) ($item->judul_skripsi ?? ''),
+                'konsentrasi' => (string) ($item->konsentrasi ?? ''),
+                'p1' => (string) ($item->pembimbing_1 ?? ''),
+                'p2' => (string) ($item->pembimbing_2 ?? ''),
+                'u1' => (string) ($item->penguji_1 ?? ''),
+                'u2' => (string) ($item->penguji_2 ?? ''),
+                'status' => (string) ($item->status ?: 'Penentuan Pembimbing'),
+                'catatan' => (string) ($item->catatan ?? ''),
+            ])
+            ->values()
+            ->all();
+
+        $lecturers = array_values(array_keys(SkripsiMonitoring::lecturerOptions()));
+        $concentrations = array_values(array_keys(SkripsiMonitoring::concentrationOptions()));
+        $statuses = SkripsiMonitoring::DEFAULT_STATUSES;
+
+        $savedSurats = $canManageDb
+            ? AdministrasiSurat::query()
+                ->latest('id')
+                ->limit(30)
+                ->get()
+                ->map(static fn (AdministrasiSurat $s): array => self::serializeSurat($s))
+                ->values()
+                ->all()
+            : [];
+
+        $initialSurat = null;
+        if ($canManageDb && $request->filled('surat_id')) {
+            $found = AdministrasiSurat::find((int) $request->query('surat_id'));
+            if ($found) {
+                $initialSurat = self::serializeSurat($found);
+            }
+        }
+
+        $requestedTab = match ($request->query('tab')) {
+            'prodi', 'suratumum' => 'prodi',
+            'invite', 'surat' => 'invite',
+            default => 'monitor',
+        };
+
+        return view('pages.administrasi', [
+            'setting' => $setting,
+            'canManageDb' => $canManageDb,
+            'students' => $students,
+            'lecturers' => $lecturers,
+            'concentrations' => $concentrations,
+            'statuses' => $statuses,
+            'savedSurats' => $savedSurats,
+            'initialSurat' => $initialSurat,
+            'initialModule' => $initialSurat
+                ? ($initialSurat['jenis'] === AdministrasiSurat::JENIS_UNDANGAN ? 'invite' : 'prodi')
+                : $requestedTab,
+        ]);
+    }
+
+    public function storeStudent(Request $request): JsonResponse
+    {
+        $this->authorizeAdmin($request);
+
+        $data = $request->validate([
+            'id' => ['nullable', 'integer', 'exists:skripsi_monitorings,id'],
+            'nama' => ['required', 'string', 'max:255'],
+            'npm' => ['required', 'string', 'max:50'],
+            'angkatan' => ['required', 'string', 'max:20'],
+            'judul' => ['nullable', 'string', 'max:5000'],
+            'konsentrasi' => ['nullable', 'string', 'max:100'],
+            'p1' => ['nullable', 'string', 'max:255'],
+            'p2' => ['nullable', 'string', 'max:255'],
+            'u1' => ['nullable', 'string', 'max:255'],
+            'u2' => ['nullable', 'string', 'max:255'],
+            'status' => ['nullable', 'string', 'max:100'],
+            'catatan' => ['nullable', 'string', 'max:5000'],
+        ]);
+
+        $payload = [
+            'nama_mahasiswa' => trim($data['nama']),
+            'npm' => trim($data['npm']),
+            'angkatan' => trim($data['angkatan']),
+            'judul_skripsi' => filled($data['judul'] ?? null) ? trim((string) $data['judul']) : null,
+            'konsentrasi' => filled($data['konsentrasi'] ?? null) ? trim((string) $data['konsentrasi']) : null,
+            'pembimbing_1' => filled($data['p1'] ?? null) ? trim((string) $data['p1']) : null,
+            'pembimbing_2' => filled($data['p2'] ?? null) ? trim((string) $data['p2']) : null,
+            'penguji_1' => filled($data['u1'] ?? null) ? trim((string) $data['u1']) : null,
+            'penguji_2' => filled($data['u2'] ?? null) ? trim((string) $data['u2']) : null,
+            'status' => filled($data['status'] ?? null) ? trim((string) $data['status']) : 'Penentuan Pembimbing',
+            'catatan' => filled($data['catatan'] ?? null) ? trim((string) $data['catatan']) : null,
+            'is_published' => true,
+        ];
+
+        if (! empty($data['id'])) {
+            $record = SkripsiMonitoring::findOrFail($data['id']);
+            $record->update($payload);
+        } else {
+            $payload['urutan'] = ((int) SkripsiMonitoring::max('urutan')) + 1;
+            $record = SkripsiMonitoring::create($payload);
+        }
+
+        return response()->json([
+            'student' => [
+                'id' => (int) $record->id,
+                'nama' => $record->nama_mahasiswa,
+                'npm' => $record->npm,
+                'angkatan' => $record->angkatan,
+                'judul' => (string) ($record->judul_skripsi ?? ''),
+                'konsentrasi' => (string) ($record->konsentrasi ?? ''),
+                'p1' => (string) ($record->pembimbing_1 ?? ''),
+                'p2' => (string) ($record->pembimbing_2 ?? ''),
+                'u1' => (string) ($record->penguji_1 ?? ''),
+                'u2' => (string) ($record->penguji_2 ?? ''),
+                'status' => (string) $record->status,
+                'catatan' => (string) ($record->catatan ?? ''),
+            ],
+        ]);
+    }
+
+    public function destroyStudent(Request $request, SkripsiMonitoring $skripsiMonitoring): JsonResponse
+    {
+        $this->authorizeAdmin($request);
+        $skripsiMonitoring->delete();
+
+        return response()->json(['deleted' => true]);
+    }
+
+    public function saveReferensi(Request $request): JsonResponse
+    {
+        $this->authorizeAdmin($request);
+
+        $data = $request->validate([
+            'lecturers' => ['nullable', 'array'],
+            'lecturers.*' => ['string', 'max:255'],
+            'concentrations' => ['nullable', 'array'],
+            'concentrations.*' => ['string', 'max:100'],
+        ]);
+
+        $setting = SiteSetting::current();
+        $updates = [];
+
+        if (array_key_exists('lecturers', $data)) {
+            $updates['administrasi_lecturers'] = array_values(array_unique(array_filter(array_map(
+                static fn (string $v): string => trim($v),
+                $data['lecturers'] ?? []
+            ))));
+        }
+
+        if (array_key_exists('concentrations', $data)) {
+            $updates['administrasi_concentrations'] = array_values(array_unique(array_filter(array_map(
+                static fn (string $v): string => trim($v),
+                $data['concentrations'] ?? []
+            ))));
+        }
+
+        if ($updates !== []) {
+            $setting->forceFill($updates)->save();
+        }
+
+        return response()->json([
+            'lecturers' => array_values(array_keys(SkripsiMonitoring::lecturerOptions())),
+            'concentrations' => array_values(array_keys(SkripsiMonitoring::concentrationOptions())),
+        ]);
+    }
+
+    public function restoreBackup(Request $request): JsonResponse
+    {
+        $this->authorizeAdmin($request);
+
+        $data = $request->validate([
+            'students' => ['required', 'array'],
+            'students.*.nama' => ['required', 'string', 'max:255'],
+            'students.*.npm' => ['required', 'string', 'max:50'],
+            'students.*.angkatan' => ['required', 'string', 'max:20'],
+            'students.*.judul' => ['nullable', 'string', 'max:5000'],
+            'students.*.konsentrasi' => ['nullable', 'string', 'max:100'],
+            'students.*.p1' => ['nullable', 'string', 'max:255'],
+            'students.*.p2' => ['nullable', 'string', 'max:255'],
+            'students.*.u1' => ['nullable', 'string', 'max:255'],
+            'students.*.u2' => ['nullable', 'string', 'max:255'],
+            'students.*.status' => ['nullable', 'string', 'max:100'],
+            'students.*.catatan' => ['nullable', 'string', 'max:5000'],
+            'lecturers' => ['required', 'array'],
+            'lecturers.*' => ['string', 'max:255'],
+            'concentrations' => ['nullable', 'array'],
+            'concentrations.*' => ['string', 'max:100'],
+        ]);
+
+        DB::transaction(function () use ($data): void {
+            SkripsiMonitoring::query()->delete();
+
+            foreach (array_values($data['students']) as $idx => $row) {
+                SkripsiMonitoring::create([
+                    'nama_mahasiswa' => trim($row['nama']),
+                    'npm' => trim($row['npm']),
+                    'angkatan' => trim($row['angkatan']),
+                    'judul_skripsi' => filled($row['judul'] ?? null) ? trim((string) $row['judul']) : null,
+                    'konsentrasi' => filled($row['konsentrasi'] ?? null) ? trim((string) $row['konsentrasi']) : null,
+                    'pembimbing_1' => filled($row['p1'] ?? null) ? trim((string) $row['p1']) : null,
+                    'pembimbing_2' => filled($row['p2'] ?? null) ? trim((string) $row['p2']) : null,
+                    'penguji_1' => filled($row['u1'] ?? null) ? trim((string) $row['u1']) : null,
+                    'penguji_2' => filled($row['u2'] ?? null) ? trim((string) $row['u2']) : null,
+                    'status' => filled($row['status'] ?? null) ? trim((string) $row['status']) : 'Penentuan Pembimbing',
+                    'catatan' => filled($row['catatan'] ?? null) ? trim((string) $row['catatan']) : null,
+                    'urutan' => $idx + 1,
+                    'is_published' => true,
+                ]);
+            }
+
+            $setting = SiteSetting::current();
+            $setting->forceFill([
+                'administrasi_lecturers' => array_values(array_unique(array_filter(array_map('trim', $data['lecturers'])))),
+                'administrasi_concentrations' => ! empty($data['concentrations'])
+                    ? array_values(array_unique(array_filter(array_map('trim', $data['concentrations']))))
+                    : SkripsiMonitoring::DEFAULT_CONCENTRATIONS,
+            ])->save();
+        });
+
+        return response()->json([
+            'students' => SkripsiMonitoring::published()->orderBy('urutan')->orderBy('id')->get()->map(static fn (SkripsiMonitoring $item): array => [
+                'id' => (int) $item->id,
+                'nama' => $item->nama_mahasiswa,
+                'npm' => $item->npm,
+                'angkatan' => $item->angkatan,
+                'judul' => (string) ($item->judul_skripsi ?? ''),
+                'konsentrasi' => (string) ($item->konsentrasi ?? ''),
+                'p1' => (string) ($item->pembimbing_1 ?? ''),
+                'p2' => (string) ($item->pembimbing_2 ?? ''),
+                'u1' => (string) ($item->penguji_1 ?? ''),
+                'u2' => (string) ($item->penguji_2 ?? ''),
+                'status' => (string) $item->status,
+                'catatan' => (string) ($item->catatan ?? ''),
+            ])->values()->all(),
+            'lecturers' => array_values(array_keys(SkripsiMonitoring::lecturerOptions())),
+            'concentrations' => array_values(array_keys(SkripsiMonitoring::concentrationOptions())),
+        ]);
+    }
+
+    public function storeLetter(Request $request): JsonResponse
+    {
+        $this->authorizeAdmin($request);
+
+        $data = $request->validate([
+            'jenis' => ['required', 'in:umum,undangan'],
+            'skripsi_monitoring_id' => ['nullable', 'integer', 'exists:skripsi_monitorings,id'],
+            'nomor_surat' => ['nullable', 'string', 'max:255'],
+            'lampiran' => ['nullable', 'string', 'max:255'],
+            'tanggal_surat' => ['nullable', 'date'],
+            'perihal' => ['nullable', 'string', 'max:500'],
+            'kepada' => ['nullable', 'string', 'max:5000'],
+            'isi_surat' => ['nullable', 'string', 'max:20000'],
+            'jenis_kegiatan' => ['nullable', 'string', 'max:100'],
+            'nama_mahasiswa' => ['nullable', 'string', 'max:255'],
+            'npm' => ['nullable', 'string', 'max:50'],
+            'angkatan' => ['nullable', 'string', 'max:20'],
+            'judul_skripsi' => ['nullable', 'string', 'max:5000'],
+            'tanggal_kegiatan' => ['nullable', 'date'],
+            'waktu_kegiatan' => ['nullable', 'string', 'max:120'],
+            'tempat_kegiatan' => ['nullable', 'string', 'max:500'],
+            'penerima_dosen' => ['nullable', 'array'],
+            'penerima_dosen.*.name' => ['required_with:penerima_dosen', 'string', 'max:255'],
+            'penerima_dosen.*.roles' => ['nullable', 'array'],
+            'alamat_kop' => ['nullable', 'string', 'max:500'],
+            'penandatangan_nama' => ['required', 'string', 'max:255'],
+            'penandatangan_nip' => ['nullable', 'string', 'max:100'],
+            'penandatangan_jabatan' => ['required', 'string', 'max:255'],
+            'kota_terbit' => ['required', 'string', 'max:120'],
+            'catatan' => ['nullable', 'string', 'max:5000'],
+        ]);
+
+        if (! empty($data['skripsi_monitoring_id']) && blank($data['nama_mahasiswa'] ?? null)) {
+            $student = SkripsiMonitoring::find($data['skripsi_monitoring_id']);
+            if ($student) {
+                $data['nama_mahasiswa'] = $student->nama_mahasiswa;
+                $data['npm'] = $student->npm;
+                $data['angkatan'] = $student->angkatan;
+                $data['judul_skripsi'] = $student->judul_skripsi;
+            }
+        }
+
+        $surat = AdministrasiSurat::create([
+            'jenis' => $data['jenis'],
+            'skripsi_monitoring_id' => $data['skripsi_monitoring_id'] ?? null,
+            'nomor_surat' => filled($data['nomor_surat'] ?? null) ? trim((string) $data['nomor_surat']) : null,
+            'lampiran' => filled($data['lampiran'] ?? null) ? trim((string) $data['lampiran']) : '-',
+            'tanggal_surat' => $data['tanggal_surat'] ?? null,
+            'perihal' => $data['perihal'] ?? null,
+            'kepada' => $data['kepada'] ?? null,
+            'isi_surat' => $data['isi_surat'] ?? null,
+            'jenis_kegiatan' => $data['jenis_kegiatan'] ?? null,
+            'nama_mahasiswa' => $data['nama_mahasiswa'] ?? null,
+            'npm' => $data['npm'] ?? null,
+            'angkatan' => $data['angkatan'] ?? null,
+            'judul_skripsi' => $data['judul_skripsi'] ?? null,
+            'tanggal_kegiatan' => $data['tanggal_kegiatan'] ?? null,
+            'waktu_kegiatan' => $data['waktu_kegiatan'] ?? null,
+            'tempat_kegiatan' => $data['tempat_kegiatan'] ?? null,
+            'penerima_dosen' => $data['penerima_dosen'] ?? null,
+            'alamat_kop' => $data['alamat_kop'] ?? null,
+            'penandatangan_nama' => trim($data['penandatangan_nama']),
+            'penandatangan_nip' => $data['penandatangan_nip'] ?? null,
+            'penandatangan_jabatan' => trim($data['penandatangan_jabatan']),
+            'kota_terbit' => trim($data['kota_terbit']),
+            'catatan' => $data['catatan'] ?? null,
+        ]);
+
+        return response()->json(['surat' => self::serializeSurat($surat)], 201);
+    }
+
+    private function authorizeAdmin(Request $request): void
+    {
+        abort_unless(Auth::guard('web')->check() && (bool) Auth::guard('web')->user()?->isAdmin(), 403);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private static function serializeSurat(AdministrasiSurat $s): array
+    {
+        return [
+            'id' => (int) $s->id,
+            'jenis' => $s->jenis,
+            'skripsi_monitoring_id' => $s->skripsi_monitoring_id,
+            'nomor_surat' => (string) ($s->nomor_surat ?? ''),
+            'lampiran' => (string) ($s->lampiran ?? '-'),
+            'tanggal_surat' => $s->tanggal_surat?->format('Y-m-d') ?? '',
+            'perihal' => (string) ($s->perihal ?? ''),
+            'kepada' => (string) ($s->kepada ?? ''),
+            'isi_surat' => (string) ($s->isi_surat ?? ''),
+            'jenis_kegiatan' => (string) ($s->jenis_kegiatan ?? 'Seminar Proposal'),
+            'nama_mahasiswa' => (string) ($s->nama_mahasiswa ?? ''),
+            'npm' => (string) ($s->npm ?? ''),
+            'angkatan' => (string) ($s->angkatan ?? ''),
+            'judul_skripsi' => (string) ($s->judul_skripsi ?? ''),
+            'tanggal_kegiatan' => $s->tanggal_kegiatan?->format('Y-m-d') ?? '',
+            'waktu_kegiatan' => (string) ($s->waktu_kegiatan ?? ''),
+            'tempat_kegiatan' => (string) ($s->tempat_kegiatan ?? ''),
+            'penerima_dosen' => $s->resolvedRecipients(),
+            'alamat_kop' => (string) ($s->alamat_kop ?? ''),
+            'penandatangan_nama' => (string) ($s->penandatangan_nama ?: 'Andhy Romdani, S.T., M.Eng., Ph.D.'),
+            'penandatangan_nip' => (string) ($s->penandatangan_nip ?? ''),
+            'penandatangan_jabatan' => (string) ($s->penandatangan_jabatan ?: 'Ketua Program Studi Teknik Sipil'),
+            'kota_terbit' => (string) ($s->kota_terbit ?: 'Tasikmalaya'),
+            'catatan' => (string) ($s->catatan ?? ''),
+        ];
+    }
+}

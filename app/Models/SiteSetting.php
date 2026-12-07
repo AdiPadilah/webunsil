@@ -31,6 +31,8 @@ class SiteSetting extends Model
             'riset_kolaborasi_cards' => 'array',
             'riset_penelitian_poin' => 'array',
             'riset_pkm_poin' => 'array',
+            'administrasi_lecturers' => 'array',
+            'administrasi_concentrations' => 'array',
         ];
     }
 
@@ -636,5 +638,55 @@ class SiteSetting extends Model
         $parts = preg_split("/\r?\n\s*\r?\n/", $raw) ?: [];
 
         return array_values(array_filter(array_map('trim', $parts), static fn (string $p): bool => $p !== ''));
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function resolvedAdministrasiLecturers(): array
+    {
+        $stored = $this->getAttribute('administrasi_lecturers');
+        if (is_array($stored) && $stored !== []) {
+            $cleaned = array_values(array_unique(array_filter(array_map(
+                static fn (mixed $v): string => trim((string) $v),
+                $stored
+            ))));
+            if ($cleaned !== []) {
+                return $cleaned;
+            }
+        }
+
+        if (! Schema::hasTable('dosens')) {
+            return [];
+        }
+
+        return Dosen::published()
+            ->orderBy('urutan')
+            ->orderBy('nama')
+            ->pluck('nama')
+            ->map(static fn (mixed $v): string => trim((string) $v))
+            ->filter()
+            ->unique()
+            ->values()
+            ->all();
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function resolvedAdministrasiConcentrations(): array
+    {
+        $stored = $this->getAttribute('administrasi_concentrations');
+        if (is_array($stored) && $stored !== []) {
+            $cleaned = array_values(array_unique(array_filter(array_map(
+                static fn (mixed $v): string => trim((string) $v),
+                $stored
+            ))));
+            if ($cleaned !== []) {
+                return $cleaned;
+            }
+        }
+
+        return SkripsiMonitoring::DEFAULT_CONCENTRATIONS;
     }
 }

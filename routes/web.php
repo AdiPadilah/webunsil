@@ -164,9 +164,18 @@ Route::get('/kalender-akademik', function () {
     return view('pages.kalender-akademik');
 })->name('kalender-akademik');
 
-Route::get('/administrasi', function () {
-    return view('pages.administrasi');
-})->name('administrasi');
+Route::get('/administrasi', [\App\Http\Controllers\AdministrasiController::class, 'index'])
+    ->name('administrasi');
+Route::post('/administrasi/students', [\App\Http\Controllers\AdministrasiController::class, 'storeStudent'])
+    ->name('administrasi.students.store');
+Route::delete('/administrasi/students/{skripsiMonitoring}', [\App\Http\Controllers\AdministrasiController::class, 'destroyStudent'])
+    ->name('administrasi.students.destroy');
+Route::post('/administrasi/referensi', [\App\Http\Controllers\AdministrasiController::class, 'saveReferensi'])
+    ->name('administrasi.referensi.save');
+Route::post('/administrasi/restore', [\App\Http\Controllers\AdministrasiController::class, 'restoreBackup'])
+    ->name('administrasi.restore');
+Route::post('/administrasi/letters', [\App\Http\Controllers\AdministrasiController::class, 'storeLetter'])
+    ->name('administrasi.letters.store');
 
 // Prestasi Mahasiswa
 Route::get('/prestasi-mahasiswa', function () {

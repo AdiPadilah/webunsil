@@ -2,6 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Resources\AdministrasiSurats\AdministrasiSuratResource;
+use App\Filament\Resources\AdministrasiSurats\Pages\CreateAdministrasiSurat;
+use App\Filament\Resources\AdministrasiSurats\Pages\EditAdministrasiSurat;
+use App\Filament\Resources\AdministrasiSurats\Pages\ListAdministrasiSurats;
 use App\Filament\Resources\Agendas\AgendaResource;
 use App\Filament\Resources\Agendas\Pages\CreateAgenda;
 use App\Filament\Resources\Agendas\Pages\EditAgenda;
@@ -88,6 +92,10 @@ use App\Filament\Resources\SiteSettings\Pages\CreateSiteSetting;
 use App\Filament\Resources\SiteSettings\Pages\EditSiteSetting;
 use App\Filament\Resources\SiteSettings\Pages\ListSiteSettings;
 use App\Filament\Resources\SiteSettings\SiteSettingResource;
+use App\Filament\Resources\SkripsiMonitorings\Pages\CreateSkripsiMonitoring;
+use App\Filament\Resources\SkripsiMonitorings\Pages\EditSkripsiMonitoring;
+use App\Filament\Resources\SkripsiMonitorings\Pages\ListSkripsiMonitorings;
+use App\Filament\Resources\SkripsiMonitorings\SkripsiMonitoringResource;
 use App\Filament\Resources\TenagaKependidikans\Pages\CreateTenagaKependidikan;
 use App\Filament\Resources\TenagaKependidikans\Pages\EditTenagaKependidikan;
 use App\Filament\Resources\TenagaKependidikans\Pages\ListTenagaKependidikans;
@@ -98,6 +106,7 @@ use App\Filament\Widgets\KomposisiKontenWidget;
 use App\Filament\Widgets\PanduanCepatWidget;
 use App\Filament\Widgets\ProdiStatsWidget;
 use App\Filament\Widgets\WelcomeHeroWidget;
+use App\Models\AdministrasiSurat;
 use App\Models\Agenda;
 use App\Models\Article;
 use App\Models\Buku;
@@ -119,6 +128,7 @@ use App\Models\Pengabdian;
 use App\Models\Prestasi;
 use App\Models\ProsesPublikasi;
 use App\Models\SiteSetting;
+use App\Models\SkripsiMonitoring;
 use App\Models\TenagaKependidikan;
 use App\Models\User;
 use Database\Seeders\AgendaSeeder;
@@ -3196,5 +3206,199 @@ class DynamicContentCmsTest extends TestCase
         $taiwanArticle->update(['is_published' => false]);
 
         $this->get('/berita/seminar-internasional-indonesia-taiwan-2026')->assertNotFound();
+    }
+
+    public function test_administrasi_terpadu_modules_sync_two_ways_between_web_and_filament_admin(): void
+    {
+        $this->seed(\Database\Seeders\DosenSeeder::class);
+
+        // 1. Public /administrasi renders all 3 modules, Kop UNSIL, and fixed filter/sort selects
+        $this->get('/administrasi')
+            ->assertOk()
+            ->assertSee('Monitoring Skripsi')
+            ->assertSee('Surat Prodi Teknik Sipil')
+            ->assertSee('Surat Undangan')
+            ->assertSee('Data Mahasiswa')
+            ->assertSee('Rekap Dosen')
+            ->assertSee('Referensi')
+            ->assertSee('id="filterAngkatan"', false)
+            ->assertSee('id="sortAngkatan"', false)
+            ->assertSee('kop-surat-unsil.png', false)
+            ->assertSee('Andhy Romdani');
+
+        // 2. Write endpoints under /administrasi reject guests and non-admin users with 403
+        $studentPayload = [
+            'nama_mahasiswa' => 'Budi Santoso',
+            'npm' => '227011099',
+            'angkatan' => '2022',
+            'judul_skripsi' => 'Analisis Struktur Baja Tahan Gempa Tasikmalaya',
+            'konsentrasi' => 'Struktur',
+            'pembimbing_1' => 'Ir. Asep Kurnia',
+            'status' => 'Pembimbingan',
+        ];
+
+        $this->postJson('/administrasi/students', [
+            'nama' => $studentPayload['nama_mahasiswa'],
+            'npm' => $studentPayload['npm'],
+            'angkatan' => $studentPayload['angkatan'],
+        ])->assertForbidden();
+
+        $this->postJson('/administrasi/referensi', [
+            'lecturers' => ['Dosen Uji'],
+            'concentrations' => ['Struktur'],
+        ])->assertForbidden();
+
+        $this->postJson('/administrasi/restore', [
+            'students' => [],
+            'lecturers' => [],
+        ])->assertForbidden();
+
+        $this->postJson('/administrasi/letters', [
+            'jenis' => AdministrasiSurat::JENIS_UMUM,
+            'penandatangan_nama' => 'Kaprodi Uji',
+            'penandatangan_jabatan' => 'Ketua Prodi',
+            'kota_terbit' => 'Tasikmalaya',
+        ])->assertForbidden();
+
+        $regularUser = User::factory()->create([
+            'role' => User::ROLE_MAHASISWA,
+            'is_active' => true,
+            'is_verified' => true,
+        ]);
+        $this->actingAs($regularUser)
+            ->postJson('/administrasi/students', [
+                'nama' => 'Non Admin',
+                'npm' => '227011000',
+                'angkatan' => '2022',
+            ])
+            ->assertForbidden();
+
+        // 3. Admin CRUD in Filament SkripsiMonitoringResource syncs directly to /administrasi
+        $admin = User::factory()->create([
+            'role' => User::ROLE_ADMIN,
+            'is_active' => true,
+            'is_verified' => true,
+        ]);
+        $this->actingAs($admin);
+        app()->setLocale('id');
+
+        Livewire::test(CreateSkripsiMonitoring::class)
+            ->assertOk()
+            ->fillForm($studentPayload)
+            ->call('create')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(SkripsiMonitoringResource::getUrl('index'));
+
+        $student = SkripsiMonitoring::where('npm', '227011099')->firstOrFail();
+
+        $this->get('/administrasi')
+            ->assertOk()
+            ->assertSee('Budi Santoso')
+            ->assertSee('227011099');
+
+        Livewire::test(EditSkripsiMonitoring::class, ['record' => $student->getKey()])
+            ->assertOk()
+            ->fillForm(['status' => 'Seminar Proposal', 'penguji_1' => 'Dr. Penguji Satu'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        Livewire::test(ListSkripsiMonitorings::class)
+            ->assertOk()
+            ->assertCanSeeTableRecords([$student])
+            ->callAction('aturReferensi', data: [
+                'lecturers_text' => "Andhy Romdani, S.T., M.Eng., Ph.D.\nDr. Referensi Baru, S.T., M.T.",
+                'concentrations_text' => "Struktur\nGeoteknik\nRekayasa Pantai",
+            ])
+            ->assertHasNoActionErrors();
+
+        $this->get('/administrasi')
+            ->assertOk()
+            ->assertSee('Dr. Referensi Baru, S.T., M.T.')
+            ->assertSee('Rekayasa Pantai')
+            ->assertSee('Seminar Proposal');
+
+        // 4. Web JSON API mutations (authenticated admin) persist & reflect back to Admin DB
+        $this->postJson('/administrasi/students', [
+            'nama' => 'Siti Aminah',
+            'npm' => '227011101',
+            'angkatan' => '2022',
+            'judul' => 'Optimasi Drainase Perkotaan Mugarsari',
+            'konsentrasi' => 'Keairan',
+            'p1' => 'Dr. Referensi Baru, S.T., M.T.',
+            'status' => 'Validasi Kelulusan',
+        ])->assertOk();
+
+        $webStudent = SkripsiMonitoring::where('npm', '227011101')->firstOrFail();
+        $this->assertSame('Validasi Kelulusan', $webStudent->status);
+
+        $this->deleteJson('/administrasi/students/' . $webStudent->id)->assertOk();
+        $this->assertDatabaseMissing('skripsi_monitorings', ['id' => $webStudent->id]);
+
+        // 5. AdministrasiSuratResource CRUD + auto-fill + Arsip sync
+        Livewire::test(CreateAdministrasiSurat::class)
+            ->assertOk()
+            ->fillForm(['jenis' => AdministrasiSurat::JENIS_UNDANGAN])
+            ->fillForm([
+                'nomor_surat' => 'B/045/UN58.09/EP.00.01/2026',
+                'skripsi_monitoring_id' => $student->id,
+                'jenis_kegiatan' => 'Seminar Proposal',
+                'waktu_kegiatan' => '09.00 - 11.00 WIB',
+                'tempat_kegiatan' => 'Ruang Sidang FT UNSIL',
+                'penandatangan_nama' => 'Andhy Romdani, S.T., M.Eng., Ph.D.',
+                'penandatangan_jabatan' => 'Ketua Program Studi Teknik Sipil',
+                'kota_terbit' => 'Tasikmalaya',
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors()
+            ->assertRedirect(AdministrasiSuratResource::getUrl('index'));
+
+        $surat = AdministrasiSurat::where('nomor_surat', 'B/045/UN58.09/EP.00.01/2026')->firstOrFail();
+        $this->assertSame('Budi Santoso', $surat->nama_mahasiswa);
+        $this->assertNotEmpty($surat->penerima_dosen);
+
+        $this->get('/administrasi?tab=invite&surat_id=' . $surat->id)
+            ->assertOk()
+            ->assertSee('Budi Santoso')
+            ->assertSee('Ruang Sidang FT UNSIL');
+
+        Livewire::test(EditAdministrasiSurat::class, ['record' => $surat->getKey()])
+            ->assertOk()
+            ->fillForm(['tempat_kegiatan' => 'Ruang Rapat FT Lantai 2'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->postJson('/administrasi/letters', [
+            'jenis' => AdministrasiSurat::JENIS_UMUM,
+            'nomor_surat' => 'B/046/UN58.09/EP.00.01/2026',
+            'perihal' => 'Permohonan Izin Survei Lapangan',
+            'kepada' => 'Kepala Dinas PUPR Tasikmalaya',
+            'isi_surat' => 'Mohon izin pelaksanaan survei penelitian mahasiswa.',
+            'penandatangan_nama' => 'Andhy Romdani, S.T., M.Eng., Ph.D.',
+            'penandatangan_jabatan' => 'Ketua Program Studi Teknik Sipil',
+            'kota_terbit' => 'Tasikmalaya',
+        ])->assertCreated();
+
+        $umumSurat = AdministrasiSurat::where('nomor_surat', 'B/046/UN58.09/EP.00.01/2026')->firstOrFail();
+
+        Livewire::test(ListAdministrasiSurats::class)
+            ->assertOk()
+            ->assertCanSeeTableRecords([$surat, $umumSurat])
+            ->callTableAction('delete', $umumSurat)
+            ->callTableAction('delete', $surat);
+
+        $this->assertDatabaseMissing('administrasi_surats', ['id' => $umumSurat->id]);
+        $this->assertDatabaseMissing('administrasi_surats', ['id' => $surat->id]);
+
+        Livewire::test(ListSkripsiMonitorings::class)
+            ->assertOk()
+            ->callTableAction('delete', $student);
+
+        $this->assertDatabaseMissing('skripsi_monitorings', ['id' => $student->id]);
+
+        // 6. Admin dashboard shortcuts include both new resources
+        Livewire::test(PanduanCepatWidget::class)
+            ->assertOk()
+            ->assertSee('Monitoring Skripsi')
+            ->assertSee('Surat Administrasi Prodi');
     }
 }
