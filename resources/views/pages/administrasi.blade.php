@@ -129,8 +129,9 @@
         display: block;
         width: 100%;
         height: auto;
-        max-height: 118px;
+        max-height: 165px;
         object-fit: contain;
+        image-rendering: -webkit-optimize-contrast;
         margin: 0 auto 10px;
     }
     .letter-page .letter-meta {
@@ -838,7 +839,7 @@
 
     <script>
         (function () {
-            const KOP_URL = @json(asset('images/kop-surat-unsil.png'));
+            const KOP_URL = @json(asset('images/kop-surat-unsil.png') . '?v=' . filemtime(public_path('images/kop-surat-unsil.png')));
             const CAN_MANAGE_DB = @json($canManageDb);
             const CSRF_TOKEN = @json(csrf_token());
             const DEFAULT_STATUS = @json($statuses);
