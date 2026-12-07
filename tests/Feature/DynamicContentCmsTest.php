@@ -1868,6 +1868,41 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('aspect-[16/9]', false);
         $marundaKpVideo->delete();
 
+        $pamJayaKpVideo = DokumentasiKerjaPraktik::create([
+            'angkatan' => '2023',
+            'media_type' => 'video',
+            'judul' => 'Kelompok 13 PAM JAYA',
+            'media_file' => 'dokumentasi-kp/kp-kelompok-13-pam-jaya.mp4',
+            'caption' => 'Video dokumentasi kegiatan Kerja Praktik mahasiswa Program Studi S-1 Teknik Sipil UNSIL Kelompok 13 pada proyek PAM JAYA.',
+            'urutan' => 7,
+            'is_published' => true,
+        ]);
+
+        $this->assertSame(['width' => 720, 'height' => 1280], $pamJayaKpVideo->videoDimensions());
+        $this->assertFalse($pamJayaKpVideo->isLandscapeVideo());
+        $this->get('/dokumentasi-kerja-praktik')
+            ->assertOk()
+            ->assertSee('Kelompok 13 PAM JAYA')
+            ->assertSee('videos/kp/kp-kelompok-13-pam-jaya.mp4')
+            ->assertSee('h-[350px]', false);
+        $pamJayaKpVideo->delete();
+
+        $cyscKpVideo = DokumentasiKerjaPraktik::create([
+            'angkatan' => '2023',
+            'media_type' => 'video',
+            'judul' => 'Kelompok 2_Proyek CYSC',
+            'media_file' => 'dokumentasi-kp/kp-angkatan-2023-3.mp4',
+            'caption' => 'Rekaman dokumentasi aktivitas Kerja Praktik mahasiswa Teknik Sipil Universitas Siliwangi Angkatan 2023.',
+            'urutan' => 2,
+            'is_published' => true,
+        ]);
+
+        $this->get('/dokumentasi-kerja-praktik')
+            ->assertOk()
+            ->assertSee('Kelompok 2_Proyek CYSC')
+            ->assertSee('videos/kp/kp-angkatan-2023-3.mp4');
+        $cyscKpVideo->delete();
+
         // 9c. Informasi Proses Publikasi - Create, Hide Unpublished, Read, Update, Delete
         Livewire::test(CreateProsesPublikasi::class)
             ->fillForm([
