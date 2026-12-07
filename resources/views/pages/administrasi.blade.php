@@ -178,8 +178,8 @@
         vertical-align: top;
     }
     .letter-page .letter-detail-table {
-        width: calc(100% - 48px) !important;
-        margin: 4px 0 9px 48px;
+        width: calc(100% - 34px) !important;
+        margin: 4px 0 9px 34px;
     }
     .letter-page .letter-detail-table td {
         padding: 1px 4px 1px 0;
@@ -217,7 +217,7 @@
         line-height: 1.36;
     }
     .letter-page p.letter-para-indent {
-        text-indent: 48px !important;
+        text-indent: 0 !important;
     }
     .letter-page .sign {
         width: 265px;
