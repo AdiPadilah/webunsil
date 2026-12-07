@@ -238,6 +238,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('images/kkn-2026/zoom-lppm-mc.jpg')
             ->assertSee('images/kkn-2026/poster.jpg')
             ->assertSee('images/kkn-2026/foto-bimbingan-1.jpg')
+            ->assertSee('object-position: 50% 62%;')
             ->assertSee('images/kkn-2026/foto-bimbingan-2.jpg')
             ->assertSee('videos/kkn-2026/pelepasan-kkn-1.mp4')
             ->assertSee('videos/kkn-2026/pelepasan-kkn-2.mp4');
@@ -249,11 +250,13 @@ class DynamicContentCmsTest extends TestCase
             ->assertDontSee('Pemandu acara Pelepasan Peserta KKN')
             ->assertDontSee('Wilayah Penyerahan')
             ->assertDontSee('Fokus Program Kerja')
+            ->assertDontSee('object-bottom')
             ->assertSee('images/kkn-2026/zoom-pimpinan-daerah.jpg')
             ->assertSee('images/kkn-2026/banner-tema.jpg')
             ->assertSee('images/kkn-2026/zoom-pelepasan.jpg')
             ->assertSee('images/kkn-2026/poster.jpg')
             ->assertSee('images/kkn-2026/foto-bimbingan-1.jpg')
+            ->assertSee('object-position: 50% 62%;')
             ->assertSee('images/kkn-2026/foto-bimbingan-2.jpg')
             ->assertSee('videos/kkn-2026/pelepasan-kkn-1.mp4')
             ->assertSee('videos/kkn-2026/pelepasan-kkn-2.mp4');

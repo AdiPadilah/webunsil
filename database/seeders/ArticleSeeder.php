@@ -217,7 +217,7 @@ class ArticleSeeder extends Seeder
     }
 
     /**
-     * @param  array<int, array{src: string, alt: string, caption: string, fit?: string}>  $photos
+     * @param  array<int, array{src: string, alt: string, caption: string, fit?: string, position?: string}>  $photos
      */
     private static function renderPhotoGallery(string $subtitle, array $photos): string
     {
@@ -226,11 +226,17 @@ class ArticleSeeder extends Seeder
             $src = htmlspecialchars($photo['src'], ENT_QUOTES, 'UTF-8');
             $alt = htmlspecialchars($photo['alt'], ENT_QUOTES, 'UTF-8');
             $caption = trim((string) ($photo['caption'] ?? ''));
+            $position = trim((string) ($photo['position'] ?? ''));
             $isFeaturedWide = $total === 3 && $index === 0;
             $cardClass = 'group rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-md transition'
                 . ($isFeaturedWide ? ' sm:col-span-2' : '');
             $aspectClass = $isFeaturedWide ? 'aspect-[16/9]' : 'aspect-[4/3]';
-            $fitClass = ($photo['fit'] ?? 'cover') === 'contain' ? 'object-contain bg-slate-50' : 'object-cover object-center';
+            $fitClass = ($photo['fit'] ?? 'cover') === 'contain'
+                ? 'object-contain bg-slate-50'
+                : 'object-cover' . ($position === '' ? ' object-center' : '');
+            $styleAttr = $position !== ''
+                ? ' style="object-position: ' . htmlspecialchars($position, ENT_QUOTES, 'UTF-8') . ';"'
+                : '';
             $captionHtml = $caption !== ''
                 ? '<div class="p-3 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 leading-relaxed">'
                     . htmlspecialchars($caption, ENT_QUOTES, 'UTF-8')
@@ -239,7 +245,7 @@ class ArticleSeeder extends Seeder
 
             return '<div class="' . $cardClass . '">'
                 . '<div class="' . $aspectClass . ' overflow-hidden bg-slate-100">'
-                . '<img src="' . $src . '" alt="' . $alt . '" class="w-full h-full ' . $fitClass . ' group-hover:scale-105 transition-transform duration-300">'
+                . '<img src="' . $src . '" alt="' . $alt . '" class="w-full h-full ' . $fitClass . ' group-hover:scale-105 transition-transform duration-300"' . $styleAttr . '>'
                 . '</div>'
                 . $captionHtml
                 . '</div>';
@@ -311,6 +317,7 @@ class ArticleSeeder extends Seeder
                 'src' => '/images/kkn-2026/foto-bimbingan-1.jpg',
                 'alt' => 'Dokumentasi mahasiswa KKN Program Studi Teknik Sipil UNSIL bersama DPL',
                 'caption' => '',
+                'position' => '50% 62%',
             ],
             [
                 'src' => '/images/kkn-2026/foto-bimbingan-2.jpg',

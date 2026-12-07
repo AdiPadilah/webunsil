@@ -54,7 +54,8 @@
         [
             'url' => asset('images/kkn-2026/foto-bimbingan-1.jpg'),
             'alt' => 'Dokumentasi Mahasiswa KKN Teknik Sipil UNSIL',
-            'fit' => 'cover object-bottom',
+            'fit' => 'cover',
+            'position' => '50% 62%',
         ],
         [
             'url' => asset('images/kkn-2026/foto-bimbingan-2.jpg'),
@@ -133,6 +134,7 @@
                                          src="{{ $photo['url'] }}"
                                          alt="{{ $photo['alt'] }}"
                                          class="w-full h-full object-{{ $photo['fit'] }} group-hover:scale-105 transition-transform duration-300"
+                                         @if (!empty($photo['position'])) style="object-position: {{ $photo['position'] }};" @endif
                                          decoding="async">
                                 </div>
                                 <span class="absolute bottom-2 right-2 w-7 h-7 rounded-lg bg-slate-900/65 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
