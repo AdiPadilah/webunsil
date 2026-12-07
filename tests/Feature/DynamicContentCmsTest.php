@@ -76,6 +76,14 @@ use App\Filament\Resources\ProsesPublikasis\Pages\CreateProsesPublikasi;
 use App\Filament\Resources\ProsesPublikasis\Pages\EditProsesPublikasi;
 use App\Filament\Resources\ProsesPublikasis\Pages\ListProsesPublikasis;
 use App\Filament\Resources\ProsesPublikasis\ProsesPublikasiResource;
+use App\Filament\Resources\KalenderAkademiks\KalenderAkademikResource;
+use App\Filament\Resources\KalenderAkademiks\Pages\CreateKalenderAkademik;
+use App\Filament\Resources\KalenderAkademiks\Pages\EditKalenderAkademik;
+use App\Filament\Resources\KalenderAkademiks\Pages\ListKalenderAkademiks;
+use App\Filament\Resources\KknActivities\KknActivityResource;
+use App\Filament\Resources\KknActivities\Pages\CreateKknActivity;
+use App\Filament\Resources\KknActivities\Pages\EditKknActivity;
+use App\Filament\Resources\KknActivities\Pages\ListKknActivities;
 use App\Filament\Resources\SiteSettings\Pages\CreateSiteSetting;
 use App\Filament\Resources\SiteSettings\Pages\EditSiteSetting;
 use App\Filament\Resources\SiteSettings\Pages\ListSiteSettings;
@@ -98,8 +106,10 @@ use App\Models\DokumentasiKerjaPraktik;
 use App\Models\Dosen;
 use App\Models\FacilityPhoto;
 use App\Models\HmsActivity;
+use App\Models\KalenderAkademik;
 use App\Models\KemahasiswaanItem;
 use App\Models\KerjaPraktik;
+use App\Models\KknActivity;
 use App\Models\KurikulumItem;
 use App\Models\Laboratorium;
 use App\Models\PesertaKerjaPraktik;
@@ -2629,6 +2639,7 @@ class DynamicContentCmsTest extends TestCase
             '/akademik' => 'Akademik',
             '/kurikulum' => 'Kurikulum',
             '/kalender-akademik' => 'Kalender Akademik',
+            '/administrasi' => 'Administrasi',
             '/alur-pengurusan-kerja-praktik' => 'Alur Pengurusan Kerja Praktik',
             '/daftar-kerja-praktik' => 'Daftar Kerja Praktik',
             '/dokumentasi-kerja-praktik' => 'Dokumentasi Kerja Praktik',
@@ -2684,6 +2695,10 @@ class DynamicContentCmsTest extends TestCase
 
         $this->assertMatchesRegularExpression('/<h1\b[^>]*>[\s\S]*?Layanan Terpadu[\s\S]*?<\/h1>/u', view('pages.layanan')->render());
         $this->get('/layanan')->assertOk()->assertSee('Layanan Terpadu');
+        $this->get('/administrasi')
+            ->assertOk()
+            ->assertSee(route('administrasi'), false)
+            ->assertSee('active-nav text-amber-400', false);
         $this->get('/ruang-sidang')->assertDontSee('&amp; Ujian', false);
         $this->get('/dosen/galih-rahmat-jatnika')
             ->assertOk()

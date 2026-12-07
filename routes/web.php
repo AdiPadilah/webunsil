@@ -164,6 +164,10 @@ Route::get('/kalender-akademik', function () {
     return view('pages.kalender-akademik');
 })->name('kalender-akademik');
 
+Route::get('/administrasi', function () {
+    return view('pages.administrasi');
+})->name('administrasi');
+
 // Prestasi Mahasiswa
 Route::get('/prestasi-mahasiswa', function () {
     $prestasis = \App\Models\Prestasi::published()
@@ -552,60 +556,38 @@ Route::get('/berita/detail/{slug}', function ($slug) {
     return view('pages.berita-detail', compact('article'));
 })->name('berita.show');
 
-// Berita & Informasi Spesifik
-Route::get('/berita/seminar-internasional-indonesia-taiwan-2026', function () {
-    return view('berita.seminar-taiwan');
-})->name('berita.seminar-taiwan');
+// Berita & Informasi Spesifik (tersinkron otomatis ke database Artikel Admin)
+$legacyBeritaRoutes = [
+    'seminar-internasional-indonesia-taiwan-2026' => ['berita.seminar-taiwan', 'berita.seminar-taiwan'],
+    'kompetisi-jembatan-nasional-science-2026' => ['berita.kompetisi-jembatan', 'berita.kompetisi-jembatan'],
+    'seminar-nasional-science-2026-jalan-tol-berkelanjutan' => ['berita.seminar-jalan-tol', 'berita.seminar-jalan-tol'],
+    'kunjungan-ilmiah-bendungan-leuwikeris' => ['berita.kunjungan-leuwikeris', 'berita.kunjungan-leuwikeris'],
+    'pelepasan-calon-wisudawan-teknik-sipil' => ['berita.wisuda-sarjana', 'berita.wisuda-sarjana'],
+    'kuliah-tamu-bim-infrastruktur-modern' => ['berita.kuliah-tamu-bim', 'berita.kuliah-tamu-bim'],
+    'workshop-penguatan-kurikulum-obe-2026' => ['berita.workshop-obe', 'berita.workshop-obe'],
+    'fahmi-rahmat-el-ghifari-teknik-sipil-scopus' => ['berita.fahmi-rahmat', 'berita.fahmi-rahmat'],
+    'muhammad-raka-el-ghifari-lulusan-scopus-teknik-sipil-unsil' => ['berita.muhammad-raka', 'berita.muhammad-raka'],
+    'tim-tirta-adhipermana-juara-1-national-paper-competition-2023' => ['berita.tirta-adhipermana', 'berita.tirta-adhipermana'],
+    'hathi-fgd-sedimentasi-segara-anakan-teknik-sipil-unsil-2024' => ['berita.hathi-segara-anakan', 'berita.hathi-segara-anakan'],
+    'seminar-nasional-hathi-sumber-daya-air-berkelanjutan-2024' => ['berita.seminar-hathi-air', 'berita.seminar-hathi-air'],
+    'dosen-penguji-eksternal-seminar-hasil-disertasi-uns-2026' => ['berita.seminar-hasil-uns', 'berita.seminar-hasil-uns'],
+    'workshop-penulisan-artikel-jurnal-internasional-q1-pasti-2026' => ['berita.workshop-pasti-q1', 'berita.workshop-pasti-q1'],
+];
 
-Route::get('/berita/kompetisi-jembatan-nasional-science-2026', function () {
-    return view('berita.kompetisi-jembatan');
-})->name('berita.kompetisi-jembatan');
+foreach ($legacyBeritaRoutes as $legacySlug => [$routeName, $fallbackView]) {
+    Route::get('/berita/' . $legacySlug, function () use ($legacySlug, $fallbackView) {
+        $article = \App\Models\Article::where('slug', $legacySlug)->first();
 
-Route::get('/berita/seminar-nasional-science-2026-jalan-tol-berkelanjutan', function () {
-    return view('berita.seminar-jalan-tol');
-})->name('berita.seminar-jalan-tol');
+        if ($article) {
+            if (! $article->is_published) {
+                abort(404);
+            }
 
-Route::get('/berita/kunjungan-ilmiah-bendungan-leuwikeris', function () {
-    return view('berita.kunjungan-leuwikeris');
-})->name('berita.kunjungan-leuwikeris');
+            $article->increment('views');
 
-Route::get('/berita/pelepasan-calon-wisudawan-teknik-sipil', function () {
-    return view('berita.wisuda-sarjana');
-})->name('berita.wisuda-sarjana');
+            return view('pages.berita-detail', compact('article'));
+        }
 
-Route::get('/berita/kuliah-tamu-bim-infrastruktur-modern', function () {
-    return view('berita.kuliah-tamu-bim');
-})->name('berita.kuliah-tamu-bim');
-
-Route::get('/berita/workshop-penguatan-kurikulum-obe-2026', function () {
-    return view('berita.workshop-obe');
-})->name('berita.workshop-obe');
-
-// Berita dari unsil.ac.id — Teknik Sipil
-Route::get('/berita/fahmi-rahmat-el-ghifari-teknik-sipil-scopus', function () {
-    return view('berita.fahmi-rahmat');
-})->name('berita.fahmi-rahmat');
-
-Route::get('/berita/muhammad-raka-el-ghifari-lulusan-scopus-teknik-sipil-unsil', function () {
-    return view('berita.muhammad-raka');
-})->name('berita.muhammad-raka');
-
-Route::get('/berita/tim-tirta-adhipermana-juara-1-national-paper-competition-2023', function () {
-    return view('berita.tirta-adhipermana');
-})->name('berita.tirta-adhipermana');
-
-Route::get('/berita/hathi-fgd-sedimentasi-segara-anakan-teknik-sipil-unsil-2024', function () {
-    return view('berita.hathi-segara-anakan');
-})->name('berita.hathi-segara-anakan');
-
-Route::get('/berita/seminar-nasional-hathi-sumber-daya-air-berkelanjutan-2024', function () {
-    return view('berita.seminar-hathi-air');
-})->name('berita.seminar-hathi-air');
-
-Route::get('/berita/dosen-penguji-eksternal-seminar-hasil-disertasi-uns-2026', function () {
-    return view('berita.seminar-hasil-uns');
-})->name('berita.seminar-hasil-uns');
-
-Route::get('/berita/workshop-penulisan-artikel-jurnal-internasional-q1-pasti-2026', function () {
-    return view('berita.workshop-pasti-q1');
-})->name('berita.workshop-pasti-q1');
+        return view($fallbackView);
+    })->name($routeName);
+}
