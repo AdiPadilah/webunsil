@@ -114,13 +114,13 @@
         color: #111111;
         width: 210mm;
         max-width: 100%;
-        min-height: 270mm;
+        min-height: 255mm;
         box-sizing: border-box;
         margin: 0 auto 1.5rem;
-        padding: 18mm 22mm 20mm 24mm;
+        padding: 13mm 20mm 16mm 22mm;
         border: 1px solid #cbd5e1;
         box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
-        font: 11.5pt/1.48 "Times New Roman", Times, serif;
+        font: 11pt/1.38 "Times New Roman", Times, serif;
     }
     .letter-page:last-child {
         margin-bottom: 0;
@@ -129,38 +129,40 @@
         display: block;
         width: 100%;
         height: auto;
-        max-height: 148px;
+        max-height: 118px;
         object-fit: contain;
-        margin: 0 auto 14px;
+        margin: 0 auto 10px;
     }
     .letter-page .letter-meta {
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
         gap: 18px;
-        margin: 8px 0 18px;
+        margin: 4px 0 12px;
     }
     .letter-page .letter-meta-table {
         width: auto !important;
         border-collapse: collapse;
     }
     .letter-page .letter-meta-table td {
-        padding: 1.5px 0;
+        padding: 1px 0;
         vertical-align: top;
     }
     .letter-page .letter-meta-table td.meta-label {
-        width: 58px;
+        width: 1%;
         white-space: nowrap;
+        padding-right: 12px;
     }
     .letter-page .letter-meta-table td.meta-colon {
-        width: 14px;
-        text-align: center;
+        width: 1%;
         white-space: nowrap;
+        padding-right: 6px;
+        text-align: left;
     }
     .letter-page .letter-date {
         white-space: nowrap;
         text-align: right;
-        padding-top: 1.5px;
+        padding-top: 1px;
     }
     .letter-page table {
         width: 100%;
@@ -170,29 +172,31 @@
     .letter-page td {
         font: inherit;
         border: 0;
-        padding: 1.5px 4px 1.5px 0;
+        padding: 1px 4px 1px 0;
         vertical-align: top;
     }
     .letter-page .letter-detail-table {
         width: calc(100% - 34px) !important;
-        margin: 4px 0 10px 34px;
+        margin: 4px 0 9px 34px;
     }
     .letter-page .letter-detail-table td {
         padding: 1px 4px 1px 0;
     }
     .letter-page .letter-detail-table td.detail-label {
-        width: 118px;
+        width: 1%;
+        min-width: 108px;
         white-space: nowrap;
-        padding-right: 8px;
+        padding-right: 12px;
     }
     .letter-page .letter-detail-table td.detail-colon {
-        width: 14px;
-        text-align: center;
+        width: 1%;
         white-space: nowrap;
+        padding-right: 6px;
+        text-align: left;
     }
     .letter-page .letter-recipient-block {
-        margin: 0 0 12px;
-        line-height: 1.44;
+        margin: 0 0 10px;
+        line-height: 1.38;
     }
     .letter-page .letter-recipient-list {
         margin: 2px 0 2px 16px;
@@ -204,28 +208,28 @@
         padding-left: 4px;
     }
     .letter-page p.letter-para {
-        margin: 0 0 8px;
+        margin: 0 0 7px;
         text-align: justify;
-        line-height: 1.44;
+        line-height: 1.38;
     }
     .letter-page p.letter-para-indent {
         text-indent: 34px;
     }
     .letter-page .sign {
         width: 265px;
-        margin: 16px 0 0 auto;
+        margin: 14px 0 0 auto;
         text-align: left;
-        line-height: 1.38;
+        line-height: 1.35;
         page-break-inside: avoid;
         break-inside: avoid;
     }
     .letter-page .sign-space {
-        height: 58px;
+        height: 52px;
     }
     .letter-page .letter-catatan {
-        margin-top: 22px;
-        font-size: 10.5pt;
-        line-height: 1.42;
+        margin-top: 18px;
+        font-size: 10pt;
+        line-height: 1.38;
     }
     .letter-page .letter-catatan-table {
         width: auto !important;
@@ -623,7 +627,7 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
                             <h2 class="text-base font-bold text-[#0B2A4A] font-heading">Generator Surat Undangan Seminar dan Sidang</h2>
-                            <p class="text-xs text-slate-500 mt-0.5">Pilih mahasiswa untuk mengambil nama pembimbing dan penguji dari data monitoring. Satu surat dibuat per dosen penerima.</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Pilih mahasiswa untuk mengambil majelis pembimbing dan penguji dari data monitoring. Format bawaan menghasilkan 1 surat kolektif resmi UNSIL.</p>
                         </div>
                         @if ($canManageDb)
                             <div class="w-full sm:w-72">
@@ -652,7 +656,7 @@
                         </div>
                         <div>
                             <label for="letterNumber" class="block text-xs font-semibold text-slate-600 mb-1">Nomor surat</label>
-                            <input id="letterNumber" placeholder="Nomor surat sesuai agenda" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                            <input id="letterNumber" placeholder="289/UN.58.13.02/UN/2026" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
                         </div>
                         <div>
                             <label for="letterAttachment" class="block text-xs font-semibold text-slate-600 mb-1">Lampiran</label>
@@ -664,11 +668,11 @@
                         </div>
                         <div>
                             <label for="letterTime" class="block text-xs font-semibold text-slate-600 mb-1">Waktu *</label>
-                            <input id="letterTime" placeholder="08.00 WIB s.d. selesai" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                            <input id="letterTime" placeholder="09:00 WIB" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
                         </div>
                         <div>
                             <label for="letterPlace" class="block text-xs font-semibold text-slate-600 mb-1">Tempat *</label>
-                            <input id="letterPlace" placeholder="Ruang Seminar FT UNSIL" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                            <input id="letterPlace" placeholder="Ruang Seminar FT3-1E" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
                         </div>
                         <div>
                             <label for="letterIssueDate" class="block text-xs font-semibold text-slate-600 mb-1">Tanggal surat</label>
@@ -743,8 +747,9 @@
                             <p class="text-xs text-slate-500 mt-0.5">Untuk surat undangan rapat, permohonan izin KP/PKL, survei penelitian, pemberitahuan, dan administrasi Program Studi Teknik Sipil.</p>
                         </div>
                         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
-                            <select id="generalTemplateSelect" class="w-full sm:w-64 px-3 py-2 text-xs rounded-xl border border-blue-200 bg-blue-50/50 text-[#0B2A4A] font-medium outline-none">
+                            <select id="generalTemplateSelect" class="w-full sm:w-72 px-3 py-2 text-xs rounded-xl border border-blue-200 bg-blue-50/50 text-[#0B2A4A] font-medium outline-none">
                                 <option value="">Gunakan Contoh Format Resmi...</option>
+                                <option value="undangan_ujian">Contoh: Undangan Ujian / Seminar (Resmi UNSIL)</option>
                                 <option value="undangan">Contoh: Undangan Kegiatan / Lokakarya</option>
                                 <option value="izin_pkl">Contoh: Permohonan Izin Kerja Praktik (KP)</option>
                                 <option value="izin_survei">Contoh: Permohonan Izin Survei / Penelitian</option>
@@ -755,6 +760,14 @@
                                 </select>
                             @endif
                         </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-[11px] font-semibold text-slate-500">Template Cepat:</span>
+                        <button type="button" data-general-preset="undangan_ujian" class="px-2.5 py-1 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-[11px] font-semibold text-[#0B2A4A] transition">Undangan Ujian (Resmi UNSIL)</button>
+                        <button type="button" data-general-preset="undangan" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 transition">Undangan Rapat / Lokakarya</button>
+                        <button type="button" data-general-preset="izin_pkl" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 transition">Izin Kerja Praktik (KP)</button>
+                        <button type="button" data-general-preset="izin_survei" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 transition">Izin Survei Penelitian</button>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -1274,82 +1287,231 @@
                 </div>`;
             }
 
+            function formatLetterRecipientBlock(rawTo) {
+                const lines = String(rawTo ?? '').replace(/\r\n/g, '\n').split('\n').map((l) => l.trimEnd());
+                const chunks = [];
+                let listItems = [];
+
+                const flushList = () => {
+                    if (listItems.length) {
+                        chunks.push(`<ol class="letter-recipient-list">${listItems.map((item) => `<li>${formatInlineLetterMarkup(item)}</li>`).join('')}</ol>`);
+                        listItems = [];
+                    }
+                };
+
+                lines.forEach((line) => {
+                    const trimmed = line.trim();
+                    if (!trimmed) return;
+                    const listMatch = trimmed.match(/^\d+\.\s+(.+)$/);
+                    if (listMatch) {
+                        listItems.push(listMatch[1].trim());
+                    } else {
+                        flushList();
+                        chunks.push(`<div>${formatInlineLetterMarkup(trimmed)}</div>`);
+                    }
+                });
+                flushList();
+                return chunks.join('');
+            }
+
             function formatGeneralLetterBody(rawBody) {
                 const normalized = String(rawBody ?? '').replace(/\r\n/g, '\n').trim();
-                if (!normalized) return '';
+                if (!normalized) return { bodyHtml: '', catatanHtml: '' };
 
-                const blocks = normalized.split(/\n\s*\n/);
+                const catatanMatch = normalized.match(/\n?catatan\s*:?\s*\n([\s\S]+)$/i);
+                const mainText = catatanMatch ? normalized.slice(0, catatanMatch.index).trim() : normalized;
+                const catatanRaw = catatanMatch ? catatanMatch[1].trim() : '';
+
+                const DETAIL_LABEL_RE = /^(hari\s*[\/,]\s*ta[ng]{1,2}gal|hari|tanggal|waktu|pukul|tempat|lokasi|acara|kegiatan|agenda|nama|npm|nim|program\s*studi|prodi|jurusan|fakultas|judul(?:\s+(?:skripsi|penelitian))?|rencana\s*waktu|lokasi\s*survei|asal(?:\s+\w+)?|alamat)$/i;
+                const STANDALONE_PARA_RE = /^(dengan hormat|ass?alamu|wa'?alaikum|wassalamu|salam sejahtera|di\s+tempat|yth\.?|hormat kami)/i;
+                const PARA_STARTER_RE = /^(mengundang dengan|sehubungan dengan|mengingat|menindaklanjuti|bersama ini|dengan ini|adapun|besar harapan|demikian|atas perhatian|selanjutnya|mengharap|berdasarkan|untuk itu|pada kesempatan)\b/i;
+
+                const parseInlineKv = (line) => {
+                    const m = line.match(/^([A-Za-z][A-Za-z0-9.,\/&\s-]{1,34}?)\s*:\s*(.+)$/);
+                    if (!m) return null;
+                    const key = m[1].trim();
+                    const value = m[2].trim().replace(/^:\s*/, '');
+                    const hasColonSpace = /^[^:]+:\s+/.test(line) || /\s:\s*/.test(line);
+                    if (!hasColonSpace && !DETAIL_LABEL_RE.test(key)) return null;
+                    return [key, value];
+                };
+
+                const parseStandaloneLabel = (line) => {
+                    const clean = line.trim().replace(/\s*:+\s*$/, '').trim();
+                    if (!clean || parseInlineKv(line)) return null;
+                    return DETAIL_LABEL_RE.test(clean) ? clean : null;
+                };
+
+                const lines = mainText.split('\n').map((l) => l.trimEnd());
                 const html = [];
+                let i = 0;
 
-                blocks.forEach((block) => {
-                    const lines = block.split('\n').map((l) => l.trimEnd()).filter((l) => l.trim() !== '');
-                    if (!lines.length) return;
+                while (i < lines.length) {
+                    const trimmed = lines[i].trim();
+                    if (!trimmed) { i++; continue; }
 
-                    let idx = 0;
-                    while (idx < lines.length) {
+                    const listMatch = trimmed.match(/^\d+\.\s+(.+)$/);
+                    if (listMatch) {
+                        const items = [];
+                        while (i < lines.length) {
+                            const m = lines[i].trim().match(/^\d+\.\s+(.+)$/);
+                            if (!m) break;
+                            items.push(m[1].trim());
+                            i++;
+                        }
+                        html.push(`<ol class="letter-recipient-list" style="margin-bottom:8px;margin-left:34px">${items.map((x) => `<li>${formatInlineLetterMarkup(x)}</li>`).join('')}</ol>`);
+                        continue;
+                    }
+
+                    const inlineKv = parseInlineKv(trimmed);
+                    const standaloneLbl = parseStandaloneLabel(trimmed);
+                    const nextLine = (i + 1 < lines.length) ? lines[i + 1].trim() : '';
+                    const isInlineTableStart = inlineKv && (
+                        DETAIL_LABEL_RE.test(inlineKv[0])
+                        || Boolean(parseInlineKv(nextLine))
+                        || Boolean(parseStandaloneLabel(nextLine))
+                    );
+
+                    if (standaloneLbl || isInlineTableStart) {
                         const kvRows = [];
-                        let cursor = idx;
-                        while (cursor < lines.length) {
-                            const match = lines[cursor].match(/^([A-Za-z][A-Za-z0-9.,\/&\s-]{1,34}?)\s*:\s+(.+)$/);
-                            if (!match) break;
-                            kvRows.push([match[1].trim(), match[2].trim()]);
-                            cursor++;
+                        while (i < lines.length) {
+                            const cur = lines[i].trim();
+                            if (!cur) break;
+                            const kv = parseInlineKv(cur);
+                            if (kv) {
+                                kvRows.push(kv);
+                                i++;
+                                continue;
+                            }
+                            const pendingLabels = [];
+                            while (i < lines.length) {
+                                const lbl = parseStandaloneLabel(lines[i].trim());
+                                if (!lbl) break;
+                                pendingLabels.push(lbl);
+                                i++;
+                            }
+                            if (!pendingLabels.length) break;
+
+                            const valueLines = [];
+                            while (i < lines.length) {
+                                const vCur = lines[i].trim();
+                                if (!vCur || parseStandaloneLabel(vCur) || parseInlineKv(vCur) || PARA_STARTER_RE.test(vCur) || STANDALONE_PARA_RE.test(vCur)) {
+                                    break;
+                                }
+                                valueLines.push(vCur.replace(/^:\s*/, '').trim());
+                                i++;
+                            }
+
+                            const mergedValues = [];
+                            valueLines.forEach((vLine) => {
+                                if (mergedValues.length > 0 && valueLines.length > pendingLabels.length) {
+                                    const prev = mergedValues[mergedValues.length - 1];
+                                    const endsContinuation = /(?:di|ke|dari|dan|atau|serta|untuk|yang|pada|tentang|oleh|dalam|atas|terhadap|melalui|kepada|,|-)\s*$/i.test(prev)
+                                        || /^[a-z(]/.test(vLine);
+                                    if (endsContinuation) {
+                                        mergedValues[mergedValues.length - 1] = `${prev} ${vLine}`;
+                                        return;
+                                    }
+                                }
+                                mergedValues.push(vLine);
+                            });
+
+                            if (pendingLabels.length === 1 && mergedValues.length > 1) {
+                                kvRows.push([pendingLabels[0], mergedValues.join(' ')]);
+                            } else {
+                                pendingLabels.forEach((lbl, idx) => {
+                                    kvRows.push([lbl, mergedValues[idx] || '-']);
+                                });
+                            }
                         }
 
-                        const isKnownDetailRow = kvRows.length === 1
-                            && /^(hari|tanggal|hari\/tanggal|hari,\s*tanggal|waktu|pukul|tempat|acara|nama|npm|nim|program studi|jurusan|asal|alamat|judul)$/i.test(kvRows[0][0]);
-
-                        if (kvRows.length >= 2 || isKnownDetailRow) {
+                        if (kvRows.length) {
                             html.push(`<table class="letter-detail-table">${kvRows.map(([k, v]) =>
                                 `<tr><td class="detail-label">${esc(k)}</td><td class="detail-colon">:</td><td>${formatInlineLetterMarkup(v)}</td></tr>`
                             ).join('')}</table>`);
-                            idx = cursor;
                             continue;
                         }
-
-                        const paraLines = [];
-                        const rawParaLines = [];
-                        while (idx < lines.length) {
-                            const nextMatch = lines[idx].match(/^([A-Za-z][A-Za-z0-9.,\/&\s-]{1,34}?)\s*:\s+(.+)$/);
-                            if (nextMatch) {
-                                const lookahead = idx + 1 < lines.length
-                                    && /^([A-Za-z][A-Za-z0-9.,\/&\s-]{1,34}?)\s*:\s+(.+)$/.test(lines[idx + 1]);
-                                if (lookahead || /^(hari|tanggal|hari\/tanggal|hari,\s*tanggal|waktu|pukul|tempat|acara|nama|npm|nim|program studi|jurusan|asal|alamat|judul)$/i.test(nextMatch[1].trim())) {
-                                    break;
-                                }
-                            }
-                            const trimmedLine = lines[idx].trim();
-                            rawParaLines.push(trimmedLine);
-                            paraLines.push(formatInlineLetterMarkup(trimmedLine));
-                            idx++;
-                        }
-                        if (paraLines.length) {
-                            const plainText = rawParaLines.join(' ');
-                            const isShortGreeting = /^(dengan hormat|assalamu|wa'?alaikum|wassalamu|salam sejahtera|di\s+tempat|yth\.?|catatan)/i.test(plainText)
-                                && plainText.length <= 48;
-                            const paraClass = isShortGreeting ? 'letter-para' : 'letter-para letter-para-indent';
-                            html.push(`<p class="${paraClass}">${paraLines.join('<br>')}</p>`);
-                        }
                     }
-                });
 
-                return html.join('');
+                    if (STANDALONE_PARA_RE.test(trimmed) && trimmed.length <= 64) {
+                        html.push(`<p class="letter-para">${formatInlineLetterMarkup(trimmed)}</p>`);
+                        i++;
+                        continue;
+                    }
+
+                    const paraLines = [];
+                    while (i < lines.length) {
+                        const cur = lines[i].trim();
+                        if (!cur) break;
+                        if (parseStandaloneLabel(cur) || /^\d+\.\s+/.test(cur)) break;
+                        const kvCheck = parseInlineKv(cur);
+                        const nextCheck = (i + 1 < lines.length) ? lines[i + 1].trim() : '';
+                        if (kvCheck && (DETAIL_LABEL_RE.test(kvCheck[0]) || parseInlineKv(nextCheck) || parseStandaloneLabel(nextCheck))) break;
+                        if (STANDALONE_PARA_RE.test(cur) && cur.length <= 64) break;
+                        if (paraLines.length > 0 && PARA_STARTER_RE.test(cur)) break;
+                        paraLines.push(cur);
+                        i++;
+                        if (cur.endsWith(':')) break;
+                    }
+                    if (paraLines.length) {
+                        const joined = paraLines.join(' ').replace(/\s+/g, ' ').trim();
+                        const paraClass = (STANDALONE_PARA_RE.test(joined) && joined.length <= 64)
+                            ? 'letter-para'
+                            : 'letter-para letter-para-indent';
+                        html.push(`<p class="${paraClass}">${formatInlineLetterMarkup(joined)}</p>`);
+                    }
+                }
+
+                let catatanHtml = '';
+                if (catatanRaw) {
+                    const cLines = catatanRaw.split('\n').map((l) => l.trim()).filter(Boolean);
+                    const cRows = [];
+                    const cOther = [];
+                    cLines.forEach((cl) => {
+                        const mFull = cl.match(/^-\s*([^:]+?)\s*:\s*([^:]+?)\s*:\s*(.+)$/);
+                        const mCont = cl.match(/^(Wanita|Pria)\s*:\s*(.+)$/i);
+                        if (mFull) {
+                            cRows.push(`<tr><td>-</td><td>${esc(mFull[1].trim())}</td><td>:</td><td>${esc(mFull[2].trim())}</td><td>: ${esc(mFull[3].trim())}</td></tr>`);
+                        } else if (mCont && cRows.length) {
+                            cRows.push(`<tr><td></td><td></td><td></td><td>${esc(mCont[1].trim())}</td><td>: ${esc(mCont[2].trim())}</td></tr>`);
+                        } else {
+                            cOther.push(`<p style="margin:2px 0">${formatInlineLetterMarkup(cl)}</p>`);
+                        }
+                    });
+                    catatanHtml = `<div class="letter-catatan">
+                        <div><b><i><u>CATATAN:</u></i></b></div>
+                        ${cRows.length ? `<table class="letter-catatan-table">${cRows.join('')}</table>` : ''}
+                        ${cOther.join('')}
+                    </div>`;
+                }
+
+                return { bodyHtml: html.join(''), catatanHtml };
             }
 
             const GENERAL_TEMPLATES = {
+                undangan_ujian: {
+                    number: '289/UN.58.13.02/UN/2026',
+                    attachment: '-',
+                    subject: 'Undangan Ujian Hasil Penelitian',
+                    to: "Yth. Bapak/Ibu:\n1. Herianto (Penguji Utama)\n2. Mohammad Syarif Al-huseiny (Penguji)\n3. Hendra (Pembimbing 1)\n4. Andhy Romdani (Pembimbing 2)\ndi tempat",
+                    body: "Dengan hormat,\n\nSehubungan dengan pelaksanaan Ujian Hasil Penelitian mahasiswa Program Studi Teknik Sipil Fakultas Teknik Universitas Siliwangi tersebut di bawah ini:\n\nNama : Didan Ramdani\nNIM : 227011077\n\nmengharap kesediaan Bapak/Ibu untuk hadir dan melaksanakan tugas sesuai kedudukan dalam Majelis Penguji/Pembimbing pada kegiatan yang akan dilaksanakan pada:\n\nHari/Tanggal : Kamis, 10 Desember 2026\nWaktu : 09:00 WIB\nTempat : Ruang Seminar FT3-1E\nAcara : Ujian Hasil Penelitian\n\nDemikian undangan ini kami sampaikan. Atas perhatian, kesediaan, dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.\n\nCATATAN:\n- Mhs. : Pria : Jas berdasi\nWanita : Blazer\n- Tim Penguji : Pria : Jas berdasi\nWanita : Blazer",
+                },
                 undangan: {
+                    number: '3569/UN.58.13/OK.01.00/2026',
                     attachment: '-',
                     subject: 'Undangan',
                     to: "Yth. Bapak/Ibu:\n(daftar terlampir)\ndi tempat",
-                    body: "Dengan hormat,\n\nSehubungan dengan pelaksanaan kegiatan akademik Program Studi Teknik Sipil Fakultas Teknik Universitas Siliwangi, mengharap kesediaan Bapak/Ibu untuk hadir pada kegiatan yang akan dilaksanakan pada:\n\nHari/Tanggal : Selasa, 8 Desember 2026\nWaktu : 09:00 WIB\nTempat : Ruang Seminar FT3-1E\nAcara : Lokakarya Penyusunan Kurikulum Program Studi Teknik Sipil\n\nDemikian undangan ini kami sampaikan. Atas perhatian, kesediaan, dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.",
+                    body: "Dengan hormat,\n\nMengundang dengan hormat kepada Bapak/Ibu untuk menghadiri kegiatan Lokakarya Penyusunan Visi dan Misi Fakultas dan Program Studi di Lingkungan Universitas Siliwangi, mengharap kesediaan Bapak/Ibu untuk hadir pada kegiatan yang akan dilaksanakan pada:\n\nHari/Tanggal : Selasa, 08 Desember 2026\nWaktu : Pukul 09.00 WIB s.d. selesai\nTempat : Online (Zoom Meeting, tautan akan diinformasikan melalui WhatsApp)\nAcara : Lokakarya Penyusunan Visi dan Misi Fakultas dan Program Studi di Lingkungan Universitas Siliwangi\n\nDemikian surat undangan ini kami sampaikan. Atas perhatian, kesediaan, dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.",
                 },
                 izin_pkl: {
+                    number: '',
                     attachment: '-',
                     subject: 'Permohonan Izin Kerja Praktik (KP)',
                     to: "Yth. Pimpinan / Kepala Divisi SDM\nPT / Instansi Tujuan\ndi tempat",
                     body: "Dengan hormat,\n\nSehubungan dengan pemenuhan salah satu persyaratan akademik mahasiswa Program Studi Teknik Sipil Fakultas Teknik Universitas Siliwangi tersebut di bawah ini:\n\nNama : Nama Mahasiswa\nNIM : NIM Mahasiswa\nProgram Studi : Teknik Sipil\nFakultas : Fakultas Teknik Universitas Siliwangi\nRencana Waktu : Januari s.d. Februari 2027\n\nmengharap kesediaan Bapak/Ibu untuk memberikan izin pelaksanaan **Kerja Praktik (KP)** di perusahaan/instansi yang Bapak/Ibu pimpin.\n\nDemikian permohonan ini kami sampaikan. Atas perhatian, bantuan, dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.",
                 },
                 izin_survei: {
+                    number: '',
                     attachment: '-',
                     subject: 'Permohonan Izin Pengambilan Data / Survei Penelitian',
                     to: "Yth. Kepala Dinas / Pimpinan Instansi\ndi tempat",
@@ -1493,7 +1655,7 @@
                 return esc(value).replace(/\r?\n/g, '<br>');
             }
 
-            function generateGeneralLetterPreview() {
+            function generateGeneralLetterPreview(silent = false) {
                 const number = val('generalNumber');
                 const attachment = val('generalAttachment') || '-';
                 const date = val('generalDate');
@@ -1505,16 +1667,20 @@
                 const position = val('generalPosition') || 'Ketua Program Studi Teknik Sipil';
                 const city = val('generalCity') || 'Tasikmalaya';
                 if (!subject || !to || !body || !signer) {
-                    alert('Lengkapi minimal Hal/Perihal, Kepada, Isi Teks Surat, dan Nama Penandatangan.');
+                    if (!silent) {
+                        alert('Lengkapi minimal Hal/Perihal, Kepada, Isi Teks Surat, dan Nama Penandatangan.');
+                    }
                     return false;
                 }
                 const dateText = formatDateID(date);
+                const parsedBody = formatGeneralLetterBody(body);
                 document.getElementById('generalLetterPreview').innerHTML = `<article class="letter-page">
                     <img class="letterhead-image" src="${KOP_URL}" alt="Kop surat resmi Fakultas Teknik Universitas Siliwangi">
                     ${renderLetterMetaHeader(number, attachment, 'Hal', subject, city, dateText)}
-                    <div class="letter-recipient-block">${escapeLetterText(to)}</div>
-                    <div>${formatGeneralLetterBody(body)}</div>
-                    ${renderLetterSign(position, signer, nip)}
+                    <div class="letter-recipient-block">${formatLetterRecipientBlock(to)}</div>
+                    <div>${parsedBody.bodyHtml}</div>
+                    ${renderLetterSign(position, signer, nip, '198008032015041003')}
+                    ${parsedBody.catatanHtml}
                 </article>`;
                 return { number, attachment, date, subject, to, body, signer, nip, position, city };
             }
@@ -1696,16 +1862,35 @@
                 window.print();
             };
 
-            document.getElementById('generalTemplateSelect')?.addEventListener('change', (e) => {
-                const tpl = GENERAL_TEMPLATES[e.target.value];
+            function applyGeneralTemplate(key) {
+                const tpl = GENERAL_TEMPLATES[key];
                 if (!tpl) return;
-                document.getElementById('generalAttachment').value = tpl.attachment;
+                const tplEl = document.getElementById('generalTemplateSelect');
+                if (tplEl) tplEl.value = key;
+                document.getElementById('generalNumber').value = tpl.number || '';
+                document.getElementById('generalAttachment').value = tpl.attachment || '-';
                 document.getElementById('generalSubject').value = tpl.subject;
                 document.getElementById('generalTo').value = tpl.to;
                 document.getElementById('generalBody').value = tpl.body;
-                generateGeneralLetterPreview();
+                generateGeneralLetterPreview(true);
+            }
+
+            document.getElementById('generalTemplateSelect')?.addEventListener('change', (e) => applyGeneralTemplate(e.target.value));
+            document.querySelectorAll('[data-general-preset]').forEach((btn) => {
+                btn.addEventListener('click', () => applyGeneralTemplate(btn.dataset.generalPreset));
             });
-            document.getElementById('generalPreview').onclick = () => generateGeneralLetterPreview();
+
+            let __generalLiveTimer;
+            ['generalNumber', 'generalAttachment', 'generalDate', 'generalCity', 'generalSubject', 'generalTo', 'generalBody', 'generalSigner', 'generalNip', 'generalPosition'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const eventName = el.type === 'date' ? 'change' : 'input';
+                el.addEventListener(eventName, () => {
+                    clearTimeout(__generalLiveTimer);
+                    __generalLiveTimer = setTimeout(() => generateGeneralLetterPreview(true), 120);
+                });
+            });
+            document.getElementById('generalPreview').onclick = () => generateGeneralLetterPreview(false);
             document.getElementById('generalPrint').onclick = () => {
                 if (generateGeneralLetterPreview()) {
                     document.body.dataset.printTarget = 'general';
@@ -1797,7 +1982,11 @@
 
             renderAll();
             switchModule(initialModule || 'monitor');
-            if (initialSurat) loadSuratIntoForm(initialSurat);
+            if (initialSurat) {
+                loadSuratIntoForm(initialSurat);
+            } else if (!val('generalSubject') && !val('generalTo') && !val('generalBody')) {
+                applyGeneralTemplate('undangan_ujian');
+            }
         })();
     </script>
 @endsection

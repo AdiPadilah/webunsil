@@ -3265,6 +3265,8 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('id="letterNip"', false)
             ->assertSee('id="letterOutputMode"', false)
             ->assertSee('id="generalTemplateSelect"', false)
+            ->assertSee('data-general-preset="undangan_ujian"', false)
+            ->assertSee('formatLetterRecipientBlock', false)
             ->assertSee('Ujian Hasil Penelitian', false)
             ->assertSee('198008032015041003', false)
             ->assertSee('Penguji Utama', false)
