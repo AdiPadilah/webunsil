@@ -39,8 +39,14 @@ class Laboratorium extends Model
 
     public function getFotoUrlAttribute(): string
     {
-        return static::resolvePublicUrl($this->foto)
+        $url = static::resolvePublicUrl($this->foto)
             ?? $this->fallback_url;
+
+        if (filled($this->foto) && str_starts_with($this->foto, 'images/') && is_file(public_path($this->foto))) {
+            return $url . '?v=' . filemtime(public_path($this->foto));
+        }
+
+        return $url;
     }
 
     public function getFallbackUrlAttribute(): string

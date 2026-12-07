@@ -249,13 +249,13 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Agianto Ahmad Tahir, S.STP., M.Si.')
             ->assertSee('dr. Uus Supangat, M.KM.')
             ->assertSee('images/kkn-2026/zoom-pimpinan-daerah.jpg')
-            ->assertSee('images/kkn-2026/banner-tema.jpg')
             ->assertSee('images/kkn-2026/zoom-pelepasan.jpg')
             ->assertSee('images/kkn-2026/zoom-peserta-1.jpg')
             ->assertSee('images/kkn-2026/zoom-peserta-2.jpg')
-            ->assertSee('images/kkn-2026/zoom-sambutan-lppm.jpg')
-            ->assertSee('images/kkn-2026/zoom-sambutan-irani.jpg')
-            ->assertSee('images/kkn-2026/zoom-lppm-mc.jpg')
+            ->assertDontSee('images/kkn-2026/banner-tema.jpg')
+            ->assertDontSee('images/kkn-2026/zoom-sambutan-lppm.jpg')
+            ->assertDontSee('images/kkn-2026/zoom-sambutan-irani.jpg')
+            ->assertDontSee('images/kkn-2026/zoom-lppm-mc.jpg')
             ->assertSee('images/kkn-2026/poster.jpg')
             ->assertSee('images/kkn-2026/foto-bimbingan-1.jpg')
             ->assertSee('object-position: 50% 62%;')
@@ -272,8 +272,11 @@ class DynamicContentCmsTest extends TestCase
             ->assertDontSee('Fokus Program Kerja')
             ->assertDontSee('object-bottom')
             ->assertSee('images/kkn-2026/zoom-pimpinan-daerah.jpg')
-            ->assertSee('images/kkn-2026/banner-tema.jpg')
             ->assertSee('images/kkn-2026/zoom-pelepasan.jpg')
+            ->assertDontSee('images/kkn-2026/banner-tema.jpg')
+            ->assertDontSee('images/kkn-2026/zoom-sambutan-lppm.jpg')
+            ->assertDontSee('images/kkn-2026/zoom-sambutan-irani.jpg')
+            ->assertDontSee('images/kkn-2026/zoom-lppm-mc.jpg')
             ->assertSee('images/kkn-2026/poster.jpg')
             ->assertSee('images/kkn-2026/foto-bimbingan-1.jpg')
             ->assertSee('object-position: 50% 62%;')
@@ -2716,7 +2719,7 @@ class DynamicContentCmsTest extends TestCase
             '/mahasiswa-alumni' => 'Mahasiswa dan Alumni',
             '/prestasi-mahasiswa' => 'Prestasi Mahasiswa',
             '/himpunan-mahasiswa' => 'Himpunan Mahasiswa (HMS)',
-            '/kkn' => 'KKN',
+            '/kkn' => 'Kuliah Kerja Nyata (KKN)',
             '/ikatan-alumni' => 'Ikatan Alumni',
         ];
 

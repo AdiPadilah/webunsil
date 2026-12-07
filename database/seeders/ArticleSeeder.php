@@ -272,12 +272,6 @@ class ArticleSeeder extends Seeder
                 'caption' => '',
             ],
             [
-                'src' => '/images/kkn-2026/banner-tema.jpg',
-                'alt' => 'Tema Pelepasan Peserta KKN Periode I T.A. 2026/2027 Universitas Siliwangi',
-                'caption' => '',
-                'fit' => 'contain',
-            ],
-            [
                 'src' => '/images/kkn-2026/zoom-pelepasan.jpg',
                 'alt' => 'Zoom Meeting Pelepasan Peserta KKN Periode 1 T.A. 2026/2027 Universitas Siliwangi',
                 'caption' => '',
@@ -290,21 +284,6 @@ class ArticleSeeder extends Seeder
             [
                 'src' => '/images/kkn-2026/zoom-peserta-2.jpg',
                 'alt' => 'Kelompok mahasiswa KKN UNSIL Periode 1 T.A. 2026/2027 pada sesi Zoom Meeting',
-                'caption' => '',
-            ],
-            [
-                'src' => '/images/kkn-2026/zoom-sambutan-lppm.jpg',
-                'alt' => 'Sesi pemaparan daring Pelepasan Peserta KKN Periode 1 T.A. 2026/2027 UNSIL',
-                'caption' => '',
-            ],
-            [
-                'src' => '/images/kkn-2026/zoom-sambutan-irani.jpg',
-                'alt' => 'Sesi daring Pelepasan Peserta KKN Periode 1 T.A. 2026/2027 UNSIL',
-                'caption' => '',
-            ],
-            [
-                'src' => '/images/kkn-2026/zoom-lppm-mc.jpg',
-                'alt' => 'Dokumentasi sesi daring Pelepasan Peserta KKN Periode 1 T.A. 2026/2027 UNSIL',
                 'caption' => '',
             ],
             [

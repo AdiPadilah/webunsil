@@ -126,12 +126,6 @@ class KknActivity extends Model
                         'position' => '',
                     ],
                     [
-                        'image' => 'images/kkn-2026/banner-tema.jpg',
-                        'alt' => 'Tema Pelepasan Peserta KKN Periode I T.A. 2026/2027 Universitas Siliwangi',
-                        'fit' => 'contain',
-                        'position' => '',
-                    ],
-                    [
                         'image' => 'images/kkn-2026/zoom-pelepasan.jpg',
                         'alt' => 'Zoom Meeting Pelepasan KKN Periode 1 T.A. 2026/2027 Universitas Siliwangi',
                         'fit' => 'cover',
@@ -146,24 +140,6 @@ class KknActivity extends Model
                     [
                         'image' => 'images/kkn-2026/zoom-peserta-2.jpg',
                         'alt' => 'Peserta KKN Periode 1 T.A. 2026/2027 Universitas Siliwangi',
-                        'fit' => 'cover',
-                        'position' => '',
-                    ],
-                    [
-                        'image' => 'images/kkn-2026/zoom-sambutan-lppm.jpg',
-                        'alt' => 'Dokumentasi Pelepasan KKN Periode 1 T.A. 2026/2027 Universitas Siliwangi',
-                        'fit' => 'cover',
-                        'position' => '',
-                    ],
-                    [
-                        'image' => 'images/kkn-2026/zoom-sambutan-irani.jpg',
-                        'alt' => 'Dokumentasi Pelepasan KKN Periode 1 T.A. 2026/2027 Universitas Siliwangi',
-                        'fit' => 'cover',
-                        'position' => '',
-                    ],
-                    [
-                        'image' => 'images/kkn-2026/zoom-lppm-mc.jpg',
-                        'alt' => 'Dokumentasi Pelepasan KKN Periode 1 T.A. 2026/2027 Universitas Siliwangi',
                         'fit' => 'cover',
                         'position' => '',
                     ],

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'KKN | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
+@section('title', 'Kuliah Kerja Nyata (KKN) | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
 @section('meta_description', 'Informasi dan dokumentasi Peluncuran Kuliah Kerja Nyata (KKN) UNSIL Periode I Tahun Akademik 2026/2027 mahasiswa Program Studi S-1 Teknik Sipil.')
 
 @section('content')
@@ -21,10 +21,10 @@
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
                 <a href="{{ route('mahasiswa-alumni') }}" class="hover:underline text-slate-300 hover:text-amber-400 transition">Mahasiswa dan Alumni</a>
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
-                <span class="text-slate-200">KKN</span>
+                <span class="text-slate-200">Kuliah Kerja Nyata (KKN)</span>
             </nav>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white mt-1">
-                KKN
+                Kuliah Kerja Nyata (KKN)
             </h1>
         </div>
     </section>
