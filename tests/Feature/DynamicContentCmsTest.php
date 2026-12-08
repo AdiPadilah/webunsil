@@ -3523,6 +3523,27 @@ class DynamicContentCmsTest extends TestCase
         $this->deleteJson('/administrasi/students/' . $webStudent->id)->assertOk();
         $this->assertDatabaseMissing('skripsi_monitorings', ['id' => $webStudent->id]);
 
+        // Verify /administrasi renders students ordered by urutan ascending (Riska, Amelia, Hani, Gian)
+        $orderedSamples = [
+            SkripsiMonitoring::create(['nama_mahasiswa' => 'Gian Kasih Maheswari', 'npm' => '237011031', 'angkatan' => '2023', 'urutan' => 4, 'is_published' => true]),
+            SkripsiMonitoring::create(['nama_mahasiswa' => 'Amelia Kamilatunnisa', 'npm' => '237011047', 'angkatan' => '2023', 'urutan' => 2, 'is_published' => true]),
+            SkripsiMonitoring::create(['nama_mahasiswa' => 'Hani Rusiani', 'npm' => '237011032', 'angkatan' => '2023', 'urutan' => 3, 'is_published' => true]),
+            SkripsiMonitoring::create(['nama_mahasiswa' => 'Riska', 'npm' => '23701148', 'angkatan' => '2023', 'urutan' => 1, 'is_published' => true]),
+        ];
+
+        $this->get('/administrasi')
+            ->assertOk()
+            ->assertSeeInOrder([
+                '"nama":"Riska"',
+                '"nama":"Amelia Kamilatunnisa"',
+                '"nama":"Hani Rusiani"',
+                '"nama":"Gian Kasih Maheswari"',
+            ], false);
+
+        foreach ($orderedSamples as $sample) {
+            $sample->delete();
+        }
+
         // 5. AdministrasiSuratResource CRUD + auto-fill + Arsip sync
         Livewire::test(CreateAdministrasiSurat::class)
             ->assertOk()
