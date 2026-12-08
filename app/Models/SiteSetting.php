@@ -150,15 +150,15 @@ class SiteSetting extends Model
                 [
                     'judul' => 'Capaian Pembelajaran Lulusan',
                     'deskripsi' => 'Capaian Pembelajaran Lulusan mahasiswa Program Studi Teknik Sipil Universitas Siliwangi.',
-                    'foto' => 'images/unsil-campus-hd.jpg',
-                    'fallback' => 'https://images.unsplash.com/photo-1541888946425-d0fbb18615f8?q=80&w=600',
+                    'foto' => 'images/laboratorium/lab-mrk-bim-kelas.jpg',
+                    'fallback' => 'images/laboratorium/lab-transportasi-praktikum.jpg',
                     'tautan_url' => '/kurikulum',
                 ],
                 [
                     'judul' => 'Profil Profesional Mandiri',
                     'deskripsi' => 'Cerminan pencapaian kualitas yang diharapkan dari lulusan Teknik Sipil UNSIL.',
-                    'foto' => 'images/wisuda-unsil.jpg',
-                    'fallback' => 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=600',
+                    'foto' => 'images/unsil-kunjungan-leuwikeris.jpeg',
+                    'fallback' => 'images/lab-civil.jpg',
                     'tautan_url' => '/visi-misi',
                 ],
                 [

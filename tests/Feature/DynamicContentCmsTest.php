@@ -3214,6 +3214,9 @@ class DynamicContentCmsTest extends TestCase
             ->assertOk()
             ->assertSee('Fakultas Teknik UNSIL Tasikmalaya')
             ->assertSee('Capaian Pembelajaran Lulusan')
+            ->assertSee('images/laboratorium/lab-mrk-bim-kelas.jpg', false)
+            ->assertSee('images/unsil-kunjungan-leuwikeris.jpeg', false)
+            ->assertSee('images/hms-unsil.jpg', false)
             ->assertSee('SCIENCE: Bridge Competition')
             ->assertSee('Kampus 2 Mugarsari FT UNSIL')
             ->assertSee('Mugarsari Tamansari Tasikmalaya 46196');
