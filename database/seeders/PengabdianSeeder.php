@@ -151,8 +151,8 @@ class PengabdianSeeder extends Seeder
                 'tahun' => 2026,
                 'doi_label' => '10.25157/ag.v8i2.26660',
                 'doi_url' => 'https://doi.org/10.25157/ag.v8i2.26660',
-                'cover' => null,
-                'cover_alt' => 'Abdimas Galuh Universitas Galuh',
+                'cover' => 'images/jurnal/abdimas_galuh.jpg',
+                'cover_alt' => 'Cover Abdimas Galuh Vol. 8 No. 2 Universitas Galuh',
                 'article_id' => 'Hlm. 2045–2050',
             ],
             [
@@ -167,8 +167,8 @@ class PengabdianSeeder extends Seeder
                 'tahun' => 2026,
                 'doi_label' => '10.22236/solma.v15i1.21213',
                 'doi_url' => 'https://doi.org/10.22236/solma.v15i1.21213',
-                'cover' => null,
-                'cover_alt' => 'Jurnal SOLMA',
+                'cover' => 'images/jurnal/jurnal_solma.png',
+                'cover_alt' => 'Cover Jurnal SOLMA Universitas Muhammadiyah Prof. DR. Hamka',
                 'article_id' => 'Hlm. 21–32',
             ],
             [
@@ -183,8 +183,8 @@ class PengabdianSeeder extends Seeder
                 'tahun' => 2026,
                 'doi_label' => null,
                 'doi_url' => null,
-                'cover' => null,
-                'cover_alt' => 'Jurnal Pengabdian Siliwangi Universitas Siliwangi',
+                'cover' => 'images/jurnal/pengabdian_siliwangi.jpg',
+                'cover_alt' => 'Cover Jurnal Pengabdian Siliwangi Universitas Siliwangi',
                 'article_id' => 'Vol. 12, No. 1',
             ],
             [
