@@ -176,7 +176,7 @@ class DynamicContentCmsTest extends TestCase
         $this->assertSame(28, Buku::count());
         $this->assertSame(5, Prestasi::count());
         $this->assertSame(24, Dosen::count());
-        $this->assertSame(39, FacilityPhoto::count());
+        $this->assertSame(41, FacilityPhoto::count());
         $this->assertSame(5, Agenda::count());
         $this->assertSame(2, KemahasiswaanItem::count());
 
@@ -412,9 +412,17 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('images/kelas-1.jpg', false)
             ->assertSee('images/aula-1.jpg', false)
             ->assertSee('images/auditorium-1.jpg', false)
+            ->assertSee('images/ruang-seminar-1.jpg', false)
             ->assertSee('images/ruang-sidang-1.jpg', false)
             ->assertSee('images/ruang-komunal-2.jpg', false)
             ->assertSee('Ruang Komunal Mahasiswa');
+        $this->get('/ruang-seminar')
+            ->assertOk()
+            ->assertSee('Galeri Ruang Seminar')
+            ->assertSeeInOrder([
+                'images/ruang-seminar-1.jpg',
+                'images/ruang-seminar-2.jpg',
+            ], false);
         $this->get('/kelas')
             ->assertOk()
             ->assertSee('Galeri Ruang Kelas')
@@ -1945,6 +1953,25 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('videos/kp/kp-angkatan-2023-3.mp4');
         $cyscKpVideo->delete();
 
+        $geneBankKpVideo = DokumentasiKerjaPraktik::create([
+            'angkatan' => '2023',
+            'media_type' => 'video',
+            'judul' => 'Kelompok 19_Proyek Gedung Gene Bank Indonesia',
+            'media_file' => 'dokumentasi-kp/kp-kelompok-19-proyek-gedung-gene-bank-indonesia.mp4',
+            'caption' => 'Video dokumentasi kegiatan Kerja Praktik mahasiswa Program Studi S-1 Teknik Sipil UNSIL Kelompok 19 pada Proyek Gedung Gene Bank Indonesia.',
+            'urutan' => 8,
+            'is_published' => true,
+        ]);
+
+        $this->assertSame(['width' => 1244, 'height' => 720], $geneBankKpVideo->videoDimensions());
+        $this->assertTrue($geneBankKpVideo->isLandscapeVideo());
+        $this->get('/dokumentasi-kerja-praktik')
+            ->assertOk()
+            ->assertSee('Kelompok 19_Proyek Gedung Gene Bank Indonesia')
+            ->assertSee('videos/kp/kp-kelompok-19-proyek-gedung-gene-bank-indonesia.mp4')
+            ->assertSee('aspect-[16/9]', false);
+        $geneBankKpVideo->delete();
+
         // 9c. Informasi Proses Publikasi - Create, Hide Unpublished, Read, Update, Delete
         Livewire::test(CreateProsesPublikasi::class)
             ->fillForm([
@@ -3027,7 +3054,7 @@ class DynamicContentCmsTest extends TestCase
         app()->setLocale('id');
 
         $this->assertSame(6, Laboratorium::count());
-        $this->assertCount(0, FacilityPhoto::galleryFor('ruang-seminar'));
+        $this->assertCount(2, FacilityPhoto::galleryFor('ruang-seminar'));
 
         $this->get('/')
             ->assertOk()

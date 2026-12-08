@@ -305,7 +305,7 @@ class SiteSetting extends Model
                     'route_name' => 'ruang-seminar',
                     'judul' => 'Ruang Seminar',
                     'deskripsi' => 'Ruang presentasi dan seminar akademik Program Studi S-1 Teknik Sipil untuk seminar keilmuan, kuliah tamu, dan pemaparan karya ilmiah.',
-                    'fallback' => '',
+                    'fallback' => 'images/ruang-seminar-1.jpg',
                     'tautan_label' => 'Lihat Detail Ruang Seminar',
                 ],
                 [
