@@ -2800,6 +2800,8 @@ class DynamicContentCmsTest extends TestCase
             ->assertDontSee('Kuat Tekan & Lentur VTS')
             ->assertSee('images/laboratorium/alat-loading-frame-krs.jpg', false)
             ->assertSee('images/laboratorium/alat-ultrasonic-cleaner.jpg', false)
+            ->assertSee('Shaking Table')
+            ->assertDontSee('Ultrasonic Cleaner')
             ->assertSee('images/laboratorium/alat-flume-armfield.jpg', false)
             ->assertSee('images/laboratorium/alat-triaxial-geoteknik.jpg', false)
             ->assertSee('images/laboratorium/alat-sondir-hidrolik.jpg', false)
