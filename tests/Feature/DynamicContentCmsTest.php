@@ -1972,6 +1972,44 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('aspect-[16/9]', false);
         $geneBankKpVideo->delete();
 
+        $kelompok3GeneBankKpVideo = DokumentasiKerjaPraktik::create([
+            'angkatan' => '2023',
+            'media_type' => 'video',
+            'judul' => 'Kelompok 3_Gene Bank Indonesia_Brantas Abipraya',
+            'media_file' => 'dokumentasi-kp/kp-kelompok-3-gene-bank-indonesia-brantas-abipraya.mp4',
+            'caption' => 'Video dokumentasi kegiatan Kerja Praktik mahasiswa Program Studi S-1 Teknik Sipil UNSIL Kelompok 3 pada proyek Gene Bank Indonesia (PT Brantas Abipraya).',
+            'urutan' => 9,
+            'is_published' => true,
+        ]);
+
+        $this->assertSame(['width' => 1280, 'height' => 720], $kelompok3GeneBankKpVideo->videoDimensions());
+        $this->assertTrue($kelompok3GeneBankKpVideo->isLandscapeVideo());
+        $this->get('/dokumentasi-kerja-praktik')
+            ->assertOk()
+            ->assertSee('Kelompok 3_Gene Bank Indonesia_Brantas Abipraya')
+            ->assertSee('videos/kp/kp-kelompok-3-gene-bank-indonesia-brantas-abipraya.mp4')
+            ->assertSee('aspect-[16/9]', false);
+        $kelompok3GeneBankKpVideo->delete();
+
+        $gaiaDataCenterKpVideo = DokumentasiKerjaPraktik::create([
+            'angkatan' => '2023',
+            'media_type' => 'video',
+            'judul' => 'Kelompok 1_Gedung GAIA Data Center J.O',
+            'media_file' => 'dokumentasi-kp/kp-kelompok-1-gedung-gaia-data-center-jo.mp4',
+            'caption' => 'Video dokumentasi kegiatan Kerja Praktik mahasiswa Program Studi S-1 Teknik Sipil UNSIL Kelompok 1 pada proyek Gedung GAIA Data Center J.O.',
+            'urutan' => 10,
+            'is_published' => true,
+        ]);
+
+        $this->assertSame(['width' => 1280, 'height' => 720], $gaiaDataCenterKpVideo->videoDimensions());
+        $this->assertTrue($gaiaDataCenterKpVideo->isLandscapeVideo());
+        $this->get('/dokumentasi-kerja-praktik')
+            ->assertOk()
+            ->assertSee('Kelompok 1_Gedung GAIA Data Center J.O')
+            ->assertSee('videos/kp/kp-kelompok-1-gedung-gaia-data-center-jo.mp4')
+            ->assertSee('aspect-[16/9]', false);
+        $gaiaDataCenterKpVideo->delete();
+
         // 9c. Informasi Proses Publikasi - Create, Hide Unpublished, Read, Update, Delete
         Livewire::test(CreateProsesPublikasi::class)
             ->fillForm([
