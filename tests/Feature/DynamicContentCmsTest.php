@@ -561,6 +561,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('jurnal-covers/semnastera_2024.png', false)
             ->assertSee('jurnal-covers/snts_yapis_2025.jpg', false)
             ->assertSee('jurnal-covers/akselerasi_cover.jpg', false)
+            ->assertSee('jurnal-covers/jar_litpam.png', false)
             ->assertSee('jurnal-covers/aip_proceedings.jpg', false)
             ->assertSee('id="risetPagination"', false)
             ->assertSee('const PER_PAGE = 5;', false)

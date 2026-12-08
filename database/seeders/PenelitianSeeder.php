@@ -167,8 +167,8 @@ class PenelitianSeeder extends Seeder
                 'tahun' => 2025,
                 'doi_label' => '10.36312/6xcas314',
                 'doi_url' => 'https://doi.org/10.36312/6xcas314',
-                'cover' => null,
-                'cover_alt' => 'Journal of Authentic Research (LITPAM)',
+                'cover' => 'images/jurnal/jar_litpam.png',
+                'cover_alt' => 'Cover Journal of Authentic Research (LITPAM)',
                 'article_id' => 'Hlm. 1824–1843',
             ],
             [
