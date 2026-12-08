@@ -111,7 +111,7 @@ class Laboratorium extends Model
                 'fallback_foto' => 'images/lab-civil.jpg',
                 'alat_uji' => [
                     ['judul' => 'Mesin Uji UTM VTS', 'gambar' => 'images/laboratorium/alat-utm-vts.jpg'],
-                    ['judul' => 'Kuat Tekan & Lentur VTS', 'gambar' => 'images/laboratorium/alat-kuat-tekan-vts.jpg'],
+                    ['judul' => 'Flexure Test', 'gambar' => 'images/laboratorium/alat-kuat-tekan-vts.jpg'],
                     ['judul' => 'Loading Frame KRS & Crane', 'gambar' => 'images/laboratorium/alat-loading-frame-krs.jpg'],
                     ['judul' => 'Ultrasonic Cleaner', 'gambar' => 'images/laboratorium/alat-ultrasonic-cleaner.jpg'],
                 ],
