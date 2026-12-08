@@ -2805,6 +2805,8 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('images/laboratorium/alat-sondir-hidrolik.jpg', false)
             ->assertSee('images/laboratorium/alat-core-drill.jpg', false)
             ->assertSee('openLabToolModal(this)', false)
+            ->assertSee('flex items-center justify-center', false)
+            ->assertSee('line-clamp-2 text-center w-full', false)
             ->assertSee('id="lab-tool-modal"', false)
             ->assertSee('data-facility-showcase', false)
             ->assertSee('data-gallery-track', false)

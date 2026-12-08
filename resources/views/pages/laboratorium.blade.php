@@ -87,7 +87,7 @@
                                                     data-title="{{ $tool['judul'] }}"
                                                     data-lab="{{ $lab->nama }}"
                                                     aria-label="Perbesar foto {{ $tool['judul'] }}"
-                                                    class="w-[88px] sm:w-24 flex flex-col rounded-lg border border-slate-200 bg-white hover:border-[#0070BA]/70 hover:shadow-sm p-1 text-left transition-all duration-200 cursor-zoom-in group focus:outline-none focus:ring-2 focus:ring-[#0070BA]">
+                                                    class="w-[88px] sm:w-24 flex flex-col rounded-lg border border-slate-200 bg-white hover:border-[#0070BA]/70 hover:shadow-sm p-1 text-center transition-all duration-200 cursor-zoom-in group focus:outline-none focus:ring-2 focus:ring-[#0070BA]">
                                                 <div class="relative h-[70px] sm:h-[76px] w-full rounded overflow-hidden bg-slate-100/75 flex items-center justify-center shrink-0">
                                                     <img loading="lazy" decoding="async"
                                                          src="{{ $tool['src'] }}"
@@ -97,9 +97,11 @@
                                                         <i class="fa-solid fa-magnifying-glass-plus"></i>
                                                     </span>
                                                 </div>
-                                                <span class="mt-1 px-0.5 text-[9px] font-semibold text-slate-700 group-hover:text-[#0B2A4A] leading-[1.2] line-clamp-2 block">
-                                                    {{ $tool['judul'] }}
-                                                </span>
+                                                <div class="mt-1 px-0.5 flex-1 w-full flex items-center justify-center">
+                                                    <span class="text-[9px] font-semibold text-slate-700 group-hover:text-[#0B2A4A] leading-[1.2] line-clamp-2 text-center w-full">
+                                                        {{ $tool['judul'] }}
+                                                    </span>
+                                                </div>
                                             </button>
                                         @endforeach
                                     </div>
