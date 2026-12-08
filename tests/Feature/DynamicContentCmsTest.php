@@ -171,8 +171,8 @@ class DynamicContentCmsTest extends TestCase
 
         $this->assertSame(17, Article::count());
         $this->assertSame(1, SiteSetting::count());
-        $this->assertSame(24, Penelitian::count());
-        $this->assertSame(9, Pengabdian::count());
+        $this->assertSame(37, Penelitian::count());
+        $this->assertSame(12, Pengabdian::count());
         $this->assertSame(28, Buku::count());
         $this->assertSame(5, Prestasi::count());
         $this->assertSame(24, Dosen::count());
@@ -538,17 +538,23 @@ class DynamicContentCmsTest extends TestCase
             ->assertDontSee('md:grid-cols-2', false)
             ->assertSee('id="risetSearchInput"', false)
             ->assertSee('id="risetDosenFilter"', false)
-            ->assertSee('Semua Dosen (24)')
+            ->assertSee('Semua Dosen (37)')
             ->assertSee('Andhy Romdani, S.T., M.Eng., Ph.D. (24)')
+            ->assertSee('Sri Wanto, S.T., M.T. (13)')
             ->assertSee('Dr. Ir. Empung, S.T., M.T. (5)')
             ->assertSee('Ir. Hendra, S.T., M.Sc. (2)')
             ->assertSee('Dosen UNSIL:')
             ->assertSee('data-filter-dosen="empung"', false)
+            ->assertSee('data-filter-dosen="sri-wanto"', false)
+            ->assertSee('Bibliometric review of weather-resistant rubber adhesive joints for sustainable infrastructure applications')
+            ->assertSee('Seismic Retrofit of Existing Steel Buildings for Resilient and Sustainable Infrastructure: A Comparative Study of X and V-Bracing')
+            ->assertSee('Kinerja Aspal Porus Termodifikasi Gilsonite: Penilaian Ketahanan Campuran')
+            ->assertSee('Perencanaan Struktur Gedung Serbaguna Menggunakan Elemen Struktur Baja')
             ->assertSee('id="risetPagination"', false)
             ->assertSee('const PER_PAGE = 5;', false)
-            ->assertSee('SCOPUS (9)')
-            ->assertSee('SINTA (13)')
-            ->assertSee('Prosiding (2)');
+            ->assertSee('SCOPUS (11)')
+            ->assertSee('SINTA (18)')
+            ->assertSee('Prosiding (8)');
 
         $this->get('/pengabdian')
             ->assertOk()
@@ -568,9 +574,13 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('grid-cols-1 gap-4', false)
             ->assertDontSee('md:grid-cols-2', false)
             ->assertSee('id="abmasSearchInput"', false)
+            ->assertSee('id="abmasDosenFilter"', false)
+            ->assertSee('Sri Wanto, S.T., M.T. (3)')
+            ->assertSee('Edukasi Keselamatan dan Kesehatan Kerja pada Petugas dan Pemulung di TPA Ciangir')
+            ->assertSee('Edukasi Desain Rumah Sederhana Tahan Gempa Berbasis Simulasi SeismoBuild')
             ->assertSee('id="abmasPagination"', false)
-            ->assertSee('Jurnal PkM (7)')
-            ->assertSee('SINTA (2)');
+            ->assertSee('Jurnal PkM (8)')
+            ->assertSee('SINTA (4)');
 
         $this->get('/buku')
             ->assertOk()
@@ -756,6 +766,17 @@ class DynamicContentCmsTest extends TestCase
         $this->get('/dosen/sri-wanto')
             ->assertOk()
             ->assertSee('Sri Wanto, S.T., M.T.')
+            ->assertSee('https://scholar.google.com/citations?user=bhwog9sAAAAJ&amp;hl=en', false)
+            ->assertSee('https://sinta.kemdiktisaintek.go.id/authors/profile/6963528', false)
+            ->assertSee('13 Karya')
+            ->assertSee('3 Kegiatan')
+            ->assertSee('Bibliometric review of weather-resistant rubber adhesive joints for sustainable infrastructure applications')
+            ->assertSee('Seismic Retrofit of Existing Steel Buildings for Resilient and Sustainable Infrastructure: A Comparative Study of X and V-Bracing')
+            ->assertSee('Kinerja Aspal Porus Termodifikasi Gilsonite: Penilaian Ketahanan Campuran')
+            ->assertSee('Perencanaan Struktur Gedung Serbaguna Menggunakan Elemen Struktur Baja')
+            ->assertSee('Pengabdian pada Masyarakat')
+            ->assertSee('Edukasi Desain Rumah Sederhana Tahan Gempa Berbasis Simulasi SeismoBuild')
+            ->assertSee('Edukasi Keselamatan dan Kesehatan Kerja pada Petugas dan Pemulung di TPA Ciangir')
             ->assertSee('Konstruksi Struktur Jembatan')
             ->assertSee('978-634-7526-24-3')
             ->assertSee('Research Roadmap')

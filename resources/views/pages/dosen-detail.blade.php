@@ -1022,9 +1022,13 @@
                                             @if((filled($pub['doi_label']) && $pub['doi_label'] !== '#') || filled($pub['badge_label']))
                                                 <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between flex-wrap gap-2">
                                                     @if(filled($pub['doi']) && $pub['doi'] !== '#')
+                                                        @php
+                                                            $rawDoiLabel = (string) ($pub['doi_label'] ?: $pub['doi']);
+                                                            $doiPrefix = str_starts_with($rawDoiLabel, '10.') ? 'DOI: ' : 'Tautan: ';
+                                                        @endphp
                                                         <a href="{{ $pub['doi'] }}" target="_blank" rel="noopener noreferrer"
                                                            class="text-[11px] text-[#0070BA] hover:text-[#0B2A4A] font-mono inline-flex items-center gap-1.5 bg-white px-2.5 py-0.5 rounded border border-slate-200/80 hover:border-[#0070BA]/40 transition shadow-sm">
-                                                            <i class="fa-solid fa-link text-[10px] text-slate-400"></i> DOI: {{ $pub['doi_label'] ?: $pub['doi'] }}
+                                                            <i class="fa-solid fa-link text-[10px] text-slate-400"></i> {{ $doiPrefix . $rawDoiLabel }}
                                                             <i class="fa-solid fa-arrow-up-right-from-square text-[9px] ml-0.5"></i>
                                                         </a>
                                                     @elseif(filled($pub['doi_label']))

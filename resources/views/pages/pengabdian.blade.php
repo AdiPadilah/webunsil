@@ -34,6 +34,7 @@
         'items' => $abmasList,
         'prefix' => 'abmas',
         'unitLabel' => 'kegiatan PkM',
+        'showDosenFilter' => true,
         'searchPlaceholder' => 'Cari judul kegiatan PkM, pelaksana, jurnal, atau DOI...',
         'tabAriaLabel' => 'Filter jenis publikasi pengabdian',
         'indexLabels' => [

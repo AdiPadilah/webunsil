@@ -140,6 +140,54 @@ class PengabdianSeeder extends Seeder
                 'article_id' => 'Hlm. 76–82',
             ],
             [
+                'judul' => 'Edukasi Keselamatan dan Kesehatan Kerja pada Petugas dan Pemulung di TPA Ciangir',
+                'penulis' => 'Andik Setiyono, Muhamad Fajar Maulidi Tanjung, Galih Rahmat Jatnika, Raden Roro Dita Arviananda, Sri Wanto, Bella Kusuma Dewi, Darwin Safiu, Ajeng Suci Lestari, Mutia Hadi Pratiwi',
+                'nama_jurnal' => 'Abdimas Galuh (Universitas Galuh)',
+                'volume' => 'Volume 8',
+                'terbitan' => 'Nomor 2 (Hlm. 2045–2050), September 2026',
+                'index_type' => 'SINTA',
+                'index_detail' => 'SINTA 4 · Jurnal PkM',
+                'eyebrow' => 'Publikasi Pengabdian Masyarakat',
+                'tahun' => 2026,
+                'doi_label' => '10.25157/ag.v8i2.26660',
+                'doi_url' => 'https://doi.org/10.25157/ag.v8i2.26660',
+                'cover' => null,
+                'cover_alt' => 'Abdimas Galuh Universitas Galuh',
+                'article_id' => 'Hlm. 2045–2050',
+            ],
+            [
+                'judul' => 'Edukasi Desain Rumah Sederhana Tahan Gempa Berbasis Simulasi SeismoBuild: Bukti Kuantitatif Pengaruh Regularitas Denah dan Distribusi Infill di Mugarsari, Tasikmalaya',
+                'penulis' => 'Sri Wanto, Raden Roro Dita Arviananda, Galih Rahmat Jatnika, Indrajathie Aziz, Muhamad Anugerah Ramadhan, Kartika Seinari Manggala',
+                'nama_jurnal' => 'Jurnal SOLMA (Universitas Muhammadiyah Prof. DR. Hamka)',
+                'volume' => 'Volume 15',
+                'terbitan' => 'Nomor 1 (Hlm. 21–32), 2026',
+                'index_type' => 'SINTA',
+                'index_detail' => 'SINTA 4 · Jurnal PkM',
+                'eyebrow' => 'Publikasi Pengabdian Masyarakat',
+                'tahun' => 2026,
+                'doi_label' => '10.22236/solma.v15i1.21213',
+                'doi_url' => 'https://doi.org/10.22236/solma.v15i1.21213',
+                'cover' => null,
+                'cover_alt' => 'Jurnal SOLMA',
+                'article_id' => 'Hlm. 21–32',
+            ],
+            [
+                'judul' => 'Pemberdayaan Atlet Disabilitas melalui Penguatan Life Skill dan Keterampilan Massage untuk Mendorong Wirausaha UMKM Inklusif',
+                'penulis' => 'I. Marwan, I. Wahidah, A. A. Rahmat, E. Listyasari, Sri Wanto, N. Rohayati',
+                'nama_jurnal' => 'Jurnal Pengabdian Siliwangi (LPPM Universitas Siliwangi)',
+                'volume' => 'Volume 12',
+                'terbitan' => 'Nomor 1, 2026',
+                'index_type' => 'PKM',
+                'index_detail' => 'Jurnal PkM UNSIL',
+                'eyebrow' => 'Publikasi Pengabdian Masyarakat',
+                'tahun' => 2026,
+                'doi_label' => null,
+                'doi_url' => null,
+                'cover' => null,
+                'cover_alt' => 'Jurnal Pengabdian Siliwangi Universitas Siliwangi',
+                'article_id' => 'Vol. 12, No. 1',
+            ],
+            [
                 'judul' => 'Pemberdayaan Remaja Pengangguran Di Pesisir Pantai Karang Paranje Kabupaten Garut Lewat Produksi Lampu Tidur Artistik Dari Limbah Batok Kelapa Kering',
                 'penulis' => 'Andhy Romdani, Adhitya Rahmat Taufiq, Andina Eka Mandasari',
                 'nama_jurnal' => 'Studi Kasus Inovasi Ekonomi (Universitas Muhammadiyah Malang)',
@@ -171,8 +219,12 @@ class PengabdianSeeder extends Seeder
                 }
             }
 
+            $lookup = ! empty($row['doi_label'])
+                ? ['doi_label' => $row['doi_label']]
+                : ['judul' => $row['judul']];
+
             Pengabdian::updateOrCreate(
-                ['doi_label' => $row['doi_label']],
+                $lookup,
                 array_merge($row, ['is_published' => true])
             );
         }
