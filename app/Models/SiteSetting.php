@@ -150,14 +150,14 @@ class SiteSetting extends Model
                 [
                     'judul' => 'Capaian Pembelajaran Lulusan',
                     'deskripsi' => 'Capaian Pembelajaran Lulusan mahasiswa Program Studi Teknik Sipil Universitas Siliwangi.',
-                    'foto' => 'images/kelas-1.jpg',
-                    'fallback' => 'images/ruang-seminar-1.jpg',
+                    'foto' => 'images/prodi-kurikulum-cpl.jpg',
+                    'fallback' => 'images/kelas-1.jpg',
                     'tautan_url' => '/kurikulum',
                 ],
                 [
                     'judul' => 'Profil Profesional Mandiri',
                     'deskripsi' => 'Cerminan pencapaian kualitas yang diharapkan dari lulusan Teknik Sipil UNSIL.',
-                    'foto' => 'images/ami-lpmpp-2026/foto-1.jpg',
+                    'foto' => 'images/prodi-visi-misi-ppm.jpg',
                     'fallback' => 'images/ruang-rapat-3.jpg',
                     'tautan_url' => '/visi-misi',
                 ],
