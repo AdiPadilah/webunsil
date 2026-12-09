@@ -3070,7 +3070,14 @@ class DynamicContentCmsTest extends TestCase
         $this->get('/visi-misi')
             ->assertOk()
             ->assertSee('Menjadi program studi unggulan infrastruktur berkelanjutan tahun 2030.')
-            ->assertSee('Penjelasan visi terbaru dari admin panel.');
+            ->assertSee('Penjelasan visi terbaru dari admin panel.')
+            ->assertSee('6 Unsur Makna Visi')
+            ->assertSee('5 Tujuan Program Studi Teknik Sipil')
+            ->assertSee('Sasaran Strategis Program Studi')
+            ->assertSee('Matriks Keterkaitan VMTS Universitas, Fakultas, dan Program Studi')
+            ->assertSee('Peta Jalan Pencapaian Unggul 2026–2030')
+            ->assertSee('Indikator Kinerja Strategis 2028')
+            ->assertSee('Sustainable Infrastructure Engineering');
 
         $this->get('/sejarah')
             ->assertOk()

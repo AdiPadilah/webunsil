@@ -133,7 +133,7 @@ class SiteSettingForm
                 ->collapsed()
                 ->schema([
                     Textarea::make('visi_teks')
-                        ->label('Rumusan Visi 2030')
+                        ->label('Rumusan Visi Program Studi')
                         ->rows(3)
                         ->default($defaults['visi_teks'])
                         ->columnSpanFull(),
