@@ -176,7 +176,7 @@ class DynamicContentCmsTest extends TestCase
         $this->assertSame(28, Buku::count());
         $this->assertSame(5, Prestasi::count());
         $this->assertSame(24, Dosen::count());
-        $this->assertSame(40, FacilityPhoto::count());
+        $this->assertSame(43, FacilityPhoto::count());
         $this->assertSame(5, Agenda::count());
         $this->assertSame(2, KemahasiswaanItem::count());
 
@@ -453,7 +453,7 @@ class DynamicContentCmsTest extends TestCase
         $this->get('/ruang-komunal-mahasiswa')
             ->assertOk()
             ->assertSee('Galeri Ruang Komunal Mahasiswa')
-            ->assertSee('sm:col-span-2 sm:w-[calc(50%-0.75rem)] sm:mx-auto', false)
+            ->assertSee('lg:grid-cols-3', false)
             ->assertDontSee('images/ruang-komunal-1.jpg', false)
             ->assertDontSee('images/ruang-komunal-3.jpg', false)
             ->assertDontSee('images/ruang-komunal-6.jpg', false)
@@ -462,6 +462,9 @@ class DynamicContentCmsTest extends TestCase
                 'images/ruang-komunal-2.jpg',
                 'images/ruang-komunal-4.jpg',
                 'images/ruang-komunal-5.jpg',
+                'images/ruang-komunal-8.jpg',
+                'images/ruang-komunal-9.jpg',
+                'images/ruang-komunal-10.jpg',
             ], false);
         $this->get('/kantin')
             ->assertOk()

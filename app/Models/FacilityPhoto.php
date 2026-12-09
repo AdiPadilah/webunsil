@@ -90,6 +90,9 @@ class FacilityPhoto extends Model
                 ['title' => 'Ruang Komunal Mahasiswa 1', 'image' => 'images/ruang-komunal-2.jpg'],
                 ['title' => 'Ruang Komunal Mahasiswa 2', 'image' => 'images/ruang-komunal-4.jpg'],
                 ['title' => 'Ruang Komunal Mahasiswa 3', 'image' => 'images/ruang-komunal-5.jpg'],
+                ['title' => 'Ruang Komunal Mahasiswa 4', 'image' => 'images/ruang-komunal-8.jpg'],
+                ['title' => 'Ruang Komunal Mahasiswa 5', 'image' => 'images/ruang-komunal-9.jpg'],
+                ['title' => 'Ruang Komunal Mahasiswa 6', 'image' => 'images/ruang-komunal-10.jpg'],
             ],
             'kelas' => [
                 ['title' => 'Ruang Kelas 1', 'image' => 'images/kelas-1.jpg'],

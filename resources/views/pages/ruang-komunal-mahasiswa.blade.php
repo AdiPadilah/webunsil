@@ -32,7 +32,7 @@
         'facilityKey' => 'ruang-komunal',
         'eyebrow' => 'Dokumentasi Ruangan',
         'heading' => 'Galeri Ruang Komunal Mahasiswa',
-        'columns' => 2,
+        'columns' => 3,
         'centerLastOnOdd' => true,
     ])
 
