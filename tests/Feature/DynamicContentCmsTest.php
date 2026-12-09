@@ -176,7 +176,7 @@ class DynamicContentCmsTest extends TestCase
         $this->assertSame(28, Buku::count());
         $this->assertSame(5, Prestasi::count());
         $this->assertSame(24, Dosen::count());
-        $this->assertSame(41, FacilityPhoto::count());
+        $this->assertSame(40, FacilityPhoto::count());
         $this->assertSame(5, Agenda::count());
         $this->assertSame(2, KemahasiswaanItem::count());
 
@@ -419,10 +419,8 @@ class DynamicContentCmsTest extends TestCase
         $this->get('/ruang-seminar')
             ->assertOk()
             ->assertSee('Galeri Ruang Seminar')
-            ->assertSeeInOrder([
-                'images/ruang-seminar-1.jpg',
-                'images/ruang-seminar-2.jpg',
-            ], false);
+            ->assertDontSee('images/ruang-seminar-2.jpg', false)
+            ->assertSee('images/ruang-seminar-1.jpg', false);
         $this->get('/kelas')
             ->assertOk()
             ->assertSee('Galeri Ruang Kelas')
@@ -3099,7 +3097,7 @@ class DynamicContentCmsTest extends TestCase
         app()->setLocale('id');
 
         $this->assertSame(6, Laboratorium::count());
-        $this->assertCount(2, FacilityPhoto::galleryFor('ruang-seminar'));
+        $this->assertCount(1, FacilityPhoto::galleryFor('ruang-seminar'));
 
         $this->get('/')
             ->assertOk()

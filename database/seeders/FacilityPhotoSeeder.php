@@ -74,6 +74,11 @@ class FacilityPhotoSeeder extends Seeder
                 ->update(['title' => "Ruang Komunal Mahasiswa {$pos}", 'urutan' => $pos]);
         }
 
+        FacilityPhoto::query()
+            ->where('facility_key', 'ruang-seminar')
+            ->where('image', 'images/ruang-seminar-2.jpg')
+            ->delete();
+
         foreach (FacilityPhoto::defaultCatalog() as $facilityKey => $items) {
             foreach ($items as $index => $item) {
                 FacilityPhoto::firstOrCreate(

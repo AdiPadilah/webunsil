@@ -115,7 +115,6 @@ class FacilityPhoto extends Model
             ],
             'ruang-seminar' => [
                 ['title' => 'Ruang Seminar 1', 'image' => 'images/ruang-seminar-1.jpg'],
-                ['title' => 'Ruang Seminar 2', 'image' => 'images/ruang-seminar-2.jpg'],
             ],
             'laboratorium' => [
                 ['title' => 'Lab Rekayasa Struktur & Bahan: Mesin Uji UTM VTS', 'image' => 'images/laboratorium/lab-struktur-utm-2.jpg'],
