@@ -167,9 +167,9 @@
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
                             @foreach ($kegiatanCards as $kegIndex => $card)
                                 @php
-                                    $kegPhoto = \App\Models\SiteSetting::resolvePublicUrl($card['foto'] ?? null) ?? asset($card['fallback'] ?? 'images/event-1.jpg');
+                                    $kegPhoto = \App\Models\SiteSetting::resolvePublicUrl($card['foto'] ?? null) ?? asset($card['fallback'] ?? 'images/unsil-final-bridge-competition.jpeg');
                                     $kegFallback = trim((string) ($card['fallback'] ?? ''));
-                                    $kegFallbackSrc = str_starts_with($kegFallback, 'http') ? $kegFallback : asset($kegFallback !== '' ? $kegFallback : 'images/event-1.jpg');
+                                    $kegFallbackSrc = str_starts_with($kegFallback, 'http') ? $kegFallback : asset($kegFallback !== '' ? $kegFallback : 'images/unsil-final-bridge-competition.jpeg');
                                     $kegHref = $setting->resolvedUrlPath($card['tautan_url'] ?? '/himpunan-mahasiswa');
                                     $kegTanggal = trim((string) ($card['tanggal'] ?? ''));
                                 @endphp

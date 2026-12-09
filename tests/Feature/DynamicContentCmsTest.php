@@ -3326,6 +3326,15 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('images/unsil-kunjungan-leuwikeris.jpeg', false)
             ->assertSee('images/hms-unsil.jpg', false)
             ->assertSee('SCIENCE: Bridge Competition')
+            ->assertSee('Seminar Nasional SCIENCE 2026 HMS UNSIL')
+            ->assertSee('KKN UNSIL Periode 1 T.A. 2026/2027')
+            ->assertSee('images/unsil-final-bridge-competition.jpeg', false)
+            ->assertSee('images/unsil-seminar-jalan-tol.jpeg', false)
+            ->assertSee('images/kkn-2026/foto-bimbingan-2.jpg', false)
+            ->assertSee('/berita/kompetisi-jembatan-nasional-science-2026', false)
+            ->assertSee('/berita/seminar-nasional-science-2026-jalan-tol-berkelanjutan', false)
+            ->assertSee('/berita/detail/peluncuran-kkn-unsil-periode-1-tahun-akademik-2026-2027', false)
+            ->assertDontSee('images/event-1.jpg', false)
             ->assertSee('Kampus 2 Mugarsari FT UNSIL')
             ->assertSee('Mugarsari Tamansari Tasikmalaya 46196');
 
