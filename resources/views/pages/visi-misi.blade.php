@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Visi & Misi | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
-@section('meta_description', 'Rancangan Visi, Misi, Tujuan, Sasaran Strategis (2026–2028), Peta Jalan Akreditasi Unggul, dan Indikator Kinerja Program Studi S-1 Teknik Sipil FT Universitas Siliwangi.')
+@section('meta_description', 'Visi, Misi, Tujuan, Sasaran Strategis (2026–2028), Peta Jalan Akreditasi Unggul, dan Indikator Kinerja Program Studi S-1 Teknik Sipil FT Universitas Siliwangi.')
 
 @section('content')
 @php
@@ -70,7 +70,6 @@
             'kode' => 'Sasaran 1',
             'judul' => 'Peningkatan Mutu Pendidikan dan Lulusan',
             'ringkas' => 'Kurikulum OBE, relevansi industri, kelulusan tepat waktu, sertifikasi, dan prestasi mahasiswa.',
-            'ikon' => 'fa-solid fa-user-graduate',
             'poin' => [
                 'Terwujudnya kurikulum Teknik Sipil berbasis OBE yang dievaluasi secara berkala dan melibatkan pemangku kepentingan.',
                 'Meningkatnya relevansi pembelajaran dengan kebutuhan industri konstruksi dan perkembangan teknologi rekayasa sipil.',
@@ -85,7 +84,6 @@
             'kode' => 'Sasaran 2',
             'judul' => 'Peningkatan Kualitas Sumber Daya Manusia',
             'ringkas' => 'Kualifikasi dosen, sertifikasi insinyur, publikasi bereputasi, dan kompetensi laboran/tendik.',
-            'ikon' => 'fa-solid fa-users-gear',
             'poin' => [
                 'Meningkatnya kualifikasi akademik dan jabatan fungsional dosen.',
                 'Meningkatnya jumlah dosen yang memiliki sertifikasi profesi insinyur dan sertifikasi kompetensi sesuai bidang keahlian.',
@@ -98,7 +96,6 @@
             'kode' => 'Sasaran 3',
             'judul' => 'Peningkatan Penelitian dan Inovasi Rekayasa Sipil',
             'ringkas' => 'Peta jalan riset, keterlibatan mahasiswa, sitasi, prototipe, HKI, dan ketahanan wilayah Priangan Timur.',
-            'ikon' => 'fa-solid fa-microscope',
             'poin' => [
                 'Terwujudnya peta jalan penelitian Teknik Sipil yang selaras dengan arah penelitian Fakultas Teknik dan Universitas Siliwangi.',
                 'Meningkatnya jumlah penelitian dosen yang melibatkan mahasiswa.',
@@ -112,7 +109,6 @@
             'kode' => 'Sasaran 4',
             'judul' => 'Peningkatan Kualitas Pengabdian kepada Masyarakat',
             'ringkas' => 'Penerapan teknologi tepat guna, desa binaan, kolaborasi daerah, dan luaran tereplikasi.',
-            'ikon' => 'fa-solid fa-people-carry-box',
             'poin' => [
                 'Meningkatnya kegiatan pengabdian berbasis hasil penelitian dan kompetensi keilmuan Teknik Sipil.',
                 'Meningkatnya penerapan teknologi tepat guna untuk mendukung pembangunan infrastruktur desa dan masyarakat.',
@@ -126,7 +122,6 @@
             'kode' => 'Sasaran 5',
             'judul' => 'Penguatan Tata Kelola dan Penjaminan Mutu',
             'ringkas' => 'Akreditasi Unggul 2028, siklus PPEPP, sistem informasi terintegrasi, laboratorium, dan budaya K3.',
-            'ikon' => 'fa-solid fa-shield-halved',
             'poin' => [
                 'Tercapainya akreditasi Program Studi Teknik Sipil dengan predikat Unggul paling lambat tahun 2028.',
                 'Terlaksananya sistem penjaminan mutu internal secara konsisten melalui siklus PPEPP.',
@@ -140,7 +135,6 @@
             'kode' => 'Sasaran 6',
             'judul' => 'Penguatan Kerja Sama dan Daya Saing',
             'ringkas' => 'Kemitraan industri konstruksi, magang & kuliah praktisi, forum internasional, dan jejaring alumni.',
-            'ikon' => 'fa-solid fa-handshake',
             'poin' => [
                 'Meningkatnya kerja sama aktif dengan perusahaan konstruksi, konsultan perencana, kontraktor, pemerintah, dan asosiasi profesi.',
                 'Meningkatnya program magang, praktik kerja lapangan, kuliah praktisi, dan pembelajaran kolaboratif dengan industri.',
@@ -220,7 +214,7 @@
     $petaJalan = [
         [
             'tahun' => '2026',
-            'fase' => 'Konsolidasi & Pemenuhan Standar',
+            'fase' => 'Konsolidasi dan Pemenuhan Standar',
             'featured' => false,
             'poin' => [
                 'Evaluasi menyeluruh terhadap kondisi eksisting program studi.',
@@ -233,7 +227,7 @@
         ],
         [
             'tahun' => '2027',
-            'fase' => 'Akselerasi & Peningkatan Kinerja',
+            'fase' => 'Akselerasi dan Peningkatan Kinerja',
             'featured' => false,
             'poin' => [
                 'Peningkatan publikasi dan penelitian kolaboratif.',
@@ -318,9 +312,9 @@
     ];
 @endphp
 
-    {{-- Hero Header --}}
+    {{-- Hero Header (Clean & Focused) --}}
     <section class="bg-[#0B2A4A] text-white py-12 md:py-16 border-b border-blue-950 relative overflow-hidden">
-        <div class="absolute inset-0 opacity-[0.06] bg-repeat pointer-events-none"
+        <div class="absolute inset-0 opacity-[0.05] bg-repeat pointer-events-none"
              style="background-image: url('{{ asset('images/corak-busur-gold.png') }}'); background-size: 260px auto;"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <nav class="flex items-center gap-2 text-xs text-amber-400 mb-3 font-medium">
@@ -332,424 +326,399 @@
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
                 <span class="text-slate-200">Visi &amp; Misi</span>
             </nav>
-
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-                <div class="max-w-3xl">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold text-amber-300 mb-3">
-                        <span>Rancangan VMTS</span>
-                        <span class="text-white/40">&bull;</span>
-                        <span>Periode Pengembangan 2026–2028</span>
-                    </div>
-                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white">
-                        Visi &amp; Misi
-                    </h1>
-                    <p class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
-                        Arah kebijakan vertikal Program Studi S-1 Teknik Sipil Universitas Siliwangi menuju akreditasi Unggul 2028 serta pemantapan mutu dan daya saing hingga 2030.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
-                    <div class="bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5">
-                        <span class="block text-[10px] uppercase tracking-wider text-slate-300 font-semibold">Target</span>
-                        <span class="block text-sm sm:text-base font-bold text-amber-400 font-heading mt-0.5">Unggul 2028</span>
-                    </div>
-                    <div class="bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5">
-                        <span class="block text-[10px] uppercase tracking-wider text-slate-300 font-semibold">Pemantapan</span>
-                        <span class="block text-sm sm:text-base font-bold text-white font-heading mt-0.5">2029–2030</span>
-                    </div>
-                    <div class="bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5">
-                        <span class="block text-[10px] uppercase tracking-wider text-slate-300 font-semibold">Struktur</span>
-                        <span class="block text-sm sm:text-base font-bold text-white font-heading mt-0.5">4 Misi &bull; 6 Sasaran</span>
-                    </div>
-                </div>
-            </div>
+            <p class="text-amber-400 font-semibold text-xs">
+                Periode Pengembangan 2026–2028 &bull; Target Akreditasi Unggul 2028
+            </p>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white mt-1.5">
+                Visi &amp; Misi
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base mt-3 max-w-3xl leading-relaxed">
+                Penurunan Visi, Misi, Tujuan, dan Sasaran (VMTS) Program Studi S-1 Teknik Sipil Universitas Siliwangi yang selaras dengan Universitas dan Fakultas Teknik menuju pemantapan daya saing hingga tahun 2030.
+            </p>
         </div>
     </section>
 
-    {{-- Quick Jump Navigation --}}
-    <div class="bg-white border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-            <nav aria-label="Navigasi bagian Visi dan Misi" class="flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-semibold">
-                <a href="#visi" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#0B2A4A] text-white hover:bg-[#123861] transition">Visi &amp; Makna</a>
-                <a href="#misi-tujuan" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-[#0070BA] transition">Misi &amp; Tujuan</a>
-                <a href="#sasaran" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-[#0070BA] transition">Sasaran 2026–2028</a>
-                <a href="#keselarasan" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-[#0070BA] transition">Keselarasan VMTS</a>
-                <a href="#peta-jalan" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-[#0070BA] transition">Peta Jalan 2026–2030</a>
-                <a href="#indikator" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-[#0070BA] transition">Indikator &amp; Kekhasan</a>
-            </nav>
-        </div>
-    </div>
+    <div class="bg-slate-50 py-12 md:py-16 space-y-12">
 
-    <div class="bg-slate-50 py-12 md:py-16 space-y-16">
-
-        {{-- 1. Visi Program Studi & Makna Unsur Visi --}}
-        <section id="visi" class="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-            <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#0B2A4A] via-[#0e345c] to-[#124275] text-white p-7 sm:p-10 shadow-xl border border-blue-950">
-                <div class="absolute inset-0 opacity-[0.06] bg-repeat pointer-events-none"
-                     style="background-image: url('{{ asset('images/corak-busur-gold.png') }}'); background-size: 240px auto;"></div>
-
-                <div class="relative z-10 max-w-4xl">
-                    <div class="flex flex-wrap items-center gap-2.5 mb-4">
-                        <span class="px-3 py-1 rounded-full bg-amber-400 text-[#0B2A4A] text-[11px] font-bold uppercase tracking-wider">
-                            Visi Program Studi
-                        </span>
-                        <span class="text-xs font-semibold text-amber-300">
-                            Target Pencapaian Tahun 2028
-                        </span>
-                    </div>
-
-                    <blockquote class="text-xl sm:text-2xl lg:text-[26px] font-bold font-heading leading-relaxed text-white border-l-4 border-amber-400 pl-5 py-1">
-                        {{ $setting->visiTeks() }}
-                    </blockquote>
-
-                    <p class="text-slate-200 text-xs sm:text-sm leading-relaxed mt-5 max-w-3xl">
-                        {{ $setting->visiDeskripsi() }}
-                    </p>
-                </div>
-            </div>
-
-            <div>
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-[#0070BA]">Penjabaran Konseptual</span>
-                        <h2 class="text-xl sm:text-2xl font-bold text-[#0B2A4A] font-heading mt-0.5">6 Unsur Makna Visi</h2>
-                    </div>
-                    <p class="text-xs text-slate-500">Landasan nilai pendidikan, riset, pengabdian, dan tata kelola Teknik Sipil UNSIL.</p>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    @foreach ($maknaVisi as $idx => $item)
-                        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs hover:border-blue-300 hover:shadow-md transition">
-                            <div class="flex items-center gap-3 mb-2.5">
-                                <span class="w-7 h-7 rounded-lg bg-amber-50 border border-amber-200 text-amber-700 font-bold text-xs flex items-center justify-center shrink-0">
-                                    {{ str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) }}
+        {{-- 1. Visi & 6 Unsur Makna (Satu Panel Terpadu) --}}
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    {{-- Kolom Kiri: Rumusan Visi --}}
+                    <div class="lg:col-span-5 p-7 sm:p-9 bg-slate-50/70 border-b lg:border-b-0 lg:border-r border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="text-xs font-bold text-[#0070BA]">Rumusan Visi Program Studi</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">
+                                    Target 2028
                                 </span>
-                                <h3 class="text-sm sm:text-base font-bold text-[#0B2A4A] font-heading">{{ $item['judul'] }}</h3>
                             </div>
-                            <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">{{ $item['deskripsi'] }}</p>
+
+                            <blockquote class="text-lg sm:text-xl font-bold font-heading text-[#0B2A4A] leading-relaxed border-l-4 border-amber-500 pl-4 py-1">
+                                {{ $setting->visiTeks() }}
+                            </blockquote>
+
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-5">
+                                {{ $setting->visiDeskripsi() }}
+                            </p>
                         </div>
-                    @endforeach
-                </div>
-            </div>
-        </section>
 
-        {{-- 2. Misi & Tujuan Program Studi --}}
-        <section id="misi-tujuan" class="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-            <div>
-                <div class="mb-6">
-                    <span class="text-xs font-bold uppercase tracking-wider text-[#0070BA]">Pelaksanaan Tri Dharma &amp; Tata Kelola</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-[#0B2A4A] font-heading mt-0.5">Misi Program Studi</h2>
-                </div>
+                        <div class="mt-6 pt-4 border-t border-slate-200 text-[11px] text-slate-500">
+                            Dokumen acuan: VMTS Universitas Siliwangi 2026–2030 dan Rancangan VMTS Fakultas Teknik UNSIL 2026–2030.
+                        </div>
+                    </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    @foreach ($misiList as $index => $misi)
-                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between border-t-4 {{ $index % 2 === 0 ? 'border-t-[#0B2A4A]' : 'border-t-[#0070BA]' }}">
-                            <div>
-                                <div class="flex items-center justify-between gap-3 mb-3">
-                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 text-[#0B2A4A] text-[11px] font-bold uppercase tracking-wider">
-                                        Misi {{ $index + 1 }}
+                    {{-- Kolom Kanan: 6 Unsur Makna Visi --}}
+                    <div class="lg:col-span-7 p-7 sm:p-9">
+                        <h2 class="text-lg sm:text-xl font-bold text-[#0B2A4A] font-heading mb-5">
+                            6 Unsur Makna Visi
+                        </h2>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5">
+                            @foreach ($maknaVisi as $idx => $item)
+                                <div class="flex items-start gap-3">
+                                    <span class="w-6 h-6 rounded-md bg-[#0B2A4A] text-amber-400 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                                        {{ $idx + 1 }}
                                     </span>
-                                    <div class="w-9 h-9 rounded-lg bg-blue-50 text-[#0070BA] flex items-center justify-center text-sm shrink-0">
-                                        <i class="{{ $misiIcons[$index] ?? 'fa-solid fa-compass' }}" aria-hidden="true"></i>
+                                    <div>
+                                        <h3 class="text-sm font-bold text-slate-900">{{ $item['judul'] }}</h3>
+                                        <p class="text-xs text-slate-600 leading-relaxed mt-1">{{ $item['deskripsi'] }}</p>
                                     </div>
                                 </div>
-                                <h3 class="text-base sm:text-lg font-bold text-slate-900 font-heading leading-snug">
-                                    {{ $misi['judul'] ?? '' }}
-                                </h3>
-                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-2.5">
-                                    {{ $misi['deskripsi'] ?? '' }}
-                                </p>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-slate-100 mb-6">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Orientasi Capaian</span>
-                        <h2 class="text-xl sm:text-2xl font-bold text-[#0B2A4A] font-heading mt-0.5">5 Tujuan Program Studi Teknik Sipil</h2>
-                    </div>
-                    <span class="text-xs text-slate-500 font-medium">Penjabaran langsung dari keempat misi prodi</span>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    @foreach ($tujuanList as $idx => $tujuan)
-                        <div class="flex items-start gap-3.5 p-4 rounded-xl bg-slate-50 border border-slate-200/80 {{ $idx === 4 ? 'md:col-span-2' : '' }}">
-                            <span class="w-8 h-8 rounded-lg bg-[#0B2A4A] text-amber-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
-                                {{ $idx + 1 }}
-                            </span>
-                            <div>
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-[#0070BA] block">
-                                    {{ $tujuan['label'] }}
-                                </span>
-                                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mt-1">
-                                    {{ $tujuan['teks'] }}
-                                </p>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-        </section>
-
-        {{-- 3. Sasaran Strategis 2026–2028 --}}
-        <section id="sasaran" class="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-[#0070BA]">Periode 2026–2028</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-[#0B2A4A] font-heading mt-0.5">Sasaran Strategis Program Studi</h2>
-                    <p class="text-xs sm:text-sm text-slate-600 mt-1">Pilih salah satu sasaran untuk melihat rincian indikator pencapaian, atau tampilkan semua sekaligus.</p>
-                </div>
-                <button type="button" id="toggle-all-sasaran-btn"
-                        onclick="toggleAllSasaran()"
-                        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-[#0B2A4A] hover:border-[#0070BA] hover:text-[#0070BA] transition self-start sm:self-auto shrink-0 shadow-xs">
-                    <i class="fa-solid fa-layer-group text-[11px]" aria-hidden="true"></i>
-                    <span id="toggle-all-sasaran-label">Tampilkan Semua Sasaran</span>
-                </button>
-            </div>
-
-            {{-- Tab Selector --}}
-            <div role="tablist" aria-label="Daftar Sasaran Strategis" id="sasaran-tablist"
-                 class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-5">
-                @foreach ($sasaranStrategis as $idx => $sasaran)
-                    <button type="button"
-                            role="tab"
-                            id="sasaran-tab-{{ $idx }}"
-                            aria-controls="sasaran-panel-{{ $idx }}"
-                            aria-selected="{{ $idx === 0 ? 'true' : 'false' }}"
-                            onclick="selectSasaranTab({{ $idx }})"
-                            data-sasaran-tab="{{ $idx }}"
-                            class="text-left rounded-xl p-3.5 border transition flex flex-col justify-between gap-2 {{ $idx === 0 ? 'bg-[#0B2A4A] text-white border-[#0B2A4A] shadow-md' : 'bg-white text-slate-700 border-slate-200 hover:border-blue-300' }}">
-                        <div class="flex items-center justify-between gap-2 w-full">
-                            <span class="text-[11px] font-bold uppercase tracking-wider {{ $idx === 0 ? 'text-amber-400' : 'text-[#0070BA]' }}" data-tab-kicker>
-                                {{ $sasaran['kode'] }}
-                            </span>
-                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded {{ $idx === 0 ? 'bg-white/15 text-slate-200' : 'bg-slate-100 text-slate-500' }}" data-tab-count>
-                                {{ count($sasaran['poin']) }}
-                            </span>
-                        </div>
-                        <span class="text-xs font-bold leading-snug line-clamp-2">{{ $sasaran['judul'] }}</span>
-                    </button>
-                @endforeach
-            </div>
-
-            {{-- Tab Panels --}}
-            <div class="space-y-4">
-                @foreach ($sasaranStrategis as $idx => $sasaran)
-                    <div role="tabpanel"
-                         id="sasaran-panel-{{ $idx }}"
-                         aria-labelledby="sasaran-tab-{{ $idx }}"
-                         data-sasaran-panel="{{ $idx }}"
-                         class="{{ $idx === 0 ? '' : 'hidden' }} bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 mb-5">
-                            <div class="flex items-start gap-3.5">
-                                <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#0070BA] flex items-center justify-center text-base shrink-0">
-                                    <i class="{{ $sasaran['ikon'] }}" aria-hidden="true"></i>
-                                </div>
-                                <div>
-                                    <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600 block">{{ $sasaran['kode'] }}</span>
-                                    <h3 class="text-lg sm:text-xl font-bold text-[#0B2A4A] font-heading">{{ $sasaran['judul'] }}</h3>
-                                    <p class="text-xs text-slate-500 mt-0.5">{{ $sasaran['ringkas'] }}</p>
-                                </div>
-                            </div>
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold self-start sm:self-center shrink-0">
-                                {{ count($sasaran['poin']) }} Indikator Sasaran
-                            </span>
-                        </div>
-
-                        <ul class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            @foreach ($sasaran['poin'] as $poin)
-                                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                                    <i class="fa-solid fa-circle-check text-[#0070BA] text-xs mt-1 shrink-0" aria-hidden="true"></i>
-                                    <span class="text-xs sm:text-[13px] text-slate-700 leading-relaxed">{{ $poin }}</span>
-                                </li>
                             @endforeach
-                        </ul>
+                        </div>
                     </div>
-                @endforeach
+                </div>
             </div>
         </section>
 
-        {{-- 4. Arah Penurunan Visi & Matriks Keterkaitan VMTS --}}
-        <section id="keselarasan" class="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-            <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-[#0070BA]">Keselarasan Kebijakan Vertikal</span>
-                <h2 class="text-2xl sm:text-3xl font-bold text-[#0B2A4A] font-heading mt-0.5">Arah Penurunan &amp; Matriks Keterkaitan VMTS</h2>
-                <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-3xl">
-                    Penurunan visi menjaga keselarasan nilai utama Universitas Siliwangi dan Fakultas Teknik, sekaligus menegaskan kekhasan keilmuan Teknik Sipil.
-                </p>
+        {{-- 2. Misi Program Studi (Grid 2x2 Simetris) --}}
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-6">
+                <h2 class="text-2xl sm:text-3xl font-bold text-[#0B2A4A] font-heading">Misi Program Studi</h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">Empat pilar pelaksanaan pendidikan, penelitian, pengabdian kepada masyarakat, serta tata kelola dan kerja sama.</p>
             </div>
 
-            {{-- 3-Tier Cascade --}}
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
-                @foreach ($penurunanVisi as $tierIdx => $tier)
-                    <div class="relative rounded-2xl p-6 flex flex-col justify-between {{ $tier['highlight'] ? 'bg-[#0B2A4A] text-white border-2 border-amber-400/70 shadow-lg' : 'bg-white text-slate-800 border border-slate-200 shadow-xs' }}">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                @foreach ($misiList as $index => $misi)
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#0070BA] flex items-center justify-center text-base shrink-0 mt-0.5">
+                            <i class="{{ $misiIcons[$index] ?? 'fa-solid fa-compass' }}" aria-hidden="true"></i>
+                        </div>
                         <div>
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="text-[11px] font-bold uppercase tracking-wider {{ $tier['highlight'] ? 'text-amber-400' : 'text-[#0070BA]' }}">
-                                    Tingkat {{ $tierIdx + 1 }}
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold {{ $tier['highlight'] ? 'bg-amber-400 text-[#0B2A4A]' : 'bg-slate-100 text-slate-600' }}">
-                                    {{ $tier['target'] }}
-                                </span>
-                            </div>
-                            <h3 class="text-base sm:text-lg font-bold font-heading {{ $tier['highlight'] ? 'text-white' : 'text-[#0B2A4A]' }}">
-                                {{ $tier['tingkat'] }}
+                            <span class="text-[11px] font-bold text-amber-600 block">Misi {{ $index + 1 }}</span>
+                            <h3 class="text-base font-bold text-[#0B2A4A] font-heading leading-snug mt-0.5">
+                                {{ $misi['judul'] ?? '' }}
                             </h3>
-                            <p class="text-xs sm:text-[13px] leading-relaxed mt-2.5 {{ $tier['highlight'] ? 'text-slate-200' : 'text-slate-600' }}">
-                                {{ $tier['arah'] }}
+                            <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed mt-2">
+                                {{ $misi['deskripsi'] ?? '' }}
                             </p>
                         </div>
                     </div>
                 @endforeach
             </div>
+        </section>
 
-            {{-- Matriks Keterkaitan Table --}}
+        {{-- 3. Dokumen VMTS Terstruktur (4 Tab Utama agar Rapi & Tidak Menumpuk) --}}
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <div class="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <h3 class="text-base font-bold text-[#0B2A4A] font-heading">Matriks Keterkaitan VMTS Universitas, Fakultas, dan Program Studi</h3>
-                    <span class="text-[11px] font-medium text-slate-500">Geser tabel ke samping pada layar kecil</span>
-                </div>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse min-w-[720px]">
-                        <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                                <th class="px-5 py-3.5 w-32">Unsur</th>
-                                <th class="px-5 py-3.5">Universitas Siliwangi</th>
-                                <th class="px-5 py-3.5">Fakultas Teknik</th>
-                                <th class="px-5 py-3.5 bg-blue-50/70 text-[#0B2A4A]">Program Studi Teknik Sipil</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-100 text-xs sm:text-[13px]">
-                            @foreach ($matriksKeterkaitan as $row)
-                                <tr class="hover:bg-slate-50/70 transition-colors">
-                                    <td class="px-5 py-3.5 font-bold text-[#0B2A4A] align-top whitespace-nowrap">{{ $row['unsur'] }}</td>
-                                    <td class="px-5 py-3.5 text-slate-600 align-top leading-relaxed">{{ $row['unsil'] }}</td>
-                                    <td class="px-5 py-3.5 text-slate-600 align-top leading-relaxed">{{ $row['ft'] }}</td>
-                                    <td class="px-5 py-3.5 bg-blue-50/35 text-slate-800 font-medium align-top leading-relaxed">{{ $row['prodi'] }}</td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
 
-        {{-- 5. Peta Jalan Pencapaian Unggul 2026–2030 --}}
-        <section id="peta-jalan" class="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="mb-6">
-                <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Linimasa Strategis</span>
-                <h2 class="text-2xl sm:text-3xl font-bold text-[#0B2A4A] font-heading mt-0.5">Peta Jalan Pencapaian Unggul 2026–2030</h2>
-                <p class="text-xs sm:text-sm text-slate-600 mt-1">Empat tahapan terukur dari konsolidasi standar LAM Teknik hingga pemantapan keunggulan.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
-                @foreach ($petaJalan as $stageIdx => $stage)
-                    <div class="rounded-2xl p-6 flex flex-col {{ $stage['featured'] ? 'bg-[#0B2A4A] text-white border-2 border-amber-400 shadow-xl' : 'bg-white text-slate-800 border border-slate-200 shadow-sm' }}">
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="px-3 py-1 rounded-lg text-sm font-black font-heading {{ $stage['featured'] ? 'bg-amber-400 text-[#0B2A4A]' : 'bg-blue-50 text-[#0B2A4A]' }}">
-                                {{ $stage['tahun'] }}
-                            </span>
-                            <span class="text-[11px] font-semibold uppercase tracking-wider {{ $stage['featured'] ? 'text-amber-300' : 'text-slate-400' }}">
-                                Tahap 0{{ $stageIdx + 1 }}
-                            </span>
-                        </div>
-
-                        <h3 class="text-base font-bold font-heading leading-snug mb-4 {{ $stage['featured'] ? 'text-white' : 'text-[#0B2A4A]' }}">
-                            {{ $stage['fase'] }}
-                        </h3>
-
-                        <ul class="space-y-2.5 text-xs leading-relaxed {{ $stage['featured'] ? 'text-slate-200' : 'text-slate-600' }}">
-                            @foreach ($stage['poin'] as $item)
-                                <li class="flex items-start gap-2">
-                                    <i class="fa-solid fa-check text-[10px] mt-1 shrink-0 {{ $stage['featured'] ? 'text-amber-400' : 'text-[#0070BA]' }}" aria-hidden="true"></i>
-                                    <span>{{ $item }}</span>
-                                </li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endforeach
-            </div>
-        </section>
-
-        {{-- 6. Indikator Kinerja Strategis & Kekhasan Keilmuan --}}
-        <section id="indikator" class="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-                {{-- Indikator Kinerja Strategis 2028 --}}
-                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                    <div class="p-6 border-b border-slate-100">
-                        <span class="text-xs font-bold uppercase tracking-wider text-[#0070BA]">Tolok Ukur Capaian</span>
-                        <h2 class="text-xl sm:text-2xl font-bold text-[#0B2A4A] font-heading mt-0.5">Indikator Kinerja Strategis 2028</h2>
+                {{-- Bar Navigasi Section --}}
+                <div class="px-5 sm:px-7 py-4 border-b border-slate-200 bg-slate-50/70 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div role="tablist" aria-label="Bagian Rancangan VMTS" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                        @foreach ([
+                            0 => 'Tujuan & Sasaran',
+                            1 => 'Peta Jalan 2026–2030',
+                            2 => 'Keselarasan VMTS',
+                            3 => 'Indikator & Kekhasan',
+                        ] as $sectionIdx => $sectionLabel)
+                            <button type="button"
+                                    role="tab"
+                                    id="vmts-tab-{{ $sectionIdx }}"
+                                    aria-controls="vmts-section-{{ $sectionIdx }}"
+                                    aria-selected="{{ $sectionIdx === 0 ? 'true' : 'false' }}"
+                                    onclick="selectVmtsSection({{ $sectionIdx }})"
+                                    data-vmts-tab="{{ $sectionIdx }}"
+                                    class="shrink-0 px-3.5 py-2 rounded-lg text-xs font-semibold transition {{ $sectionIdx === 0 ? 'bg-[#0B2A4A] text-white shadow-xs' : 'bg-white text-slate-700 border border-slate-200 hover:border-blue-300 hover:text-[#0070BA]' }}">
+                                {{ $sectionLabel }}
+                            </button>
+                        @endforeach
                     </div>
 
-                    <div class="divide-y divide-slate-100">
-                        @foreach ($indikatorKinerja as $idx => $iks)
-                            <div class="px-6 py-3.5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4 hover:bg-slate-50/70 transition-colors">
-                                <div class="sm:w-36 shrink-0 flex items-center gap-2.5">
-                                    <span class="text-[11px] font-bold text-slate-400 w-5">{{ str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) }}</span>
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-blue-50 text-[#0B2A4A] text-xs font-bold">
-                                        {{ $iks['bidang'] }}
-                                    </span>
+                    <button type="button"
+                            onclick="toggleAllVmtsSections()"
+                            class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0070BA] hover:text-[#0B2A4A] transition self-start lg:self-auto shrink-0">
+                        <i class="fa-solid fa-expand text-[11px]" aria-hidden="true"></i>
+                        <span id="vmts-expand-label">Tampilkan Semua Bagian</span>
+                    </button>
+                </div>
+
+                {{-- Panel 0: Tujuan & Sasaran Strategis --}}
+                <div role="tabpanel"
+                     id="vmts-section-0"
+                     aria-labelledby="vmts-tab-0"
+                     data-vmts-section="0"
+                     class="p-6 sm:p-8 space-y-10">
+
+                    {{-- 5 Tujuan (Daftar Bernomor Simetris tanpa Orphan Box) --}}
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-[#0B2A4A] font-heading">
+                            5 Tujuan Program Studi Teknik Sipil
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-5">
+                            Sasaran jangka menengah yang diturunkan langsung dari misi program studi.
+                        </p>
+
+                        <div class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
+                            @foreach ($tujuanList as $idx => $tujuan)
+                                <div class="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-5 bg-white hover:bg-slate-50/70 transition-colors">
+                                    <div class="sm:w-48 shrink-0 flex items-center gap-2.5">
+                                        <span class="w-6 h-6 rounded-md bg-blue-50 text-[#0B2A4A] font-bold text-xs flex items-center justify-center shrink-0">
+                                            {{ $idx + 1 }}
+                                        </span>
+                                        <span class="text-xs font-bold text-[#0B2A4A]">{{ $tujuan['label'] }}</span>
+                                    </div>
+                                    <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed pl-8 sm:pl-0">
+                                        {{ $tujuan['teks'] }}
+                                    </p>
                                 </div>
-                                <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed pl-7 sm:pl-0">
-                                    {{ $iks['indikator'] }}
-                                </p>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    {{-- 6 Sasaran Strategis (Master-Detail Kiri-Kanan) --}}
+                    <div class="pt-8 border-t border-slate-200">
+                        <h2 class="text-xl sm:text-2xl font-bold text-[#0B2A4A] font-heading">
+                            Sasaran Strategis Program Studi (2026–2028)
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-5">
+                            Pilih sasaran di sebelah kiri untuk melihat rincian target operasionalnya.
+                        </p>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                            <div role="tablist" aria-label="Daftar Sasaran Strategis" class="lg:col-span-4 space-y-2">
+                                @foreach ($sasaranStrategis as $idx => $sasaran)
+                                    <button type="button"
+                                            role="tab"
+                                            id="sasaran-tab-{{ $idx }}"
+                                            aria-controls="sasaran-panel-{{ $idx }}"
+                                            aria-selected="{{ $idx === 0 ? 'true' : 'false' }}"
+                                            onclick="selectSasaranTab({{ $idx }})"
+                                            data-sasaran-tab="{{ $idx }}"
+                                            class="w-full text-left px-4 py-3 rounded-xl border transition flex items-center justify-between gap-3 {{ $idx === 0 ? 'bg-[#0B2A4A] text-white border-[#0B2A4A]' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-300 hover:bg-white' }}">
+                                        <div class="min-w-0">
+                                            <span class="text-[11px] font-bold block {{ $idx === 0 ? 'text-amber-400' : 'text-[#0070BA]' }}" data-tab-kicker>
+                                                {{ $sasaran['kode'] }}
+                                            </span>
+                                            <span class="text-xs font-bold leading-snug block mt-0.5">
+                                                {{ $sasaran['judul'] }}
+                                            </span>
+                                        </div>
+                                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md shrink-0 {{ $idx === 0 ? 'bg-white/15 text-slate-100' : 'bg-white text-slate-500 border border-slate-200' }}" data-tab-count>
+                                            {{ count($sasaran['poin']) }}
+                                        </span>
+                                    </button>
+                                @endforeach
+                            </div>
+
+                            <div class="lg:col-span-8">
+                                @foreach ($sasaranStrategis as $idx => $sasaran)
+                                    <div role="tabpanel"
+                                         id="sasaran-panel-{{ $idx }}"
+                                         aria-labelledby="sasaran-tab-{{ $idx }}"
+                                         data-sasaran-panel="{{ $idx }}"
+                                         class="{{ $idx === 0 ? '' : 'hidden' }} rounded-xl border border-slate-200 bg-slate-50/50 p-5 sm:p-6">
+                                        <div class="pb-4 mb-4 border-b border-slate-200">
+                                            <span class="text-xs font-bold text-[#0070BA]">{{ $sasaran['kode'] }}</span>
+                                            <h3 class="text-lg font-bold text-[#0B2A4A] font-heading mt-0.5">{{ $sasaran['judul'] }}</h3>
+                                            <p class="text-xs text-slate-500 mt-1">{{ $sasaran['ringkas'] }}</p>
+                                        </div>
+
+                                        <ul class="space-y-2.5">
+                                            @foreach ($sasaran['poin'] as $poin)
+                                                <li class="flex items-start gap-2.5 text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                                                    <i class="fa-solid fa-circle-check text-[#0070BA] text-xs mt-1 shrink-0" aria-hidden="true"></i>
+                                                    <span>{{ $poin }}</span>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Panel 1: Peta Jalan Pencapaian Unggul 2026–2030 (4 Baris Horizontal Lega) --}}
+                <div role="tabpanel"
+                     id="vmts-section-1"
+                     aria-labelledby="vmts-tab-1"
+                     data-vmts-section="1"
+                     class="hidden p-6 sm:p-8 border-t border-slate-200">
+                    <div class="mb-6">
+                        <h2 class="text-xl sm:text-2xl font-bold text-[#0B2A4A] font-heading">
+                            Peta Jalan Pencapaian Unggul 2026–2030
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                            Empat tahapan bertahap dari konsolidasi standar LAM Teknik hingga pemantapan keunggulan.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        @foreach ($petaJalan as $stageIdx => $stage)
+                            <div class="rounded-xl border p-5 sm:p-6 {{ $stage['featured'] ? 'border-amber-400 bg-amber-50/40' : 'border-slate-200 bg-white' }}">
+                                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                                    <div class="lg:col-span-4">
+                                        <div class="flex items-center gap-2.5 mb-1.5">
+                                            <span class="px-2.5 py-1 rounded-md text-xs font-bold font-heading {{ $stage['featured'] ? 'bg-[#0B2A4A] text-amber-400' : 'bg-blue-50 text-[#0B2A4A]' }}">
+                                                {{ $stage['tahun'] }}
+                                            </span>
+                                            <span class="text-[11px] font-semibold text-slate-500">
+                                                Tahap {{ $stageIdx + 1 }}
+                                            </span>
+                                        </div>
+                                        <h3 class="text-base font-bold text-[#0B2A4A] font-heading leading-snug">
+                                            {{ $stage['fase'] }}
+                                        </h3>
+                                    </div>
+
+                                    <ul class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                                        @foreach ($stage['poin'] as $item)
+                                            <li class="flex items-start gap-2">
+                                                <i class="fa-solid fa-check text-[10px] mt-1.5 shrink-0 {{ $stage['featured'] ? 'text-amber-600' : 'text-[#0070BA]' }}" aria-hidden="true"></i>
+                                                <span>{{ $item }}</span>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
                             </div>
                         @endforeach
                     </div>
                 </div>
 
-                {{-- Kekhasan Keilmuan & Tindak Lanjut --}}
-                <div class="lg:col-span-5 space-y-6">
-                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Identitas Akademik</span>
-                        <h2 class="text-xl font-bold text-[#0B2A4A] font-heading mt-0.5">Kekhasan Keilmuan Program Studi</h2>
-                        <p class="text-xs text-slate-600 leading-relaxed mt-2">
-                            <strong class="text-slate-800">Sustainable Infrastructure Engineering</strong> (Rekayasa Infrastruktur Berkelanjutan) menjadi payung keunggulan, didukung fokus ketahanan infrastruktur dan digitalisasi konstruksi.
+                {{-- Panel 2: Arah Penurunan & Matriks Keterkaitan VMTS --}}
+                <div role="tabpanel"
+                     id="vmts-section-2"
+                     aria-labelledby="vmts-tab-2"
+                     data-vmts-section="2"
+                     class="hidden p-6 sm:p-8 border-t border-slate-200 space-y-8">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-[#0B2A4A] font-heading">
+                            Arah Penurunan Visi
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-5">
+                            Keselarasan nilai utama dari tingkat Universitas dan Fakultas hingga keilmuan Teknik Sipil.
                         </p>
 
-                        <div class="space-y-3 mt-5">
-                            @foreach ($kekhasanKeilmuan as $idx => $fokus)
-                                <div class="p-4 rounded-xl {{ $idx === 0 ? 'bg-blue-50/70 border border-blue-200' : 'bg-slate-50 border border-slate-200/80' }}">
-                                    <div class="flex items-start gap-3">
-                                        <div class="w-8 h-8 rounded-lg {{ $idx === 0 ? 'bg-[#0B2A4A] text-amber-400' : 'bg-white text-[#0070BA] border border-slate-200' }} flex items-center justify-center text-xs shrink-0 mt-0.5">
-                                            <i class="{{ $fokus['ikon'] }}" aria-hidden="true"></i>
-                                        </div>
-                                        <div>
-                                            <span class="text-[10px] font-bold uppercase tracking-wider {{ $idx === 0 ? 'text-[#0070BA]' : 'text-slate-500' }}">
-                                                {{ $fokus['peran'] }}
-                                            </span>
-                                            <h3 class="text-sm font-bold text-[#0B2A4A] font-heading leading-snug">{{ $fokus['judul'] }}</h3>
-                                            <p class="text-xs text-slate-600 leading-relaxed mt-1">{{ $fokus['deskripsi'] }}</p>
-                                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                            @foreach ($penurunanVisi as $tierIdx => $tier)
+                                <div class="rounded-xl border p-5 {{ $tier['highlight'] ? 'border-[#0070BA] bg-blue-50/40' : 'border-slate-200 bg-white' }}">
+                                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                                        <span class="text-[11px] font-bold text-[#0070BA]">Tingkat {{ $tierIdx + 1 }}</span>
+                                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold {{ $tier['highlight'] ? 'bg-[#0B2A4A] text-amber-400' : 'bg-slate-100 text-slate-600' }}">
+                                            {{ $tier['target'] }}
+                                        </span>
+                                    </div>
+                                    <h3 class="text-sm sm:text-base font-bold text-[#0B2A4A] font-heading">{{ $tier['tingkat'] }}</h3>
+                                    <p class="text-xs text-slate-600 leading-relaxed mt-2">{{ $tier['arah'] }}</p>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-4">
+                            <h3 class="text-lg font-bold text-[#0B2A4A] font-heading">
+                                Matriks Keterkaitan VMTS Universitas, Fakultas, dan Program Studi
+                            </h3>
+                            <span class="text-[11px] text-slate-500">Geser ke samping pada layar kecil</span>
+                        </div>
+
+                        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                            <table class="w-full text-left border-collapse min-w-[700px]">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-[#0B2A4A]">
+                                        <th class="px-4 py-3 w-32">Unsur</th>
+                                        <th class="px-4 py-3">Universitas Siliwangi</th>
+                                        <th class="px-4 py-3">Fakultas Teknik</th>
+                                        <th class="px-4 py-3 bg-blue-50/70">Program Studi Teknik Sipil</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 text-xs sm:text-[13px]">
+                                    @foreach ($matriksKeterkaitan as $row)
+                                        <tr>
+                                            <td class="px-4 py-3 font-bold text-[#0B2A4A] align-top whitespace-nowrap">{{ $row['unsur'] }}</td>
+                                            <td class="px-4 py-3 text-slate-600 align-top leading-relaxed">{{ $row['unsil'] }}</td>
+                                            <td class="px-4 py-3 text-slate-600 align-top leading-relaxed">{{ $row['ft'] }}</td>
+                                            <td class="px-4 py-3 bg-blue-50/35 text-slate-800 font-medium align-top leading-relaxed">{{ $row['prodi'] }}</td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Panel 3: Indikator Kinerja Strategis 2028 & Kekhasan Keilmuan --}}
+                <div role="tabpanel"
+                     id="vmts-section-3"
+                     aria-labelledby="vmts-tab-3"
+                     data-vmts-section="3"
+                     class="hidden p-6 sm:p-8 border-t border-slate-200 space-y-8">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-[#0B2A4A] font-heading">
+                            Indikator Kinerja Strategis 2028
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-5">
+                            Sepuluh bidang tolok ukur keberhasilan pencapaian akreditasi Unggul tahun 2028.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            @foreach ($indikatorKinerja as $idx => $iks)
+                                <div class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/60">
+                                    <span class="text-xs font-bold text-slate-400 w-5 shrink-0 mt-0.5">{{ str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                                    <div>
+                                        <span class="text-xs font-bold text-[#0B2A4A]">{{ $iks['bidang'] }}</span>
+                                        <p class="text-xs text-slate-600 leading-relaxed mt-0.5">{{ $iks['indikator'] }}</p>
                                     </div>
                                 </div>
                             @endforeach
                         </div>
                     </div>
 
-                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-                        <div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-[#0070BA]">Tindak Lanjut Operasional</span>
-                            <h3 class="text-base font-bold text-[#0B2A4A] font-heading mt-0.5">Alur Matriks Renstra &amp; Evaluasi</h3>
-                        </div>
+                    <div class="pt-6 border-t border-slate-200">
+                        <h3 class="text-lg sm:text-xl font-bold text-[#0B2A4A] font-heading">
+                            Kekhasan Keilmuan Program Studi
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-5">
+                            <strong class="text-slate-800">Sustainable Infrastructure Engineering</strong> (Rekayasa Infrastruktur Berkelanjutan) menjadi payung keunggulan, didukung fokus ketahanan infrastruktur dan digitalisasi konstruksi.
+                        </p>
 
-                        <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-                            @foreach ($alurOperasional as $stepIdx => $step)
-                                <span class="px-2 py-1 rounded-md bg-slate-100 text-slate-700 font-semibold">{{ $step }}</span>
-                                @if ($stepIdx < count($alurOperasional) - 1)
-                                    <i class="fa-solid fa-arrow-right text-[9px] text-slate-400" aria-hidden="true"></i>
-                                @endif
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            @foreach ($kekhasanKeilmuan as $idx => $fokus)
+                                <div class="rounded-xl border p-5 flex flex-col justify-between {{ $idx === 0 ? 'border-[#0070BA] bg-blue-50/40' : 'border-slate-200 bg-white' }}">
+                                    <div>
+                                        <div class="flex items-center justify-between gap-2 mb-3">
+                                            <span class="text-[11px] font-bold text-[#0070BA]">{{ $fokus['peran'] }}</span>
+                                            <div class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-[#0B2A4A] flex items-center justify-center text-xs shrink-0">
+                                                <i class="{{ $fokus['ikon'] }}" aria-hidden="true"></i>
+                                            </div>
+                                        </div>
+                                        <h4 class="text-sm font-bold text-[#0B2A4A] font-heading leading-snug">{{ $fokus['judul'] }}</h4>
+                                        <p class="text-xs text-slate-600 leading-relaxed mt-2">{{ $fokus['deskripsi'] }}</p>
+                                    </div>
+                                </div>
                             @endforeach
                         </div>
+                    </div>
 
-                        <div class="pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-1">
-                            <span class="font-bold text-slate-800 block text-[11px] uppercase tracking-wider">Dokumen Acuan</span>
-                            <p>&bull; Visi, Misi, Tujuan, dan Sasaran (VMTS) Universitas Siliwangi 2026–2030.</p>
-                            <p>&bull; Rancangan Visi, Misi, Tujuan, dan Sasaran (VMTS) Fakultas Teknik Universitas Siliwangi 2026–2030.</p>
+                    <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-2.5 text-xs text-slate-600">
+                        <div class="font-bold text-[#0B2A4A]">Alur Matriks Operasional Renstra &amp; Evaluasi</div>
+                        <p class="leading-relaxed text-slate-700">
+                            {{ implode(' → ', $alurOperasional) }}
+                        </p>
+                        <div class="pt-2 border-t border-slate-200 text-[11px] text-slate-500">
+                            Dokumen Acuan: VMTS Universitas Siliwangi 2026–2030 &bull; Rancangan VMTS Fakultas Teknik Universitas Siliwangi 2026–2030.
                         </div>
                     </div>
                 </div>
@@ -762,15 +731,53 @@
 
 @push('scripts')
 <script>
-    let allSasaranExpanded = false;
+    let allVmtsExpanded = false;
 
-    function selectSasaranTab(activeIndex) {
-        allSasaranExpanded = false;
-        const toggleLabel = document.getElementById('toggle-all-sasaran-label');
-        if (toggleLabel) {
-            toggleLabel.textContent = 'Tampilkan Semua Sasaran';
+    function selectVmtsSection(activeIndex) {
+        allVmtsExpanded = false;
+        const expandLabel = document.getElementById('vmts-expand-label');
+        if (expandLabel) {
+            expandLabel.textContent = 'Tampilkan Semua Bagian';
         }
 
+        document.querySelectorAll('[data-vmts-tab]').forEach(function (tab) {
+            const idx = Number(tab.getAttribute('data-vmts-tab'));
+            const isActive = idx === activeIndex;
+
+            tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            tab.classList.toggle('bg-[#0B2A4A]', isActive);
+            tab.classList.toggle('text-white', isActive);
+            tab.classList.toggle('shadow-xs', isActive);
+            tab.classList.toggle('bg-white', !isActive);
+            tab.classList.toggle('text-slate-700', !isActive);
+            tab.classList.toggle('border', !isActive);
+            tab.classList.toggle('border-slate-200', !isActive);
+        });
+
+        document.querySelectorAll('[data-vmts-section]').forEach(function (section) {
+            const idx = Number(section.getAttribute('data-vmts-section'));
+            section.classList.toggle('hidden', idx !== activeIndex);
+        });
+    }
+
+    function toggleAllVmtsSections() {
+        allVmtsExpanded = !allVmtsExpanded;
+        const expandLabel = document.getElementById('vmts-expand-label');
+        if (expandLabel) {
+            expandLabel.textContent = allVmtsExpanded ? 'Mode Tab Ringkas' : 'Tampilkan Semua Bagian';
+        }
+
+        if (!allVmtsExpanded) {
+            selectVmtsSection(0);
+            return;
+        }
+
+        document.querySelectorAll('[data-vmts-section]').forEach(function (section) {
+            section.classList.remove('hidden');
+        });
+    }
+
+    function selectSasaranTab(activeIndex) {
         document.querySelectorAll('[data-sasaran-tab]').forEach(function (tab) {
             const idx = Number(tab.getAttribute('data-sasaran-tab'));
             const isActive = idx === activeIndex;
@@ -781,8 +788,7 @@
             tab.classList.toggle('bg-[#0B2A4A]', isActive);
             tab.classList.toggle('text-white', isActive);
             tab.classList.toggle('border-[#0B2A4A]', isActive);
-            tab.classList.toggle('shadow-md', isActive);
-            tab.classList.toggle('bg-white', !isActive);
+            tab.classList.toggle('bg-slate-50', !isActive);
             tab.classList.toggle('text-slate-700', !isActive);
             tab.classList.toggle('border-slate-200', !isActive);
 
@@ -792,32 +798,17 @@
             }
             if (count) {
                 count.classList.toggle('bg-white/15', isActive);
-                count.classList.toggle('text-slate-200', isActive);
-                count.classList.toggle('bg-slate-100', !isActive);
+                count.classList.toggle('text-slate-100', isActive);
+                count.classList.toggle('bg-white', !isActive);
                 count.classList.toggle('text-slate-500', !isActive);
+                count.classList.toggle('border', !isActive);
+                count.classList.toggle('border-slate-200', !isActive);
             }
         });
 
         document.querySelectorAll('[data-sasaran-panel]').forEach(function (panel) {
             const idx = Number(panel.getAttribute('data-sasaran-panel'));
             panel.classList.toggle('hidden', idx !== activeIndex);
-        });
-    }
-
-    function toggleAllSasaran() {
-        allSasaranExpanded = !allSasaranExpanded;
-        const toggleLabel = document.getElementById('toggle-all-sasaran-label');
-        if (toggleLabel) {
-            toggleLabel.textContent = allSasaranExpanded ? 'Mode Tab Ringkas' : 'Tampilkan Semua Sasaran';
-        }
-
-        if (!allSasaranExpanded) {
-            selectSasaranTab(0);
-            return;
-        }
-
-        document.querySelectorAll('[data-sasaran-panel]').forEach(function (panel) {
-            panel.classList.remove('hidden');
         });
     }
 </script>
