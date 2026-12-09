@@ -143,6 +143,9 @@ class FacilityPhoto extends Model
     /** @var array<string, Collection<int, static>> */
     private static array $cachedGrouped = [];
 
+    /** @var array<string, bool> */
+    private static array $existingKeys = [];
+
     private static bool $hasLoadedGrouped = false;
 
     private static ?int $cachedRequestId = null;
@@ -162,6 +165,7 @@ class FacilityPhoto extends Model
         static::$cachedRequestId = null;
         static::$hasLoadedGrouped = false;
         static::$cachedGrouped = [];
+        static::$existingKeys = [];
     }
 
     /**
@@ -173,28 +177,33 @@ class FacilityPhoto extends Model
     {
         $requestId = app()->bound('request') ? spl_object_id(request()) : 0;
 
-        if (static::$hasLoadedGrouped && static::$cachedRequestId === $requestId) {
-            return static::$cachedGrouped[$facilityKey] ?? collect();
-        }
+        if (! static::$hasLoadedGrouped || static::$cachedRequestId !== $requestId) {
+            try {
+                if (Schema::hasTable('facility_photos')) {
+                    $rows = static::query()
+                        ->orderBy('urutan')
+                        ->orderBy('id')
+                        ->get();
 
-        try {
-            if (Schema::hasTable('facility_photos')) {
-                $all = static::query()
-                    ->published()
-                    ->orderBy('urutan')
-                    ->orderBy('id')
-                    ->get();
-
-                if ($all->isNotEmpty() || static::query()->exists()) {
                     static::$cachedRequestId = $requestId;
                     static::$hasLoadedGrouped = true;
-                    static::$cachedGrouped = $all->groupBy('facility_key')->all();
-
-                    return static::$cachedGrouped[$facilityKey] ?? collect();
+                    static::$existingKeys = $rows
+                        ->pluck('facility_key')
+                        ->flip()
+                        ->map(static fn (): bool => true)
+                        ->all();
+                    static::$cachedGrouped = $rows
+                        ->where('is_published', true)
+                        ->groupBy('facility_key')
+                        ->all();
                 }
+            } catch (\Throwable) {
+                // Fall back cleanly if the migration has not executed yet.
             }
-        } catch (\Throwable) {
-            // Fall back cleanly if the migration has not executed yet.
+        }
+
+        if (static::$existingKeys[$facilityKey] ?? false) {
+            return static::$cachedGrouped[$facilityKey] ?? collect();
         }
 
         return collect(static::defaultCatalog()[$facilityKey] ?? [])
