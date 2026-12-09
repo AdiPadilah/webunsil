@@ -221,14 +221,14 @@
     }
     .letter-page .sign {
         width: 265px;
-        margin: 14px 0 0 auto;
+        margin: 18px 0 0 auto;
         text-align: left;
         line-height: 1.35;
         page-break-inside: avoid;
         break-inside: avoid;
     }
     .letter-page .sign-space {
-        height: 52px;
+        height: 24mm;
     }
     .letter-page .letter-catatan {
         margin-top: 18px;

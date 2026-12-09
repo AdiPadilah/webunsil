@@ -3539,6 +3539,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertOk()
             ->assertSee('Budi Santoso')
             ->assertSee('227011099')
+            ->assertSee('height: 24mm;', false)
             ->assertDontSee('Tersinkron Admin DB')
             ->assertDontSee('Kelola di Admin');
 
