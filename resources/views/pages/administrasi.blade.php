@@ -991,22 +991,21 @@
                 toast('Login Admin Prodi (/admin/login) untuk menyimpan ke database pusat.');
             }
 
-            function options(el, arr, placeholder = '— Pilih —') {
+            function options(el, arr, placeholder = '— Pilih —', preserveValue = '') {
                 if (!el) return;
-                el.innerHTML = `<option value="">${placeholder}</option>` + arr.map((x) => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+                const list = preserveValue && !arr.includes(preserveValue) ? [...arr, preserveValue] : arr;
+                el.innerHTML = `<option value="">${placeholder}</option>` + list.map((x) => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
             }
 
             function setupRefs() {
-                const assignedLecturers = [...new Set(db.students.flatMap((x) => [x.p1, x.p2, x.u1, x.u2]).filter(Boolean))];
-                const lecturerOptions = [...new Set([...db.lecturers, ...assignedLecturers])];
-                const assignedConc = [...new Set(db.students.map((x) => x.konsentrasi).filter(Boolean))];
-                const concOptions = [...new Set([...db.concentrations, ...assignedConc])];
+                const lecturerOptions = [...db.lecturers];
+                const concOptions = [...db.concentrations];
                 const angkatanOptions = [...new Set(db.students.map((x) => String(x.angkatan || '').trim()).filter(Boolean))].sort((a, b) => b.localeCompare(a, 'id', { numeric: true }));
 
                 ['p1', 'p2', 'u1', 'u2'].forEach((id) => {
                     const el = document.getElementById(id);
                     const cur = el.value;
-                    options(el, lecturerOptions);
+                    options(el, lecturerOptions, '— Pilih —', cur);
                     el.value = cur;
                 });
                 ['extraPengujiUtama', 'extraPenguji'].forEach((id) => {
@@ -1014,13 +1013,13 @@
                     if (!el) return;
                     const cur = el.value;
                     options(el, lecturerOptions, '— Sesuai data mahasiswa / Pilih Penguji —');
-                    el.value = cur;
+                    el.value = lecturerOptions.includes(cur) ? cur : '';
                 });
 
                 {
                     const el = document.getElementById('konsentrasi');
                     const cur = el.value;
-                    options(el, concOptions);
+                    options(el, concOptions, '— Pilih —', cur);
                     el.value = cur;
                 }
                 {
@@ -1039,7 +1038,7 @@
                     const el = document.getElementById('filterConc');
                     const cur = el.value;
                     options(el, concOptions, 'Semua konsentrasi');
-                    el.value = cur;
+                    el.value = concOptions.includes(cur) ? cur : '';
                 }
                 {
                     const el = document.getElementById('filterAngkatan');
@@ -1920,25 +1919,63 @@
                 if (el) el.addEventListener('input', renderStudents);
             });
 
+            function inferReferenceRenames(oldList, newList) {
+                const removed = oldList.filter((x) => !newList.includes(x));
+                const added = newList.filter((x) => !oldList.includes(x));
+                const map = {};
+                if (removed.length === 1 && added.length === 1) {
+                    map[removed[0]] = added[0];
+                } else if (oldList.length === newList.length) {
+                    oldList.forEach((oldName, idx) => {
+                        const newName = newList[idx];
+                        if (oldName !== newName && removed.includes(oldName) && added.includes(newName)) {
+                            map[oldName] = newName;
+                        }
+                    });
+                } else if (removed.length > 0 && removed.length === added.length) {
+                    removed.forEach((oldName, idx) => {
+                        map[oldName] = added[idx];
+                    });
+                }
+                return map;
+            }
+
+            function syncActiveSelectionsAfterReferensi(renameMap, ids) {
+                if (!renameMap || !Object.keys(renameMap).length) return;
+                ids.forEach((id) => {
+                    const el = document.getElementById(id);
+                    if (el && el.value && renameMap[el.value]) {
+                        el.value = renameMap[el.value];
+                    }
+                });
+            }
+
             document.getElementById('saveLecturers').onclick = async () => {
                 if (!CAN_MANAGE_DB) { requireAdminNotice(); return; }
                 const list = [...new Set(val('lecturers').split(/\r?\n/).map((x) => x.trim()).filter(Boolean))];
+                const renames = inferReferenceRenames(db.lecturers, list);
                 try {
-                    const res = await apiRequest(ENDPOINTS.referensiSave, 'POST', { lecturers: list });
+                    const res = await apiRequest(ENDPOINTS.referensiSave, 'POST', { lecturers: list, lecturer_renames: renames });
+                    if (Array.isArray(res.students)) db.students = res.students;
                     db.lecturers = res.lecturers;
+                    syncActiveSelectionsAfterReferensi(renames, ['p1', 'p2', 'u1', 'u2', 'extraPengujiUtama', 'extraPenguji']);
                     renderAll();
-                    toast('Daftar dosen diperbarui ke database.');
+                    if (document.querySelector('#letterPreview .letter-page')) generateLetters(null, null, true);
+                    toast('Daftar dosen dan data terkait diperbarui ke database.');
                 } catch (e) { alert(e.message); }
             };
 
             document.getElementById('saveConcentrations').onclick = async () => {
                 if (!CAN_MANAGE_DB) { requireAdminNotice(); return; }
                 const list = [...new Set(val('concentrations').split(/\r?\n/).map((x) => x.trim()).filter(Boolean))];
+                const renames = inferReferenceRenames(db.concentrations, list);
                 try {
-                    const res = await apiRequest(ENDPOINTS.referensiSave, 'POST', { concentrations: list });
+                    const res = await apiRequest(ENDPOINTS.referensiSave, 'POST', { concentrations: list, concentration_renames: renames });
+                    if (Array.isArray(res.students)) db.students = res.students;
                     db.concentrations = res.concentrations;
+                    syncActiveSelectionsAfterReferensi(renames, ['konsentrasi', 'filterConc']);
                     renderAll();
-                    toast('Konsentrasi diperbarui ke database.');
+                    toast('Konsentrasi dan data terkait diperbarui ke database.');
                 } catch (e) { alert(e.message); }
             };
 

@@ -95,29 +95,9 @@ class AdministrasiController extends Controller
         $setting = SiteSetting::current();
         $canManageDb = true;
 
-        $students = SkripsiMonitoring::published()
-            ->orderBy('urutan')
-            ->orderBy('id')
-            ->get()
-            ->map(static fn (SkripsiMonitoring $item): array => [
-                'id' => (int) $item->id,
-                'nama' => $item->nama_mahasiswa,
-                'npm' => $item->npm,
-                'angkatan' => $item->angkatan,
-                'judul' => (string) ($item->judul_skripsi ?? ''),
-                'konsentrasi' => (string) ($item->konsentrasi ?? ''),
-                'p1' => (string) ($item->pembimbing_1 ?? ''),
-                'p2' => (string) ($item->pembimbing_2 ?? ''),
-                'u1' => (string) ($item->penguji_1 ?? ''),
-                'u2' => (string) ($item->penguji_2 ?? ''),
-                'status' => (string) ($item->status ?: 'Penentuan Pembimbing'),
-                'catatan' => (string) ($item->catatan ?? ''),
-            ])
-            ->values()
-            ->all();
-
-        $lecturers = array_values(array_keys(SkripsiMonitoring::lecturerOptions()));
-        $concentrations = array_values(array_keys(SkripsiMonitoring::concentrationOptions()));
+        $students = SkripsiMonitoring::serializeAllForAdministrasi();
+        $lecturers = $setting->resolvedAdministrasiLecturers();
+        $concentrations = $setting->resolvedAdministrasiConcentrations();
         $statuses = SkripsiMonitoring::DEFAULT_STATUSES;
 
         $savedSurats = $canManageDb
@@ -205,20 +185,7 @@ class AdministrasiController extends Controller
         }
 
         return response()->json([
-            'student' => [
-                'id' => (int) $record->id,
-                'nama' => $record->nama_mahasiswa,
-                'npm' => $record->npm,
-                'angkatan' => $record->angkatan,
-                'judul' => (string) ($record->judul_skripsi ?? ''),
-                'konsentrasi' => (string) ($record->konsentrasi ?? ''),
-                'p1' => (string) ($record->pembimbing_1 ?? ''),
-                'p2' => (string) ($record->pembimbing_2 ?? ''),
-                'u1' => (string) ($record->penguji_1 ?? ''),
-                'u2' => (string) ($record->penguji_2 ?? ''),
-                'status' => (string) $record->status,
-                'catatan' => (string) ($record->catatan ?? ''),
-            ],
+            'student' => $record->toAdministrasiPayload(),
         ]);
     }
 
@@ -239,33 +206,18 @@ class AdministrasiController extends Controller
             'lecturers.*' => ['string', 'max:255'],
             'concentrations' => ['nullable', 'array'],
             'concentrations.*' => ['string', 'max:100'],
+            'lecturer_renames' => ['nullable', 'array'],
+            'lecturer_renames.*' => ['string', 'max:255'],
+            'concentration_renames' => ['nullable', 'array'],
+            'concentration_renames.*' => ['string', 'max:100'],
         ]);
 
-        $setting = SiteSetting::current();
-        $updates = [];
-
-        if (array_key_exists('lecturers', $data)) {
-            $updates['administrasi_lecturers'] = array_values(array_unique(array_filter(array_map(
-                static fn (string $v): string => trim($v),
-                $data['lecturers'] ?? []
-            ))));
-        }
-
-        if (array_key_exists('concentrations', $data)) {
-            $updates['administrasi_concentrations'] = array_values(array_unique(array_filter(array_map(
-                static fn (string $v): string => trim($v),
-                $data['concentrations'] ?? []
-            ))));
-        }
-
-        if ($updates !== []) {
-            $setting->forceFill($updates)->save();
-        }
-
-        return response()->json([
-            'lecturers' => array_values(array_keys(SkripsiMonitoring::lecturerOptions())),
-            'concentrations' => array_values(array_keys(SkripsiMonitoring::concentrationOptions())),
-        ]);
+        return response()->json(SkripsiMonitoring::syncReferensi(
+            lecturers: array_key_exists('lecturers', $data) ? ($data['lecturers'] ?? []) : null,
+            concentrations: array_key_exists('concentrations', $data) ? ($data['concentrations'] ?? []) : null,
+            lecturerRenames: $data['lecturer_renames'] ?? [],
+            concentrationRenames: $data['concentration_renames'] ?? [],
+        ));
     }
 
     public function restoreBackup(Request $request): JsonResponse
@@ -322,22 +274,9 @@ class AdministrasiController extends Controller
         });
 
         return response()->json([
-            'students' => SkripsiMonitoring::published()->orderBy('urutan')->orderBy('id')->get()->map(static fn (SkripsiMonitoring $item): array => [
-                'id' => (int) $item->id,
-                'nama' => $item->nama_mahasiswa,
-                'npm' => $item->npm,
-                'angkatan' => $item->angkatan,
-                'judul' => (string) ($item->judul_skripsi ?? ''),
-                'konsentrasi' => (string) ($item->konsentrasi ?? ''),
-                'p1' => (string) ($item->pembimbing_1 ?? ''),
-                'p2' => (string) ($item->pembimbing_2 ?? ''),
-                'u1' => (string) ($item->penguji_1 ?? ''),
-                'u2' => (string) ($item->penguji_2 ?? ''),
-                'status' => (string) $item->status,
-                'catatan' => (string) ($item->catatan ?? ''),
-            ])->values()->all(),
-            'lecturers' => array_values(array_keys(SkripsiMonitoring::lecturerOptions())),
-            'concentrations' => array_values(array_keys(SkripsiMonitoring::concentrationOptions())),
+            'students' => SkripsiMonitoring::serializeAllForAdministrasi(),
+            'lecturers' => $setting->fresh()->resolvedAdministrasiLecturers(),
+            'concentrations' => $setting->fresh()->resolvedAdministrasiConcentrations(),
         ]);
     }
 

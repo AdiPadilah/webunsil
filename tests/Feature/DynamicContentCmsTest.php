@@ -3570,13 +3570,46 @@ class DynamicContentCmsTest extends TestCase
             'npm' => '227011101',
             'angkatan' => '2022',
             'judul' => 'Optimasi Drainase Perkotaan Mugarsari',
-            'konsentrasi' => 'Keairan',
+            'konsentrasi' => 'Rekayasa Pantai',
             'p1' => 'Dr. Referensi Baru, S.T., M.T.',
             'status' => 'Validasi Kelulusan',
         ])->assertOk();
 
         $webStudent = SkripsiMonitoring::where('npm', '227011101')->firstOrFail();
         $this->assertSame('Validasi Kelulusan', $webStudent->status);
+
+        // Editing Referensi propagates renamed lecturer & concentration across existing student records without keeping removed entries
+        $refResponse = $this->postJson('/administrasi/referensi', [
+            'lecturers' => [
+                'Andhy Romdani, S.T., M.Eng., Ph.D.',
+                'Dr. Referensi Terbarui, S.T., M.T.',
+            ],
+            'concentrations' => [
+                'Struktur',
+                'Geoteknik',
+                'Rekayasa Pesisir',
+            ],
+        ])->assertOk();
+
+        $this->assertSame([
+            'Andhy Romdani, S.T., M.Eng., Ph.D.',
+            'Dr. Referensi Terbarui, S.T., M.T.',
+        ], $refResponse->json('lecturers'));
+        $this->assertSame([
+            'Struktur',
+            'Geoteknik',
+            'Rekayasa Pesisir',
+        ], $refResponse->json('concentrations'));
+
+        $webStudent->refresh();
+        $this->assertSame('Dr. Referensi Terbarui, S.T., M.T.', $webStudent->pembimbing_1);
+        $this->assertSame('Rekayasa Pesisir', $webStudent->konsentrasi);
+
+        $this->get('/administrasi')
+            ->assertOk()
+            ->assertSee('Dr. Referensi Terbarui, S.T., M.T.')
+            ->assertSee('Rekayasa Pesisir')
+            ->assertDontSee('Rekayasa Pantai');
 
         $this->deleteJson('/administrasi/students/' . $webStudent->id)->assertOk();
         $this->assertDatabaseMissing('skripsi_monitorings', ['id' => $webStudent->id]);

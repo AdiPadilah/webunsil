@@ -4,7 +4,6 @@ namespace App\Filament\Resources\SkripsiMonitorings\Pages;
 
 use App\Filament\Resources\SkripsiMonitorings\SkripsiMonitoringResource;
 use App\Filament\Resources\SkripsiMonitorings\Widgets\SkripsiMonitoringStatsWidget;
-use App\Models\SiteSetting;
 use App\Models\SkripsiMonitoring;
 use Filament\Actions\Action;
 use Filament\Actions\CreateAction;
@@ -70,12 +69,10 @@ class ListSkripsiMonitorings extends ListRecords
                     $lecturers = $parseLines((string) ($data['lecturers_text'] ?? ''));
                     $concentrations = $parseLines((string) ($data['concentrations_text'] ?? ''));
 
-                    SiteSetting::current()->forceFill([
-                        'administrasi_lecturers' => $lecturers,
-                        'administrasi_concentrations' => $concentrations !== []
-                            ? $concentrations
-                            : SkripsiMonitoring::DEFAULT_CONCENTRATIONS,
-                    ])->save();
+                    SkripsiMonitoring::syncReferensi(
+                        lecturers: $lecturers,
+                        concentrations: $concentrations !== [] ? $concentrations : SkripsiMonitoring::DEFAULT_CONCENTRATIONS,
+                    );
 
                     Notification::make()
                         ->title('Referensi Monitoring Skripsi diperbarui')

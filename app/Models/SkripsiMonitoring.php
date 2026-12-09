@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 
 class SkripsiMonitoring extends Model
 {
@@ -65,12 +66,8 @@ class SkripsiMonitoring extends Model
     public static function concentrationOptions(): array
     {
         $items = SiteSetting::current()->resolvedAdministrasiConcentrations();
-        $merged = array_values(array_unique(array_filter(array_merge(
-            $items,
-            self::query()->whereNotNull('konsentrasi')->distinct()->pluck('konsentrasi')->all()
-        ))));
 
-        return array_combine($merged, $merged);
+        return $items === [] ? [] : array_combine($items, $items);
     }
 
     /**
@@ -79,27 +76,189 @@ class SkripsiMonitoring extends Model
     public static function lecturerOptions(): array
     {
         $names = SiteSetting::current()->resolvedAdministrasiLecturers();
-        $fromRecords = self::query()
-            ->select(['pembimbing_1', 'pembimbing_2', 'penguji_1', 'penguji_2'])
-            ->get()
-            ->flatMap(fn (self $item): array => [
-                $item->pembimbing_1,
-                $item->pembimbing_2,
-                $item->penguji_1,
-                $item->penguji_2,
-            ])
-            ->filter()
-            ->all();
 
-        $merged = collect(array_merge($names, $fromRecords))
-            ->map(static fn (mixed $name): string => trim((string) $name))
-            ->filter()
-            ->unique()
-            ->sortBy(static fn (string $name): string => mb_strtolower($name), SORT_NATURAL)
+        return $names === [] ? [] : array_combine($names, $names);
+    }
+
+    /**
+     * @return array<string, int|string>
+     */
+    public function toAdministrasiPayload(): array
+    {
+        return [
+            'id' => (int) $this->id,
+            'nama' => $this->nama_mahasiswa,
+            'npm' => $this->npm,
+            'angkatan' => $this->angkatan,
+            'judul' => (string) ($this->judul_skripsi ?? ''),
+            'konsentrasi' => (string) ($this->konsentrasi ?? ''),
+            'p1' => (string) ($this->pembimbing_1 ?? ''),
+            'p2' => (string) ($this->pembimbing_2 ?? ''),
+            'u1' => (string) ($this->penguji_1 ?? ''),
+            'u2' => (string) ($this->penguji_2 ?? ''),
+            'status' => (string) ($this->status ?: 'Penentuan Pembimbing'),
+            'catatan' => (string) ($this->catatan ?? ''),
+        ];
+    }
+
+    /**
+     * @return list<array<string, int|string>>
+     */
+    public static function serializeAllForAdministrasi(): array
+    {
+        return self::published()
+            ->orderBy('urutan')
+            ->orderBy('id')
+            ->get()
+            ->map(static fn (self $item): array => $item->toAdministrasiPayload())
             ->values()
             ->all();
+    }
 
-        return array_combine($merged, $merged);
+    /**
+     * Save Referensi lists to SiteSetting and propagate renames to related records.
+     *
+     * @param  ?array<int, string>  $lecturers
+     * @param  ?array<int, string>  $concentrations
+     * @param  array<string, string>  $lecturerRenames
+     * @param  array<string, string>  $concentrationRenames
+     * @return array{
+     *     students: list<array<string, int|string>>,
+     *     lecturers: list<string>,
+     *     concentrations: list<string>
+     * }
+     */
+    public static function syncReferensi(
+        ?array $lecturers = null,
+        ?array $concentrations = null,
+        array $lecturerRenames = [],
+        array $concentrationRenames = [],
+    ): array {
+        DB::transaction(function () use ($lecturers, $concentrations, $lecturerRenames, $concentrationRenames): void {
+            $setting = SiteSetting::current();
+            $updates = [];
+            $resolvedLecturerRenames = [];
+            $resolvedConcRenames = [];
+
+            if ($lecturers !== null) {
+                $oldLecturers = $setting->resolvedAdministrasiLecturers();
+                $cleanLecturers = self::normalizeReferensiLines($lecturers);
+                $resolvedLecturerRenames = self::resolveReferensiRenames($oldLecturers, $cleanLecturers, $lecturerRenames);
+                $updates['administrasi_lecturers'] = $cleanLecturers;
+            }
+
+            if ($concentrations !== null) {
+                $oldConcentrations = $setting->resolvedAdministrasiConcentrations();
+                $cleanConcentrations = self::normalizeReferensiLines($concentrations);
+                if ($cleanConcentrations === []) {
+                    $cleanConcentrations = self::DEFAULT_CONCENTRATIONS;
+                }
+                $resolvedConcRenames = self::resolveReferensiRenames($oldConcentrations, $cleanConcentrations, $concentrationRenames);
+                $updates['administrasi_concentrations'] = $cleanConcentrations;
+            }
+
+            if ($updates !== []) {
+                $setting->forceFill($updates)->save();
+                SiteSetting::clearCache();
+            }
+
+            foreach ($resolvedLecturerRenames as $oldName => $newName) {
+                foreach (['pembimbing_1', 'pembimbing_2', 'penguji_1', 'penguji_2'] as $column) {
+                    self::query()->where($column, $oldName)->update([$column => $newName]);
+                }
+            }
+
+            if ($resolvedLecturerRenames !== []) {
+                AdministrasiSurat::query()
+                    ->whereNotNull('penerima_dosen')
+                    ->get()
+                    ->each(static function (AdministrasiSurat $surat) use ($resolvedLecturerRenames): void {
+                        $recipients = $surat->penerima_dosen;
+                        if (! is_array($recipients) || $recipients === []) {
+                            return;
+                        }
+
+                        $changed = false;
+                        foreach ($recipients as $idx => $entry) {
+                            if (! is_array($entry)) {
+                                continue;
+                            }
+                            $name = trim((string) ($entry['name'] ?? ''));
+                            if ($name !== '' && isset($resolvedLecturerRenames[$name])) {
+                                $recipients[$idx]['name'] = $resolvedLecturerRenames[$name];
+                                $changed = true;
+                            }
+                        }
+
+                        if ($changed) {
+                            $surat->forceFill(['penerima_dosen' => $recipients])->save();
+                        }
+                    });
+            }
+
+            foreach ($resolvedConcRenames as $oldConc => $newConc) {
+                self::query()->where('konsentrasi', $oldConc)->update(['konsentrasi' => $newConc]);
+            }
+        });
+
+        $freshSetting = SiteSetting::current();
+
+        return [
+            'students' => self::serializeAllForAdministrasi(),
+            'lecturers' => $freshSetting->resolvedAdministrasiLecturers(),
+            'concentrations' => $freshSetting->resolvedAdministrasiConcentrations(),
+        ];
+    }
+
+    /**
+     * @param  array<int, mixed>  $values
+     * @return list<string>
+     */
+    private static function normalizeReferensiLines(array $values): array
+    {
+        return array_values(array_unique(array_filter(array_map(
+            static fn (mixed $v): string => trim((string) $v),
+            $values
+        ))));
+    }
+
+    /**
+     * @param  list<string>  $oldList
+     * @param  list<string>  $newList
+     * @param  array<string, string>  $explicitRenames
+     * @return array<string, string>
+     */
+    private static function resolveReferensiRenames(array $oldList, array $newList, array $explicitRenames): array
+    {
+        $cleanExplicit = [];
+        foreach ($explicitRenames as $from => $to) {
+            $oldName = trim((string) $from);
+            $newName = trim((string) $to);
+            if ($oldName !== '' && $newName !== '' && $oldName !== $newName && in_array($newName, $newList, true)) {
+                $cleanExplicit[$oldName] = $newName;
+            }
+        }
+
+        $removed = array_values(array_diff($oldList, $newList));
+        $added = array_values(array_diff($newList, $oldList));
+        $inferred = [];
+
+        if (count($removed) === 1 && count($added) === 1) {
+            $inferred[$removed[0]] = $added[0];
+        } elseif (count($oldList) === count($newList)) {
+            foreach ($oldList as $index => $oldName) {
+                $newName = $newList[$index];
+                if ($oldName !== $newName && in_array($oldName, $removed, true) && in_array($newName, $added, true)) {
+                    $inferred[$oldName] = $newName;
+                }
+            }
+        } elseif ($removed !== [] && count($removed) === count($added)) {
+            foreach ($removed as $index => $oldName) {
+                $inferred[$oldName] = $added[$index];
+            }
+        }
+
+        return $cleanExplicit + $inferred;
     }
 
     public function scopePublished(Builder $query): Builder
