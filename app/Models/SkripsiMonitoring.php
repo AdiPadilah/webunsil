@@ -125,7 +125,8 @@ class SkripsiMonitoring extends Model
      * @return array{
      *     students: list<array<string, int|string>>,
      *     lecturers: list<string>,
-     *     concentrations: list<string>
+     *     concentrations: list<string>,
+     *     default_signer: string
      * }
      */
     public static function syncReferensi(
@@ -166,6 +167,10 @@ class SkripsiMonitoring extends Model
                 foreach (['pembimbing_1', 'pembimbing_2', 'penguji_1', 'penguji_2'] as $column) {
                     self::query()->where($column, $oldName)->update([$column => $newName]);
                 }
+
+                AdministrasiSurat::query()
+                    ->where('penandatangan_nama', $oldName)
+                    ->update(['penandatangan_nama' => $newName]);
             }
 
             if ($resolvedLecturerRenames !== []) {
@@ -207,6 +212,7 @@ class SkripsiMonitoring extends Model
             'students' => self::serializeAllForAdministrasi(),
             'lecturers' => $freshSetting->resolvedAdministrasiLecturers(),
             'concentrations' => $freshSetting->resolvedAdministrasiConcentrations(),
+            'default_signer' => $freshSetting->resolvedAdministrasiSignerName(),
         ];
     }
 

@@ -3581,7 +3581,7 @@ class DynamicContentCmsTest extends TestCase
         // Editing Referensi propagates renamed lecturer & concentration across existing student records without keeping removed entries
         $refResponse = $this->postJson('/administrasi/referensi', [
             'lecturers' => [
-                'Andhy Romdani, S.T., M.Eng., Ph.D.',
+                'Andhy Romdani, Ph.D.',
                 'Dr. Referensi Terbarui, S.T., M.T.',
             ],
             'concentrations' => [
@@ -3592,9 +3592,10 @@ class DynamicContentCmsTest extends TestCase
         ])->assertOk();
 
         $this->assertSame([
-            'Andhy Romdani, S.T., M.Eng., Ph.D.',
+            'Andhy Romdani, Ph.D.',
             'Dr. Referensi Terbarui, S.T., M.T.',
         ], $refResponse->json('lecturers'));
+        $this->assertSame('Andhy Romdani, Ph.D.', $refResponse->json('default_signer'));
         $this->assertSame([
             'Struktur',
             'Geoteknik',
@@ -3608,6 +3609,7 @@ class DynamicContentCmsTest extends TestCase
         $this->get('/administrasi')
             ->assertOk()
             ->assertSee('Dr. Referensi Terbarui, S.T., M.T.')
+            ->assertSee('value="Andhy Romdani, Ph.D."', false)
             ->assertSee('Rekayasa Pesisir')
             ->assertDontSee('Rekayasa Pantai');
 

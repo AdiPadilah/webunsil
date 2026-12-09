@@ -187,7 +187,7 @@ class AdministrasiSuratForm
                         ->maxLength(255),
                     TextInput::make('penandatangan_nama')
                         ->label('Nama Penandatangan')
-                        ->default(static fn (): string => SiteSetting::current()->resolvedText('kaprodi_nama'))
+                        ->default(static fn (): string => SiteSetting::current()->resolvedAdministrasiSignerName())
                         ->required()
                         ->maxLength(255),
                     TextInput::make('penandatangan_nip')

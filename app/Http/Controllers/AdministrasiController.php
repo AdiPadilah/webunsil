@@ -127,6 +127,7 @@ class AdministrasiController extends Controller
         return response()
             ->view('pages.administrasi', [
                 'setting' => $setting,
+                'defaultSigner' => $setting->resolvedAdministrasiSignerName(),
                 'canManageDb' => $canManageDb,
                 'students' => $students,
                 'lecturers' => $lecturers,
@@ -391,7 +392,7 @@ class AdministrasiController extends Controller
             'tempat_kegiatan' => (string) ($s->tempat_kegiatan ?? ''),
             'penerima_dosen' => $s->resolvedRecipients(),
             'alamat_kop' => (string) ($s->alamat_kop ?? ''),
-            'penandatangan_nama' => (string) ($s->penandatangan_nama ?: 'Andhy Romdani, S.T., M.Eng., Ph.D.'),
+            'penandatangan_nama' => (string) ($s->penandatangan_nama ?: SiteSetting::current()->resolvedAdministrasiSignerName()),
             'penandatangan_nip' => (string) ($s->penandatangan_nip ?? ''),
             'penandatangan_jabatan' => (string) ($s->penandatangan_jabatan ?: 'Ketua Program Studi Teknik Sipil'),
             'kota_terbit' => (string) ($s->kota_terbit ?: 'Tasikmalaya'),

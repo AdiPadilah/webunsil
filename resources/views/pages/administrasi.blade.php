@@ -713,7 +713,7 @@
                         </div>
                         <div>
                             <label for="letterSigner" class="block text-xs font-semibold text-slate-600 mb-1">Nama penandatangan</label>
-                            <input id="letterSigner" value="{{ $setting->kaprodi_nama }}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                            <input id="letterSigner" value="{{ $defaultSigner }}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
                         </div>
                         <div>
                             <label for="letterNip" class="block text-xs font-semibold text-slate-600 mb-1">NIP penandatangan</label>
@@ -879,7 +879,7 @@
                         </div>
                         <div>
                             <label for="generalSigner" class="block text-xs font-semibold text-slate-600 mb-1">Nama Penandatangan</label>
-                            <input id="generalSigner" autocomplete="off" value="{{ $setting->kaprodi_nama }}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                            <input id="generalSigner" autocomplete="off" value="{{ $defaultSigner }}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
                         </div>
                         <div>
                             <label for="generalNip" class="block text-xs font-semibold text-slate-600 mb-1">NIP Penandatangan</label>
@@ -929,6 +929,7 @@
             const CSRF_TOKEN = @json(csrf_token());
             const DEFAULT_STATUS = @json($statuses);
             const DEFAULT_CONC = @json($concentrations);
+            let DEFAULT_SIGNER = @json($defaultSigner);
             const ENDPOINTS = {
                 studentStore: @json(route('administrasi.students.store')),
                 studentDeleteBase: @json(url('/administrasi/students')),
@@ -1752,7 +1753,7 @@
                     place,
                     issueDate: val('letterIssueDate'),
                     issuePlace: val('letterIssuePlace') || 'Tasikmalaya',
-                    signer: val('letterSigner') || 'Andhy Romdani, S.T., M.Eng., Ph.D.',
+                    signer: val('letterSigner') || DEFAULT_SIGNER,
                     nip: val('letterNip'),
                     position: val('letterPosition') || 'Ketua Program Studi Teknik Sipil',
                     notes: val('letterNotes'),
@@ -1783,7 +1784,7 @@
                 const subject = val('generalSubject');
                 const to = val('generalTo');
                 const body = val('generalBody');
-                const signer = val('generalSigner') || 'Andhy Romdani, S.T., M.Eng., Ph.D.';
+                const signer = val('generalSigner') || DEFAULT_SIGNER;
                 const nip = val('generalNip');
                 const position = val('generalPosition') || 'Ketua Program Studi Teknik Sipil';
                 const city = val('generalCity') || 'Tasikmalaya';
@@ -1827,7 +1828,7 @@
                     document.getElementById('generalSubject').value = s.perihal || '';
                     document.getElementById('generalTo').value = s.kepada || '';
                     document.getElementById('generalBody').value = s.isi_surat || '';
-                    document.getElementById('generalSigner').value = s.penandatangan_nama || '';
+                    document.getElementById('generalSigner').value = s.penandatangan_nama || DEFAULT_SIGNER;
                     document.getElementById('generalNip').value = s.penandatangan_nip || '';
                     document.getElementById('generalPosition').value = s.penandatangan_jabatan || '';
                     if (s.perihal && s.kepada && s.isi_surat) generateGeneralLetterPreview();
@@ -1844,7 +1845,7 @@
                     document.getElementById('letterIssueDate').value = s.tanggal_surat || '';
                     document.getElementById('letterIssuePlace').value = s.kota_terbit || 'Tasikmalaya';
                     document.getElementById('letterHeaderAddress').value = s.alamat_kop || '';
-                    document.getElementById('letterSigner').value = s.penandatangan_nama || '';
+                    document.getElementById('letterSigner').value = s.penandatangan_nama || DEFAULT_SIGNER;
                     document.getElementById('letterNip').value = s.penandatangan_nip || '';
                     document.getElementById('letterPosition').value = s.penandatangan_jabatan || '';
                     document.getElementById('letterNotes').value = s.catatan || '';
@@ -1955,12 +1956,33 @@
                 const list = [...new Set(val('lecturers').split(/\r?\n/).map((x) => x.trim()).filter(Boolean))];
                 const renames = inferReferenceRenames(db.lecturers, list);
                 try {
+                    const prevDefaultSigner = DEFAULT_SIGNER;
                     const res = await apiRequest(ENDPOINTS.referensiSave, 'POST', { lecturers: list, lecturer_renames: renames });
                     if (Array.isArray(res.students)) db.students = res.students;
                     db.lecturers = res.lecturers;
+                    if (res.default_signer) DEFAULT_SIGNER = res.default_signer;
+                    ['letterSigner', 'generalSigner'].forEach((id) => {
+                        const el = document.getElementById(id);
+                        if (!el) return;
+                        if (renames[el.value]) {
+                            el.value = renames[el.value];
+                        } else if (el.value === prevDefaultSigner && DEFAULT_SIGNER) {
+                            el.value = DEFAULT_SIGNER;
+                        }
+                    });
+                    if (Array.isArray(savedSurats)) {
+                        savedSurats = savedSurats.map((s) => ({
+                            ...s,
+                            penandatangan_nama: renames[s.penandatangan_nama] || s.penandatangan_nama,
+                            penerima_dosen: Array.isArray(s.penerima_dosen)
+                                ? s.penerima_dosen.map((r) => ({ ...r, name: renames[r.name] || r.name }))
+                                : s.penerima_dosen,
+                        }));
+                    }
                     syncActiveSelectionsAfterReferensi(renames, ['p1', 'p2', 'u1', 'u2', 'extraPengujiUtama', 'extraPenguji']);
                     renderAll();
                     if (document.querySelector('#letterPreview .letter-page')) generateLetters(null, null, true);
+                    if (document.querySelector('#generalLetterPreview .letter-page')) generateGeneralLetterPreview(true);
                     toast('Daftar dosen dan data terkait diperbarui ke database.');
                 } catch (e) { alert(e.message); }
             };
@@ -2324,7 +2346,7 @@
                 document.getElementById('qYthFilter').value = 'all';
                 document.getElementById('generalAttachment').value = '-';
                 document.getElementById('generalDate').value = @json(now()->format('Y-m-d'));
-                document.getElementById('generalSigner').value = @json($setting->kaprodi_nama);
+                document.getElementById('generalSigner').value = DEFAULT_SIGNER;
                 document.getElementById('generalNip').value = '198008032015041003';
                 document.getElementById('generalPosition').value = 'Ketua Program Studi Teknik Sipil';
                 document.getElementById('generalCity').value = 'Tasikmalaya';

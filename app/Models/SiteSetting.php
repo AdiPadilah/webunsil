@@ -689,4 +689,34 @@ class SiteSetting extends Model
 
         return SkripsiMonitoring::DEFAULT_CONCENTRATIONS;
     }
+
+    public function resolvedAdministrasiSignerName(): string
+    {
+        $kaprodi = trim((string) ($this->kaprodi_nama ?: 'Andhy Romdani, S.T., M.Eng., Ph.D.'));
+        $lecturers = $this->resolvedAdministrasiLecturers();
+
+        if (in_array($kaprodi, $lecturers, true)) {
+            return $kaprodi;
+        }
+
+        $targetBase = self::normalizeBasePersonName($kaprodi);
+        if ($targetBase !== '') {
+            foreach ($lecturers as $lecturer) {
+                if (self::normalizeBasePersonName($lecturer) === $targetBase) {
+                    return $lecturer;
+                }
+            }
+        }
+
+        return $kaprodi;
+    }
+
+    public static function normalizeBasePersonName(string $name): string
+    {
+        $base = explode(',', trim($name), 2)[0];
+        $base = preg_replace('/^(?:(?:prof|dr|eng|ir|drs|dra|h|hj)\.?\s+)+/iu', '', trim($base)) ?? $base;
+        $base = preg_replace('/\s+/u', ' ', trim($base)) ?? trim($base);
+
+        return mb_strtolower($base);
+    }
 }
