@@ -485,10 +485,6 @@
                             <textarea id="judul" rows="2" placeholder="Judul skripsi" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-[#0070BA] outline-none"></textarea>
                         </div>
                         <div>
-                            <label for="status" class="block text-xs font-semibold text-slate-600 mb-1">Status Skripsi</label>
-                            <select id="status" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white focus:border-[#0070BA] outline-none"></select>
-                        </div>
-                        <div>
                             <label for="p1" class="block text-xs font-semibold text-slate-600 mb-1">Dosen Pembimbing 1</label>
                             <select id="p1" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white focus:border-[#0070BA] outline-none"></select>
                         </div>
@@ -503,6 +499,10 @@
                         <div>
                             <label for="u2" class="block text-xs font-semibold text-slate-600 mb-1">Dosen Penguji 2</label>
                             <select id="u2" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white focus:border-[#0070BA] outline-none"></select>
+                        </div>
+                        <div>
+                            <label for="status" class="block text-xs font-semibold text-slate-600 mb-1">Status Skripsi</label>
+                            <select id="status" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white focus:border-[#0070BA] outline-none"></select>
                         </div>
                         <div class="sm:col-span-2 lg:col-span-4">
                             <label for="catatan" class="block text-xs font-semibold text-slate-600 mb-1">Catatan</label>

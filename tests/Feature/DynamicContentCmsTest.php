@@ -3572,6 +3572,15 @@ class DynamicContentCmsTest extends TestCase
         $this->get('/administrasi')
             ->assertOk()
             ->assertSeeInOrder([
+                'Judul Skripsi',
+                'Dosen Pembimbing 1',
+                'Dosen Pembimbing 2',
+                'Dosen Penguji 1',
+                'Dosen Penguji 2',
+                'Status Skripsi',
+                'Catatan',
+            ])
+            ->assertSeeInOrder([
                 '"nama":"Riska"',
                 '"nama":"Amelia Kamilatunnisa"',
                 '"nama":"Hani Rusiani"',
