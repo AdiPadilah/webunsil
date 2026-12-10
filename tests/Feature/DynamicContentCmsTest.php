@@ -3552,7 +3552,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Budi Santoso')
             ->assertSee('227011099')
             ->assertSee('height: 24mm;', false)
-            ->assertSee('Filter Tahun:')
+            ->assertSee('Tahun:')
             ->assertSee('Tambah Tahun')
             ->assertSee('Ekspor Rekap CSV')
             ->assertSee('rekapYearCards', false)

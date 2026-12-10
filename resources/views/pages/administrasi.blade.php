@@ -402,7 +402,7 @@
             <div id="monitoringYearBar" class="no-print bg-white border border-slate-200 rounded-2xl px-4 py-3 shadow-xs space-y-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-xs font-bold text-[#0B2A4A]"><i class="fa-regular fa-calendar mr-1 text-[#0070BA]"></i>Filter Tahun:</span>
+                        <span class="text-xs font-bold text-[#0B2A4A]"><i class="fa-regular fa-calendar mr-1 text-[#0070BA]"></i>Tahun:</span>
                         <select id="monitoringYearSelect" aria-label="Pilih Filter Tahun Monitoring" class="px-2.5 py-1.5 text-xs font-bold rounded-lg border border-slate-300 bg-white text-[#0B2A4A] outline-none"></select>
                         <div id="yearFilterPills" class="flex flex-wrap gap-1.5"></div>
                     </div>
