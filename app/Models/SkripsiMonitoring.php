@@ -80,6 +80,43 @@ class SkripsiMonitoring extends Model
         return $names === [] ? [] : array_combine($names, $names);
     }
 
+    public static function resolvedTahun(?string $tahun = null, ?self $existing = null): string
+    {
+        $clean = trim((string) $tahun);
+        if ($clean !== '') {
+            return $clean;
+        }
+
+        $existingYear = trim((string) ($existing?->tahun ?? ''));
+        if ($existingYear !== '') {
+            return $existingYear;
+        }
+
+        return $existing?->created_at?->format('Y') ?: now()->format('Y');
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public static function yearOptions(): array
+    {
+        $currentYear = now()->format('Y');
+        $years = self::query()
+            ->whereNotNull('tahun')
+            ->where('tahun', '!=', '')
+            ->distinct()
+            ->pluck('tahun')
+            ->push($currentYear)
+            ->map(static fn (mixed $y): string => trim((string) $y))
+            ->filter()
+            ->unique()
+            ->sortByDesc(static fn (string $y): string => $y, SORT_NATURAL)
+            ->values()
+            ->all();
+
+        return $years === [] ? [$currentYear => $currentYear] : array_combine($years, $years);
+    }
+
     /**
      * @return array<string, int|string>
      */
@@ -90,6 +127,7 @@ class SkripsiMonitoring extends Model
             'nama' => $this->nama_mahasiswa,
             'npm' => $this->npm,
             'angkatan' => $this->angkatan,
+            'tahun' => self::resolvedTahun($this->tahun, $this),
             'judul' => (string) ($this->judul_skripsi ?? ''),
             'konsentrasi' => (string) ($this->konsentrasi ?? ''),
             'p1' => (string) ($this->pembimbing_1 ?? ''),

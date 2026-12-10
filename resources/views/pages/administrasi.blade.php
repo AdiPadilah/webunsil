@@ -264,6 +264,7 @@
         .adm-hero,
         #mainNav,
         #subNav,
+        #monitoringYearBar,
         #dashboard,
         #data,
         #rekap,
@@ -393,6 +394,15 @@
                 <button type="button" class="adm-sub-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-[#0B2A4A] text-xs font-bold transition" data-tab="referensi">Referensi</button>
             </nav>
 
+            {{-- Pemilih Tahun Monitoring Skripsi --}}
+            <div id="monitoringYearBar" class="no-print bg-white border border-slate-200 rounded-2xl px-4 py-3 shadow-xs flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold text-[#0B2A4A] mr-1"><i class="fa-regular fa-calendar mr-1 text-[#0070BA]"></i>Periode Monitoring:</span>
+                    <div id="yearFilterPills" class="flex flex-wrap gap-1.5"></div>
+                </div>
+                <span id="activeYearLabel" class="text-[11px] font-semibold text-slate-500">Menampilkan Rekap Seluruh Tahun</span>
+            </div>
+
             {{-- 1. Dashboard --}}
             <section id="dashboard" class="space-y-4">
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -416,11 +426,11 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
-                        <h2 class="text-base font-bold text-[#0B2A4A] font-heading mb-3">Jumlah Mahasiswa per Tahap Skripsi</h2>
+                        <h2 class="text-base font-bold text-[#0B2A4A] font-heading mb-3">Jumlah Mahasiswa per Tahap Skripsi <span id="dashStatusPeriod" class="text-xs font-semibold text-[#0070BA]"></span></h2>
                         <div id="statusChart"></div>
                     </div>
                     <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
-                        <h2 class="text-base font-bold text-[#0B2A4A] font-heading mb-3">Ringkasan Beban Dosen</h2>
+                        <h2 class="text-base font-bold text-[#0B2A4A] font-heading mb-3">Ringkasan Beban Dosen <span id="dashLecturerPeriod" class="text-xs font-semibold text-[#0070BA]"></span></h2>
                         <div id="lecturerChart"></div>
                         <p class="text-xs text-slate-500 mt-3">Grafik menampilkan total bimbingan dan pengujian per dosen.</p>
                     </div>
@@ -456,6 +466,28 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="text-base font-bold text-[#0B2A4A] font-heading">Rekap Monitoring per Tahun &amp; Seluruh Tahun</h2>
+                        <span class="text-[11px] text-slate-500">Klik baris tahun untuk memfilter tampilan dashboard, data, dan beban dosen</span>
+                    </div>
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 text-[#0B2A4A] text-xs font-bold border-b border-slate-200">
+                                    <th class="px-3 py-2.5">Tahun</th>
+                                    <th class="px-3 py-2.5 text-right">Mahasiswa</th>
+                                    <th class="px-3 py-2.5 text-right">Penugasan Bimbingan</th>
+                                    <th class="px-3 py-2.5 text-right">Penugasan Pengujian</th>
+                                    <th class="px-3 py-2.5 text-right">Validasi Kelulusan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboardYearSummary" class="divide-y divide-slate-100 text-xs"></tbody>
+                            <tfoot id="dashboardYearTotal" class="bg-[#eaf1f8] text-[#0B2A4A] text-xs font-bold border-t border-slate-200"></tfoot>
+                        </table>
+                    </div>
+                </div>
             </section>
 
             {{-- 2. Data Mahasiswa --}}
@@ -477,10 +509,14 @@
                             <input id="angkatan" type="number" min="2000" max="2100" placeholder="Contoh: 2022" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-[#0070BA] focus:ring-2 focus:ring-blue-100 outline-none">
                         </div>
                         <div>
+                            <label for="tahun" class="block text-xs font-semibold text-slate-600 mb-1">Tahun Monitoring *</label>
+                            <input id="tahun" type="number" min="2000" max="2100" value="{{ now()->format('Y') }}" placeholder="Contoh: {{ now()->format('Y') }}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-[#0070BA] focus:ring-2 focus:ring-blue-100 outline-none">
+                        </div>
+                        <div>
                             <label for="konsentrasi" class="block text-xs font-semibold text-slate-600 mb-1">Konsentrasi</label>
                             <select id="konsentrasi" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white focus:border-[#0070BA] outline-none"></select>
                         </div>
-                        <div class="sm:col-span-2">
+                        <div class="sm:col-span-2 lg:col-span-3">
                             <label for="judul" class="block text-xs font-semibold text-slate-600 mb-1">Judul Skripsi</label>
                             <textarea id="judul" rows="2" placeholder="Judul skripsi" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-[#0070BA] outline-none"></textarea>
                         </div>
@@ -504,7 +540,7 @@
                             <label for="status" class="block text-xs font-semibold text-slate-600 mb-1">Status Skripsi</label>
                             <select id="status" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white focus:border-[#0070BA] outline-none"></select>
                         </div>
-                        <div class="sm:col-span-2 lg:col-span-4">
+                        <div class="sm:col-span-2 lg:col-span-3">
                             <label for="catatan" class="block text-xs font-semibold text-slate-600 mb-1">Catatan</label>
                             <textarea id="catatan" rows="2" placeholder="Catatan perkembangan mahasiswa" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-[#0070BA] outline-none"></textarea>
                         </div>
@@ -518,10 +554,14 @@
 
                 <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
                     <h2 class="text-base font-bold text-[#0B2A4A] font-heading">Daftar Mahasiswa</h2>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
                         <div class="sm:col-span-2">
                             <label for="search" class="block text-xs font-semibold text-slate-600 mb-1">Cari nama, NPM, atau judul</label>
                             <input id="search" placeholder="Ketik untuk mencari..." class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-[#0070BA] outline-none">
+                        </div>
+                        <div>
+                            <label for="filterTahun" class="block text-xs font-semibold text-slate-600 mb-1">Tahun Monitoring</label>
+                            <select id="filterTahun" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white outline-none"></select>
                         </div>
                         <div>
                             <label for="filterStatus" class="block text-xs font-semibold text-slate-600 mb-1">Filter status</label>
@@ -555,6 +595,7 @@
                                     <th>Nama Mahasiswa</th>
                                     <th>NPM</th>
                                     <th>Angkatan</th>
+                                    <th>Tahun</th>
                                     <th>Judul Skripsi</th>
                                     <th>Konsentrasi</th>
                                     <th>Pembimbing 1</th>
@@ -584,7 +625,7 @@
             {{-- 3. Rekap Dosen --}}
             <section id="rekap" class="hidden space-y-4">
                 <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-3">
-                    <h2 class="text-base font-bold text-[#0B2A4A] font-heading">Grafik Beban Bimbingan dan Pengujian Dosen</h2>
+                    <h2 class="text-base font-bold text-[#0B2A4A] font-heading">Grafik Beban Bimbingan dan Pengujian Dosen <span id="rekapChartPeriod" class="text-xs font-semibold text-[#0070BA]"></span></h2>
                     <p class="text-xs text-slate-500">Grafik membandingkan jumlah bimbingan dan pengujian untuk setiap dosen. Biru = bimbingan; oranye = pengujian.</p>
                     <div class="flex flex-wrap gap-4 text-xs text-slate-600">
                         <span class="inline-flex items-center gap-1.5"><i class="inline-block w-2.5 h-2.5 rounded-xs" style="background:#3276b8"></i>Bimbingan</span>
@@ -593,8 +634,8 @@
                     <div id="lecturerWorkloadChart" aria-label="Grafik beban bimbingan dan pengujian dosen"></div>
                 </div>
                 <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-3">
-                    <h2 class="text-base font-bold text-[#0B2A4A] font-heading">Rekapitulasi Bimbingan dan Pengujian Dosen</h2>
-                    <p class="text-xs text-slate-500">Perhitungan otomatis berdasarkan penugasan pada data mahasiswa. Pembimbing 1/2 dan Penguji 1/2 dihitung terpisah.</p>
+                    <h2 class="text-base font-bold text-[#0B2A4A] font-heading">Rekapitulasi Bimbingan dan Pengujian Dosen <span id="rekapTablePeriod" class="text-xs font-semibold text-[#0070BA]"></span></h2>
+                    <p class="text-xs text-slate-500">Perhitungan otomatis berdasarkan penugasan pada periode terpilih. Pembimbing 1/2 dan Penguji 1/2 dihitung terpisah.</p>
                     <div class="adm-tablewrap">
                         <table class="adm-table">
                             <thead>
@@ -613,6 +654,34 @@
                             <tbody id="lecturerRows"></tbody>
                         </table>
                     </div>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-3">
+                    <h2 class="text-base font-bold text-[#0B2A4A] font-heading">Rekap Monitoring Skripsi per Tahun &amp; Seluruh Tahun</h2>
+                    <p class="text-xs text-slate-500">Ringkasan jumlah mahasiswa dan penugasan bimbingan/pengujian pada masing-masing tahun serta akumulasi seluruh tahun.</p>
+                    <div class="adm-tablewrap">
+                        <table class="adm-table">
+                            <thead>
+                                <tr>
+                                    <th>Tahun Monitoring</th>
+                                    <th>Jumlah Mahasiswa</th>
+                                    <th>Pembimbing 1</th>
+                                    <th>Pembimbing 2</th>
+                                    <th>Total Bimbingan</th>
+                                    <th>Penguji 1</th>
+                                    <th>Penguji 2</th>
+                                    <th>Total Ujian</th>
+                                    <th>Validasi Kelulusan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rekapYearSummaryRows"></tbody>
+                            <tfoot id="rekapYearTotalRow" class="bg-[#eaf1f8] text-[#0B2A4A] font-bold"></tfoot>
+                        </table>
+                    </div>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-3">
+                    <h2 class="text-base font-bold text-[#0B2A4A] font-heading">Perbandingan Beban Dosen per Tahun &amp; Rekap Seluruh Tahun</h2>
+                    <p class="text-xs text-slate-500">Rekap total penugasan masing-masing dosen di setiap tahun (B = Bimbingan, U = Pengujian, Tot = Total) beserta total seluruh tahun.</p>
+                    <div id="rekapDosenPerTahunContainer" class="adm-tablewrap"></div>
                 </div>
             </section>
 
@@ -929,7 +998,10 @@
             const CSRF_TOKEN = @json(csrf_token());
             const DEFAULT_STATUS = @json($statuses);
             const DEFAULT_CONC = @json($concentrations);
+            const CURRENT_YEAR = @json(now()->format('Y'));
             let DEFAULT_SIGNER = @json($defaultSigner);
+            let activeMonitoringYear = 'ALL';
+            let activeSubTab = 'dashboard';
             const ENDPOINTS = {
                 studentStore: @json(route('administrasi.students.store')),
                 studentDeleteBase: @json(url('/administrasi/students')),
@@ -998,9 +1070,84 @@
                 el.innerHTML = `<option value="">${placeholder}</option>` + list.map((x) => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
             }
 
+            function studentTahun(x) {
+                return String(x?.tahun || CURRENT_YEAR).trim() || CURRENT_YEAR;
+            }
+
+            function availableYears() {
+                return [...new Set([
+                    CURRENT_YEAR,
+                    ...db.students.map((x) => studentTahun(x)),
+                ])].filter(Boolean).sort((a, b) => b.localeCompare(a, 'id', { numeric: true }));
+            }
+
+            function monitoringStudents(year = activeMonitoringYear) {
+                return year === 'ALL'
+                    ? db.students
+                    : db.students.filter((x) => studentTahun(x) === String(year));
+            }
+
+            function periodLabel(year = activeMonitoringYear) {
+                return year === 'ALL' ? 'Seluruh Tahun' : `Tahun ${year}`;
+            }
+
+            function computeYearRecap(rows) {
+                const p1 = rows.filter((x) => Boolean(x.p1)).length;
+                const p2 = rows.filter((x) => Boolean(x.p2)).length;
+                const u1 = rows.filter((x) => Boolean(x.u1)).length;
+                const u2 = rows.filter((x) => Boolean(x.u2)).length;
+                return {
+                    total: rows.length,
+                    p1,
+                    p2,
+                    b: p1 + p2,
+                    u1,
+                    u2,
+                    u: u1 + u2,
+                    lulus: rows.filter((x) => x.status === 'Validasi Kelulusan').length,
+                };
+            }
+
+            function renderYearBar() {
+                const years = availableYears();
+                if (activeMonitoringYear !== 'ALL' && !years.includes(activeMonitoringYear)) {
+                    activeMonitoringYear = 'ALL';
+                }
+                const pills = [
+                    { key: 'ALL', label: `Seluruh Tahun (${db.students.length})` },
+                    ...years.map((y) => ({ key: y, label: `${y} (${db.students.filter((s) => studentTahun(s) === y).length})` })),
+                ];
+                document.getElementById('yearFilterPills').innerHTML = pills.map((p) => {
+                    const active = activeMonitoringYear === p.key;
+                    return `<button type="button" onclick="setMonitoringYear('${esc(p.key)}')" class="px-3 py-1.5 rounded-lg border text-xs font-bold transition ${active ? 'bg-[#0070BA] text-white border-[#0070BA] shadow-xs' : 'bg-slate-50 text-[#0B2A4A] border-slate-200 hover:border-[#0070BA]'}">${esc(p.label)}</button>`;
+                }).join('');
+
+                const labelEl = document.getElementById('activeYearLabel');
+                if (labelEl) {
+                    labelEl.textContent = `Menampilkan Rekap: ${periodLabel()}`;
+                }
+            }
+
+            window.setMonitoringYear = function (year) {
+                activeMonitoringYear = year || 'ALL';
+                const ft = document.getElementById('filterTahun');
+                if (ft) ft.value = activeMonitoringYear === 'ALL' ? '' : activeMonitoringYear;
+                if (!val('editId')) {
+                    const tahunInput = document.getElementById('tahun');
+                    if (tahunInput) {
+                        tahunInput.value = activeMonitoringYear !== 'ALL' ? activeMonitoringYear : CURRENT_YEAR;
+                    }
+                }
+                renderYearBar();
+                renderStudents();
+                renderLecturers();
+                renderDashboard();
+            };
+
             function setupRefs() {
                 const lecturerOptions = [...db.lecturers];
                 const concOptions = [...db.concentrations];
+                const yearOptions = availableYears();
                 const angkatanOptions = [...new Set(db.students.map((x) => String(x.angkatan || '').trim()).filter(Boolean))].sort((a, b) => b.localeCompare(a, 'id', { numeric: true }));
 
                 ['p1', 'p2', 'u1', 'u2'].forEach((id) => {
@@ -1030,6 +1177,11 @@
                     if (cur) el.value = cur;
                 }
                 {
+                    const el = document.getElementById('filterTahun');
+                    options(el, yearOptions, 'Seluruh Tahun');
+                    el.value = activeMonitoringYear !== 'ALL' && yearOptions.includes(activeMonitoringYear) ? activeMonitoringYear : '';
+                }
+                {
                     const el = document.getElementById('filterStatus');
                     const cur = el.value;
                     options(el, db.statuses, 'Semua status');
@@ -1051,6 +1203,7 @@
                 document.getElementById('lecturers').value = db.lecturers.join('\n');
                 document.getElementById('concentrations').value = db.concentrations.join('\n');
                 document.getElementById('statusList').innerHTML = db.statuses.map((s, i) => `<p>${i + 1}. ${esc(s)}</p>`).join('');
+                renderYearBar();
             }
 
             window.sortReference = function (id, direction) {
@@ -1066,6 +1219,10 @@
                     const el = document.getElementById(id);
                     if (el) el.value = '';
                 });
+                const tahunInput = document.getElementById('tahun');
+                if (tahunInput) {
+                    tahunInput.value = activeMonitoringYear !== 'ALL' ? activeMonitoringYear : CURRENT_YEAR;
+                }
                 document.getElementById('formTitle').textContent = 'Tambah Data Mahasiswa';
             }
 
@@ -1077,6 +1234,7 @@
                 const nama = val('nama');
                 const npm = val('npm');
                 const angkatan = val('angkatan');
+                const tahun = val('tahun') || (activeMonitoringYear !== 'ALL' ? activeMonitoringYear : CURRENT_YEAR);
                 if (!nama || !npm) { alert('Nama mahasiswa dan NPM wajib diisi.'); return; }
                 if (!angkatan) { alert('Angkatan wajib diisi.'); return; }
 
@@ -1085,6 +1243,7 @@
                     nama,
                     npm,
                     angkatan,
+                    tahun,
                     judul: val('judul'),
                     konsentrasi: val('konsentrasi'),
                     p1: val('p1'),
@@ -1112,8 +1271,9 @@
                 const x = db.students.find((s) => Number(s.id) === Number(id));
                 if (!x) return;
                 document.getElementById('editId').value = x.id;
-                ['nama', 'npm', 'angkatan', 'judul', 'konsentrasi', 'p1', 'p2', 'u1', 'u2', 'status', 'catatan'].forEach((k) => {
-                    document.getElementById(k).value = x[k] || '';
+                ['nama', 'npm', 'angkatan', 'tahun', 'judul', 'konsentrasi', 'p1', 'p2', 'u1', 'u2', 'status', 'catatan'].forEach((k) => {
+                    const el = document.getElementById(k);
+                    if (el) el.value = x[k] || '';
                 });
                 document.getElementById('formTitle').textContent = 'Edit Data Mahasiswa';
                 window.scrollTo({ top: document.getElementById('data').offsetTop - 90, behavior: 'smooth' });
@@ -1142,7 +1302,7 @@
                 const fa = val('filterAngkatan');
                 const sortDir = val('sortAngkatan');
 
-                let rows = db.students.filter((x) =>
+                let rows = monitoringStudents().filter((x) =>
                     (!q || [x.nama, x.npm, x.judul].join(' ').toLowerCase().includes(q))
                     && (!fs || x.status === fs)
                     && (!fc || x.konsentrasi === fc)
@@ -1158,6 +1318,7 @@
                         <td class="font-semibold text-slate-900">${esc(x.nama)}</td>
                         <td>${esc(x.npm)}</td>
                         <td>${esc(x.angkatan || '—')}</td>
+                        <td><span class="adm-status">${esc(studentTahun(x))}</span></td>
                         <td>${esc(x.judul || '—')}</td>
                         <td>${esc(x.konsentrasi || '—')}</td>
                         <td>${esc(x.p1 || '—')}</td>
@@ -1172,11 +1333,11 @@
                                 : `<span class="text-[11px] text-slate-400">Admin only</span>`}
                         </td>
                     </tr>
-                `).join('') || '<tr><td colspan="13" class="text-center py-6 text-slate-500">Belum ada data mahasiswa.</td></tr>';
+                `).join('') || '<tr><td colspan="14" class="text-center py-6 text-slate-500">Belum ada data mahasiswa pada periode ini.</td></tr>';
             }
 
-            function lecturerStats(name) {
-                const a = db.students;
+            function lecturerStats(name, studentsList = monitoringStudents()) {
+                const a = studentsList;
                 const p1 = a.filter((x) => x.p1 === name).length;
                 const p2 = a.filter((x) => x.p2 === name).length;
                 const u1 = a.filter((x) => x.u1 === name).length;
@@ -1185,7 +1346,14 @@
             }
 
             function renderLecturers() {
-                const stats = db.lecturers.map((n) => ({ name: n, ...lecturerStats(n) })).sort((a, b) => b.total - a.total);
+                const scopedStudents = monitoringStudents();
+                const period = `(${periodLabel()})`;
+                const cp = document.getElementById('rekapChartPeriod');
+                const tp = document.getElementById('rekapTablePeriod');
+                if (cp) cp.textContent = period;
+                if (tp) tp.textContent = period;
+
+                const stats = db.lecturers.map((n) => ({ name: n, ...lecturerStats(n, scopedStudents) })).sort((a, b) => b.total - a.total);
                 const max = Math.max(1, ...stats.map((s) => s.b + s.u));
                 document.getElementById('lecturerWorkloadChart').innerHTML = stats.length
                     ? stats.map((s) => {
@@ -1208,6 +1376,85 @@
                         <td><b>${s.total}</b></td>
                     </tr>
                 `).join('') || '<tr><td colspan="9" class="text-center py-4 text-slate-500">Tambahkan daftar dosen pada menu Referensi.</td></tr>';
+
+                const years = availableYears();
+                const yearSummaries = years.map((y) => ({ year: y, ...computeYearRecap(monitoringStudents(y)) }));
+                const allSummary = computeYearRecap(db.students);
+
+                const yearSummaryEl = document.getElementById('rekapYearSummaryRows');
+                if (yearSummaryEl) {
+                    yearSummaryEl.innerHTML = yearSummaries.map((r) => `
+                        <tr class="cursor-pointer hover:bg-slate-50 ${activeMonitoringYear === r.year ? 'bg-blue-50/70' : ''}" onclick="setMonitoringYear('${esc(r.year)}')">
+                            <td class="font-semibold text-[#0B2A4A]">${esc(r.year)}</td>
+                            <td>${r.total}</td>
+                            <td>${r.p1}</td>
+                            <td>${r.p2}</td>
+                            <td><b>${r.b}</b></td>
+                            <td>${r.u1}</td>
+                            <td>${r.u2}</td>
+                            <td><b>${r.u}</b></td>
+                            <td>${r.lulus}</td>
+                        </tr>
+                    `).join('');
+                }
+                const yearTotalEl = document.getElementById('rekapYearTotalRow');
+                if (yearTotalEl) {
+                    yearTotalEl.innerHTML = `
+                        <tr class="cursor-pointer" onclick="setMonitoringYear('ALL')">
+                            <td>Seluruh Tahun</td>
+                            <td>${allSummary.total}</td>
+                            <td>${allSummary.p1}</td>
+                            <td>${allSummary.p2}</td>
+                            <td>${allSummary.b}</td>
+                            <td>${allSummary.u1}</td>
+                            <td>${allSummary.u2}</td>
+                            <td>${allSummary.u}</td>
+                            <td>${allSummary.lulus}</td>
+                        </tr>
+                    `;
+                }
+
+                const matrixEl = document.getElementById('rekapDosenPerTahunContainer');
+                if (matrixEl) {
+                    if (!db.lecturers.length) {
+                        matrixEl.innerHTML = '<p class="text-xs text-slate-500 p-4">Tambahkan daftar dosen pada menu Referensi.</p>';
+                    } else {
+                        const yearMap = Object.fromEntries(years.map((y) => [y, monitoringStudents(y)]));
+                        const sortedLecturers = db.lecturers
+                            .map((name) => ({
+                                name,
+                                all: lecturerStats(name, db.students),
+                                byYear: Object.fromEntries(years.map((y) => [y, lecturerStats(name, yearMap[y])])),
+                            }))
+                            .sort((a, b) => b.all.total - a.all.total);
+
+                        matrixEl.innerHTML = `
+                            <table class="adm-table">
+                                <thead>
+                                    <tr>
+                                        <th>No.</th>
+                                        <th>Nama Dosen</th>
+                                        ${years.map((y) => `<th>Tahun ${esc(y)} (B / U / Tot)</th>`).join('')}
+                                        <th>Seluruh Tahun (B / U / Tot)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${sortedLecturers.map((row, idx) => `
+                                        <tr>
+                                            <td>${idx + 1}</td>
+                                            <td class="font-semibold text-slate-900">${esc(row.name)}</td>
+                                            ${years.map((y) => {
+                                                const st = row.byYear[y];
+                                                return `<td>${st.b} / ${st.u} / <b>${st.total}</b></td>`;
+                                            }).join('')}
+                                            <td class="bg-[#eaf1f8]/60 font-semibold text-[#0B2A4A]">${row.all.b} / ${row.all.u} / <b>${row.all.total}</b></td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        `;
+                    }
+                }
             }
 
             function bars(items, max) {
@@ -1221,13 +1468,18 @@
             }
 
             function renderDashboard() {
-                const a = db.students;
-                const b = a.reduce((n, x) => n + (x.p1 ? 1 : 0) + (x.p2 ? 1 : 0), 0);
-                const u = a.reduce((n, x) => n + (x.u1 ? 1 : 0) + (x.u2 ? 1 : 0), 0);
-                document.getElementById('mTotal').textContent = a.length;
-                document.getElementById('mBimbingan').textContent = b;
-                document.getElementById('mUjian').textContent = u;
-                document.getElementById('mLulus').textContent = a.filter((x) => x.status === 'Validasi Kelulusan').length;
+                const a = monitoringStudents();
+                const summary = computeYearRecap(a);
+                const period = `(${periodLabel()})`;
+                const dsp = document.getElementById('dashStatusPeriod');
+                const dlp = document.getElementById('dashLecturerPeriod');
+                if (dsp) dsp.textContent = period;
+                if (dlp) dlp.textContent = period;
+
+                document.getElementById('mTotal').textContent = summary.total;
+                document.getElementById('mBimbingan').textContent = summary.b;
+                document.getElementById('mUjian').textContent = summary.u;
+                document.getElementById('mLulus').textContent = summary.lulus;
 
                 const counts = db.statuses.map((s) => [s, a.filter((x) => x.status === s).length]);
                 const mx = Math.max(1, ...counts.map((x) => x[1]));
@@ -1242,13 +1494,39 @@
                 const angkatanRows = Object.entries(angkatanMap).sort((x, y) => y[0].localeCompare(x[0], 'id', { numeric: true }));
                 document.getElementById('angkatanSummary').innerHTML = angkatanRows.length
                     ? angkatanRows.map(([k, n]) => `<tr><td class="px-3 py-2">${esc(k)}</td><td class="px-3 py-2 text-right font-semibold">${n}</td></tr>`).join('')
-                    : '<tr><td colspan="2" class="px-3 py-4 text-center text-slate-500">Belum ada data mahasiswa.</td></tr>';
+                    : '<tr><td colspan="2" class="px-3 py-4 text-center text-slate-500">Belum ada data mahasiswa pada periode ini.</td></tr>';
 
-                const ls = db.lecturers.map((n) => [n, lecturerStats(n).total]).sort((x, y) => y[1] - x[1]);
+                const ls = db.lecturers.map((n) => [n, lecturerStats(n, a).total]).sort((x, y) => y[1] - x[1]);
                 const lm = Math.max(1, ...ls.map((x) => x[1]));
                 document.getElementById('lecturerChart').innerHTML = ls.length
                     ? bars(ls, lm)
                     : '<p class="text-xs text-slate-500">Tambahkan nama dosen pada Referensi.</p>';
+
+                const years = availableYears();
+                const allRecap = computeYearRecap(db.students);
+                const dyBody = document.getElementById('dashboardYearSummary');
+                if (dyBody) {
+                    dyBody.innerHTML = years.map((y) => {
+                        const r = computeYearRecap(monitoringStudents(y));
+                        return `<tr class="cursor-pointer hover:bg-slate-50 ${activeMonitoringYear === y ? 'bg-blue-50/70 font-semibold' : ''}" onclick="setMonitoringYear('${esc(y)}')">
+                            <td class="px-3 py-2 font-semibold text-[#0B2A4A]">${esc(y)}</td>
+                            <td class="px-3 py-2 text-right">${r.total}</td>
+                            <td class="px-3 py-2 text-right">${r.b}</td>
+                            <td class="px-3 py-2 text-right">${r.u}</td>
+                            <td class="px-3 py-2 text-right font-semibold text-emerald-700">${r.lulus}</td>
+                        </tr>`;
+                    }).join('');
+                }
+                const dyTotal = document.getElementById('dashboardYearTotal');
+                if (dyTotal) {
+                    dyTotal.innerHTML = `<tr class="cursor-pointer" onclick="setMonitoringYear('ALL')">
+                        <td class="px-3 py-2.5">Seluruh Tahun</td>
+                        <td class="px-3 py-2.5 text-right">${allRecap.total}</td>
+                        <td class="px-3 py-2.5 text-right">${allRecap.b}</td>
+                        <td class="px-3 py-2.5 text-right">${allRecap.u}</td>
+                        <td class="px-3 py-2.5 text-right">${allRecap.lulus}</td>
+                    </tr>`;
+                }
             }
 
             function formatDateID(value) {
@@ -1862,17 +2140,24 @@
             }
 
             function showAppSection(section) {
+                if (['dashboard', 'data', 'rekap', 'referensi'].includes(section)) {
+                    activeSubTab = section;
+                }
                 ['dashboard', 'data', 'rekap', 'referensi', 'surat', 'suratumum'].forEach((id) => {
                     document.getElementById(id).classList.toggle('hidden', id !== section);
                 });
+                const yearBar = document.getElementById('monitoringYearBar');
+                if (yearBar) {
+                    yearBar.classList.toggle('hidden', !['dashboard', 'data', 'rekap'].includes(section));
+                }
             }
 
             function switchModule(moduleName) {
                 document.querySelectorAll('#mainNav button').forEach((x) => x.classList.toggle('active', x.dataset.module === moduleName));
                 document.getElementById('subNav').classList.toggle('hidden', moduleName !== 'monitor');
                 if (moduleName === 'monitor') {
-                    document.querySelectorAll('#subNav button').forEach((x) => x.classList.toggle('active', x.dataset.tab === 'dashboard'));
-                    showAppSection('dashboard');
+                    document.querySelectorAll('#subNav button').forEach((x) => x.classList.toggle('active', x.dataset.tab === activeSubTab));
+                    showAppSection(activeSubTab);
                 } else if (moduleName === 'prodi') {
                     showAppSection('suratumum');
                     if (!document.querySelector('#generalLetterPreview .letter-page')) {
@@ -1915,6 +2200,9 @@
 
             document.getElementById('save').onclick = saveStudent;
             document.getElementById('clear').onclick = clearForm;
+            document.getElementById('filterTahun')?.addEventListener('change', (e) => {
+                setMonitoringYear(e.target.value || 'ALL');
+            });
             ['search', 'filterStatus', 'filterConc', 'filterAngkatan', 'sortAngkatan'].forEach((id) => {
                 const el = document.getElementById(id);
                 if (el) el.addEventListener('input', renderStudents);
@@ -2002,12 +2290,14 @@
             };
 
             document.getElementById('exportCsv').onclick = () => {
-                const cols = ['nama', 'npm', 'angkatan', 'judul', 'konsentrasi', 'p1', 'p2', 'u1', 'u2', 'status', 'catatan'];
-                const labels = ['Nama Mahasiswa', 'NPM', 'Angkatan', 'Judul Skripsi', 'Konsentrasi', 'Pembimbing 1', 'Pembimbing 2', 'Penguji 1', 'Penguji 2', 'Status', 'Catatan'];
-                const csv = [labels, ...db.students.map((x) => cols.map((k) => x[k] || ''))]
+                const cols = ['nama', 'npm', 'angkatan', 'tahun', 'judul', 'konsentrasi', 'p1', 'p2', 'u1', 'u2', 'status', 'catatan'];
+                const labels = ['Nama Mahasiswa', 'NPM', 'Angkatan', 'Tahun Monitoring', 'Judul Skripsi', 'Konsentrasi', 'Pembimbing 1', 'Pembimbing 2', 'Penguji 1', 'Penguji 2', 'Status', 'Catatan'];
+                const rowsToExport = monitoringStudents();
+                const csv = [labels, ...rowsToExport.map((x) => cols.map((k) => k === 'tahun' ? studentTahun(x) : (x[k] || '')))]
                     .map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(';'))
                     .join('\r\n');
-                download('Data_Skripsi_Teknik_Sipil.csv', `\ufeff${csv}`, 'text/csv;charset=utf-8');
+                const suffix = activeMonitoringYear === 'ALL' ? 'Seluruh_Tahun' : `Tahun_${activeMonitoringYear}`;
+                download(`Data_Skripsi_Teknik_Sipil_${suffix}.csv`, `\ufeff${csv}`, 'text/csv;charset=utf-8');
             };
 
             document.getElementById('backup').onclick = () => {

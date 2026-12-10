@@ -30,6 +30,13 @@ class SkripsiMonitoringTable
                     ->sortable()
                     ->searchable(),
 
+                TextColumn::make('tahun')
+                    ->label('Tahun')
+                    ->badge()
+                    ->color('info')
+                    ->sortable()
+                    ->searchable(),
+
                 TextColumn::make('konsentrasi')
                     ->label('Konsentrasi')
                     ->badge()
@@ -82,6 +89,9 @@ class SkripsiMonitoringTable
                 SelectFilter::make('konsentrasi')
                     ->label('Konsentrasi')
                     ->options(static fn (): array => SkripsiMonitoring::concentrationOptions()),
+                SelectFilter::make('tahun')
+                    ->label('Tahun Monitoring')
+                    ->options(static fn (): array => SkripsiMonitoring::yearOptions()),
                 SelectFilter::make('angkatan')
                     ->label('Angkatan')
                     ->options(static fn (): array => SkripsiMonitoring::query()

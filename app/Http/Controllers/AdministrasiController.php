@@ -152,6 +152,7 @@ class AdministrasiController extends Controller
             'nama' => ['required', 'string', 'max:255'],
             'npm' => ['required', 'string', 'max:50'],
             'angkatan' => ['required', 'string', 'max:20'],
+            'tahun' => ['nullable', 'string', 'max:10'],
             'judul' => ['nullable', 'string', 'max:5000'],
             'konsentrasi' => ['nullable', 'string', 'max:100'],
             'p1' => ['nullable', 'string', 'max:255'],
@@ -162,10 +163,13 @@ class AdministrasiController extends Controller
             'catatan' => ['nullable', 'string', 'max:5000'],
         ]);
 
+        $existingRecord = ! empty($data['id']) ? SkripsiMonitoring::findOrFail($data['id']) : null;
+
         $payload = [
             'nama_mahasiswa' => trim($data['nama']),
             'npm' => trim($data['npm']),
             'angkatan' => trim($data['angkatan']),
+            'tahun' => SkripsiMonitoring::resolvedTahun($data['tahun'] ?? null, $existingRecord),
             'judul_skripsi' => filled($data['judul'] ?? null) ? trim((string) $data['judul']) : null,
             'konsentrasi' => filled($data['konsentrasi'] ?? null) ? trim((string) $data['konsentrasi']) : null,
             'pembimbing_1' => filled($data['p1'] ?? null) ? trim((string) $data['p1']) : null,
@@ -177,9 +181,9 @@ class AdministrasiController extends Controller
             'is_published' => true,
         ];
 
-        if (! empty($data['id'])) {
-            $record = SkripsiMonitoring::findOrFail($data['id']);
-            $record->update($payload);
+        if ($existingRecord !== null) {
+            $existingRecord->update($payload);
+            $record = $existingRecord;
         } else {
             $payload['urutan'] = ((int) SkripsiMonitoring::max('urutan')) + 1;
             $record = SkripsiMonitoring::create($payload);
@@ -230,6 +234,7 @@ class AdministrasiController extends Controller
             'students.*.nama' => ['required', 'string', 'max:255'],
             'students.*.npm' => ['required', 'string', 'max:50'],
             'students.*.angkatan' => ['required', 'string', 'max:20'],
+            'students.*.tahun' => ['nullable', 'string', 'max:10'],
             'students.*.judul' => ['nullable', 'string', 'max:5000'],
             'students.*.konsentrasi' => ['nullable', 'string', 'max:100'],
             'students.*.p1' => ['nullable', 'string', 'max:255'],
@@ -252,6 +257,7 @@ class AdministrasiController extends Controller
                     'nama_mahasiswa' => trim($row['nama']),
                     'npm' => trim($row['npm']),
                     'angkatan' => trim($row['angkatan']),
+                    'tahun' => SkripsiMonitoring::resolvedTahun($row['tahun'] ?? null),
                     'judul_skripsi' => filled($row['judul'] ?? null) ? trim((string) $row['judul']) : null,
                     'konsentrasi' => filled($row['konsentrasi'] ?? null) ? trim((string) $row['konsentrasi']) : null,
                     'pembimbing_1' => filled($row['p1'] ?? null) ? trim((string) $row['p1']) : null,

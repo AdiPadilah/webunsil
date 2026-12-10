@@ -34,6 +34,14 @@ class SkripsiMonitoringForm
                         ->placeholder('Contoh: 2022')
                         ->required()
                         ->maxLength(20),
+                    TextInput::make('tahun')
+                        ->label('Tahun Monitoring')
+                        ->numeric()
+                        ->minValue(2000)
+                        ->maxValue(2100)
+                        ->default(now()->format('Y'))
+                        ->required()
+                        ->maxLength(10),
                     TextInput::make('konsentrasi')
                         ->label('Konsentrasi')
                         ->datalist($concentrationSuggestions)

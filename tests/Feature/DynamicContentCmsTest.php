@@ -3540,12 +3540,15 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Budi Santoso')
             ->assertSee('227011099')
             ->assertSee('height: 24mm;', false)
+            ->assertSee('Periode Monitoring:')
+            ->assertSee('Rekap Monitoring per Tahun')
+            ->assertSee('Perbandingan Beban Dosen per Tahun')
             ->assertDontSee('Tersinkron Admin DB')
             ->assertDontSee('Kelola di Admin');
 
         Livewire::test(EditSkripsiMonitoring::class, ['record' => $student->getKey()])
             ->assertOk()
-            ->fillForm(['status' => 'Seminar Proposal', 'penguji_1' => 'Dr. Penguji Satu'])
+            ->fillForm(['tahun' => '2025', 'status' => 'Seminar Proposal', 'penguji_1' => 'Dr. Penguji Satu'])
             ->call('save')
             ->assertHasNoFormErrors();
 
@@ -3562,21 +3565,24 @@ class DynamicContentCmsTest extends TestCase
             ->assertOk()
             ->assertSee('Dr. Referensi Baru, S.T., M.T.')
             ->assertSee('Rekayasa Pantai')
-            ->assertSee('Seminar Proposal');
+            ->assertSee('Seminar Proposal')
+            ->assertSee('"tahun":"2025"', false);
 
         // 4. Web JSON API mutations (authenticated admin) persist & reflect back to Admin DB
         $this->postJson('/administrasi/students', [
             'nama' => 'Siti Aminah',
             'npm' => '227011101',
             'angkatan' => '2022',
+            'tahun' => '2027',
             'judul' => 'Optimasi Drainase Perkotaan Mugarsari',
             'konsentrasi' => 'Rekayasa Pantai',
             'p1' => 'Dr. Referensi Baru, S.T., M.T.',
             'status' => 'Validasi Kelulusan',
-        ])->assertOk();
+        ])->assertOk()->assertJsonPath('student.tahun', '2027');
 
         $webStudent = SkripsiMonitoring::where('npm', '227011101')->firstOrFail();
         $this->assertSame('Validasi Kelulusan', $webStudent->status);
+        $this->assertSame('2027', $webStudent->tahun);
 
         // Editing Referensi propagates renamed lecturer & concentration across existing student records without keeping removed entries
         $refResponse = $this->postJson('/administrasi/referensi', [
