@@ -59,4 +59,36 @@ class PesertaKerjaPraktik extends Model
     {
         return $query->where('is_published', true);
     }
+
+    /**
+     * @return array<string, int|string>
+     */
+    public function toAdministrasiPayload(): array
+    {
+        return [
+            'id' => (int) $this->id,
+            'nama' => (string) $this->nama_mahasiswa,
+            'npm' => (string) $this->npm,
+            'angkatan' => (string) $this->angkatan,
+            'perusahaan' => (string) $this->nama_perusahaan,
+            'dosen_wali' => (string) $this->dosen_wali,
+            'dosen_pembimbing' => (string) $this->dosen_pembimbing,
+            'waktu' => (string) $this->waktu_pelaksanaan,
+            'status' => (string) ($this->status ?: 'Terjadwal'),
+        ];
+    }
+
+    /**
+     * @return list<array<string, int|string>>
+     */
+    public static function serializeAllForAdministrasi(): array
+    {
+        return self::published()
+            ->orderBy('urutan')
+            ->orderBy('id')
+            ->get()
+            ->map(static fn (self $item): array => $item->toAdministrasiPayload())
+            ->values()
+            ->all();
+    }
 }

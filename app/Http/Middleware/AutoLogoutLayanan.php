@@ -15,7 +15,6 @@ class AutoLogoutLayanan
      * @var array<string, string>
      */
     public const PROTECTED_PAGES = [
-        'daftar-kerja-praktik' => 'Daftar Kerja Praktik',
         'jadwal-sidang-skripsi' => 'Jadwal Sidang Skripsi',
         'seminar-proposal' => 'Seminar Proposal',
         'seminar-hasil' => 'Seminar Hasil',

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\AdministrasiSurat;
+use App\Models\PesertaKerjaPraktik;
 use App\Models\SiteSetting;
 use App\Models\SkripsiMonitoring;
 use App\Models\User;
@@ -119,6 +120,7 @@ class AdministrasiController extends Controller
         }
 
         $requestedTab = match ($request->query('tab')) {
+            'kp', 'kerja-praktik', 'daftar-kerja-praktik' => 'kp',
             'prodi', 'suratumum' => 'prodi',
             'invite', 'surat' => 'invite',
             default => 'monitor',
@@ -130,6 +132,8 @@ class AdministrasiController extends Controller
                 'defaultSigner' => $setting->resolvedAdministrasiSignerName(),
                 'canManageDb' => $canManageDb,
                 'students' => $students,
+                'kpParticipants' => PesertaKerjaPraktik::serializeAllForAdministrasi(),
+                'kpStatuses' => array_values(PesertaKerjaPraktik::statusOptions()),
                 'lecturers' => $lecturers,
                 'concentrations' => $concentrations,
                 'years' => SkripsiMonitoring::yearList(),
@@ -199,6 +203,55 @@ class AdministrasiController extends Controller
     {
         $this->authorizeAdmin($request);
         $skripsiMonitoring->delete();
+
+        return response()->json(['deleted' => true]);
+    }
+
+    public function storeKpParticipant(Request $request): JsonResponse
+    {
+        $this->authorizeAdmin($request);
+
+        $data = $request->validate([
+            'id' => ['nullable', 'integer', 'exists:peserta_kerja_praktiks,id'],
+            'nama' => ['required', 'string', 'max:255'],
+            'npm' => ['required', 'string', 'max:50'],
+            'angkatan' => ['required', 'string', 'max:20'],
+            'perusahaan' => ['required', 'string', 'max:255'],
+            'dosen_wali' => ['required', 'string', 'max:255'],
+            'dosen_pembimbing' => ['required', 'string', 'max:255'],
+            'waktu' => ['required', 'string', 'max:255'],
+            'status' => ['nullable', 'string', 'max:50'],
+        ]);
+
+        $payload = [
+            'nama_mahasiswa' => trim($data['nama']),
+            'npm' => trim($data['npm']),
+            'angkatan' => trim($data['angkatan']),
+            'nama_perusahaan' => trim($data['perusahaan']),
+            'dosen_wali' => trim($data['dosen_wali']),
+            'dosen_pembimbing' => trim($data['dosen_pembimbing']),
+            'waktu_pelaksanaan' => trim($data['waktu']),
+            'status' => filled($data['status'] ?? null) ? trim((string) $data['status']) : 'Terjadwal',
+            'is_published' => true,
+        ];
+
+        if (! empty($data['id'])) {
+            $record = PesertaKerjaPraktik::findOrFail($data['id']);
+            $record->update($payload);
+        } else {
+            $payload['urutan'] = ((int) PesertaKerjaPraktik::max('urutan')) + 1;
+            $record = PesertaKerjaPraktik::create($payload);
+        }
+
+        return response()->json([
+            'participant' => $record->toAdministrasiPayload(),
+        ]);
+    }
+
+    public function destroyKpParticipant(Request $request, PesertaKerjaPraktik $pesertaKerjaPraktik): JsonResponse
+    {
+        $this->authorizeAdmin($request);
+        $pesertaKerjaPraktik->delete();
 
         return response()->json(['deleted' => true]);
     }

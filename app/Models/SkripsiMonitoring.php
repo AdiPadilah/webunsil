@@ -179,6 +179,7 @@ class SkripsiMonitoring extends Model
      *     lecturers: list<string>,
      *     concentrations: list<string>,
      *     years: list<string>,
+     *     kp_participants: list<array<string, int|string>>,
      *     default_signer: string
      * }
      */
@@ -235,6 +236,10 @@ class SkripsiMonitoring extends Model
                 AdministrasiSurat::query()
                     ->where('penandatangan_nama', $oldName)
                     ->update(['penandatangan_nama' => $newName]);
+
+                foreach (['dosen_wali', 'dosen_pembimbing'] as $kpColumn) {
+                    PesertaKerjaPraktik::query()->where($kpColumn, $oldName)->update([$kpColumn => $newName]);
+                }
             }
 
             if ($resolvedLecturerRenames !== []) {
@@ -277,6 +282,7 @@ class SkripsiMonitoring extends Model
             'lecturers' => $freshSetting->resolvedAdministrasiLecturers(),
             'concentrations' => $freshSetting->resolvedAdministrasiConcentrations(),
             'years' => self::yearList(),
+            'kp_participants' => PesertaKerjaPraktik::serializeAllForAdministrasi(),
             'default_signer' => $freshSetting->resolvedAdministrasiSignerName(),
         ];
     }

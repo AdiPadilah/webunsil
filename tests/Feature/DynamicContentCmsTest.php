@@ -190,9 +190,9 @@ class DynamicContentCmsTest extends TestCase
             ->assertSeeInOrder([
                 '<span>Kerja Praktik</span>',
                 route('alur-pengurusan-kerja-praktik'),
-                route('daftar-kerja-praktik'),
                 route('dokumentasi-kerja-praktik'),
             ], false)
+            ->assertDontSee(route('daftar-kerja-praktik'), false)
             ->assertSeeInOrder([
                 '<span>Skripsi</span>',
                 route('alur-pengurusan-skripsi'),
@@ -348,22 +348,8 @@ class DynamicContentCmsTest extends TestCase
         ]);
 
         $this->get('/alur-pengurusan-kerja-praktik')->assertOk();
-        $this->get('/daftar-kerja-praktik')->assertRedirect(route('layanan'));
+        $this->get('/daftar-kerja-praktik')->assertRedirect(route('administrasi', ['tab' => 'kp']));
         $this->actingAs($layananStudent, 'layanan');
-        $this->get('/daftar-kerja-praktik')
-            ->assertOk()
-            ->assertSee('Daftar Kerja Praktik')
-            ->assertSeeInOrder([
-                'No',
-                'Nama Mahasiswa',
-                'NPM',
-                'Angkatan',
-                'Nama Perusahaan',
-                'Dosen Wali',
-                'Dosen Pembimbing Lapangan',
-                'Waktu Pelaksanaan',
-                'Status',
-            ]);
         $this->get('/dokumentasi-kerja-praktik')
             ->assertOk()
             ->assertSee('Dokumentasi Kerja Praktik')
@@ -1757,9 +1743,13 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Berlangsung')
             ->assertDontSee('Mahasiswa Draft KP');
 
-        $this->actingAs($layananStudent, 'layanan');
         $this->get('/daftar-kerja-praktik')
+            ->assertRedirect(route('administrasi', ['tab' => 'kp']));
+
+        $this->actingAs($user, 'web')
+            ->get('/administrasi?tab=kp')
             ->assertOk()
+            ->assertSee('Daftar Kerja Praktik')
             ->assertSee('Rizky Pratama Putra')
             ->assertSee('2022')
             ->assertSee('Berlangsung')
@@ -1774,7 +1764,8 @@ class DynamicContentCmsTest extends TestCase
             ->assertHasNoFormErrors()
             ->assertRedirect(PesertaKerjaPraktikResource::getUrl('index'));
 
-        $this->get('/daftar-kerja-praktik')
+        $this->actingAs($user, 'web')
+            ->get('/administrasi?tab=kp')
             ->assertOk()
             ->assertSee('PT Adhi Karya (Persero) Tbk')
             ->assertSee('Selesai');
@@ -2794,7 +2785,6 @@ class DynamicContentCmsTest extends TestCase
             '/kalender-akademik' => 'Pedoman dan Kalender Akademik',
             '/administrasi' => 'Administrasi',
             '/alur-pengurusan-kerja-praktik' => 'Alur Pengurusan Kerja Praktik',
-            '/daftar-kerja-praktik' => 'Daftar Kerja Praktik',
             '/dokumentasi-kerja-praktik' => 'Dokumentasi Kerja Praktik',
             '/alur-pengurusan-skripsi' => 'Alur Pengurusan Skripsi',
             '/jadwal-sidang-skripsi' => 'Jadwal Sidang Skripsi',
@@ -3450,6 +3440,16 @@ class DynamicContentCmsTest extends TestCase
             'kota_terbit' => 'Tasikmalaya',
         ])->assertForbidden();
 
+        $this->postJson('/administrasi/kp', [
+            'nama' => 'Tamu KP',
+            'npm' => '227011099',
+            'angkatan' => '2022',
+            'perusahaan' => 'PT Uji Konstruksi',
+            'dosen_wali' => 'Dosen A',
+            'dosen_pembimbing' => 'Dosen B',
+            'waktu' => 'Juli - Agustus 2026',
+        ])->assertForbidden();
+
         $regularUser = User::factory()->create([
             'role' => User::ROLE_MAHASISWA,
             'password' => 'mhs12345',
@@ -3461,6 +3461,18 @@ class DynamicContentCmsTest extends TestCase
                 'nama' => 'Non Admin',
                 'npm' => '227011000',
                 'angkatan' => '2022',
+            ])
+            ->assertForbidden();
+
+        $this->actingAs($regularUser)
+            ->postJson('/administrasi/kp', [
+                'nama' => 'Non Admin KP',
+                'npm' => '227011001',
+                'angkatan' => '2022',
+                'perusahaan' => 'PT Uji Konstruksi',
+                'dosen_wali' => 'Dosen A',
+                'dosen_pembimbing' => 'Dosen B',
+                'waktu' => 'Juli - Agustus 2026',
             ])
             ->assertForbidden();
 
@@ -3739,6 +3751,46 @@ class DynamicContentCmsTest extends TestCase
             ->callTableAction('delete', $student);
 
         $this->assertDatabaseMissing('skripsi_monitorings', ['id' => $student->id]);
+
+        // 5b. Daftar Kerja Praktik module inside /administrasi?tab=kp syncs two ways with Filament
+        $kpResponse = $this->postJson('/administrasi/kp', [
+            'nama' => 'Nadia Putri Pratama',
+            'npm' => '227011077',
+            'angkatan' => '2022',
+            'perusahaan' => 'PT Hutama Karya Infrastruktur',
+            'dosen_wali' => 'Sri Wanto, S.T., M.T.',
+            'dosen_pembimbing' => 'Ir. M. Ridha Al Mustafa, S.T., M.T.',
+            'waktu' => 'Agustus - Oktober 2026',
+            'status' => 'Berlangsung',
+        ])->assertOk()->assertJsonPath('participant.npm', '227011077');
+
+        $kpId = (int) $kpResponse->json('participant.id');
+        $kpRecord = PesertaKerjaPraktik::findOrFail($kpId);
+
+        $this->postJson('/administrasi/kp', [
+            'id' => $kpId,
+            'nama' => 'Nadia Putri Pratama',
+            'npm' => '227011077',
+            'angkatan' => '2022',
+            'perusahaan' => 'PT PP (Persero) Tbk',
+            'dosen_wali' => 'Sri Wanto, S.T., M.T.',
+            'dosen_pembimbing' => 'Ir. M. Ridha Al Mustafa, S.T., M.T.',
+            'waktu' => 'Agustus - Oktober 2026',
+            'status' => 'Selesai',
+        ])->assertOk()->assertJsonPath('participant.status', 'Selesai');
+
+        $this->get('/administrasi?tab=kp')
+            ->assertOk()
+            ->assertSee('Daftar Kerja Praktik')
+            ->assertSee('Nadia Putri Pratama')
+            ->assertSee('PT PP (Persero) Tbk');
+
+        Livewire::test(ListPesertaKerjaPraktiks::class)
+            ->assertOk()
+            ->assertCanSeeTableRecords([$kpRecord->fresh()]);
+
+        $this->deleteJson('/administrasi/kp/' . $kpId)->assertOk();
+        $this->assertDatabaseMissing('peserta_kerja_praktiks', ['id' => $kpId]);
 
         // 6. Admin dashboard shortcuts include both new resources
         Livewire::test(PanduanCepatWidget::class)

@@ -185,6 +185,12 @@ Route::post('/administrasi/restore', [\App\Http\Controllers\AdministrasiControll
     ->name('administrasi.restore');
 Route::post('/administrasi/letters', [\App\Http\Controllers\AdministrasiController::class, 'storeLetter'])
     ->name('administrasi.letters.store');
+Route::post('/administrasi/kp', [\App\Http\Controllers\AdministrasiController::class, 'storeKpParticipant'])
+    ->name('administrasi.kp.store');
+Route::delete('/administrasi/kp/{pesertaKerjaPraktik}', [\App\Http\Controllers\AdministrasiController::class, 'destroyKpParticipant'])
+    ->name('administrasi.kp.destroy');
+Route::get('/daftar-kerja-praktik', static fn () => redirect()->route('administrasi', ['tab' => 'kp']))
+    ->name('daftar-kerja-praktik');
 
 // Prestasi Mahasiswa
 Route::get('/prestasi-mahasiswa', function () {
@@ -464,15 +470,6 @@ Route::get('/kerja-praktik', function () {
 })->name('kerja-praktik');
 
 Route::middleware(\App\Http\Middleware\EnsureLayananAuthenticated::class)->group(function () {
-    Route::get('/daftar-kerja-praktik', function () {
-        $pesertaList = \App\Models\PesertaKerjaPraktik::published()
-            ->orderBy('urutan')
-            ->orderBy('id')
-            ->get();
-
-        return view('pages.daftar-kerja-praktik', compact('pesertaList'));
-    })->name('daftar-kerja-praktik');
-
     // 11b. Jadwal Sidang Skripsi
     Route::get('/jadwal-sidang-skripsi', function () {
         $schedules = \App\Models\DefenseSchedule::orderBy('date_time', 'asc')->get();

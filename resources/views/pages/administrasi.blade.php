@@ -269,6 +269,7 @@
         #data,
         #rekap,
         #referensi,
+        #kp,
         #surat .no-print,
         #suratumum .no-print,
         .adm-toast,
@@ -377,6 +378,9 @@
             <nav id="mainNav" class="no-print flex flex-wrap gap-2" aria-label="Modul Administrasi Prodi">
                 <button type="button" class="adm-nav-btn active px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-[#0B2A4A] text-xs sm:text-sm font-bold shadow-xs hover:border-[#0070BA] transition" data-module="monitor">
                     <i class="fa-solid fa-chart-column mr-1.5"></i> Monitoring Skripsi
+                </button>
+                <button type="button" class="adm-nav-btn px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-[#0B2A4A] text-xs sm:text-sm font-bold shadow-xs hover:border-[#0070BA] transition" data-module="kp">
+                    <i class="fa-solid fa-briefcase mr-1.5"></i> Daftar Kerja Praktik
                 </button>
                 <button type="button" class="adm-nav-btn px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-[#0B2A4A] text-xs sm:text-sm font-bold shadow-xs hover:border-[#0070BA] transition" data-module="prodi">
                     <i class="fa-solid fa-file-lines mr-1.5"></i> Surat Prodi Teknik Sipil
@@ -735,6 +739,113 @@
                 </div>
             </section>
 
+            {{-- 4b. Daftar Kerja Praktik --}}
+            <section id="kp" class="hidden space-y-4">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+                        <small class="block text-xs text-slate-500 font-medium mb-1">Total Peserta KP</small>
+                        <strong id="kpTotal" class="text-2xl sm:text-3xl font-extrabold text-[#0B2A4A]">0</strong>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+                        <small class="block text-xs text-slate-500 font-medium mb-1">Terjadwal</small>
+                        <strong id="kpTerjadwal" class="text-2xl sm:text-3xl font-extrabold text-[#0070BA]">0</strong>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+                        <small class="block text-xs text-slate-500 font-medium mb-1">Berlangsung</small>
+                        <strong id="kpBerlangsung" class="text-2xl sm:text-3xl font-extrabold text-amber-600">0</strong>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+                        <small class="block text-xs text-slate-500 font-medium mb-1">Selesai</small>
+                        <strong id="kpSelesai" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">0</strong>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
+                    <h2 id="kpFormTitle" class="text-base font-bold text-[#0B2A4A] font-heading">Tambah Peserta Kerja Praktik</h2>
+                    <input id="kpEditId" type="hidden">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div>
+                            <label for="kpNama" class="block text-xs font-semibold text-slate-600 mb-1">Nama Mahasiswa *</label>
+                            <input id="kpNama" placeholder="Nama lengkap" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-[#0070BA] focus:ring-2 focus:ring-blue-100 outline-none">
+                        </div>
+                        <div>
+                            <label for="kpNpm" class="block text-xs font-semibold text-slate-600 mb-1">NPM *</label>
+                            <input id="kpNpm" placeholder="Nomor Pokok Mahasiswa" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-[#0070BA] focus:ring-2 focus:ring-blue-100 outline-none">
+                        </div>
+                        <div>
+                            <label for="kpAngkatan" class="block text-xs font-semibold text-slate-600 mb-1">Angkatan *</label>
+                            <input id="kpAngkatan" type="number" min="2000" max="2100" placeholder="Contoh: 2022" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-[#0070BA] focus:ring-2 focus:ring-blue-100 outline-none">
+                        </div>
+                        <div>
+                            <label for="kpStatus" class="block text-xs font-semibold text-slate-600 mb-1">Status *</label>
+                            <select id="kpStatus" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white focus:border-[#0070BA] outline-none"></select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label for="kpPerusahaan" class="block text-xs font-semibold text-slate-600 mb-1">Nama Perusahaan / Instansi *</label>
+                            <input id="kpPerusahaan" placeholder="Contoh: PT Wijaya Karya (Persero) Tbk" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-[#0070BA] outline-none">
+                        </div>
+                        <div>
+                            <label for="kpDosenWali" class="block text-xs font-semibold text-slate-600 mb-1">Dosen Wali *</label>
+                            <select id="kpDosenWali" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white focus:border-[#0070BA] outline-none"></select>
+                        </div>
+                        <div>
+                            <label for="kpDosenPembimbing" class="block text-xs font-semibold text-slate-600 mb-1">Dosen Pembimbing Lapangan *</label>
+                            <select id="kpDosenPembimbing" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white focus:border-[#0070BA] outline-none"></select>
+                        </div>
+                        <div class="sm:col-span-2 lg:col-span-4">
+                            <label for="kpWaktu" class="block text-xs font-semibold text-slate-600 mb-1">Waktu Pelaksanaan *</label>
+                            <input id="kpWaktu" placeholder="Contoh: 1 Juli – 31 Agustus 2026" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-[#0070BA] outline-none">
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" id="kpSave" class="px-4 py-2 rounded-xl bg-[#0B2A4A] hover:bg-[#0070BA] text-white text-xs font-bold transition">Simpan Peserta KP</button>
+                        <button type="button" id="kpClear" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition">Bersihkan Form</button>
+                    </div>
+                    <p class="text-xs text-slate-500">Data peserta Kerja Praktik tersimpan ke database dan tersinkron langsung dengan Panel Admin Prodi.</p>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="text-base font-bold text-[#0B2A4A] font-heading">Daftar Mahasiswa Kerja Praktik</h2>
+                        <button type="button" id="kpExportCsv" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-[#0B2A4A] text-xs font-bold transition">Ekspor CSV KP</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div class="sm:col-span-2">
+                            <label for="kpSearch" class="block text-xs font-semibold text-slate-600 mb-1">Cari nama, NPM, perusahaan, atau dosen</label>
+                            <input id="kpSearch" placeholder="Ketik untuk mencari peserta KP..." class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-[#0070BA] outline-none">
+                        </div>
+                        <div>
+                            <label for="kpFilterStatus" class="block text-xs font-semibold text-slate-600 mb-1">Filter status</label>
+                            <select id="kpFilterStatus" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white outline-none"></select>
+                        </div>
+                        <div>
+                            <label for="kpFilterAngkatan" class="block text-xs font-semibold text-slate-600 mb-1">Filter angkatan</label>
+                            <select id="kpFilterAngkatan" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white outline-none"></select>
+                        </div>
+                    </div>
+
+                    <div class="adm-tablewrap">
+                        <table class="adm-table">
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Nama Mahasiswa</th>
+                                    <th>NPM</th>
+                                    <th>Angkatan</th>
+                                    <th>Nama Perusahaan</th>
+                                    <th>Dosen Wali</th>
+                                    <th>Dosen Pembimbing Lapangan</th>
+                                    <th>Waktu Pelaksanaan</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="kpRows"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
             {{-- 5. Surat Undangan Seminar & Sidang --}}
             <section id="surat" class="hidden space-y-4">
                 <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4 no-print">
@@ -1025,6 +1136,8 @@
             const ENDPOINTS = {
                 studentStore: @json(route('administrasi.students.store')),
                 studentDeleteBase: @json(url('/administrasi/students')),
+                kpStore: @json(route('administrasi.kp.store')),
+                kpDeleteBase: @json(url('/administrasi/kp')),
                 referensiSave: @json(route('administrasi.referensi.save')),
                 restoreBackup: @json(route('administrasi.restore')),
                 letterStore: @json(route('administrasi.letters.store')),
@@ -1032,6 +1145,8 @@
 
             let db = {
                 students: @json($students),
+                kpParticipants: @json($kpParticipants),
+                kpStatuses: @json($kpStatuses),
                 lecturers: @json($lecturers),
                 concentrations: @json($concentrations),
                 years: @json($years),
@@ -1227,6 +1342,32 @@
                     const cur = el.value;
                     options(el, angkatanOptions, 'Semua');
                     el.value = cur;
+                }
+                const kpAngkatanOptions = [...new Set(db.kpParticipants.map((x) => String(x.angkatan || '').trim()).filter(Boolean))].sort((a, b) => b.localeCompare(a, 'id', { numeric: true }));
+                ['kpDosenWali', 'kpDosenPembimbing'].forEach((id) => {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    const cur = el.value;
+                    options(el, lecturerOptions, '— Pilih —', cur);
+                    el.value = cur;
+                });
+                {
+                    const el = document.getElementById('kpStatus');
+                    const cur = el?.value || 'Terjadwal';
+                    options(el, db.kpStatuses);
+                    if (el) el.value = db.kpStatuses.includes(cur) ? cur : (db.kpStatuses[0] || 'Terjadwal');
+                }
+                {
+                    const el = document.getElementById('kpFilterStatus');
+                    const cur = el?.value || '';
+                    options(el, db.kpStatuses, 'Semua status');
+                    if (el) el.value = cur;
+                }
+                {
+                    const el = document.getElementById('kpFilterAngkatan');
+                    const cur = el?.value || '';
+                    options(el, kpAngkatanOptions, 'Semua angkatan');
+                    if (el) el.value = cur;
                 }
 
                 document.getElementById('lecturers').value = db.lecturers.join('\n');
@@ -2186,7 +2327,7 @@
                 if (['dashboard', 'data', 'rekap', 'referensi'].includes(section)) {
                     activeSubTab = section;
                 }
-                ['dashboard', 'data', 'rekap', 'referensi', 'surat', 'suratumum'].forEach((id) => {
+                ['dashboard', 'data', 'rekap', 'referensi', 'kp', 'surat', 'suratumum'].forEach((id) => {
                     document.getElementById(id).classList.toggle('hidden', id !== section);
                 });
                 const yearBar = document.getElementById('monitoringYearBar');
@@ -2201,6 +2342,8 @@
                 if (moduleName === 'monitor') {
                     document.querySelectorAll('#subNav button').forEach((x) => x.classList.toggle('active', x.dataset.tab === activeSubTab));
                     showAppSection(activeSubTab);
+                } else if (moduleName === 'kp') {
+                    showAppSection('kp');
                 } else if (moduleName === 'prodi') {
                     showAppSection('suratumum');
                     if (!document.querySelector('#generalLetterPreview .letter-page')) {
@@ -2215,11 +2358,133 @@
                 }
             }
 
+            function clearKpForm() {
+                ['kpEditId', 'kpNama', 'kpNpm', 'kpAngkatan', 'kpPerusahaan', 'kpDosenWali', 'kpDosenPembimbing', 'kpWaktu'].forEach((id) => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = '';
+                });
+                const statusEl = document.getElementById('kpStatus');
+                if (statusEl) statusEl.value = db.kpStatuses[0] || 'Terjadwal';
+                const titleEl = document.getElementById('kpFormTitle');
+                if (titleEl) titleEl.textContent = 'Tambah Peserta Kerja Praktik';
+            }
+
+            async function saveKpParticipant() {
+                if (!CAN_MANAGE_DB) { requireAdminNotice(); return; }
+                const nama = val('kpNama');
+                const npm = val('kpNpm');
+                const angkatan = val('kpAngkatan');
+                const perusahaan = val('kpPerusahaan');
+                const dosenWali = val('kpDosenWali');
+                const dosenPembimbing = val('kpDosenPembimbing');
+                const waktu = val('kpWaktu');
+                if (!nama || !npm || !angkatan || !perusahaan || !dosenWali || !dosenPembimbing || !waktu) {
+                    alert('Lengkapi seluruh kolom bertanda * pada data Kerja Praktik.');
+                    return;
+                }
+                const payload = {
+                    id: val('kpEditId') ? Number(val('kpEditId')) : null,
+                    nama,
+                    npm,
+                    angkatan,
+                    perusahaan,
+                    dosen_wali: dosenWali,
+                    dosen_pembimbing: dosenPembimbing,
+                    waktu,
+                    status: val('kpStatus') || 'Terjadwal',
+                };
+                try {
+                    const res = await apiRequest(ENDPOINTS.kpStore, 'POST', payload);
+                    const idx = db.kpParticipants.findIndex((x) => Number(x.id) === Number(res.participant.id));
+                    if (idx >= 0) db.kpParticipants[idx] = res.participant;
+                    else db.kpParticipants.push(res.participant);
+                    clearKpForm();
+                    renderAll();
+                    toast('Data peserta Kerja Praktik tersimpan ke database.');
+                } catch (e) {
+                    alert(e.message);
+                }
+            }
+
+            window.editKpParticipant = function (id) {
+                const x = db.kpParticipants.find((s) => Number(s.id) === Number(id));
+                if (!x) return;
+                document.getElementById('kpEditId').value = x.id;
+                document.getElementById('kpNama').value = x.nama || '';
+                document.getElementById('kpNpm').value = x.npm || '';
+                document.getElementById('kpAngkatan').value = x.angkatan || '';
+                document.getElementById('kpPerusahaan').value = x.perusahaan || '';
+                document.getElementById('kpDosenWali').value = x.dosen_wali || '';
+                document.getElementById('kpDosenPembimbing').value = x.dosen_pembimbing || '';
+                document.getElementById('kpWaktu').value = x.waktu || '';
+                document.getElementById('kpStatus').value = x.status || 'Terjadwal';
+                document.getElementById('kpFormTitle').textContent = 'Edit Peserta Kerja Praktik';
+                setupRefs();
+                window.scrollTo({ top: document.getElementById('kp').offsetTop - 90, behavior: 'smooth' });
+            };
+
+            window.deleteKpParticipant = async function (id) {
+                if (!CAN_MANAGE_DB) { requireAdminNotice(); return; }
+                if (!confirm('Hapus data peserta Kerja Praktik ini dari database?')) return;
+                try {
+                    await apiRequest(`${ENDPOINTS.kpDeleteBase}/${id}`, 'DELETE');
+                    db.kpParticipants = db.kpParticipants.filter((x) => Number(x.id) !== Number(id));
+                    renderAll();
+                    toast('Data peserta Kerja Praktik dihapus.');
+                } catch (e) {
+                    alert(e.message);
+                }
+            };
+
+            function filteredKpParticipants() {
+                const q = val('kpSearch').toLowerCase();
+                const fs = val('kpFilterStatus');
+                const fa = val('kpFilterAngkatan');
+                return db.kpParticipants.filter((x) =>
+                    (!q || [x.nama, x.npm, x.perusahaan, x.dosen_wali, x.dosen_pembimbing, x.waktu].join(' ').toLowerCase().includes(q))
+                    && (!fs || x.status === fs)
+                    && (!fa || String(x.angkatan || '') === fa)
+                );
+            }
+
+            function renderKpParticipants() {
+                const all = db.kpParticipants;
+                document.getElementById('kpTotal').textContent = all.length;
+                document.getElementById('kpTerjadwal').textContent = all.filter((x) => x.status === 'Terjadwal').length;
+                document.getElementById('kpBerlangsung').textContent = all.filter((x) => x.status === 'Berlangsung').length;
+                document.getElementById('kpSelesai').textContent = all.filter((x) => x.status === 'Selesai').length;
+
+                const rows = filteredKpParticipants();
+                const statusBadge = (status) => status === 'Selesai'
+                    ? 'done'
+                    : (status === 'Berlangsung' || status === 'Ditunda' ? 'warn' : '');
+
+                document.getElementById('kpRows').innerHTML = rows.map((x, i) => `
+                    <tr>
+                        <td>${i + 1}</td>
+                        <td class="font-semibold text-slate-900">${esc(x.nama)}</td>
+                        <td>${esc(x.npm)}</td>
+                        <td>${esc(x.angkatan || '—')}</td>
+                        <td>${esc(x.perusahaan || '—')}</td>
+                        <td>${esc(x.dosen_wali || '—')}</td>
+                        <td>${esc(x.dosen_pembimbing || '—')}</td>
+                        <td>${esc(x.waktu || '—')}</td>
+                        <td><span class="adm-status ${statusBadge(x.status)}">${esc(x.status)}</span></td>
+                        <td class="whitespace-nowrap">
+                            ${CAN_MANAGE_DB
+                                ? `<button type="button" class="px-2 py-1 text-[11px] font-semibold border border-slate-200 rounded-md hover:bg-slate-50 mr-1" onclick="editKpParticipant(${Number(x.id)})">Edit</button><button type="button" class="px-2 py-1 text-[11px] font-semibold border border-rose-200 text-rose-700 rounded-md hover:bg-rose-50" onclick="deleteKpParticipant(${Number(x.id)})">Hapus</button>`
+                                : `<span class="text-[11px] text-slate-400">Admin only</span>`}
+                        </td>
+                    </tr>
+                `).join('') || '<tr><td colspan="10" class="text-center py-6 text-slate-500">Belum ada data peserta Kerja Praktik.</td></tr>';
+            }
+
             function renderAll() {
                 setupRefs();
                 renderStudents();
                 renderLecturers();
                 renderDashboard();
+                renderKpParticipants();
                 loadLetterStudentOptions();
                 renderLetterRecipients();
                 populateArchiveDropdowns();
@@ -2243,6 +2508,18 @@
 
             document.getElementById('save').onclick = saveStudent;
             document.getElementById('clear').onclick = clearForm;
+            document.getElementById('kpSave')?.addEventListener('click', saveKpParticipant);
+            document.getElementById('kpClear')?.addEventListener('click', clearKpForm);
+            ['kpSearch', 'kpFilterStatus', 'kpFilterAngkatan'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener(id === 'kpSearch' ? 'input' : 'change', renderKpParticipants);
+            });
+            document.getElementById('kpExportCsv')?.addEventListener('click', () => {
+                const labels = ['No.', 'Nama Mahasiswa', 'NPM', 'Angkatan', 'Nama Perusahaan', 'Dosen Wali', 'Dosen Pembimbing Lapangan', 'Waktu Pelaksanaan', 'Status'];
+                const rows = filteredKpParticipants().map((x, i) => [i + 1, x.nama, x.npm, x.angkatan, x.perusahaan, x.dosen_wali, x.dosen_pembimbing, x.waktu, x.status]);
+                const csv = [labels, ...rows].map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\r\n');
+                download('Daftar_Kerja_Praktik_UNSIL.csv', `\ufeff${csv}`, 'text/csv;charset=utf-8');
+            });
             ['filterTahun', 'monitoringYearSelect', 'rekapYearSelect'].forEach((id) => {
                 document.getElementById(id)?.addEventListener('change', (e) => {
                     setMonitoringYear(e.target.value || 'ALL');
@@ -2319,6 +2596,7 @@
                     const prevDefaultSigner = DEFAULT_SIGNER;
                     const res = await apiRequest(ENDPOINTS.referensiSave, 'POST', { lecturers: list, lecturer_renames: renames });
                     if (Array.isArray(res.students)) db.students = res.students;
+                    if (Array.isArray(res.kp_participants)) db.kpParticipants = res.kp_participants;
                     db.lecturers = res.lecturers;
                     if (res.default_signer) DEFAULT_SIGNER = res.default_signer;
                     ['letterSigner', 'generalSigner'].forEach((id) => {
@@ -2339,7 +2617,7 @@
                                 : s.penerima_dosen,
                         }));
                     }
-                    syncActiveSelectionsAfterReferensi(renames, ['p1', 'p2', 'u1', 'u2', 'extraPengujiUtama', 'extraPenguji']);
+                    syncActiveSelectionsAfterReferensi(renames, ['p1', 'p2', 'u1', 'u2', 'extraPengujiUtama', 'extraPenguji', 'kpDosenWali', 'kpDosenPembimbing']);
                     renderAll();
                     if (document.querySelector('#letterPreview .letter-page')) generateLetters(null, null, true);
                     if (document.querySelector('#generalLetterPreview .letter-page')) generateGeneralLetterPreview(true);

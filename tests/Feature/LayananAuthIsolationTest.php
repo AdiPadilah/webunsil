@@ -127,8 +127,9 @@ class LayananAuthIsolationTest extends TestCase
         $this->get('/dokumentasi-kerja-praktik')->assertOk()->assertSee('Dokumentasi Kerja Praktik');
         $this->get('/alur-pengurusan-skripsi')->assertOk();
 
+        $this->get('/daftar-kerja-praktik')->assertRedirect(route('administrasi', ['tab' => 'kp']));
+
         $protectedRoutes = [
-            '/daftar-kerja-praktik' => 'Daftar Kerja Praktik',
             '/jadwal-sidang-skripsi' => 'Jadwal Sidang Skripsi',
             '/seminar-proposal' => 'Seminar Proposal',
             '/seminar-hasil' => 'Seminar Hasil',
@@ -216,7 +217,7 @@ class LayananAuthIsolationTest extends TestCase
         ]);
 
         $this->actingAs($unverified, 'layanan')
-            ->get('/daftar-kerja-praktik')
+            ->get('/jadwal-sidang-skripsi')
             ->assertRedirect(route('layanan'));
         $this->assertGuest('layanan');
 
