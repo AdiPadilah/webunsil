@@ -33,6 +33,7 @@ class SiteSetting extends Model
             'riset_pkm_poin' => 'array',
             'administrasi_lecturers' => 'array',
             'administrasi_concentrations' => 'array',
+            'administrasi_years' => 'array',
         ];
     }
 
@@ -688,6 +689,25 @@ class SiteSetting extends Model
         }
 
         return SkripsiMonitoring::DEFAULT_CONCENTRATIONS;
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function resolvedAdministrasiYears(): array
+    {
+        $stored = $this->getAttribute('administrasi_years');
+        if (! is_array($stored)) {
+            return [];
+        }
+
+        return collect($stored)
+            ->map(static fn (mixed $v): string => trim((string) $v))
+            ->filter(static fn (string $v): bool => preg_match('/^\d{4}$/', $v) === 1)
+            ->unique()
+            ->sortByDesc(static fn (string $y): string => $y, SORT_NATURAL)
+            ->values()
+            ->all();
     }
 
     public function resolvedAdministrasiSignerName(): string

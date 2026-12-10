@@ -395,12 +395,19 @@
             </nav>
 
             {{-- Pemilih Tahun Monitoring Skripsi --}}
-            <div id="monitoringYearBar" class="no-print bg-white border border-slate-200 rounded-2xl px-4 py-3 shadow-xs flex flex-wrap items-center justify-between gap-3">
-                <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-xs font-bold text-[#0B2A4A] mr-1"><i class="fa-regular fa-calendar mr-1 text-[#0070BA]"></i>Periode Monitoring:</span>
-                    <div id="yearFilterPills" class="flex flex-wrap gap-1.5"></div>
+            <div id="monitoringYearBar" class="no-print bg-white border border-slate-200 rounded-2xl px-4 py-3 shadow-xs space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-[#0B2A4A]"><i class="fa-regular fa-calendar mr-1 text-[#0070BA]"></i>Filter Tahun:</span>
+                        <select id="monitoringYearSelect" aria-label="Pilih Filter Tahun Monitoring" class="px-2.5 py-1.5 text-xs font-bold rounded-lg border border-slate-300 bg-white text-[#0B2A4A] outline-none"></select>
+                        <div id="yearFilterPills" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <input id="newYearInput" type="number" min="2000" max="2100" placeholder="Tahun (mis. 2025)" class="w-32 px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 outline-none focus:border-[#0070BA]">
+                        <button type="button" id="addYearBtn" class="px-3 py-1.5 rounded-lg bg-[#0B2A4A] hover:bg-[#0070BA] text-white text-xs font-bold transition whitespace-nowrap">+ Tambah Tahun</button>
+                    </div>
                 </div>
-                <span id="activeYearLabel" class="text-[11px] font-semibold text-slate-500">Menampilkan Rekap Seluruh Tahun</span>
+                <div id="activeYearLabel" class="text-[11px] font-semibold text-slate-500">Menampilkan Rekap: Seluruh Tahun</div>
             </div>
 
             {{-- 1. Dashboard --}}
@@ -421,6 +428,28 @@
                     <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
                         <small class="block text-xs text-slate-500 font-medium mb-1">Validasi kelulusan</small>
                         <strong id="mLulus" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">0</strong>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="text-base font-bold text-[#0B2A4A] font-heading">Rekap Monitoring per Tahun &amp; Seluruh Tahun</h2>
+                        <span class="text-[11px] text-slate-500">Klik baris tahun untuk memfilter Dashboard, Data Mahasiswa, dan Rekap Dosen</span>
+                    </div>
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 text-[#0B2A4A] text-xs font-bold border-b border-slate-200">
+                                    <th class="px-3 py-2.5">Tahun</th>
+                                    <th class="px-3 py-2.5 text-right">Mahasiswa</th>
+                                    <th class="px-3 py-2.5 text-right">Penugasan Bimbingan</th>
+                                    <th class="px-3 py-2.5 text-right">Penugasan Pengujian</th>
+                                    <th class="px-3 py-2.5 text-right">Validasi Kelulusan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboardYearSummary" class="divide-y divide-slate-100 text-xs"></tbody>
+                            <tfoot id="dashboardYearTotal" class="bg-[#eaf1f8] text-[#0B2A4A] text-xs font-bold border-t border-slate-200"></tfoot>
+                        </table>
                     </div>
                 </div>
 
@@ -464,28 +493,6 @@
                                 <tbody id="angkatanSummary" class="divide-y divide-slate-100 text-xs"></tbody>
                             </table>
                         </div>
-                    </div>
-                </div>
-
-                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h2 class="text-base font-bold text-[#0B2A4A] font-heading">Rekap Monitoring per Tahun &amp; Seluruh Tahun</h2>
-                        <span class="text-[11px] text-slate-500">Klik baris tahun untuk memfilter tampilan dashboard, data, dan beban dosen</span>
-                    </div>
-                    <div class="overflow-x-auto border border-slate-200 rounded-xl">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="bg-slate-50 text-[#0B2A4A] text-xs font-bold border-b border-slate-200">
-                                    <th class="px-3 py-2.5">Tahun</th>
-                                    <th class="px-3 py-2.5 text-right">Mahasiswa</th>
-                                    <th class="px-3 py-2.5 text-right">Penugasan Bimbingan</th>
-                                    <th class="px-3 py-2.5 text-right">Penugasan Pengujian</th>
-                                    <th class="px-3 py-2.5 text-right">Validasi Kelulusan</th>
-                                </tr>
-                            </thead>
-                            <tbody id="dashboardYearSummary" class="divide-y divide-slate-100 text-xs"></tbody>
-                            <tfoot id="dashboardYearTotal" class="bg-[#eaf1f8] text-[#0B2A4A] text-xs font-bold border-t border-slate-200"></tfoot>
-                        </table>
                     </div>
                 </div>
             </section>
@@ -624,6 +631,19 @@
 
             {{-- 3. Rekap Dosen --}}
             <section id="rekap" class="hidden space-y-4">
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-base font-bold text-[#0B2A4A] font-heading">Rekap Monitoring Masing-Masing Tahun &amp; Seluruh Tahun</h2>
+                            <p class="text-xs text-slate-500">Klik kartu tahun atau pilih filter di bawah untuk melihat rekap bimbingan &amp; pengujian per tahun maupun gabungan seluruh tahun.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="rekapYearSelect" aria-label="Filter Tahun Rekap Dosen" class="px-3 py-1.5 text-xs font-bold rounded-lg border border-slate-300 bg-white text-[#0B2A4A] outline-none"></select>
+                            <button type="button" id="exportRekapCsv" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-[#0B2A4A] text-xs font-bold transition">Ekspor Rekap CSV</button>
+                        </div>
+                    </div>
+                    <div id="rekapYearCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+                </div>
                 <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-3">
                     <h2 class="text-base font-bold text-[#0B2A4A] font-heading">Grafik Beban Bimbingan dan Pengujian Dosen <span id="rekapChartPeriod" class="text-xs font-semibold text-[#0070BA]"></span></h2>
                     <p class="text-xs text-slate-500">Grafik membandingkan jumlah bimbingan dan pengujian untuk setiap dosen. Biru = bimbingan; oranye = pengujian.</p>
@@ -1014,6 +1034,7 @@
                 students: @json($students),
                 lecturers: @json($lecturers),
                 concentrations: @json($concentrations),
+                years: @json($years),
                 statuses: @json($statuses),
             };
             let savedSurats = @json($savedSurats);
@@ -1077,8 +1098,9 @@
             function availableYears() {
                 return [...new Set([
                     CURRENT_YEAR,
+                    ...(Array.isArray(db.years) ? db.years : []),
                     ...db.students.map((x) => studentTahun(x)),
-                ])].filter(Boolean).sort((a, b) => b.localeCompare(a, 'id', { numeric: true }));
+                ].map((y) => String(y).trim()))].filter((y) => /^\d{4}$/.test(y)).sort((a, b) => b.localeCompare(a, 'id', { numeric: true }));
             }
 
             function monitoringStudents(year = activeMonitoringYear) {
@@ -1115,12 +1137,19 @@
                 }
                 const pills = [
                     { key: 'ALL', label: `Seluruh Tahun (${db.students.length})` },
-                    ...years.map((y) => ({ key: y, label: `${y} (${db.students.filter((s) => studentTahun(s) === y).length})` })),
+                    ...years.map((y) => ({ key: y, label: `Tahun ${y} (${db.students.filter((s) => studentTahun(s) === y).length})` })),
                 ];
                 document.getElementById('yearFilterPills').innerHTML = pills.map((p) => {
                     const active = activeMonitoringYear === p.key;
                     return `<button type="button" onclick="setMonitoringYear('${esc(p.key)}')" class="px-3 py-1.5 rounded-lg border text-xs font-bold transition ${active ? 'bg-[#0070BA] text-white border-[#0070BA] shadow-xs' : 'bg-slate-50 text-[#0B2A4A] border-slate-200 hover:border-[#0070BA]'}">${esc(p.label)}</button>`;
                 }).join('');
+
+                ['monitoringYearSelect', 'rekapYearSelect'].forEach((id) => {
+                    const sel = document.getElementById(id);
+                    if (!sel) return;
+                    sel.innerHTML = `<option value="ALL">Seluruh Tahun (${db.students.length})</option>` + years.map((y) => `<option value="${esc(y)}">Tahun ${esc(y)} (${db.students.filter((s) => studentTahun(s) === y).length})</option>`).join('');
+                    sel.value = activeMonitoringYear;
+                });
 
                 const labelEl = document.getElementById('activeYearLabel');
                 if (labelEl) {
@@ -1380,6 +1409,20 @@
                 const years = availableYears();
                 const yearSummaries = years.map((y) => ({ year: y, ...computeYearRecap(monitoringStudents(y)) }));
                 const allSummary = computeYearRecap(db.students);
+
+                const yearCardsEl = document.getElementById('rekapYearCards');
+                if (yearCardsEl) {
+                    yearCardsEl.innerHTML = [
+                        `<button type="button" onclick="setMonitoringYear('ALL')" class="text-left rounded-xl p-3.5 border transition ${activeMonitoringYear === 'ALL' ? 'bg-[#0B2A4A] text-white border-[#0B2A4A] shadow-sm' : 'bg-slate-50 text-[#0B2A4A] border-slate-200 hover:border-[#0070BA]'}">
+                            <div class="flex items-center justify-between"><span class="text-xs font-bold">Seluruh Tahun</span><span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${activeMonitoringYear === 'ALL' ? 'bg-amber-400 text-[#0B2A4A]' : 'bg-white text-[#0B2A4A]'}">${allSummary.total} Mhs</span></div>
+                            <div class="text-[11px] mt-2 ${activeMonitoringYear === 'ALL' ? 'text-slate-200' : 'text-slate-600'}">Bimbingan: <b>${allSummary.b}</b> &bull; Ujian: <b>${allSummary.u}</b> &bull; Lulus: <b>${allSummary.lulus}</b></div>
+                        </button>`,
+                        ...yearSummaries.map((r) => `<button type="button" onclick="setMonitoringYear('${esc(r.year)}')" class="text-left rounded-xl p-3.5 border transition ${activeMonitoringYear === r.year ? 'bg-[#0070BA] text-white border-[#0070BA] shadow-sm' : 'bg-white text-[#0B2A4A] border-slate-200 hover:border-[#0070BA]'}">
+                            <div class="flex items-center justify-between"><span class="text-xs font-bold">Tahun ${esc(r.year)}</span><span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${activeMonitoringYear === r.year ? 'bg-white/20 text-white' : 'bg-slate-100 text-[#0B2A4A]'}">${r.total} Mhs</span></div>
+                            <div class="text-[11px] mt-2 ${activeMonitoringYear === r.year ? 'text-blue-50' : 'text-slate-600'}">Bimbingan: <b>${r.b}</b> &bull; Ujian: <b>${r.u}</b> &bull; Lulus: <b>${r.lulus}</b></div>
+                        </button>`),
+                    ].join('');
+                }
 
                 const yearSummaryEl = document.getElementById('rekapYearSummaryRows');
                 if (yearSummaryEl) {
@@ -2200,8 +2243,37 @@
 
             document.getElementById('save').onclick = saveStudent;
             document.getElementById('clear').onclick = clearForm;
-            document.getElementById('filterTahun')?.addEventListener('change', (e) => {
-                setMonitoringYear(e.target.value || 'ALL');
+            ['filterTahun', 'monitoringYearSelect', 'rekapYearSelect'].forEach((id) => {
+                document.getElementById(id)?.addEventListener('change', (e) => {
+                    setMonitoringYear(e.target.value || 'ALL');
+                });
+            });
+            document.getElementById('addYearBtn')?.addEventListener('click', async () => {
+                if (!CAN_MANAGE_DB) { requireAdminNotice(); return; }
+                const newYear = val('newYearInput');
+                if (!/^\d{4}$/.test(newYear)) {
+                    alert('Masukkan tahun 4 digit (contoh: 2025 atau 2027).');
+                    return;
+                }
+                const nextYears = [...new Set([...availableYears(), newYear])];
+                try {
+                    const res = await apiRequest(ENDPOINTS.referensiSave, 'POST', { years: nextYears });
+                    if (Array.isArray(res.years)) db.years = res.years;
+                    document.getElementById('newYearInput').value = '';
+                    setMonitoringYear(newYear);
+                    toast(`Tahun monitoring ${newYear} ditambahkan.`);
+                } catch (e) {
+                    alert(e.message);
+                }
+            });
+            document.getElementById('exportRekapCsv')?.addEventListener('click', () => {
+                const scopedStudents = monitoringStudents();
+                const labels = ['No.', 'Nama Dosen', 'Pembimbing 1', 'Pembimbing 2', 'Total Bimbingan', 'Penguji 1', 'Penguji 2', 'Total Ujian', 'Total Penugasan'];
+                const stats = db.lecturers.map((n) => ({ name: n, ...lecturerStats(n, scopedStudents) })).sort((a, b) => b.total - a.total);
+                const rows = stats.map((s, i) => [i + 1, s.name, s.p1, s.p2, s.b, s.u1, s.u2, s.u, s.total]);
+                const csv = [labels, ...rows].map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\r\n');
+                const suffix = activeMonitoringYear === 'ALL' ? 'Seluruh_Tahun' : `Tahun_${activeMonitoringYear}`;
+                download(`Rekap_Beban_Dosen_${suffix}.csv`, `\ufeff${csv}`, 'text/csv;charset=utf-8');
             });
             ['search', 'filterStatus', 'filterConc', 'filterAngkatan', 'sortAngkatan'].forEach((id) => {
                 const el = document.getElementById(id);

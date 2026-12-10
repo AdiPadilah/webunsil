@@ -96,25 +96,38 @@ class SkripsiMonitoring extends Model
     }
 
     /**
-     * @return array<string, string>
+     * @return list<string>
      */
-    public static function yearOptions(): array
+    public static function yearList(): array
     {
         $currentYear = now()->format('Y');
-        $years = self::query()
+        $savedYears = SiteSetting::current()->resolvedAdministrasiYears();
+        $recordYears = self::query()
             ->whereNotNull('tahun')
             ->where('tahun', '!=', '')
             ->distinct()
             ->pluck('tahun')
-            ->push($currentYear)
+            ->all();
+
+        $years = collect(array_merge([$currentYear], $savedYears, $recordYears))
             ->map(static fn (mixed $y): string => trim((string) $y))
-            ->filter()
+            ->filter(static fn (string $y): bool => preg_match('/^\d{4}$/', $y) === 1)
             ->unique()
             ->sortByDesc(static fn (string $y): string => $y, SORT_NATURAL)
             ->values()
             ->all();
 
-        return $years === [] ? [$currentYear => $currentYear] : array_combine($years, $years);
+        return $years === [] ? [$currentYear] : $years;
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public static function yearOptions(): array
+    {
+        $years = self::yearList();
+
+        return array_combine($years, $years);
     }
 
     /**
@@ -160,10 +173,12 @@ class SkripsiMonitoring extends Model
      * @param  ?array<int, string>  $concentrations
      * @param  array<string, string>  $lecturerRenames
      * @param  array<string, string>  $concentrationRenames
+     * @param  ?array<int, string>  $years
      * @return array{
      *     students: list<array<string, int|string>>,
      *     lecturers: list<string>,
      *     concentrations: list<string>,
+     *     years: list<string>,
      *     default_signer: string
      * }
      */
@@ -172,8 +187,9 @@ class SkripsiMonitoring extends Model
         ?array $concentrations = null,
         array $lecturerRenames = [],
         array $concentrationRenames = [],
+        ?array $years = null,
     ): array {
-        DB::transaction(function () use ($lecturers, $concentrations, $lecturerRenames, $concentrationRenames): void {
+        DB::transaction(function () use ($lecturers, $concentrations, $lecturerRenames, $concentrationRenames, $years): void {
             $setting = SiteSetting::current();
             $updates = [];
             $resolvedLecturerRenames = [];
@@ -194,6 +210,16 @@ class SkripsiMonitoring extends Model
                 }
                 $resolvedConcRenames = self::resolveReferensiRenames($oldConcentrations, $cleanConcentrations, $concentrationRenames);
                 $updates['administrasi_concentrations'] = $cleanConcentrations;
+            }
+
+            if ($years !== null) {
+                $updates['administrasi_years'] = collect($years)
+                    ->map(static fn (mixed $y): string => trim((string) $y))
+                    ->filter(static fn (string $y): bool => preg_match('/^\d{4}$/', $y) === 1)
+                    ->unique()
+                    ->sortByDesc(static fn (string $y): string => $y, SORT_NATURAL)
+                    ->values()
+                    ->all();
             }
 
             if ($updates !== []) {
@@ -250,6 +276,7 @@ class SkripsiMonitoring extends Model
             'students' => self::serializeAllForAdministrasi(),
             'lecturers' => $freshSetting->resolvedAdministrasiLecturers(),
             'concentrations' => $freshSetting->resolvedAdministrasiConcentrations(),
+            'years' => self::yearList(),
             'default_signer' => $freshSetting->resolvedAdministrasiSignerName(),
         ];
     }

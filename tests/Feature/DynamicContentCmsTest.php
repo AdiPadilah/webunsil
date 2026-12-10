@@ -3540,7 +3540,10 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Budi Santoso')
             ->assertSee('227011099')
             ->assertSee('height: 24mm;', false)
-            ->assertSee('Periode Monitoring:')
+            ->assertSee('Filter Tahun:')
+            ->assertSee('Tambah Tahun')
+            ->assertSee('Ekspor Rekap CSV')
+            ->assertSee('rekapYearCards', false)
             ->assertSee('Rekap Monitoring per Tahun')
             ->assertSee('Perbandingan Beban Dosen per Tahun')
             ->assertDontSee('Tersinkron Admin DB')
@@ -3595,6 +3598,12 @@ class DynamicContentCmsTest extends TestCase
                 'Geoteknik',
                 'Rekayasa Pesisir',
             ],
+            'years' => [
+                '2024',
+                '2025',
+                '2026',
+                '2027',
+            ],
         ])->assertOk();
 
         $this->assertSame([
@@ -3607,6 +3616,12 @@ class DynamicContentCmsTest extends TestCase
             'Geoteknik',
             'Rekayasa Pesisir',
         ], $refResponse->json('concentrations'));
+        $this->assertSame([
+            '2027',
+            '2026',
+            '2025',
+            '2024',
+        ], $refResponse->json('years'));
 
         $webStudent->refresh();
         $this->assertSame('Dr. Referensi Terbarui, S.T., M.T.', $webStudent->pembimbing_1);

@@ -132,6 +132,7 @@ class AdministrasiController extends Controller
                 'students' => $students,
                 'lecturers' => $lecturers,
                 'concentrations' => $concentrations,
+                'years' => SkripsiMonitoring::yearList(),
                 'statuses' => $statuses,
                 'savedSurats' => $savedSurats,
                 'initialSurat' => $initialSurat,
@@ -211,6 +212,8 @@ class AdministrasiController extends Controller
             'lecturers.*' => ['string', 'max:255'],
             'concentrations' => ['nullable', 'array'],
             'concentrations.*' => ['string', 'max:100'],
+            'years' => ['nullable', 'array'],
+            'years.*' => ['string', 'max:10'],
             'lecturer_renames' => ['nullable', 'array'],
             'lecturer_renames.*' => ['string', 'max:255'],
             'concentration_renames' => ['nullable', 'array'],
@@ -222,6 +225,7 @@ class AdministrasiController extends Controller
             concentrations: array_key_exists('concentrations', $data) ? ($data['concentrations'] ?? []) : null,
             lecturerRenames: $data['lecturer_renames'] ?? [],
             concentrationRenames: $data['concentration_renames'] ?? [],
+            years: array_key_exists('years', $data) ? ($data['years'] ?? []) : null,
         ));
     }
 
