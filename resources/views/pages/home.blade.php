@@ -133,13 +133,18 @@
                                 @endphp
                                 <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-200 bg-white group reveal reveal-delay-{{ ($cardIndex % 3) + 1 }} hover-lift">
                                     <div class="h-44 overflow-hidden bg-slate-100">
-                                        <img src="{{ $cardPhoto }}" alt="{{ $card['judul'] }}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ $fallbackSrc }}'">
+                                        @php
+                                            $prodiObjectPos = str_contains($cardPhoto, 'fahmi')
+                                                ? 'object-[center_20%]'
+                                                : (str_contains($cardPhoto, 'auditorium-group') ? 'object-[center_62%]' : (str_contains($cardPhoto, 'raka') ? 'object-[center_20%]' : 'object-center'));
+                                        @endphp
+                                        <img src="{{ $cardPhoto }}" alt="{{ $card['judul'] }}" loading="lazy" decoding="async" class="w-full h-full object-cover {{ $prodiObjectPos }} group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ $fallbackSrc }}'">
                                     </div>
                                     <div class="p-4">
                                         <h3 class="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0070BA] transition-colors">
                                             {{ $card['judul'] }}
                                         </h3>
-                                        <p class="text-xs text-slate-500 mt-1.5 line-clamp-3 leading-relaxed">
+                                        <p class="text-xs text-slate-500 mt-1.5 line-clamp-4 leading-relaxed">
                                             {{ $card['deskripsi'] ?? '' }}
                                         </p>
                                         <a href="{{ $cardHref }}" class="inline-block text-xs font-semibold text-[#0070BA] hover:underline mt-3">
@@ -175,12 +180,7 @@
                                 @endphp
                                 <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-200 bg-white group reveal reveal-delay-{{ ($kegIndex % 3) + 1 }} hover-lift">
                                     <div class="h-44 overflow-hidden bg-slate-100">
-                                        @php
-                                            $kegObjectPos = str_contains($kegPhoto, 'fahmi')
-                                                ? 'object-[center_25%]'
-                                                : (str_contains($kegPhoto, 'auditorium-group') ? 'object-[center_62%]' : 'object-center');
-                                        @endphp
-                                        <img src="{{ $kegPhoto }}" alt="{{ $card['judul'] }}" loading="lazy" decoding="async" class="w-full h-full object-cover {{ $kegObjectPos }} group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ $kegFallbackSrc }}'">
+                                        <img src="{{ $kegPhoto }}" alt="{{ $card['judul'] }}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ $kegFallbackSrc }}'">
                                     </div>
                                     <div class="p-4">
                                         @if ($kegTanggal !== '')
