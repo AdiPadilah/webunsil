@@ -3337,13 +3337,15 @@ class DynamicContentCmsTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('Fakultas Teknik UNSIL Tasikmalaya')
-            ->assertSee('Fahmi Rahmat Amanulloh')
+            ->assertSeeInOrder([
+                'Kerja Sama Beasiswa Taiwan (NCKU)',
+                'Fahmi Rahmat Amanulloh',
+                'Muhammad Raka El Ghifari',
+            ])
             ->assertSee('Pecahkan Rekor Tembus 3 Jurnal Internasional dan 2 Nasional di Semester 7.')
-            ->assertSee('Kerja Sama Beasiswa Taiwan (NCKU)')
             ->assertSee('Teknik Sipil Unsil Buka Peluang Kerja Sama Beasiswa S2 dan S3 Luar Negeri dengan Kampus Top Taiwan (National Cheng Kung University)')
-            ->assertSee('Muhammad Raka El Ghifari')
-            ->assertSee('images/unsil-fahmi-rahmat.jpeg', false)
             ->assertSee('images/seminar-taiwan-auditorium-group.jpg', false)
+            ->assertSee('images/unsil-fahmi-rahmat.jpeg', false)
             ->assertSee('images/unsil-raka-kabar-tasikmalaya.jpg', false)
             ->assertSee('/prestasi-mahasiswa', false)
             ->assertDontSee('images/ami-lpmpp-2026/foto-1.jpg', false)

@@ -149,17 +149,17 @@ class SiteSetting extends Model
             'hero_deskripsi' => 'Mengembangkan ilmu pengetahuan, teknologi, dan inovasi untuk menjawab tantangan di bidang infrastruktur, teknologi, dan lingkungan. Menghadirkan gagasan, penelitian, dan karya rekayasa yang mendorong terciptanya infrastruktur yang tangguh, cerdas, dan berkelanjutan.',
             'home_prodi_cards' => [
                 [
-                    'judul' => 'Fahmi Rahmat Amanulloh',
-                    'deskripsi' => '“Mahasiswa Ajaib” dari UNSIL: Fahmi Rahmat Amanulloh Pecahkan Rekor Tembus 3 Jurnal Internasional dan 2 Nasional di Semester 7.',
-                    'foto' => 'images/unsil-fahmi-rahmat.jpeg',
-                    'fallback' => 'images/unsil-fahmi-rahmat.jpeg',
-                    'tautan_url' => '/prestasi-mahasiswa',
-                ],
-                [
                     'judul' => 'Kerja Sama Beasiswa Taiwan (NCKU)',
                     'deskripsi' => 'Teknik Sipil Unsil Buka Peluang Kerja Sama Beasiswa S2 dan S3 Luar Negeri dengan Kampus Top Taiwan (National Cheng Kung University)',
                     'foto' => 'images/seminar-taiwan-auditorium-group.jpg',
                     'fallback' => 'images/seminar-taiwan-cover.jpg',
+                    'tautan_url' => '/prestasi-mahasiswa',
+                ],
+                [
+                    'judul' => 'Fahmi Rahmat Amanulloh',
+                    'deskripsi' => '“Mahasiswa Ajaib” dari UNSIL: Fahmi Rahmat Amanulloh Pecahkan Rekor Tembus 3 Jurnal Internasional dan 2 Nasional di Semester 7.',
+                    'foto' => 'images/unsil-fahmi-rahmat.jpeg',
+                    'fallback' => 'images/unsil-fahmi-rahmat.jpeg',
                     'tautan_url' => '/prestasi-mahasiswa',
                 ],
                 [
