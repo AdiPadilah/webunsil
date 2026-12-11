@@ -182,8 +182,8 @@ class SiteSetting extends Model
                 [
                     'tanggal' => '4 Desember 2026',
                     'judul' => 'Duta Pengabdian kepada Masyarakat KKN UNSIL',
-                    'deskripsi' => 'Ilmu yang didapat di bangku kuliah dipraktikkan di kehidupan nyata bersama warga. Mahasiswa bersemangat mengabdi ke masyarakat di lokasi KKN.',
-                    'foto' => 'images/kkn-2026/dpl-sukabakti-sriwanto.jpg',
+                    'deskripsi' => 'Kuliah Kerja Nyata (KKN) adalah momen termanis mempraktikkan ilmu di tengah warga. Selamat bertugas Duta Pengabdian, mengaumlah seperti Macan Siliwangi!',
+                    'foto' => 'images/kkn-2026/poster.jpg',
                     'fallback' => 'images/kkn-2026/foto-bimbingan-1.jpg',
                     'tautan_url' => '/kkn',
                 ],
