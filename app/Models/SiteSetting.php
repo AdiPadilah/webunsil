@@ -163,7 +163,7 @@ class SiteSetting extends Model
                     'tautan_url' => '/prestasi-mahasiswa',
                 ],
                 [
-                    'judul' => 'Muhammad Raka El Ghifari, lulusan Teknik Sipil UNSIL, menembus dua jurnal internasional bereputasi Scopus dan satu artikel SINTA.',
+                    'judul' => 'Muhammad Raka El Ghifari, Lulusan Teknik Sipil UNSIL, Menembus 2 Jurnal Internasional Bereputasi Scopus dan Satu Artikel SINTA.',
                     'deskripsi' => '',
                     'foto' => 'images/unsil-raka-kabar-tasikmalaya.jpg',
                     'fallback' => 'images/unsil-muhammad-raka.jpeg',
