@@ -120,7 +120,7 @@
                     
                     <div class="reveal">
                         <h2 class="text-2xl sm:text-3xl font-bold text-[#0B2A4A] font-heading mb-5">
-                            Program Studi Teknik Sipil
+                            Sorotan Utama
                         </h2>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">

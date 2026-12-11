@@ -183,6 +183,7 @@ class DynamicContentCmsTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('Program Studi Teknik Sipil')
+            ->assertSee('Sorotan Utama')
             ->assertSee('Civil National Expo 2027')
             ->assertDontSee(route('kerja-praktik'), false)
             ->assertSee(route('ruang-komunal-mahasiswa'), false)
