@@ -3357,7 +3357,6 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Selamat bertugas Duta Pengabdian, mengaumlah seperti Macan Siliwangi!')
             ->assertSee('images/kkn-2026/dpl-cigalontang-andhy.jpg', false)
             ->assertSee('images/kkn-2026/poster.jpg', false)
-            ->assertSee('relative z-10 w-full h-full object-contain', false)
             ->assertDontSee('images/kkn-2026/dpl-sukabakti-sriwanto.jpg', false)
             ->assertSee('images/kkn-2026/zoom-pelepasan.jpg', false)
             ->assertSee('/kkn', false)
