@@ -80,31 +80,8 @@
                 </div>
             </div>
 
-            {{-- Stepper Kartu Fase --}}
-            <div class="grid grid-cols-1 {{ $sections->count() === 4 ? 'sm:grid-cols-2 xl:grid-cols-4' : 'md:grid-cols-3' }} gap-3.5 mt-6">
-                @foreach ($sections as $section)
-                    <button type="button"
-                            data-phase-card="{{ $section['kode'] }}"
-                            class="text-left group rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50/60 hover:border-blue-300 p-4 transition flex items-start gap-3">
-                        <span class="w-8 h-8 rounded-lg bg-[#0B2A4A] text-amber-400 font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-[#0070BA] group-hover:text-white transition">
-                            {{ $section['kode'] }}
-                        </span>
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-2 text-[11px] font-bold text-[#0070BA]">
-                                <span>{{ $section['rentang'] }}</span>
-                                <span class="text-slate-300">&bull;</span>
-                                <span>{{ count($section['steps']) }} Tahap</span>
-                            </div>
-                            <p class="text-xs sm:text-[13px] font-bold text-slate-900 font-heading leading-snug mt-0.5">
-                                {{ $section['judul'] }}
-                            </p>
-                        </div>
-                    </button>
-                @endforeach
-            </div>
-
             {{-- Filter Bar --}}
-            <div class="mt-6 pt-5 border-t border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="pt-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="tablist" aria-label="Filter bagian alur">
                     <button type="button"
                             data-phase-filter="all"
@@ -330,7 +307,6 @@
     document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('[data-alur-root]').forEach((root) => {
             const filterButtons = root.querySelectorAll('[data-phase-filter]');
-            const phaseCards = root.querySelectorAll('[data-phase-card]');
             const phaseGroups = root.querySelectorAll('[data-phase-group]');
             const searchInput = root.querySelector('[data-alur-search]');
             const emptyState = root.querySelector('[data-alur-empty]');
@@ -387,17 +363,6 @@
             filterButtons.forEach((btn) => {
                 btn.addEventListener('click', () => {
                     setActivePhase(btn.getAttribute('data-phase-filter') || 'all');
-                });
-            });
-
-            phaseCards.forEach((card) => {
-                card.addEventListener('click', () => {
-                    const code = card.getAttribute('data-phase-card') || 'all';
-                    setActivePhase(activePhase === code ? 'all' : code);
-                    const target = root.querySelector(`[data-phase-group="${code}"]`);
-                    if (target && activePhase === code) {
-                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
                 });
             });
 
