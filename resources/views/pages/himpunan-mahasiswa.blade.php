@@ -86,7 +86,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-6 border-b border-slate-200">
                     <div>
                         <span class="text-xs text-[#0070BA] font-semibold uppercase tracking-wider block">
-                            Liputan Resmi unsil.ac.id
+                            Liputan &amp; Dokumentasi Resmi
                         </span>
                         <h2 class="text-2xl sm:text-3xl font-bold text-[#0B2A4A] font-heading mt-1">
                             Aktivitas Himpunan Mahasiswa Sipil (HMS)
@@ -105,6 +105,9 @@
                 @if(($hmsActivities ?? collect())->isNotEmpty())
                     <div class="divide-y divide-slate-200">
                         @foreach($hmsActivities as $activity)
+                            @php
+                                $isInstagramSource = str_contains(strtolower((string) $activity->tautan_url), 'instagram.com');
+                            @endphp
                             <article class="py-10 lg:py-12 first:pt-0 last:pb-0 group">
                                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
                                     <div class="lg:col-span-7 flex flex-col items-start">
@@ -117,26 +120,29 @@
                                             {{ $activity->judul }}
                                         </h3>
                                         <p class="text-xs sm:text-sm font-medium text-slate-500 mb-3">
-                                            Himpunan Mahasiswa Sipil (HMS) FT UNSIL • Sumber: Website Resmi UNSIL
+                                            Himpunan Mahasiswa Sipil (HMS) FT UNSIL • Sumber: {{ $isInstagramSource ? 'Instagram (@sipilunsil)' : 'Website Resmi UNSIL' }}
                                         </p>
-                                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6 text-justify sm:text-left">
-                                            {{ $activity->ringkasan }}
-                                        </p>
+                                        <p class="whitespace-pre-line text-slate-600 text-sm sm:text-base leading-relaxed mb-6 text-justify sm:text-left">{{ trim((string) $activity->ringkasan) }}</p>
                                         @if(filled($activity->tautan_url))
                                             <div class="flex flex-wrap items-center gap-3">
                                                 <a href="{{ $activity->tautan_url }}"
                                                    target="_blank"
                                                    rel="noopener noreferrer"
                                                    class="inline-flex items-center justify-center gap-2 bg-[#0070BA] hover:bg-[#005a96] text-white font-semibold px-8 py-3 rounded-full text-sm shadow-sm hover:shadow transition">
-                                                    <span>{{ $activity->tautan_label ?: 'Baca di Website UNSIL' }}</span>
+                                                    <span>{{ $activity->tautan_label ?: ($isInstagramSource ? 'Lihat di Instagram' : 'Baca di Website UNSIL') }}</span>
                                                     <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
                                                 </a>
                                                 <a href="{{ $activity->tautan_url }}"
                                                    target="_blank"
                                                    rel="noopener noreferrer"
                                                    class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-[#0070BA] bg-slate-100 hover:bg-blue-50 px-3.5 py-2 rounded-full border border-slate-200 transition">
-                                                    <i class="fa-solid fa-newspaper text-[#0070BA]"></i>
-                                                    <span>Sumber: <strong class="text-slate-800">Website UNSIL</strong> (unsil.ac.id)</span>
+                                                    @if($isInstagramSource)
+                                                        <i class="fa-brands fa-instagram text-[#0070BA]"></i>
+                                                        <span>Sumber: <strong class="text-slate-800">Instagram</strong> (@sipilunsil)</span>
+                                                    @else
+                                                        <i class="fa-solid fa-newspaper text-[#0070BA]"></i>
+                                                        <span>Sumber: <strong class="text-slate-800">Website UNSIL</strong> (unsil.ac.id)</span>
+                                                    @endif
                                                 </a>
                                             </div>
                                         @endif
