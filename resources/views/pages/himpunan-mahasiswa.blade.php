@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Himpunan Mahasiswa (HMS) | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
+@section('title', 'Himpunan Mahasiswa Sipil (HMS) | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
 @section('meta_description', 'Profil Himpunan Mahasiswa Sipil (HMS) Fakultas Teknik Universitas Siliwangi: kegiatan SCIENCE, pengembangan kepemimpinan, pengabdian, dan prestasi mahasiswa.')
 
 @section('content')
@@ -18,13 +18,13 @@
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
                 <a href="{{ route('mahasiswa-alumni') }}" class="hover:underline text-slate-300 hover:text-amber-400 transition">Mahasiswa dan Alumni</a>
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
-                <span class="text-slate-200">Himpunan Mahasiswa (HMS)</span>
+                <span class="text-slate-200">Himpunan Mahasiswa Sipil (HMS)</span>
             </nav>
             <p class="text-[#0070BA] font-medium text-xs">
                 Organisasi Kemahasiswaan Program Studi
             </p>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white mt-1">
-                Himpunan Mahasiswa (HMS)
+                Himpunan Mahasiswa Sipil (HMS)
             </h1>
         </div>
     </section>

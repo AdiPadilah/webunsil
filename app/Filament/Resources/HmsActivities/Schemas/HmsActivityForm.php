@@ -18,7 +18,7 @@ class HmsActivityForm
     {
         return $schema->components([
             Section::make('Informasi Kegiatan / Video HMS')
-                ->description('Konten ini tampil langsung pada halaman Himpunan Mahasiswa (HMS).')
+                ->description('Konten ini tampil langsung pada halaman Himpunan Mahasiswa Sipil (HMS).')
                 ->schema([
                     Select::make('jenis')
                         ->label('Jenis Konten')

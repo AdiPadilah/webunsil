@@ -57,7 +57,7 @@
                     </div>
                     <div class="mt-6 pt-4 border-t border-slate-100">
                         <a href="{{ route('himpunan-mahasiswa') }}" class="text-xs font-semibold text-[#0070BA] hover:underline inline-flex items-center gap-1.5">
-                            <span>Buka Halaman Himpunan Mahasiswa (HMS)</span>
+                            <span>Buka Halaman Himpunan Mahasiswa Sipil (HMS)</span>
                             <i class="fa-solid fa-arrow-right text-[10px]"></i>
                         </a>
                     </div>

@@ -87,7 +87,7 @@ class HmsActivity extends Model
         return [
             [
                 'jenis' => self::JENIS_VIDEO,
-                'judul' => 'Sipil Apresiasi Jembatan Balsa',
+                'judul' => 'Prakaderisasi Utama HMS: Pembelajaran Desain Jembatan Balsa',
                 'tag' => 'Video Kegiatan • @hmsft_unsil',
                 'tanggal_label' => null,
                 'ringkasan' => 'Dokumentasi kegiatan Prakaderisasi Utama oleh Departemen Pengembangan Sumber Daya Mahasiswa (PSDM) HMS FT-UNSIL bersama Angkatan 2024. Mahasiswa merancang dan merakit model jembatan berbahan kayu balsa untuk menguji konsep struktur, gaya, kestabilan, ketelitian, dan efisiensi material.',

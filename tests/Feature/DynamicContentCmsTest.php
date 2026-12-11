@@ -1045,7 +1045,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee(route('filament.admin.resources.dokumentasi-kerja-praktiks.index'), false)
             ->assertSee('Informasi Proses Publikasi')
             ->assertSee(route('filament.admin.resources.proses-publikasis.index'), false)
-            ->assertSee('Himpunan Mahasiswa (HMS)')
+            ->assertSee('Himpunan Mahasiswa Sipil (HMS)')
             ->assertSee(route('filament.admin.resources.hms-activities.index'), false)
             ->assertSee('Kurikulum &amp; KBK', false)
             ->assertSee(route('filament.admin.resources.kurikulum-items.index'), false)
@@ -2823,7 +2823,7 @@ class DynamicContentCmsTest extends TestCase
             '/publikasi' => 'Publikasi',
             '/mahasiswa-alumni' => 'Mahasiswa dan Alumni',
             '/prestasi-mahasiswa' => 'Prestasi Mahasiswa',
-            '/himpunan-mahasiswa' => 'Himpunan Mahasiswa (HMS)',
+            '/himpunan-mahasiswa' => 'Himpunan Mahasiswa Sipil (HMS)',
             '/kkn' => 'Kuliah Kerja Nyata (KKN)',
             '/ikatan-alumni' => 'Ikatan Alumni',
         ];

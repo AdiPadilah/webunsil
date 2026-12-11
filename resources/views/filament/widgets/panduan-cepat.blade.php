@@ -147,7 +147,7 @@
             'color' => '#0f766e',
         ],
         [
-            'label' => 'Himpunan Mahasiswa (HMS)',
+            'label' => 'Himpunan Mahasiswa Sipil (HMS)',
             'sub' => 'Video & Aktivitas SCIENCE',
             'href' => HmsActivityResource::getUrl(),
             'icon' => Heroicon::OutlinedMegaphone,

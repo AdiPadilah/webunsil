@@ -19,11 +19,11 @@ class HmsActivityResource extends Resource
 {
     protected static ?string $model = HmsActivity::class;
 
-    protected static ?string $navigationLabel = 'Himpunan Mahasiswa (HMS)';
+    protected static ?string $navigationLabel = 'Himpunan Mahasiswa Sipil (HMS)';
 
     protected static ?string $modelLabel = 'Kegiatan HMS';
 
-    protected static ?string $pluralModelLabel = 'Himpunan Mahasiswa (HMS)';
+    protected static ?string $pluralModelLabel = 'Himpunan Mahasiswa Sipil (HMS)';
 
     protected static string | UnitEnum | null $navigationGroup = 'Publikasi & Informasi';
 
