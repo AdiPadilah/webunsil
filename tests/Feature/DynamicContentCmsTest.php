@@ -2964,7 +2964,7 @@ class DynamicContentCmsTest extends TestCase
 
         // 1. Default seeded Kurikulum & HMS records render cleanly
         $this->assertCount(5, KurikulumItem::all());
-        $this->assertCount(5, HmsActivity::all());
+        $this->assertCount(6, HmsActivity::all());
 
         $this->get('/himpunan-mahasiswa')
             ->assertOk()
