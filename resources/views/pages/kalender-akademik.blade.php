@@ -82,7 +82,7 @@
                                     Dokumen Kalender Akademik
                                 </h2>
                                 <p class="text-xs text-slate-500 mt-0.5">
-                                    Tahun akademik aktif di bagian atas, gunakan filter untuk arsip tahun sebelumnya.
+                                    Tahun akademik aktif berada di bagian paling atas. Gunakan filter untuk arsip tahun sebelumnya.
                                 </p>
                             </div>
                             <div class="shrink-0">

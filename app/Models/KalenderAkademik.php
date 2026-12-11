@@ -251,7 +251,7 @@ class KalenderAkademik extends Model
                 'tahun_akademik' => null,
                 'judul' => 'Peraturan Rektor UNSIL Nomor 8 Tahun 2026 tentang Pedoman Akademik di Universitas Siliwangi',
                 'nomor_dokumen' => null,
-                'keterangan' => 'Ditetapkan 11 September 2026 (69 halaman, 22 Bab, 140 Pasal). Menggantikan Peraturan Rektor Nomor 7 dan Nomor 8 Tahun 2023.',
+                'keterangan' => 'Ditetapkan 11 September 2026 (69 halaman, 22 Bab, 140 Pasal).',
                 'status_label' => 'Berlaku',
                 'file_pdf' => 'documents/pedoman-akademik/peraturan-rektor-8-tahun-2026-pedoman-akademik-unsil.pdf',
                 'poster_image' => null,
