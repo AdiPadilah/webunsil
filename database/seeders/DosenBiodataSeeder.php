@@ -327,6 +327,7 @@ class DosenBiodataSeeder
                             ['judul' => 'Journal of Hydrology: Regional Studies', 'gambar' => 'images/jurnal/hydrology_regional_studies.jpg'],
                             ['judul' => 'Journal of Natural Hazards Research', 'gambar' => 'images/jurnal/natural_hazards_research.jpg'],
                             ['judul' => 'Journal of the Transactions on Maritime Science', 'gambar' => 'images/jurnal/toms_maritime_science.jpg'],
+                            ['judul' => 'Journal of Ocean Engineering and Science', 'gambar' => 'images/jurnal/ocean_engineering_and_science.jpg'],
                         ],
                     ],
                 ],
