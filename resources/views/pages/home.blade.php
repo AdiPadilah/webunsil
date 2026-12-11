@@ -139,7 +139,7 @@
                                         <h3 class="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0070BA] transition-colors">
                                             {{ $card['judul'] }}
                                         </h3>
-                                        <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
+                                        <p class="text-xs text-slate-500 mt-1.5 line-clamp-3 leading-relaxed">
                                             {{ $card['deskripsi'] ?? '' }}
                                         </p>
                                         <a href="{{ $cardHref }}" class="inline-block text-xs font-semibold text-[#0070BA] hover:underline mt-3">
@@ -164,7 +164,7 @@
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                        <div class="grid grid-cols-1 {{ count($kegiatanCards) === 4 ? 'sm:grid-cols-2' : 'sm:grid-cols-3' }} gap-5">
                             @foreach ($kegiatanCards as $kegIndex => $card)
                                 @php
                                     $kegPhoto = \App\Models\SiteSetting::resolvePublicUrl($card['foto'] ?? null) ?? asset($card['fallback'] ?? 'images/unsil-final-bridge-competition.jpeg');
@@ -175,7 +175,12 @@
                                 @endphp
                                 <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-200 bg-white group reveal reveal-delay-{{ ($kegIndex % 3) + 1 }} hover-lift">
                                     <div class="h-44 overflow-hidden bg-slate-100">
-                                        <img src="{{ $kegPhoto }}" alt="{{ $card['judul'] }}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ $kegFallbackSrc }}'">
+                                        @php
+                                            $kegObjectPos = str_contains($kegPhoto, 'fahmi')
+                                                ? 'object-[center_25%]'
+                                                : (str_contains($kegPhoto, 'auditorium-group') ? 'object-[center_62%]' : 'object-center');
+                                        @endphp
+                                        <img src="{{ $kegPhoto }}" alt="{{ $card['judul'] }}" loading="lazy" decoding="async" class="w-full h-full object-cover {{ $kegObjectPos }} group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ $kegFallbackSrc }}'">
                                     </div>
                                     <div class="p-4">
                                         @if ($kegTanggal !== '')
@@ -184,7 +189,7 @@
                                         <h3 class="text-sm font-bold text-slate-900 leading-snug {{ $kegTanggal !== '' ? 'mt-0.5 ' : '' }}group-hover:text-[#0070BA] transition-colors">
                                             {{ $card['judul'] }}
                                         </h3>
-                                        <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
+                                        <p class="text-xs text-slate-500 mt-1.5 line-clamp-3 leading-relaxed">
                                             {{ $card['deskripsi'] ?? '' }}
                                         </p>
                                         <a href="{{ $kegHref }}" class="inline-block text-xs font-semibold text-[#0070BA] hover:underline mt-3">
