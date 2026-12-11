@@ -22,5 +22,9 @@
         </div>
     </section>
 
-    @include('pages._panduan-list', ['halaman' => 'alur-skripsi'])
+    @include('pages._alur-workflow', ['workflow' => 'skripsi'])
+
+    @if (($items ?? collect())->isNotEmpty())
+        @include('pages._panduan-list', ['halaman' => 'alur-skripsi'])
+    @endif
 @endsection

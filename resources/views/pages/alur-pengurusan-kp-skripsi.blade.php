@@ -22,5 +22,52 @@
         </div>
     </section>
 
-    @include('pages._panduan-list', ['halaman' => 'alur-kp-skripsi'])
+    <section class="bg-slate-50 pt-8 pb-2 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center gap-2.5">
+            <button type="button"
+                    data-kp-skripsi-tab="kp"
+                    class="px-4 py-2 rounded-xl text-xs font-bold transition bg-[#0B2A4A] text-white shadow-xs">
+                Alur Pengurusan Kerja Praktik (13 Tahap)
+            </button>
+            <button type="button"
+                    data-kp-skripsi-tab="skripsi"
+                    class="px-4 py-2 rounded-xl text-xs font-bold transition bg-white text-slate-700 border border-slate-200 hover:border-blue-300 hover:text-[#0070BA]">
+                Alur Pengurusan Skripsi (21 Tahap)
+            </button>
+        </div>
+    </section>
+
+    <div data-kp-skripsi-panel="kp">
+        @include('pages._alur-workflow', ['workflow' => 'kerja_praktik'])
+    </div>
+
+    <div data-kp-skripsi-panel="skripsi" class="hidden">
+        @include('pages._alur-workflow', ['workflow' => 'skripsi'])
+    </div>
+
+    @if (($items ?? collect())->isNotEmpty())
+        @include('pages._panduan-list', ['halaman' => 'alur-kp-skripsi'])
+    @endif
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabButtons = document.querySelectorAll('[data-kp-skripsi-tab]');
+            const panels = document.querySelectorAll('[data-kp-skripsi-panel]');
+
+            tabButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const target = btn.getAttribute('data-kp-skripsi-tab');
+                    tabButtons.forEach((b) => {
+                        const active = b.getAttribute('data-kp-skripsi-tab') === target;
+                        b.className = active
+                            ? 'px-4 py-2 rounded-xl text-xs font-bold transition bg-[#0B2A4A] text-white shadow-xs'
+                            : 'px-4 py-2 rounded-xl text-xs font-bold transition bg-white text-slate-700 border border-slate-200 hover:border-blue-300 hover:text-[#0070BA]';
+                    });
+                    panels.forEach((panel) => {
+                        panel.classList.toggle('hidden', panel.getAttribute('data-kp-skripsi-panel') !== target);
+                    });
+                });
+            });
+        });
+    </script>
 @endsection
