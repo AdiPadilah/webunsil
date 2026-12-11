@@ -169,7 +169,7 @@ class DynamicContentCmsTest extends TestCase
             KemahasiswaanItemSeeder::class,
         ]);
 
-        $this->assertSame(17, Article::count());
+        $this->assertSame(18, Article::count());
         $this->assertSame(1, SiteSetting::count());
         $this->assertSame(37, Penelitian::count());
         $this->assertSame(12, Pengabdian::count());
@@ -183,7 +183,7 @@ class DynamicContentCmsTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('Program Studi Teknik Sipil')
-            ->assertSee('Workshop Penguatan Kurikulum')
+            ->assertSee('Civil National Expo 2027')
             ->assertDontSee(route('kerja-praktik'), false)
             ->assertSee(route('ruang-komunal-mahasiswa'), false)
             ->assertSee('Ruang Komunal Mahasiswa')
@@ -228,6 +228,7 @@ class DynamicContentCmsTest extends TestCase
 
         $beritaPage1 = $this->get('/berita')->assertOk();
         $beritaPage1->assertDontSee('Berita Sebelumnya');
+        $beritaPage1->assertSee('Civil National Expo 2027: Peluang Mahasiswa Teknik Sipil UNSIL Berkompetisi di Lomba Nasional Bidang Teknik Sipil');
         $beritaPage1->assertSee('UNSIL Lepas Peserta KKN Periode 1 T.A. 2026/2027 Secara Daring, Usung Tema Pemberdayaan Masyarakat Desa di Era Industri 4.0');
         $beritaPage1->assertSee('Audit Mutu Internal (AMI) Teknik Sipil oleh Lembaga Penjaminan Mutu dan Pengembangan Pelajaran (LPMPP) UNSIL');
         $beritaPage1->assertSee('Workshop Penguatan Kurikulum Teknik Sipil Berbasis Outcome-Based Education (OBE)');
@@ -241,7 +242,16 @@ class DynamicContentCmsTest extends TestCase
 
         $beritaPage3 = $this->get('/berita?page=3')->assertOk();
         $beritaPage3->assertSee('Tim Tirta Adhipermana Teknik Sipil UNSIL Menyabet Juara 1');
-        $this->assertSame(1, substr_count($beritaPage3->getContent(), '<article class="bg-white rounded-xl'));
+        $this->assertSame(2, substr_count($beritaPage3->getContent(), '<article class="bg-white rounded-xl'));
+
+        $this->get('/berita/detail/civil-national-expo-2027-lomba-nasional-teknik-sipil')
+            ->assertOk()
+            ->assertSee('Lomba Beton Nasional ke-31')
+            ->assertSee('Lomba Analisis Geoteknik')
+            ->assertSee('Lomba Analisis Transportasi')
+            ->assertSee('linktr.ee/civilnationalexpountar')
+            ->assertSee('Arib Putra Widodo')
+            ->assertSee('images/civil-national-expo-2027.jpg');
 
         $this->get('/berita/detail/peluncuran-kkn-unsil-periode-1-tahun-akademik-2026-2027')
             ->assertOk()
@@ -681,7 +691,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Seminar Nasional SCIENCE 2026 Himpunan Mahasiswa Sipil UNSIL Angkat Strategi Pembangunan Jalan Tol Berkelanjutan')
             ->assertSee('Babak Final National Bridge Design Competition dalam Ajang Bergengsi SCIENCE 2026');
 
-        $this->get('/berita?page=2')
+        $this->get('/berita?page=3')
             ->assertOk()
             ->assertSee('Kolaborasi Riset Teknik Sipil UNSIL dalam Penanganan Sedimentasi Segara Anakan');
 

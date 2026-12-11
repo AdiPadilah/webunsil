@@ -12,6 +12,7 @@ class ArticleSeeder extends Seeder
     public function run(): void
     {
         $articles = [
+            static::civilNationalExpo2027ArticleData(),
             static::kknPeluncuran2026ArticleData(),
             static::amiLpmppArticleData(),
             static::seminarJepang2026ArticleData(),
@@ -455,6 +456,51 @@ class ArticleSeeder extends Seeder
             'excerpt' => 'Program Beasiswa Studi Jepang bersama Mr. Yokoyama Arata (General Manager First Study Osaka, Japan) digelar di Gedung Auditorium Fakultas Teknik UNSIL pada Jumat, 25 September 2026.',
             'content' => $content . $galleryBlock,
             'published_at' => Carbon::parse('2026-09-25 14:00:00'),
+            'is_published' => true,
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function civilNationalExpo2027ArticleData(): array
+    {
+        $content = '<p>Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi (UNSIL) mengajak para mahasiswa untuk berpartisipasi aktif pada ajang kompetisi nasional <strong>Civil National Expo 2027</strong> &mdash; <em>Lomba Nasional Bidang Teknik Sipil</em> yang diselenggarakan bersama Universitas Tarumanagara (UNTAR) dan Ikatan Mahasiswa Sipil Tarumanagara (IMASTA).</p>'
+            . '<p>Melalui pengumuman resmi akun Instagram Teknik Sipil UNSIL (<strong>@sipilunsil</strong>) pada 10 Desember 2026, mahasiswa Teknik Sipil UNSIL diajak tidak hanya unggul di ruang kelas, tetapi juga membuktikan kapasitas keilmuan dan inovasi rekayasa sipil di panggung kompetisi tingkat nasional dengan membentuk tim beranggotakan maksimal tiga mahasiswa satu kampus serta memilih dosen pembimbing.</p>'
+            . '<div class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 my-6">'
+            . '<h3 class="text-base font-bold text-[#0B2A4A] mt-0 mb-3 flex items-center gap-2"><i class="fa-solid fa-trophy text-emerald-700"></i> Tiga Cabang Kompetisi &amp; Batas Pendaftaran</h3>'
+            . '<ul class="list-disc pl-5 space-y-2.5 text-sm text-slate-700 mb-0">'
+            . '<li><strong>Lomba Beton Nasional ke-31</strong><br>Tema: <em>Inovasi mix design beton mutu tinggi berbasis AI</em><br>Batas Pendaftaran: <strong>23 Januari 2027</strong></li>'
+            . '<li><strong>Lomba Analisis Geoteknik</strong><br>Tema: <em>Inovasi AI untuk fondasi, penurunan, dan stabilitas lereng</em><br>Batas Pendaftaran: <strong>17 Januari 2027</strong></li>'
+            . '<li><strong>Lomba Analisis Transportasi</strong><br>Tema: <em>Solusi transportasi umum berbasis Artificial Intelligence</em><br>Batas Pendaftaran: <strong>17 Februari 2027</strong></li>'
+            . '</ul>'
+            . '</div>'
+            . '<div class="rounded-2xl border border-slate-200 bg-white p-5 my-6 shadow-xs">'
+            . '<h3 class="text-base font-bold text-[#0B2A4A] mt-0 mb-3 flex items-center gap-2"><i class="fa-solid fa-calendar-check text-[#0070BA]"></i> Ketentuan Tim &amp; Informasi Pendaftaran</h3>'
+            . '<ul class="list-disc pl-5 space-y-2 text-sm text-slate-700 mb-0">'
+            . '<li><strong>Peserta:</strong> Mahasiswa aktif jenjang D3, D4, atau S1 Teknik Sipil.</li>'
+            . '<li><strong>Komposisi Tim:</strong> Maksimal 3 mahasiswa dalam satu tim (satu kampus) dengan bimbingan dosen Teknik Sipil UNSIL.</li>'
+            . '<li><strong>Final Seluruh Lomba:</strong> <strong>7 Mei 2027</strong>.</li>'
+            . '<li><strong>Panduan &amp; Pendaftaran:</strong> <a href="https://linktr.ee/civilnationalexpountar" target="_blank" rel="noopener noreferrer" class="text-[#0070BA] font-semibold hover:underline">linktr.ee/civilnationalexpountar</a></li>'
+            . '<li><strong>Narahubung:</strong> Arib Putra Widodo (WhatsApp: <a href="https://wa.me/6282295516829" target="_blank" rel="noopener noreferrer" class="text-[#0070BA] font-semibold hover:underline">+62 822-9551-6829</a>)</li>'
+            . '<li><strong>Sumber Pengumuman:</strong> <a href="https://www.instagram.com/p/DgxZ1nlz_Ku/" target="_blank" rel="noopener noreferrer" class="text-[#0070BA] font-semibold hover:underline">Instagram Resmi @sipilunsil &rarr;</a></li>'
+            . '</ul>'
+            . '</div>'
+            . '<div class="mt-8 pt-6 border-t border-slate-200">'
+            . '<h3 class="text-lg sm:text-xl font-bold text-slate-900 font-heading flex items-center gap-2 mb-3"><i class="fa-solid fa-image text-blue-600"></i> Poster Resmi Civil National Expo 2027</h3>'
+            . '<div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 p-3 sm:p-4">'
+            . '<img src="/images/civil-national-expo-2027.jpg" alt="Poster Resmi Civil National Expo 2027 Lomba Nasional Bidang Teknik Sipil" class="w-full max-w-2xl mx-auto rounded-xl object-contain shadow-sm">'
+            . '</div>'
+            . '</div>';
+
+        return [
+            'title' => 'Civil National Expo 2027: Peluang Mahasiswa Teknik Sipil UNSIL Berkompetisi di Lomba Nasional Bidang Teknik Sipil',
+            'slug' => 'civil-national-expo-2027-lomba-nasional-teknik-sipil',
+            'category' => 'Berita',
+            'thumbnail' => 'images/civil-national-expo-2027-cover.jpg',
+            'excerpt' => 'Program Studi Teknik Sipil UNSIL mengajak mahasiswa D3/D4/S1 membentuk tim untuk berkompetisi pada Civil National Expo 2027 UNTAR melalui Lomba Beton Nasional ke-31, Lomba Analisis Geoteknik, dan Lomba Analisis Transportasi.',
+            'content' => $content,
+            'published_at' => Carbon::parse('2026-12-10 15:47:00'),
             'is_published' => true,
         ];
     }
