@@ -131,7 +131,7 @@
                                     $fallbackSrc = str_starts_with($cardFallback, 'http') ? $cardFallback : asset($cardFallback !== '' ? $cardFallback : 'images/unsil-campus-hd.jpg');
                                     $cardHref = $setting->resolvedUrlPath($card['tautan_url'] ?? '/kurikulum');
                                 @endphp
-                                <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-200 bg-white group reveal reveal-delay-{{ ($cardIndex % 3) + 1 }} hover-lift">
+                                <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-200 bg-white group reveal reveal-delay-{{ ($cardIndex % 3) + 1 }} hover-lift flex flex-col">
                                     <div class="h-44 overflow-hidden bg-slate-100">
                                         @php
                                             $prodiObjectPos = str_contains($cardPhoto, 'fahmi')
@@ -140,13 +140,17 @@
                                         @endphp
                                         <img src="{{ $cardPhoto }}" alt="{{ $card['judul'] }}" loading="lazy" decoding="async" class="w-full h-full object-cover {{ $prodiObjectPos }} group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ $fallbackSrc }}'">
                                     </div>
-                                    <div class="p-4">
-                                        <h3 class="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0070BA] transition-colors">
-                                            {{ $card['judul'] }}
-                                        </h3>
-                                        <p class="text-xs text-slate-500 mt-1.5 line-clamp-4 leading-relaxed">
-                                            {{ $card['deskripsi'] ?? '' }}
-                                        </p>
+                                    <div class="p-4 flex-1 flex flex-col justify-between">
+                                        <div>
+                                            <h3 class="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#0070BA] transition-colors">
+                                                {{ $card['judul'] }}
+                                            </h3>
+                                            @if (filled($card['deskripsi'] ?? null))
+                                                <p class="text-xs text-slate-500 mt-1.5 line-clamp-4 leading-relaxed">
+                                                    {{ $card['deskripsi'] }}
+                                                </p>
+                                            @endif
+                                        </div>
                                         <a href="{{ $cardHref }}" class="inline-block text-xs font-semibold text-[#0070BA] hover:underline mt-3">
                                             Selengkapnya →
                                         </a>

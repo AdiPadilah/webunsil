@@ -3339,12 +3339,11 @@ class DynamicContentCmsTest extends TestCase
             ->assertOk()
             ->assertSee('Fakultas Teknik UNSIL Tasikmalaya')
             ->assertSeeInOrder([
-                'Kerja Sama Beasiswa Taiwan (NCKU)',
-                'Fahmi Rahmat Amanulloh',
-                'Muhammad Raka El Ghifari',
+                'Teknik Sipil Unsil Buka Peluang Kerja Sama Beasiswa S2 dan S3 Luar Negeri dengan Kampus Top Taiwan (National Cheng Kung University)',
+                '“Mahasiswa Ajaib” dari UNSIL: Fahmi Rahmat Amanulloh Pecahkan Rekor Tembus 3 Jurnal Internasional dan 2 Nasional di Semester 7.',
+                'Muhammad Raka El Ghifari, lulusan Teknik Sipil UNSIL, menembus dua jurnal internasional bereputasi Scopus dan satu artikel SINTA.',
             ])
-            ->assertSee('Pecahkan Rekor Tembus 3 Jurnal Internasional dan 2 Nasional di Semester 7.')
-            ->assertSee('Teknik Sipil Unsil Buka Peluang Kerja Sama Beasiswa S2 dan S3 Luar Negeri dengan Kampus Top Taiwan (National Cheng Kung University)')
+            ->assertDontSee('Kerja Sama Beasiswa Taiwan (NCKU)')
             ->assertSee('images/seminar-taiwan-auditorium-group.jpg', false)
             ->assertSee('images/unsil-fahmi-rahmat.jpeg', false)
             ->assertSee('images/unsil-raka-kabar-tasikmalaya.jpg', false)

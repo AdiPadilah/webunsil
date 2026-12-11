@@ -294,9 +294,8 @@ class SiteSettingForm
                                 ->default('/kurikulum')
                                 ->required(),
                             Textarea::make('deskripsi')
-                                ->label('Deskripsi Singkat')
+                                ->label('Deskripsi Singkat (Opsional)')
                                 ->rows(2)
-                                ->required()
                                 ->columnSpanFull(),
                             SiteSetting::configureFileUpload(
                                 FileUpload::make('foto')
