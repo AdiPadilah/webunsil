@@ -185,6 +185,8 @@ Route::post('/administrasi/restore', [\App\Http\Controllers\AdministrasiControll
     ->name('administrasi.restore');
 Route::post('/administrasi/letters', [\App\Http\Controllers\AdministrasiController::class, 'storeLetter'])
     ->name('administrasi.letters.store');
+Route::post('/administrasi/letters/docx', [\App\Http\Controllers\AdministrasiController::class, 'exportLetterDocx'])
+    ->name('administrasi.letters.docx');
 Route::post('/administrasi/kp', [\App\Http\Controllers\AdministrasiController::class, 'storeKpParticipant'])
     ->name('administrasi.kp.store');
 Route::delete('/administrasi/kp/{pesertaKerjaPraktik}', [\App\Http\Controllers\AdministrasiController::class, 'destroyKpParticipant'])

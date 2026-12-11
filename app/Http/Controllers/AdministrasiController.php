@@ -7,6 +7,7 @@ use App\Models\PesertaKerjaPraktik;
 use App\Models\SiteSetting;
 use App\Models\SkripsiMonitoring;
 use App\Models\User;
+use App\Services\AdministrasiDocxBuilder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -14,6 +15,7 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class AdministrasiController extends Controller
 {
@@ -423,6 +425,35 @@ class AdministrasiController extends Controller
         $surat = AdministrasiSurat::create($attributes);
 
         return response()->json(['surat' => self::serializeSurat($surat)], 201);
+    }
+
+    public function exportLetterDocx(Request $request, AdministrasiDocxBuilder $docxBuilder): BinaryFileResponse
+    {
+        $this->authorizeAdmin($request);
+
+        $data = $request->validate([
+            'filename' => ['nullable', 'string', 'max:150'],
+            'pages' => ['required', 'array', 'min:1', 'max:40'],
+            'pages.*.blocks' => ['required', 'array', 'min:1'],
+        ]);
+
+        $rawName = pathinfo((string) ($data['filename'] ?? 'Surat_Prodi_Teknik_Sipil'), PATHINFO_FILENAME);
+        $safeBase = preg_replace('/[^A-Za-z0-9._-]+/', '_', trim($rawName)) ?: 'Surat_Prodi_Teknik_Sipil';
+        $safeBase = trim($safeBase, '._-') ?: 'Surat_Prodi_Teknik_Sipil';
+        $downloadName = $safeBase . '.docx';
+
+        $kopPath = public_path('images/kop-surat-unsil.png');
+        $docxPath = $docxBuilder->build($data['pages'], is_file($kopPath) ? $kopPath : null);
+
+        return response()
+            ->download(
+                $docxPath,
+                $downloadName,
+                [
+                    'Content-Type' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                ]
+            )
+            ->deleteFileAfterSend(true);
     }
 
     private function authorizeAdmin(Request $request): void

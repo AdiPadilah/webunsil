@@ -973,8 +973,9 @@
                     <div class="flex flex-wrap gap-2">
                         <button type="button" id="generateLetters" class="px-4 py-2 rounded-xl bg-[#0B2A4A] hover:bg-[#0070BA] text-white text-xs font-bold transition">Buat Surat Undangan</button>
                         <button type="button" id="printLetters" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-[#0B2A4A] text-xs font-bold transition">Cetak / Simpan PDF</button>
+                        <button type="button" id="downloadLettersDocx" class="px-4 py-2 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-[#0B2A4A] text-xs font-bold transition inline-flex items-center gap-1.5"><i class="fa-solid fa-file-word text-[#0070BA]"></i>Unduh Word (.docx)</button>
                     </div>
-                    <p class="text-xs text-slate-500">Setiap surat undangan yang dibuat atau dicetak otomatis masuk ke Panel Admin. Gunakan fitur Cetak / Simpan PDF browser untuk ekspor PDF A4.</p>
+                    <p class="text-xs text-slate-500">Setiap surat undangan yang dibuat atau diunduh otomatis masuk ke Panel Admin. Gunakan Cetak / Simpan PDF atau Unduh Word (.docx) format A4 resmi.</p>
                 </div>
 
                 <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs print-panel">
@@ -1107,6 +1108,7 @@
                     <div class="flex flex-wrap gap-2">
                         <button type="button" id="generalPreview" class="px-4 py-2 rounded-xl bg-[#0B2A4A] hover:bg-[#0070BA] text-white text-xs font-bold transition">Tampilkan / Perbarui Pratinjau</button>
                         <button type="button" id="generalPrint" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-[#0B2A4A] text-xs font-bold transition">Cetak / Simpan sebagai PDF</button>
+                        <button type="button" id="generalDownloadDocx" class="px-4 py-2 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-[#0B2A4A] text-xs font-bold transition inline-flex items-center gap-1.5"><i class="fa-solid fa-file-word text-[#0070BA]"></i>Unduh Word (.docx)</button>
                         <button type="button" id="generalClear" class="px-4 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">Kosongkan Formulir</button>
                     </div>
                     <p class="text-xs text-slate-500">Setiap surat yang dibuat otomatis masuk dan tercatat di Panel Admin.</p>
@@ -1141,6 +1143,7 @@
                 referensiSave: @json(route('administrasi.referensi.save')),
                 restoreBackup: @json(route('administrasi.restore')),
                 letterStore: @json(route('administrasi.letters.store')),
+                letterDocx: @json(route('administrasi.letters.docx')),
             };
 
             let db = {
@@ -2813,6 +2816,197 @@
                 window.print();
             };
 
+            function collectInlineSegments(rootNode, style = { bold: false, italic: false, underline: false }) {
+                const segs = [];
+                rootNode.childNodes.forEach((child) => {
+                    if (child.nodeType === Node.TEXT_NODE) {
+                        const raw = child.textContent.replace(/\s+/g, ' ');
+                        if (raw) segs.push({ text: raw, ...style });
+                        return;
+                    }
+                    if (child.nodeType !== Node.ELEMENT_NODE) return;
+                    const tag = child.tagName.toLowerCase();
+                    if (tag === 'br') {
+                        segs.push({ text: '\n', ...style });
+                        return;
+                    }
+                    const nextStyle = {
+                        bold: style.bold || tag === 'b' || tag === 'strong',
+                        italic: style.italic || tag === 'i' || tag === 'em',
+                        underline: style.underline || tag === 'u',
+                    };
+                    segs.push(...collectInlineSegments(child, nextStyle));
+                });
+                return segs;
+            }
+
+            function trimEdgeSegments(segs) {
+                const clean = segs.map((s) => ({ ...s }));
+                while (clean.length && !clean[0].text.trim()) clean.shift();
+                while (clean.length && !clean[clean.length - 1].text.trim()) clean.pop();
+                if (clean.length) clean[0].text = clean[0].text.replace(/^\s+/, '');
+                if (clean.length) clean[clean.length - 1].text = clean[clean.length - 1].text.replace(/\s+$/, '');
+                return clean.filter((s) => s.text.length > 0);
+            }
+
+            function extractRecipientItems(recipientEl) {
+                const items = [];
+                let lineSegs = [];
+                const flushLine = () => {
+                    const clean = trimEdgeSegments(lineSegs);
+                    if (clean.length) items.push({ kind: 'line', segments: clean });
+                    lineSegs = [];
+                };
+                recipientEl.childNodes.forEach((child) => {
+                    if (child.nodeType === Node.ELEMENT_NODE && child.tagName.toLowerCase() === 'ol') {
+                        flushLine();
+                        const olItems = [...child.querySelectorAll(':scope > li')].map((li) => ({
+                            segments: trimEdgeSegments(collectInlineSegments(li)),
+                        })).filter((x) => x.segments.length);
+                        if (olItems.length) items.push({ kind: 'list', items: olItems });
+                        return;
+                    }
+                    if (child.nodeType === Node.ELEMENT_NODE && child.tagName.toLowerCase() === 'div') {
+                        flushLine();
+                        const clean = trimEdgeSegments(collectInlineSegments(child));
+                        if (clean.length) items.push({ kind: 'line', segments: clean });
+                        return;
+                    }
+                    if (child.nodeType === Node.ELEMENT_NODE && child.tagName.toLowerCase() === 'br') {
+                        flushLine();
+                        return;
+                    }
+                    if (child.nodeType === Node.TEXT_NODE) {
+                        const raw = child.textContent.replace(/\s+/g, ' ');
+                        if (raw) lineSegs.push({ text: raw, bold: false, italic: false, underline: false });
+                    } else if (child.nodeType === Node.ELEMENT_NODE) {
+                        lineSegs.push(...collectInlineSegments(child));
+                    }
+                });
+                flushLine();
+                return items;
+            }
+
+            function extractLetterBlocks(containerEl) {
+                const blocks = [];
+                [...containerEl.children].forEach((el) => {
+                    const tag = el.tagName.toLowerCase();
+                    if (tag === 'img' && el.classList.contains('letterhead-image')) {
+                        blocks.push({ type: 'kop' });
+                    } else if (el.classList.contains('letter-meta')) {
+                        const rows = [...el.querySelectorAll('table.letter-meta-table tr')].map((tr) => {
+                            const tds = tr.querySelectorAll('td');
+                            return {
+                                label: tds[0] ? tds[0].textContent.trim() : '',
+                                value: tds[2] ? tds[2].textContent.trim() : '',
+                            };
+                        });
+                        const dateText = el.querySelector('.letter-date')?.textContent.trim() || '';
+                        blocks.push({ type: 'meta', rows, date_text: dateText });
+                    } else if (el.classList.contains('letter-recipient-block')) {
+                        blocks.push({ type: 'recipient', items: extractRecipientItems(el) });
+                    } else if (tag === 'p' && el.classList.contains('letter-para')) {
+                        const segs = trimEdgeSegments(collectInlineSegments(el));
+                        if (segs.length) {
+                            blocks.push({ type: 'paragraph', segments: segs, justify: el.classList.contains('letter-para-indent') });
+                        }
+                    } else if (tag === 'p') {
+                        const txt = el.textContent.trim();
+                        if (txt) blocks.push({ type: 'center_note', text: txt });
+                    } else if (tag === 'ol' && el.classList.contains('letter-recipient-list')) {
+                        const listItems = [...el.querySelectorAll(':scope > li')].map((li) => ({
+                            segments: trimEdgeSegments(collectInlineSegments(li)),
+                        })).filter((x) => x.segments.length);
+                        if (listItems.length) blocks.push({ type: 'list', items: listItems });
+                    } else if (tag === 'table' && el.classList.contains('letter-detail-table')) {
+                        const rows = [...el.querySelectorAll('tr')].map((tr) =>
+                            [...tr.cells].map((td) => ({ segments: trimEdgeSegments(collectInlineSegments(td)) }))
+                        );
+                        if (rows.length) blocks.push({ type: 'detail_table', rows });
+                    } else if (el.classList.contains('sign')) {
+                        const clone = el.cloneNode(true);
+                        const signerEl = clone.querySelector('b');
+                        const signer = signerEl ? signerEl.textContent.trim() : '';
+                        const spaceEl = clone.querySelector('.sign-space');
+                        const position = spaceEl && clone.firstChild ? clone.firstChild.textContent.trim() : '';
+                        let nip = '';
+                        if (signerEl) {
+                            const fullAfter = [];
+                            let hitBold = false;
+                            clone.childNodes.forEach((n) => {
+                                if (n === signerEl) { hitBold = true; return; }
+                                if (hitBold && n.nodeType === Node.TEXT_NODE) fullAfter.push(n.textContent);
+                            });
+                            nip = fullAfter.join(' ').trim();
+                        }
+                        blocks.push({ type: 'signature', position, signer, nip });
+                    } else if (el.classList.contains('letter-catatan')) {
+                        const rows = [...el.querySelectorAll('table.letter-catatan-table tr')].map((tr) =>
+                            [...tr.cells].map((td) => td.textContent.trim())
+                        );
+                        const extra = [...el.querySelectorAll('p')].flatMap((p) =>
+                            p.textContent.split(/\r?\n/).map((x) => x.trim()).filter(Boolean)
+                        );
+                        blocks.push({ type: 'catatan', rows, extra });
+                    } else if (tag === 'div') {
+                        blocks.push(...extractLetterBlocks(el));
+                    }
+                });
+                return blocks;
+            }
+
+            async function downloadPreviewAsDocx(previewSelector, filenameBase) {
+                const pageEls = [...document.querySelectorAll(`${previewSelector} .letter-page`)];
+                if (!pageEls.length) {
+                    toast('Pratinjau surat belum tersedia.');
+                    return;
+                }
+                const pages = pageEls.map((el) => ({ blocks: extractLetterBlocks(el) }));
+                const cleanName = String(filenameBase || 'Surat_Prodi_Teknik_Sipil')
+                    .replace(/[^\w\s.-]+/g, ' ')
+                    .trim()
+                    .replace(/\s+/g, '_')
+                    .slice(0, 90) || 'Surat_Prodi_Teknik_Sipil';
+
+                const res = await fetch(ENDPOINTS.letterDocx, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                        'X-CSRF-TOKEN': CSRF_TOKEN,
+                    },
+                    body: JSON.stringify({ filename: cleanName, pages }),
+                });
+                if (!res.ok) {
+                    const err = await res.json().catch(() => ({}));
+                    throw new Error(err.message || `Gagal mengunduh dokumen Word (${res.status})`);
+                }
+                const blob = await res.blob();
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `${cleanName}.docx`;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                toast(`Dokumen Word (${cleanName}.docx) berhasil diunduh.`);
+            }
+
+            document.getElementById('downloadLettersDocx').onclick = async () => {
+                const data = generateLetters(null, null, Boolean(document.querySelector('#letterPreview .letter-page')));
+                if (!data && !document.querySelector('#letterPreview .letter-page')) return;
+                try {
+                    if (data) await persistInviteLetter(data, true);
+                    const targetName = data?.student?.nama
+                        ? `Undangan_${data.type || 'Skripsi'}_${data.student.nama}`
+                        : 'Surat_Undangan_Prodi';
+                    await downloadPreviewAsDocx('#letterPreview', targetName);
+                } catch (e) {
+                    alert(e.message);
+                }
+            };
+
             const GENERAL_PRESET_DEFAULTS = {
                 undangan_ujian: {
                     number: '289/UN.58.13.02/UN/2026',
@@ -2971,6 +3165,16 @@
                     await persistGeneralLetter(data, true);
                     document.body.dataset.printTarget = 'general';
                     window.print();
+                }
+            };
+            document.getElementById('generalDownloadDocx').onclick = async () => {
+                const data = generateGeneralLetterPreview();
+                if (!data) return;
+                try {
+                    await persistGeneralLetter(data, true);
+                    await downloadPreviewAsDocx('#generalLetterPreview', data.subject || 'Surat_Prodi_Teknik_Sipil');
+                } catch (e) {
+                    alert(e.message);
                 }
             };
             document.getElementById('generalClear').onclick = () => {

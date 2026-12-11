@@ -3455,6 +3455,12 @@ class DynamicContentCmsTest extends TestCase
             'kota_terbit' => 'Tasikmalaya',
         ])->assertForbidden();
 
+        $this->postJson('/administrasi/letters/docx', [
+            'pages' => [
+                ['blocks' => [['type' => 'paragraph', 'text' => 'Uji']]],
+            ],
+        ])->assertForbidden();
+
         $this->postJson('/administrasi/kp', [
             'nama' => 'Tamu KP',
             'npm' => '227011099',
@@ -3491,6 +3497,14 @@ class DynamicContentCmsTest extends TestCase
             ])
             ->assertForbidden();
 
+        $this->actingAs($regularUser)
+            ->postJson('/administrasi/letters/docx', [
+                'pages' => [
+                    ['blocks' => [['type' => 'paragraph', 'text' => 'Non Admin Docx']]],
+                ],
+            ])
+            ->assertForbidden();
+
         // Non-admin user on web guard cannot access /administrasi and gets redirected to login
         $this->actingAs($regularUser)
             ->get('/administrasi')
@@ -3518,6 +3532,9 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('id="letterAttachment"', false)
             ->assertSee('id="letterNip"', false)
             ->assertSee('id="letterOutputMode"', false)
+            ->assertSee('id="downloadLettersDocx"', false)
+            ->assertSee('id="generalDownloadDocx"', false)
+            ->assertSee('Unduh Word (.docx)')
             ->assertSee('id="letterRoleFilter"', false)
             ->assertSee('id="letterRecipientSearch"', false)
             ->assertSee('id="qStudent"', false)
@@ -3806,6 +3823,78 @@ class DynamicContentCmsTest extends TestCase
 
         $this->deleteJson('/administrasi/kp/' . $kpId)->assertOk();
         $this->assertDatabaseMissing('peserta_kerja_praktiks', ['id' => $kpId]);
+
+        // 5c. Export Word (.docx) menghasilkan berkas OOXML valid lengkap dengan kop, detail, TTD, dan page break
+        $docxRes = $this->post('/administrasi/letters/docx', [
+            'filename' => 'Undangan_Sidang_Akhir_Robi_Adriansyah',
+            'pages' => [
+                [
+                    'blocks' => [
+                        ['type' => 'kop'],
+                        [
+                            'type' => 'meta',
+                            'rows' => [
+                                ['label' => 'Nomor', 'value' => '301/UN.58.13.02/UN/2026'],
+                                ['label' => 'Hal', 'value' => 'Undangan Sidang Akhir'],
+                                ['label' => 'Lamp.', 'value' => '-'],
+                            ],
+                            'date_text' => 'Tasikmalaya, 11 Desember 2026',
+                        ],
+                        [
+                            'type' => 'recipient',
+                            'items' => [
+                                ['kind' => 'line', 'text' => 'Yth. Bapak/Ibu:'],
+                                ['kind' => 'list', 'items' => [['text' => 'Ir. Hendra, S.T., M.Sc. (Penguji Utama)']]],
+                                ['kind' => 'line', 'text' => 'di tempat'],
+                            ],
+                        ],
+                        ['type' => 'paragraph', 'text' => 'Dengan hormat,', 'justify' => false],
+                        ['type' => 'detail_table', 'rows' => [['Nama', ':', 'Robi Adriansyah'], ['NIM', ':', '227011017']]],
+                        [
+                            'type' => 'signature',
+                            'position' => 'Ketua Program Studi Teknik Sipil',
+                            'signer' => 'Andhy Romdani, Ph.D.',
+                            'nip' => 'NIP. 198008032015041003',
+                        ],
+                        [
+                            'type' => 'catatan',
+                            'rows' => [['-', 'Mhs.', ':', 'Pria', ': Jas berdasi']],
+                            'extra' => [],
+                        ],
+                    ],
+                ],
+                [
+                    'blocks' => [
+                        ['type' => 'kop'],
+                        ['type' => 'paragraph', 'text' => 'Halaman Undangan Individual', 'justify' => false],
+                    ],
+                ],
+            ],
+        ])->assertOk();
+
+        $this->assertStringContainsString(
+            'wordprocessingml.document',
+            (string) $docxRes->headers->get('content-type')
+        );
+        $docxFile = $docxRes->baseResponse->getFile()->getPathname();
+        $zip = new \ZipArchive();
+        $this->assertTrue($zip->open($docxFile) === true);
+        $docXml = (string) $zip->getFromName('word/document.xml');
+        $relsXml = (string) $zip->getFromName('word/_rels/document.xml.rels');
+        $kopEntry = $zip->getFromName('word/media/kop-surat-unsil.png');
+        $zip->close();
+
+        $this->assertNotFalse($kopEntry);
+        $this->assertStringContainsString('301/UN.58.13.02/UN/2026', $docXml);
+        $this->assertStringContainsString('Robi Adriansyah', $docXml);
+        $this->assertStringContainsString('Andhy Romdani, Ph.D.', $docXml);
+        $this->assertStringContainsString('w:before="1360"', $docXml);
+        $this->assertStringContainsString('CATATAN:', $docXml);
+        $this->assertStringContainsString('<w:br w:type="page"/>', $docXml);
+        $this->assertStringContainsString('media/kop-surat-unsil.png', $relsXml);
+
+        $dom = new \DOMDocument();
+        $this->assertTrue($dom->loadXML($docXml));
 
         // 6. Admin dashboard shortcuts include both new resources
         Livewire::test(PanduanCepatWidget::class)
