@@ -161,6 +161,18 @@ class KknActivity extends Model
                         'fit' => 'cover',
                         'position' => '',
                     ],
+                    [
+                        'image' => 'images/kkn-2026/dpl-cigalontang-andhy.jpg',
+                        'alt' => 'Dosen Pembimbing Lapangan KKN UNSIL bersama Kelompok 27 Cigalontang Tasikmalaya',
+                        'fit' => 'cover',
+                        'position' => '',
+                    ],
+                    [
+                        'image' => 'images/kkn-2026/dpl-sukabakti-sriwanto.jpg',
+                        'alt' => 'Dosen Pembimbing Lapangan KKN UNSIL bersama peserta KKN dan perangkat Desa Sukabakti',
+                        'fit' => 'cover',
+                        'position' => '',
+                    ],
                 ],
                 'videos' => [
                     ['video' => 'videos/kkn-2026/pelepasan-kkn-1.mp4'],

@@ -304,6 +304,16 @@ class ArticleSeeder extends Seeder
                 'alt' => 'Kelompok mahasiswa KKN UNSIL Periode 1 T.A. 2026/2027 pada sesi Zoom Meeting',
                 'caption' => '',
             ],
+            [
+                'src' => '/images/kkn-2026/dpl-cigalontang-andhy.jpg',
+                'alt' => 'Dosen Pembimbing Lapangan KKN UNSIL bersama Kelompok 27 Cigalontang Tasikmalaya',
+                'caption' => '',
+            ],
+            [
+                'src' => '/images/kkn-2026/dpl-sukabakti-sriwanto.jpg',
+                'alt' => 'Dosen Pembimbing Lapangan KKN UNSIL bersama peserta KKN dan perangkat Desa Sukabakti',
+                'caption' => '',
+            ],
         ];
 
         $galleryBlock = static::renderPhotoGallery(

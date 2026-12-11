@@ -189,7 +189,7 @@
                                         <h3 class="text-sm font-bold text-slate-900 leading-snug {{ $kegTanggal !== '' ? 'mt-0.5 ' : '' }}group-hover:text-[#0070BA] transition-colors">
                                             {{ $card['judul'] }}
                                         </h3>
-                                        <p class="text-xs text-slate-500 mt-1.5 line-clamp-3 leading-relaxed">
+                                        <p class="text-xs text-slate-500 mt-1.5 line-clamp-4 leading-relaxed">
                                             {{ $card['deskripsi'] ?? '' }}
                                         </p>
                                         <a href="{{ $kegHref }}" class="inline-block text-xs font-semibold text-[#0070BA] hover:underline mt-3">
