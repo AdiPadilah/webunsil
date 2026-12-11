@@ -262,43 +262,6 @@
             </div>
         </div>
 
-        {{-- Tautan Terkait Akademik --}}
-        @if ($showLinks ?? true)
-            <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h3 class="text-sm sm:text-base font-bold font-heading text-[#0B2A4A]">
-                        Butuh Formulir atau Informasi Jadwal Terkait?
-                    </h3>
-                    <p class="text-xs text-slate-600 mt-0.5">
-                        Akses portal layanan administrasi akademik atau halaman informasi terkait di bawah ini.
-                    </p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    @if ($workflowKey === 'kerja_praktik')
-                        <a href="{{ route('dokumentasi-kerja-praktik') }}" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#0B2A4A] text-xs font-semibold transition">
-                            Dokumentasi Kerja Praktik
-                        </a>
-                        <a href="{{ route('layanan') }}" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-semibold transition">
-                            Layanan Terpadu
-                        </a>
-                    @else
-                        <a href="{{ route('seminar-proposal') }}" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#0B2A4A] text-xs font-semibold transition">
-                            Seminar Proposal
-                        </a>
-                        <a href="{{ route('seminar-hasil') }}" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#0B2A4A] text-xs font-semibold transition">
-                            Seminar Hasil
-                        </a>
-                        <a href="{{ route('sidang-akhir') }}" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#0B2A4A] text-xs font-semibold transition">
-                            Sidang Akhir
-                        </a>
-                        <a href="{{ route('jadwal-sidang-skripsi') }}" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-semibold transition">
-                            Jadwal Sidang Skripsi
-                        </a>
-                    @endif
-                </div>
-            </div>
-        @endif
-
     </div>
 </section>
 
