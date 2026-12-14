@@ -87,10 +87,10 @@
                 <div class="w-14 h-1 bg-amber-500 mx-auto mt-3.5 rounded-full"></div>
             </div>
 
-            {{-- Filter Angkatan & Pencarian --}}
+            {{-- Toolbar Filter Angkatan, Format & Pencarian --}}
             <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-5 space-y-4">
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-                    <div class="md:col-span-8 relative">
+                    <div class="md:col-span-5 relative">
                         <i class="fa-solid fa-magnifying-glass text-xs text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                         <input type="search"
                                id="kpMediaSearchInput"
@@ -98,37 +98,42 @@
                                placeholder="Cari judul, keterangan foto/video, atau angkatan..."
                                class="w-full pl-9 pr-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#0070BA] focus:ring-2 focus:ring-blue-100 outline-none transition">
                     </div>
-                    <div class="md:col-span-4 flex items-center justify-start md:justify-end text-xs text-slate-500">
+
+                    <div class="md:col-span-4">
+                        <select id="kpAngkatanFilter"
+                                onchange="setKpMediaAngkatan(this.value)"
+                                aria-label="Filter berdasarkan angkatan"
+                                class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#0070BA] focus:ring-2 focus:ring-blue-100 outline-none transition text-slate-700 font-medium">
+                            <option value="all">Semua Angkatan ({{ $totalItems }})</option>
+                            @foreach ($angkatanList as $angkatan)
+                                <option value="{{ $angkatan }}">Angkatan {{ $angkatan }} ({{ $countsByAngkatan->get($angkatan, 0) }})</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div class="md:col-span-3 flex items-center justify-start md:justify-end text-xs text-slate-500">
                         <span>Menampilkan <strong id="visibleKpMediaCount" class="text-[#0B2A4A]">{{ $totalItems }}</strong> dari {{ $totalItems }} dokumentasi</span>
                     </div>
                 </div>
 
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-3 border-t border-slate-100">
-                    <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter angkatan dokumentasi kerja praktik">
-                        <button type="button" data-angkatan="all" onclick="setKpMediaAngkatan('all', this)" class="kp-media-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#0B2A4A] text-white transition">
-                            Semua Angkatan ({{ $totalItems }})
+                <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100" role="tablist" aria-label="Filter format dokumentasi kerja praktik">
+                    <button type="button" data-format="all" onclick="setKpMediaFormat('all', this)" class="kp-format-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-[#0B2A4A] text-white transition">
+                        Semua ({{ $totalItems }})
+                    </button>
+                    @if ($photos->isNotEmpty())
+                        <button type="button" data-format="foto" onclick="setKpMediaFormat('foto', this)" class="kp-format-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            Foto ({{ $photos->count() }})
                         </button>
-                        @foreach ($angkatanList as $angkatan)
-                            <button type="button" data-angkatan="{{ $angkatan }}" onclick="setKpMediaAngkatan('{{ $angkatan }}', this)" class="kp-media-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-                                Angkatan {{ $angkatan }} ({{ $countsByAngkatan->get($angkatan, 0) }})
-                            </button>
-                        @endforeach
-                    </div>
-
-                    @if ($landscapeVideos->isNotEmpty() && $portraitVideos->isNotEmpty())
-                        <div class="flex flex-wrap items-center gap-2 lg:justify-end" role="tablist" aria-label="Filter format orientasi video">
-                            <button type="button" data-format="all" onclick="setKpMediaFormat('all', this)" class="kp-format-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#0070BA] text-white transition">
-                                Semua Format ({{ $videos->count() }})
-                            </button>
-                            <button type="button" data-format="landscape" onclick="setKpMediaFormat('landscape', this)" class="kp-format-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-                                <i class="fa-solid fa-desktop text-[10px]" aria-hidden="true"></i>
-                                <span>Landscape ({{ $landscapeVideos->count() }})</span>
-                            </button>
-                            <button type="button" data-format="portrait" onclick="setKpMediaFormat('portrait', this)" class="kp-format-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-                                <i class="fa-solid fa-mobile-screen text-[10px]" aria-hidden="true"></i>
-                                <span>Potret ({{ $portraitVideos->count() }})</span>
-                            </button>
-                        </div>
+                    @endif
+                    @if ($landscapeVideos->isNotEmpty())
+                        <button type="button" data-format="landscape" onclick="setKpMediaFormat('landscape', this)" class="kp-format-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            Video Landscape ({{ $landscapeVideos->count() }})
+                        </button>
+                    @endif
+                    @if ($portraitVideos->isNotEmpty())
+                        <button type="button" data-format="portrait" onclick="setKpMediaFormat('portrait', this)" class="kp-format-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            Video Potret ({{ $portraitVideos->count() }})
+                        </button>
                     @endif
                 </div>
             </div>
@@ -142,6 +147,7 @@
                         @endphp
                         <div class="kp-media-card kp-photo-card group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition duration-300"
                              data-angkatan="{{ $angkatanValue }}"
+                             data-format="foto"
                              data-search="{{ mb_strtolower(trim($photo->judul . ' ' . $photo->caption . ' ' . $angkatanValue)) }}">
                             <div class="aspect-[4/3] overflow-hidden bg-slate-100">
                                 <img loading="lazy" src="{{ $photo->media_url }}"
@@ -292,25 +298,19 @@
         let activeKpAngkatan = 'all';
         let activeKpFormat = 'all';
 
-        function setKpMediaAngkatan(angkatan, btn) {
-            activeKpAngkatan = angkatan;
-            document.querySelectorAll('.kp-media-filter-btn').forEach(function (el) {
-                el.classList.remove('bg-[#0B2A4A]', 'text-white');
-                el.classList.add('bg-slate-100', 'text-slate-700');
-            });
-            btn.classList.remove('bg-slate-100', 'text-slate-700');
-            btn.classList.add('bg-[#0B2A4A]', 'text-white');
+        function setKpMediaAngkatan(angkatan) {
+            activeKpAngkatan = angkatan || 'all';
             applyKpMediaFilters();
         }
 
         function setKpMediaFormat(format, btn) {
             activeKpFormat = format;
             document.querySelectorAll('.kp-format-filter-btn').forEach(function (el) {
-                el.classList.remove('bg-[#0070BA]', 'text-white');
+                el.classList.remove('bg-[#0B2A4A]', 'text-white');
                 el.classList.add('bg-slate-100', 'text-slate-700');
             });
             btn.classList.remove('bg-slate-100', 'text-slate-700');
-            btn.classList.add('bg-[#0070BA]', 'text-white');
+            btn.classList.add('bg-[#0B2A4A]', 'text-white');
             applyKpMediaFilters();
         }
 
@@ -322,7 +322,7 @@
             document.querySelectorAll('.kp-media-card').forEach(function (card) {
                 const matchAngkatan = activeKpAngkatan === 'all' || card.dataset.angkatan === activeKpAngkatan;
                 const isVideo = card.classList.contains('kp-video-card');
-                const matchFormat = activeKpFormat === 'all' || (isVideo && card.dataset.format === activeKpFormat);
+                const matchFormat = activeKpFormat === 'all' || card.dataset.format === activeKpFormat;
                 const matchQuery = query === '' || (card.dataset.search || '').includes(query);
                 const visible = matchAngkatan && matchFormat && matchQuery;
 
