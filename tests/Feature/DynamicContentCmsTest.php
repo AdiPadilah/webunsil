@@ -1690,7 +1690,7 @@ class DynamicContentCmsTest extends TestCase
 
         $this->get('/mahasiswa-alumni')
             ->assertOk()
-            ->assertSee('1.186 Alumni');
+            ->assertSee('1.191 Alumni');
 
         $this->get('/')
             ->assertOk()
