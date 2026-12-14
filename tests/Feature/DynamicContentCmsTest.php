@@ -398,7 +398,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Angkatan 2026 (0)')
             ->assertSee('data-angkatan="2023"', false)
             ->assertSee('data-angkatan="2024"', false)
-            ->assertSee('Video Dokumentasi Kerja Praktik')
+            ->assertSee('Video Kerja Praktik')
             ->assertSee('https://www.youtube.com/embed/dQw4w9WgXcQ', false);
 
         $kpPhoto2023->delete();
@@ -1868,7 +1868,7 @@ class DynamicContentCmsTest extends TestCase
         $this->assertSame('video', $dokKpVideo->media_type);
         $this->get('/dokumentasi-kerja-praktik')
             ->assertOk()
-            ->assertSee('Video Dokumentasi Kerja Praktik')
+            ->assertSee('Video Kerja Praktik')
             ->assertSee('Video Lapangan KP MP4')
             ->assertSee(trim($longCaption))
             ->assertDontSee('line-clamp-2', false)

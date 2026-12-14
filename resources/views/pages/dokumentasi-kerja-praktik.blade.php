@@ -182,12 +182,6 @@
             {{-- Video Dokumentasi Kerja Praktik --}}
             @if ($videos->isNotEmpty())
                 <div id="kpVideoSection" class="{{ $photos->isNotEmpty() ? 'pt-8 border-t border-slate-200' : '' }} space-y-6">
-                    <div class="text-center max-w-xl mx-auto">
-                        <span class="text-blue-700 font-bold uppercase text-xs tracking-wider">Video Kegiatan</span>
-                        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5 font-heading">Video Dokumentasi Kerja Praktik</h3>
-                        <div class="w-14 h-1 bg-amber-500 mx-auto mt-3 rounded-full"></div>
-                    </div>
-
                     <div class="max-w-5xl mx-auto space-y-10" id="kp-video-grid">
                         @foreach ($videoGroups as $group)
                             <div class="space-y-4" data-video-group="{{ $group['key'] }}">
