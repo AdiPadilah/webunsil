@@ -229,14 +229,9 @@
                             <span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-md border {{ $kbkTheme['side'] }}">
                                 <i class="{{ $kbkTheme['icon'] }}"></i> {{ $kbkLabel }}
                             </span>
-                            @if(filled($dosen->nidn))
-                                <span class="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200">
-                                    {{ strlen(preg_replace('/\D/', '', (string) $dosen->nidn)) >= 15 ? 'NUPTK' : 'NIDN' }}: {{ $dosen->nidn }}
-                                </span>
-                            @endif
                         </div>
 
-                        @if(filled($dosen->email) || filled($dosen->telepon) || ! empty($tautanRiset))
+                        @if(filled($dosen->email) || filled($dosen->telepon) || filled($dosen->nidn) || ! empty($tautanRiset))
                             <div class="mt-5 pt-4 border-t border-slate-100 space-y-2.5 text-left text-xs">
                                 @if(filled($dosen->email))
                                     <a href="mailto:{{ $dosen->email }}"
@@ -249,6 +244,21 @@
                                             <span class="font-medium truncate block">{{ $dosen->email }}</span>
                                         </div>
                                     </a>
+                                @endif
+
+                                @if(filled($dosen->nidn))
+                                    @php
+                                        $nidnLabel = strlen(preg_replace('/\D/', '', (string) $dosen->nidn)) >= 15 ? 'NUPTK' : 'NIDN';
+                                    @endphp
+                                    <div class="flex items-center gap-3 p-2.5 rounded-lg bg-slate-50/70 text-slate-700 border border-slate-100">
+                                        <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-id-card"></i>
+                                        </div>
+                                        <div class="truncate">
+                                            <span class="block text-[10px] text-slate-400 uppercase tracking-wider font-semibold">{{ $nidnLabel }}</span>
+                                            <span class="font-medium truncate block font-mono text-[11px]">{{ $nidnLabel }}: {{ $dosen->nidn }}</span>
+                                        </div>
+                                    </div>
                                 @endif
 
                                 @if(filled($dosen->telepon))

@@ -21,6 +21,7 @@ class DosenBiodataSeeder
                 'kbk' => 'keairan',
                 'badge_peran' => 'Ketua Program Studi',
                 'jabatan_akademik' => 'Ketua Program Studi S-1 Teknik Sipil',
+                'nidn' => '0003088007',
                 'homebase' => 'Fakultas Teknik • Universitas Siliwangi',
                 'email' => 'andhyromdani@unsil.ac.id',
                 'meta_description' => 'Biodata dan profil akademik Andhy Romdani, S.T., M.Eng., Ph.D. - Ketua Program Studi S-1 Teknik Sipil FT Universitas Siliwangi, pakar Rekayasa Sumber Daya Air, penulis buku dan publikasi internasional.',
