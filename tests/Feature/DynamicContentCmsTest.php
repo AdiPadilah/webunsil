@@ -1900,7 +1900,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertOk()
             ->assertSee('Kelompok KP 16_Jalan Tol Patimban Paket 3 &amp; 4', false)
             ->assertSee('videos/kp/kp-kelompok-16-jalan-tol-patimban.mp4')
-            ->assertSee('h-[350px]', false);
+            ->assertSee('aspect-[9/16]', false);
         $patimbanKpVideo->delete();
 
         $marundaKpVideo = DokumentasiKerjaPraktik::create([
@@ -1938,7 +1938,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertOk()
             ->assertSee('Kelompok 13 PAM JAYA')
             ->assertSee('videos/kp/kp-kelompok-13-pam-jaya.mp4')
-            ->assertSee('h-[350px]', false);
+            ->assertSee('aspect-[9/16]', false);
         $pamJayaKpVideo->delete();
 
         $cyscKpVideo = DokumentasiKerjaPraktik::create([
