@@ -1943,16 +1943,16 @@ class DynamicContentCmsTest extends TestCase
         $cyscKpVideo = DokumentasiKerjaPraktik::create([
             'angkatan' => '2023',
             'media_type' => 'video',
-            'judul' => 'Kelompok 2_Proyek CYSC',
+            'judul' => 'Kelompok 2_Proyek Pembangunan Asrama Atlet dan Prasarana Pendukung CYSC',
             'media_file' => 'dokumentasi-kp/kp-angkatan-2023-3.mp4',
-            'caption' => 'Rekaman dokumentasi aktivitas Kerja Praktik mahasiswa Teknik Sipil Universitas Siliwangi Angkatan 2023.',
+            'caption' => 'Video dokumentasi kegiatan Kerja Praktik mahasiswa Program Studi S-1 Teknik Sipil UNSIL Kelompok 2 pada Proyek Pembangunan Asrama Atlet dan Prasarana Pendukung CYSC.',
             'urutan' => 2,
             'is_published' => true,
         ]);
 
         $this->get('/dokumentasi-kerja-praktik')
             ->assertOk()
-            ->assertSee('Kelompok 2_Proyek CYSC')
+            ->assertSee('Kelompok 2_Proyek Pembangunan Asrama Atlet dan Prasarana Pendukung CYSC')
             ->assertSee('videos/kp/kp-angkatan-2023-3.mp4');
         $cyscKpVideo->delete();
 
@@ -2698,6 +2698,7 @@ class DynamicContentCmsTest extends TestCase
         $this->assertTrue($portraitKp->isPaddedLandscapeVideo());
         $this->assertTrue($landscapeKp->isLandscapeVideo());
         $this->assertFalse($landscapeKp->isPaddedLandscapeVideo());
+        $this->assertSame(['width' => 1024, 'height' => 576], $landscapeKp->videoDimensions());
         $this->assertTrue($kelompok21Kp->isLandscapeVideo());
         $this->assertFalse($kelompok21Kp->isPaddedLandscapeVideo());
 
