@@ -955,21 +955,31 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Pelatihan Tatalaksana Bangunan Tahan Gempa bagi Warga Pesantren Al-Khoeriyah dan Pesantren Bahrul Ulum Kota Tasikmalaya, Jawa Barat')
             ->assertSee('Pemali River Basin');
 
-        $this->get('/dosen')
+        $dosenIndex = $this->get('/dosen')
             ->assertOk()
-            ->assertSee('bg-rose-600/95 text-white', false);
+            ->assertSee('bg-rose-600/95 text-white', false)
+            ->assertSee('Ir. Pengki Irawan, S.TP., M.Si.')
+            ->assertSee('Novia Komala Sari, S.Pd., M.T.')
+            ->assertSee('Ir. Hendra, S.T., M.Sc.')
+            ->assertSee('Ir. Fitriana Sarifah, S.T., M.T.');
 
         foreach ([
-            '/dosen/pengki-irawan' => ['Ir. Pengki Irawan, S.TP., M.Si.', 'SINTA ID: 6020818', 'Upper Citanduy Basin'],
-            '/dosen/novia-komala-sari' => ['Novia Komala Sari, S.Pd., M.T.', 'SINTA ID: 6790786', 'Cikunten II'],
+            '/dosen/pengki-irawan',
+            '/dosen/novia-komala-sari',
+            '/dosen/hendra',
+            '/dosen/fitriana-sarifah',
+        ] as $clearedUrl) {
+            $dosenIndex->assertDontSee('href="' . url($clearedUrl) . '"', false);
+            $this->get($clearedUrl)->assertNotFound();
+        }
+
+        foreach ([
             '/dosen/nina-herlina' => ['Ir. Nina Herlina, Dra., M.T.', 'SINTA ID: 6032197', 'Simpang Padayungan'],
             '/dosen/herianto' => ['Herianto, S.T., M.T.', 'SINTA ID: 6840263', 'Runway Bandar Udara Wiriadinata'],
-            '/dosen/hendra' => ['Ir. Hendra, S.T., M.Sc.', 'SINTA ID: 6667533', 'Road Geometrics'],
             '/dosen/yusep-ramdani' => ['Dr. Ir. Yusep Ramdani, S.T., M.T.', 'SINTA ID: 6683035', 'Wakil Dekan I Bidang Akademik'],
             '/dosen/rosi-nursani' => ['Rosi Nursani, S.T., M.T.', 'SINTA ID: 6110837', 'dinding geser'],
             '/dosen/syarif-al-huseiny' => ['Mohammad Syarif Al-Huseiny, S.T., M.T.', 'SINTA ID: 6111104', 'Serat Fiber'],
             '/dosen/iman-handiman' => ['Dr. Ir. Iman Handiman, S.T., M.T.', 'SINTA ID: 6790000', 'Metode Broms'],
-            '/dosen/fitriana-sarifah' => ['Ir. Fitriana Sarifah, S.T., M.T.', 'SINTA ID: 6820872', 'Controlled Modulus Columns'],
         ] as $url => $expectations) {
             $resp = $this->get($url)->assertOk();
             foreach ($expectations as $text) {

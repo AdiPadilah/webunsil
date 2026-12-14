@@ -89,7 +89,7 @@ $renderDosenProfile = function (string $dosenSlug, ?string $routeName = null, bo
         ->first();
 
     if ($requireDb) {
-        if (! $dosen || ! $dosen->is_published) {
+        if (! $dosen || ! $dosen->is_published || (! $dosen->profile_route && ! $dosen->hasBiodata())) {
             abort(404);
         }
     } elseif ($dosen && ! $dosen->is_published) {
