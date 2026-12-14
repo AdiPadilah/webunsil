@@ -1853,9 +1853,10 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee(trim($longCaption))
             ->assertDontSee('line-clamp-2', false)
             ->assertSee('w-[280px]', false)
-            ->assertSee('h-[350px]', false)
-            ->assertSee('object-cover', false)
-            ->assertSee('object-position: top center;', false)
+            ->assertSee('aspect-[9/16]', false)
+            ->assertSee('kp-video-player', false)
+            ->assertSee('object-contain', false)
+            ->assertSee('object-fit: contain !important;', false)
             ->assertDontSee('blur(20px)', false)
             ->assertDontSee('aspect-[4/3]', false)
             ->assertSee('max-w-5xl', false)
@@ -2698,7 +2699,7 @@ class DynamicContentCmsTest extends TestCase
         $this->assertTrue($portraitKp->isPaddedLandscapeVideo());
         $this->assertTrue($landscapeKp->isLandscapeVideo());
         $this->assertFalse($landscapeKp->isPaddedLandscapeVideo());
-        $this->assertSame(['width' => 1024, 'height' => 576], $landscapeKp->videoDimensions());
+        $this->assertSame(['width' => 1280, 'height' => 720], $landscapeKp->videoDimensions());
         $this->assertTrue($kelompok21Kp->isLandscapeVideo());
         $this->assertFalse($kelompok21Kp->isPaddedLandscapeVideo());
 

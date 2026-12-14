@@ -3,6 +3,19 @@
 @section('title', 'Dokumentasi Kerja Praktik | Program Studi S-1 Teknik Sipil FT UNSIL')
 @section('meta_description', 'Dokumentasi kegiatan Kerja Praktik mahasiswa Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi.')
 
+@push('head')
+<style>
+    .kp-video-player:fullscreen,
+    .kp-video-player:-webkit-full-screen {
+        object-fit: contain !important;
+        object-position: center center !important;
+        width: 100% !important;
+        height: 100% !important;
+        background-color: #020617 !important;
+    }
+</style>
+@endpush
+
 @section('content')
     @php
         $items = \App\Models\DokumentasiKerjaPraktik::published()
@@ -151,13 +164,12 @@
                                      data-search="{{ mb_strtolower(trim($video->judul . ' ' . $video->caption . ' ' . $angkatanValue)) }}">
                                 <div class="flex flex-col lg:flex-row gap-5 items-center lg:items-start">
                                     <div class="w-[280px] shrink-0 mx-auto lg:mx-0 flex items-center justify-center">
-                                        <div class="w-[280px] {{ $isLandscape ? 'aspect-[16/9]' : 'h-[350px]' }} rounded-xl overflow-hidden bg-slate-950 border border-slate-200/80 shadow-sm flex items-center justify-center">
+                                        <div class="{{ $isLandscape ? 'w-[280px] aspect-[16/9]' : 'w-[225px] aspect-[9/16]' }} rounded-xl overflow-hidden bg-slate-950 border border-slate-200/80 shadow-sm flex items-center justify-center">
                                             @if ($videoSrc)
                                                 <video controls
                                                        preload="metadata"
                                                        playsinline
-                                                       @if (! $isLandscape) style="object-position: top center;" @endif
-                                                       class="w-full h-full {{ ! $isLandscape ? 'object-cover object-top' : ($isPaddedLandscape ? 'object-cover object-center' : 'object-contain') }} bg-slate-950">
+                                                       class="kp-video-player w-full h-full {{ ! $isLandscape ? 'object-contain' : ($isPaddedLandscape ? 'object-cover object-center' : 'object-contain') }} bg-slate-950">
                                                     <source src="{{ $videoSrc }}">
                                                 </video>
                                             @elseif ($embedUrl)
