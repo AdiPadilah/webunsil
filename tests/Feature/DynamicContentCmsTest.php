@@ -863,10 +863,30 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Hidayanto, S.T., M.T.')
             ->assertSee('Dosen Manajemen Konstruksi')
             ->assertSee('199102082022031006')
+            ->assertSee('0LNDvjUAAAAJ')
+            ->assertSee('https://scholar.google.co.id/citations?user=0LNDvjUAAAAJ&amp;hl=id&amp;oi=sra', false)
+            ->assertSee('Manajemen Konstruksi')
+            ->assertSee('Building Information Modelling (BIM)')
             ->assertSee('Institut Teknologi Bandung')
             ->assertSee('Manajemen dan Rekayasa Konstruksi')
             ->assertSee('Satuan Pengawas Internal (SPI)')
+            ->assertSeeInOrder([
+                'Riwayat Pendidikan Formal',
+                'Jabatan Struktural',
+                'Ketua Satuan Pengawasan Internal (SPI)',
+                'Oktober 2026 – Sekarang',
+                'Satuan Pengawasan Internal (SPI)',
+                'Agustus 2025 – Oktober 2026',
+                'Koleksi Karya Buku',
+            ])
             ->assertSee('Certified Practitioner of Internal Audit (CPIA)')
+            ->assertSee('Pemanfaatan Model HEC-RAS dan Metode ECLAC dalam Menganalisis Genangan Banjir di Daerah Aliran Sungai Cilamajang')
+            ->assertSee('10.29103/tj.v15i1.1207')
+            ->assertSee('Implementasi Building Information Modeling (BIM) 5D pada Perencanaan Kampus di Kabupaten Majalengka')
+            ->assertSee('10.37058/aks.v7i2.17598')
+            ->assertSee('Optimizing Aid Distribution through a Blockchain-Based Precision Donation System to Accelerate Disaster Management at Lazismu in Tasikmalaya Regency')
+            ->assertSee('10.36339/je.v10i1.479')
+            ->assertSee('Penyediaan Air Bersih Untuk Musim Kemarau di Desa Gunungsari Kecamatan Cikatomas Kabupaten Tasikmalaya')
             ->assertSee('Dasar-Dasar Survey dan Pemetaan')
             ->assertSee('978-634-7214-92-8')
             ->assertSee('/storage/buku-covers/dasar-dasar-survey-dan-pemetaan.jpg', false)
@@ -3542,6 +3562,12 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Keluar')
             ->assertSee('id="filterAngkatan"', false)
             ->assertSee('id="sortAngkatan"', false)
+            ->assertSee('id="studentPagination"', false)
+            ->assertSee('STUDENTS_PER_PAGE = 10', false)
+            ->assertSee('createdOrderCompare', false)
+            ->assertSee('Urutan Asli', false)
+            ->assertSee('Terbaru', false)
+            ->assertSee('Terlama', false)
             ->assertSee('id="letterAttachment"', false)
             ->assertSee('id="letterNip"', false)
             ->assertSee('id="letterOutputMode"', false)
@@ -3629,7 +3655,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('"tahun":"2025"', false);
 
         // 4. Web JSON API mutations (authenticated admin) persist & reflect back to Admin DB
-        $this->postJson('/administrasi/students', [
+        $createStudentRes = $this->postJson('/administrasi/students', [
             'nama' => 'Siti Aminah',
             'npm' => '227011101',
             'angkatan' => '2022',
@@ -3639,6 +3665,8 @@ class DynamicContentCmsTest extends TestCase
             'p1' => 'Dr. Referensi Baru, S.T., M.T.',
             'status' => 'Validasi Kelulusan',
         ])->assertOk()->assertJsonPath('student.tahun', '2027');
+
+        $this->assertNotEmpty($createStudentRes->json('student.created_at'));
 
         $webStudent = SkripsiMonitoring::where('npm', '227011101')->firstOrFail();
         $this->assertSame('Validasi Kelulusan', $webStudent->status);

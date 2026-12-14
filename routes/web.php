@@ -435,6 +435,10 @@ Route::get('/himpunan-mahasiswa', function () {
     return view('pages.himpunan-mahasiswa', compact('hmsVideos', 'hmsActivities'));
 })->name('himpunan-mahasiswa');
 
+Route::get('/himpunan-mahasiswa/cantilever', function () {
+    return view('pages.cantilever');
+})->name('cantilever');
+
 Route::get('/ikatan-alumni', function () {
     $items = \App\Models\KemahasiswaanItem::itemsFor('alumni');
 

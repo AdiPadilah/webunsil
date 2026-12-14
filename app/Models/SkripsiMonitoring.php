@@ -149,6 +149,7 @@ class SkripsiMonitoring extends Model
             'u2' => (string) ($this->penguji_2 ?? ''),
             'status' => (string) ($this->status ?: 'Penentuan Pembimbing'),
             'catatan' => (string) ($this->catatan ?? ''),
+            'created_at' => $this->created_at?->toISOString() ?? '',
         ];
     }
 

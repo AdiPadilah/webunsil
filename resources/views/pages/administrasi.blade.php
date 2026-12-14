@@ -565,24 +565,24 @@
 
                 <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
                     <h2 class="text-base font-bold text-[#0B2A4A] font-heading">Daftar Mahasiswa</h2>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
-                        <div class="sm:col-span-2">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+                        <div class="sm:col-span-2 lg:col-span-3">
                             <label for="search" class="block text-xs font-semibold text-slate-600 mb-1">Cari nama, NPM, atau judul</label>
                             <input id="search" placeholder="Ketik untuk mencari..." class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-[#0070BA] outline-none">
                         </div>
-                        <div>
+                        <div class="lg:col-span-2">
                             <label for="filterTahun" class="block text-xs font-semibold text-slate-600 mb-1">Tahun Monitoring</label>
                             <select id="filterTahun" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white outline-none"></select>
                         </div>
-                        <div>
+                        <div class="lg:col-span-2">
                             <label for="filterStatus" class="block text-xs font-semibold text-slate-600 mb-1">Filter status</label>
                             <select id="filterStatus" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white outline-none"></select>
                         </div>
-                        <div>
+                        <div class="lg:col-span-2">
                             <label for="filterConc" class="block text-xs font-semibold text-slate-600 mb-1">Filter konsentrasi</label>
                             <select id="filterConc" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white outline-none"></select>
                         </div>
-                        <div class="grid grid-cols-2 gap-2">
+                        <div class="sm:col-span-2 lg:col-span-3 grid grid-cols-[minmax(0,1fr)_minmax(118px,1.35fr)] gap-2">
                             <div>
                                 <label for="filterAngkatan" class="block text-xs font-semibold text-slate-600 mb-1">Angkatan</label>
                                 <select id="filterAngkatan" class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-300 bg-white outline-none"></select>
@@ -621,6 +621,8 @@
                             <tbody id="studentRows"></tbody>
                         </table>
                     </div>
+
+                    <div id="studentPagination" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1"></div>
 
                     <div class="flex flex-wrap gap-2">
                         <button type="button" id="exportCsv" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-[#0B2A4A] text-xs font-bold transition">Ekspor CSV</button>
@@ -1135,6 +1137,8 @@
             let DEFAULT_SIGNER = @json($defaultSigner);
             let activeMonitoringYear = 'ALL';
             let activeSubTab = 'dashboard';
+            const STUDENTS_PER_PAGE = 10;
+            let currentStudentPage = 1;
             const ENDPOINTS = {
                 studentStore: @json(route('administrasi.students.store')),
                 studentDeleteBase: @json(url('/administrasi/students')),
@@ -1277,6 +1281,7 @@
 
             window.setMonitoringYear = function (year) {
                 activeMonitoringYear = year || 'ALL';
+                currentStudentPage = 1;
                 const ft = document.getElementById('filterTahun');
                 if (ft) ft.value = activeMonitoringYear === 'ALL' ? '' : activeMonitoringYear;
                 if (!val('editId')) {
@@ -1431,7 +1436,12 @@
                     const res = await apiRequest(ENDPOINTS.studentStore, 'POST', payload);
                     const idx = db.students.findIndex((x) => Number(x.id) === Number(res.student.id));
                     if (idx >= 0) db.students[idx] = res.student;
-                    else db.students.push(res.student);
+                    else {
+                        db.students.push(res.student);
+                        currentStudentPage = val('sortAngkatan') === 'desc'
+                            ? 1
+                            : Math.max(1, Math.ceil(monitoringStudents().length / STUDENTS_PER_PAGE));
+                    }
                     clearForm();
                     renderAll();
                     toast('Data mahasiswa tersimpan ke database.');
@@ -1482,12 +1492,27 @@
                     && (!fa || String(x.angkatan || '') === fa)
                 );
 
-                if (sortDir === 'desc') rows = rows.slice().sort((a, b) => String(b.angkatan || '').localeCompare(String(a.angkatan || ''), 'id', { numeric: true }));
-                if (sortDir === 'asc') rows = rows.slice().sort((a, b) => String(a.angkatan || '').localeCompare(String(b.angkatan || ''), 'id', { numeric: true }));
+                function createdOrderCompare(a, b) {
+                    const ta = Date.parse(a?.created_at || '') || 0;
+                    const tb = Date.parse(b?.created_at || '') || 0;
+                    if (ta !== tb) return ta - tb;
+                    return (Number(a?.id) || 0) - (Number(b?.id) || 0);
+                }
 
-                document.getElementById('studentRows').innerHTML = rows.map((x, i) => `
+                if (sortDir === 'desc') rows = rows.slice().sort((a, b) => createdOrderCompare(b, a));
+                if (sortDir === 'asc') rows = rows.slice().sort((a, b) => createdOrderCompare(a, b));
+
+                const totalRows = rows.length;
+                const totalPages = Math.max(1, Math.ceil(totalRows / STUDENTS_PER_PAGE));
+                if (currentStudentPage > totalPages) currentStudentPage = totalPages;
+                if (currentStudentPage < 1) currentStudentPage = 1;
+
+                const startIdx = (currentStudentPage - 1) * STUDENTS_PER_PAGE;
+                const pagedRows = rows.slice(startIdx, startIdx + STUDENTS_PER_PAGE);
+
+                document.getElementById('studentRows').innerHTML = pagedRows.map((x, i) => `
                     <tr>
-                        <td>${i + 1}</td>
+                        <td>${startIdx + i + 1}</td>
                         <td class="font-semibold text-slate-900">${esc(x.nama)}</td>
                         <td>${esc(x.npm)}</td>
                         <td>${esc(x.angkatan || '—')}</td>
@@ -1507,6 +1532,65 @@
                         </td>
                     </tr>
                 `).join('') || '<tr><td colspan="14" class="text-center py-6 text-slate-500">Belum ada data mahasiswa pada periode ini.</td></tr>';
+
+                renderStudentPagination(totalRows, startIdx, Math.min(startIdx + pagedRows.length, totalRows), totalPages);
+            }
+
+            function buildPaginationTokens(current, total) {
+                if (total <= 7) {
+                    return Array.from({ length: total }, (_, idx) => idx + 1);
+                }
+                const tokens = [1];
+                const left = Math.max(2, current - 1);
+                const right = Math.min(total - 1, current + 1);
+                if (left > 2) tokens.push('...');
+                for (let p = left; p <= right; p++) tokens.push(p);
+                if (right < total - 1) tokens.push('...');
+                tokens.push(total);
+                return tokens;
+            }
+
+            window.goToStudentPage = function (page) {
+                currentStudentPage = Number(page) || 1;
+                renderStudents();
+                const tableWrap = document.getElementById('studentPagination')?.previousElementSibling;
+                if (tableWrap) {
+                    const rect = tableWrap.getBoundingClientRect();
+                    if (rect.top < 0) {
+                        window.scrollTo({ top: window.scrollY + rect.top - 90, behavior: 'smooth' });
+                    }
+                }
+            };
+
+            function renderStudentPagination(totalRows, startIdx, endIdx, totalPages) {
+                const container = document.getElementById('studentPagination');
+                if (!container) return;
+
+                const summaryText = totalRows === 0
+                    ? 'Menampilkan 0 data mahasiswa'
+                    : `Menampilkan ${startIdx + 1}–${endIdx} dari ${totalRows} data mahasiswa (Halaman ${currentStudentPage} dari ${totalPages})`;
+
+                if (totalPages <= 1) {
+                    container.innerHTML = `<p class="text-xs text-slate-500">${summaryText}</p>`;
+                    return;
+                }
+
+                const tokens = buildPaginationTokens(currentStudentPage, totalPages);
+                const navBtnClass = (disabled) => `px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition ${disabled ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed' : 'bg-white text-[#0B2A4A] border-slate-300 hover:bg-slate-50'}`;
+                const pageBtnClass = (active) => `min-w-8 h-8 px-2 rounded-lg text-xs font-bold border transition ${active ? 'bg-[#0B2A4A] text-white border-[#0B2A4A]' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`;
+
+                const buttonsHtml = [
+                    `<button type="button" class="${navBtnClass(currentStudentPage === 1)}" ${currentStudentPage === 1 ? 'disabled' : `onclick="goToStudentPage(${currentStudentPage - 1})"`} aria-label="Halaman sebelumnya">&larr; Sebelumnya</button>`,
+                    ...tokens.map((t) => t === '...'
+                        ? '<span class="px-1.5 text-xs font-semibold text-slate-400">...</span>'
+                        : `<button type="button" class="${pageBtnClass(t === currentStudentPage)}" onclick="goToStudentPage(${t})" aria-label="Halaman ${t}" ${t === currentStudentPage ? 'aria-current="page"' : ''}>${t}</button>`),
+                    `<button type="button" class="${navBtnClass(currentStudentPage === totalPages)}" ${currentStudentPage === totalPages ? 'disabled' : `onclick="goToStudentPage(${currentStudentPage + 1})"`} aria-label="Halaman berikutnya">Berikutnya &rarr;</button>`,
+                ].join('');
+
+                container.innerHTML = `
+                    <p class="text-xs text-slate-500">${summaryText}</p>
+                    <nav aria-label="Navigasi halaman daftar mahasiswa" class="flex flex-wrap items-center gap-1.5">${buttonsHtml}</nav>
+                `;
             }
 
             function lecturerStats(name, studentsList = monitoringStudents()) {
@@ -2557,7 +2641,11 @@
             });
             ['search', 'filterStatus', 'filterConc', 'filterAngkatan', 'sortAngkatan'].forEach((id) => {
                 const el = document.getElementById(id);
-                if (el) el.addEventListener('input', renderStudents);
+                if (!el) return;
+                el.addEventListener(id === 'search' ? 'input' : 'change', () => {
+                    currentStudentPage = 1;
+                    renderStudents();
+                });
             });
 
             function inferReferenceRenames(oldList, newList) {
