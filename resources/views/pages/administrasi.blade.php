@@ -1039,7 +1039,7 @@
                                 <input id="qIdentityName" autocomplete="off" placeholder="Didan Ramdani" class="w-full px-2.5 py-1.5 text-xs sm:text-sm rounded-lg border border-slate-300 bg-white outline-none">
                             </div>
                             <div>
-                                <label for="qIdentityNim" class="block text-[11px] font-semibold text-slate-600 mb-1">NIM / NPM</label>
+                                <label for="qIdentityNim" class="block text-[11px] font-semibold text-slate-600 mb-1">NPM</label>
                                 <input id="qIdentityNim" autocomplete="off" placeholder="227011077" class="w-full px-2.5 py-1.5 text-xs sm:text-sm rounded-lg border border-slate-300 bg-white outline-none">
                             </div>
                             <div>
@@ -2198,7 +2198,7 @@
                 }).join('');
                 const studentRows = [
                     ['Nama', student.nama || '........................................................'],
-                    ['NIM', student.npm || '........................................................'],
+                    ['NPM', student.npm || '........................................................'],
                 ];
                 const eventRows = [
                     ['Hari/Tanggal', formatDayDateID(details.date)],
@@ -2243,7 +2243,7 @@
                 const subject = `Undangan ${type}`;
                 const rows = [
                     ['Nama', student.nama || '........................................................'],
-                    ['NIM', student.npm || '........................................................'],
+                    ['NPM', student.npm || '........................................................'],
                     ['Judul Skripsi', student.judul || '........................................................'],
                     ['Hari/Tanggal', formatDayDateID(details.date)],
                     ['Waktu', details.time || '........................................................'],
@@ -3167,13 +3167,13 @@
                 let body = '';
                 if (key === 'undangan_ujian') {
                     subject = /^undangan/i.test(purpose) ? purpose : `Undangan ${purpose}`;
-                    body = `Dengan hormat,\n\nSehubungan dengan pelaksanaan ${purpose} mahasiswa Program Studi Teknik Sipil Fakultas Teknik Universitas Siliwangi tersebut di bawah ini:\n\nNama : ${name}\nNIM : ${nim}\n\nmengharap kesediaan Bapak/Ibu untuk hadir dan melaksanakan tugas sesuai kedudukan dalam Majelis Penguji/Pembimbing pada kegiatan yang akan dilaksanakan pada:\n\nHari/Tanggal : ${dateText}\nWaktu : ${time}\nTempat : ${place}\nAcara : ${purpose}\n\nDemikian undangan ini kami sampaikan. Atas perhatian, kesediaan, dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.\n\nCATATAN:\n- Mhs. : Pria : Jas berdasi\nWanita : Blazer\n- Tim Penguji : Pria : Jas berdasi\nWanita : Blazer`;
+                    body = `Dengan hormat,\n\nSehubungan dengan pelaksanaan ${purpose} mahasiswa Program Studi Teknik Sipil Fakultas Teknik Universitas Siliwangi tersebut di bawah ini:\n\nNama : ${name}\nNPM : ${nim}\n\nmengharap kesediaan Bapak/Ibu untuk hadir dan melaksanakan tugas sesuai kedudukan dalam Majelis Penguji/Pembimbing pada kegiatan yang akan dilaksanakan pada:\n\nHari/Tanggal : ${dateText}\nWaktu : ${time}\nTempat : ${place}\nAcara : ${purpose}\n\nDemikian undangan ini kami sampaikan. Atas perhatian, kesediaan, dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.\n\nCATATAN:\n- Mhs. : Pria : Jas berdasi\nWanita : Blazer\n- Tim Penguji : Pria : Jas berdasi\nWanita : Blazer`;
                 } else if (key === 'undangan') {
                     subject = 'Undangan';
                     body = `Dengan hormat,\n\nMengundang dengan hormat kepada Bapak/Ibu untuk menghadiri kegiatan ${purpose}, mengharap kesediaan Bapak/Ibu untuk hadir pada kegiatan yang akan dilaksanakan pada:\n\nHari/Tanggal : ${dateText}\nWaktu : ${time}\nTempat : ${place}\nAcara : ${purpose}\n\nDemikian surat undangan ini kami sampaikan. Atas perhatian, kesediaan, dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.`;
                 } else {
                     subject = 'Permohonan Izin Pengambilan Data / Survei Penelitian';
-                    body = `Dengan hormat,\n\nSehubungan dengan penyusunan Tugas Akhir / Skripsi mahasiswa Program Studi Teknik Sipil Fakultas Teknik Universitas Siliwangi tersebut di bawah ini:\n\nNama : ${name}\nNIM : ${nim}\nJudul Penelitian : ${purpose}\nLokasi Survei : ${place}\n\nmengharap kesediaan Bapak/Ibu untuk memberikan izin pelaksanaan survei lapangan dan pengambilan data penelitian bagi keperluan akademik mahasiswa yang bersangkutan.\n\nDemikian permohonan ini kami sampaikan. Atas perhatian dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.`;
+                    body = `Dengan hormat,\n\nSehubungan dengan penyusunan Tugas Akhir / Skripsi mahasiswa Program Studi Teknik Sipil Fakultas Teknik Universitas Siliwangi tersebut di bawah ini:\n\nNama : ${name}\nNPM : ${nim}\nJudul Penelitian : ${purpose}\nLokasi Survei : ${place}\n\nmengharap kesediaan Bapak/Ibu untuk memberikan izin pelaksanaan survei lapangan dan pengambilan data penelitian bagi keperluan akademik mahasiswa yang bersangkutan.\n\nDemikian permohonan ini kami sampaikan. Atas perhatian dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.`;
                 }
 
                 document.getElementById('generalSubject').value = subject;

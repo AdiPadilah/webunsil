@@ -3890,7 +3890,7 @@ class DynamicContentCmsTest extends TestCase
                             ],
                         ],
                         ['type' => 'paragraph', 'text' => 'Dengan hormat,', 'justify' => false],
-                        ['type' => 'detail_table', 'rows' => [['Nama', ':', 'Robi Adriansyah'], ['NIM', ':', '227011017']]],
+                        ['type' => 'detail_table', 'rows' => [['Nama', ':', 'Robi Adriansyah'], ['NPM', ':', '227011017']]],
                         [
                             'type' => 'signature',
                             'position' => 'Ketua Program Studi Teknik Sipil',
