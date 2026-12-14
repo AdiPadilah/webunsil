@@ -72,9 +72,13 @@ class DosenSeeder extends Seeder
                 $biodata = [];
             }
 
+            $defaults = $biodata === [] && ! $hasExistingBiodata
+                ? ['sinkron_penelitian' => false, 'sinkron_pengabdian' => false]
+                : [];
+
             Dosen::updateOrCreate(
                 ['slug' => $row['slug']],
-                array_merge($row, $biodata, [
+                array_merge($defaults, $row, $biodata, [
                     'urutan' => $index + 1,
                     'is_published' => true,
                 ])

@@ -96,7 +96,7 @@ class TenagaKependidikanSeeder extends Seeder
             ],
             [
                 'slug' => 'cucu-saepudin',
-                'nama' => 'Cucu Saepudin',
+                'nama' => 'Cucu Saepudin, S.T.',
                 'nip' => null,
                 'jabatan' => 'Laboran Teknik Sipil',
                 'bidang' => 'laboratorium',

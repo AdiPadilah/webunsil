@@ -498,9 +498,9 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Pranata Laboratorium (2)')
             ->assertSee('Tazkiatunafs Sholihah, S.T.')
             ->assertSee('Pranata Laboratorium Pendidikan Ahli Pertama')
-            ->assertSee('Cucu Saepudin')
+            ->assertSee('Cucu Saepudin, S.T.')
             ->assertSee('Laboran Teknik Sipil')
-            ->assertSeeInOrder(['Cucu Saepudin', 'Tazkiatunafs Sholihah, S.T.'])
+            ->assertSeeInOrder(['Cucu Saepudin, S.T.', 'Tazkiatunafs Sholihah, S.T.'])
             ->assertSee('images/tendik/cucu-saepudin.jpg', false)
             ->assertSee('images/tendik/tazkiatunafs-sholihah.jpg', false)
             ->assertSee(route('tenaga-kependidikan.show', 'tazkiatunafs-sholihah'), false)
@@ -516,7 +516,7 @@ class DynamicContentCmsTest extends TestCase
 
         $this->get('/tenaga-kependidikan/cucu-saepudin')
             ->assertOk()
-            ->assertSee('Cucu Saepudin')
+            ->assertSee('Cucu Saepudin, S.T.')
             ->assertSee('Laboran Teknik Sipil')
             ->assertSee('images/tendik/cucu-saepudin.jpg', false)
             ->assertSee('cucusaepudin28@gmail.com')
@@ -960,12 +960,16 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('bg-rose-600/95 text-white', false)
             ->assertSee('Ir. Pengki Irawan, S.TP., M.Si.')
             ->assertSee('Novia Komala Sari, S.Pd., M.T.')
+            ->assertSee('Ir. Nina Herlina, Dra., M.T.')
+            ->assertSee('Herianto, S.T., M.T.')
             ->assertSee('Ir. Hendra, S.T., M.Sc.')
             ->assertSee('Ir. Fitriana Sarifah, S.T., M.T.');
 
         foreach ([
             '/dosen/pengki-irawan',
             '/dosen/novia-komala-sari',
+            '/dosen/nina-herlina',
+            '/dosen/herianto',
             '/dosen/hendra',
             '/dosen/fitriana-sarifah',
         ] as $clearedUrl) {
@@ -974,8 +978,6 @@ class DynamicContentCmsTest extends TestCase
         }
 
         foreach ([
-            '/dosen/nina-herlina' => ['Ir. Nina Herlina, Dra., M.T.', 'SINTA ID: 6032197', 'Simpang Padayungan'],
-            '/dosen/herianto' => ['Herianto, S.T., M.T.', 'SINTA ID: 6840263', 'Runway Bandar Udara Wiriadinata'],
             '/dosen/yusep-ramdani' => ['Dr. Ir. Yusep Ramdani, S.T., M.T.', 'SINTA ID: 6683035', 'Wakil Dekan I Bidang Akademik'],
             '/dosen/rosi-nursani' => ['Rosi Nursani, S.T., M.T.', 'SINTA ID: 6110837', 'dinding geser'],
             '/dosen/syarif-al-huseiny' => ['Mohammad Syarif Al-Huseiny, S.T., M.T.', 'SINTA ID: 6111104', 'Serat Fiber'],
