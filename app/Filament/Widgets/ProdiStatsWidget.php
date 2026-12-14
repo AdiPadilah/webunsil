@@ -123,7 +123,7 @@ class ProdiStatsWidget extends StatsOverviewWidget
 
             Stat::make('Statistik & Info Prodi', SiteSetting::current()->akreditasi_peringkat)
                 ->icon(Heroicon::OutlinedAdjustmentsHorizontal)
-                ->description('Populasi, lulusan & profil kaprodi')
+                ->description('Mahasiswa aktif, kelulusan & profil kaprodi')
                 ->descriptionIcon(Heroicon::OutlinedAdjustmentsHorizontal)
                 ->color('gray')
                 ->extraAttributes(['data-stat-tone' => 'slate'])

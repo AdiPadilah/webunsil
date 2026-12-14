@@ -28,23 +28,23 @@ class SiteSettingForm
                         ->minValue(0)
                         ->default($defaults['mahasiswa_aktif'])
                         ->required(),
+                    TextInput::make('mahasiswa_laki_laki')
+                        ->label('Mahasiswa Laki-Laki')
+                        ->numeric()
+                        ->minValue(0)
+                        ->default($defaults['mahasiswa_laki_laki'])
+                        ->required(),
+                    TextInput::make('mahasiswa_perempuan')
+                        ->label('Mahasiswa Perempuan')
+                        ->numeric()
+                        ->minValue(0)
+                        ->default($defaults['mahasiswa_perempuan'])
+                        ->required(),
                     TextInput::make('total_lulusan')
-                        ->label('Total Kelulusan')
+                        ->label('Kelulusan')
                         ->numeric()
                         ->minValue(0)
                         ->default($defaults['total_lulusan'])
-                        ->required(),
-                    TextInput::make('prestasi_mahasiswa')
-                        ->label('Prestasi & Aktivitas Mahasiswa')
-                        ->numeric()
-                        ->minValue(0)
-                        ->default($defaults['prestasi_mahasiswa'])
-                        ->required(),
-                    TextInput::make('aktivitas_dosen')
-                        ->label('Aktivitas Riset & PkM Dosen')
-                        ->numeric()
-                        ->minValue(0)
-                        ->default($defaults['aktivitas_dosen'])
                         ->required(),
                 ])
                 ->columns(2),

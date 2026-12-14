@@ -91,19 +91,19 @@
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
                 <div class="text-center py-3 reveal reveal-delay-1">
                     <span class="block text-3xl sm:text-4xl font-bold text-amber-400 counter-num" data-target="{{ $setting->mahasiswa_aktif }}">{{ number_format($setting->mahasiswa_aktif, 0, ',', '.') }}</span>
-                    <span class="block text-xs font-medium text-slate-300 mt-1">Populasi</span>
+                    <span class="block text-xs font-medium text-slate-300 mt-1">Mahasiswa Aktif</span>
                 </div>
                 <div class="text-center py-3 reveal reveal-delay-2">
-                    <span class="block text-3xl sm:text-4xl font-bold text-amber-400 counter-num" data-target="{{ $setting->total_lulusan }}">{{ number_format($setting->total_lulusan, 0, ',', '.') }}</span>
-                    <span class="block text-xs font-medium text-slate-300 mt-1">Total Kelulusan</span>
+                    <span class="block text-3xl sm:text-4xl font-bold text-amber-400 counter-num" data-target="{{ $setting->mahasiswa_laki_laki }}">{{ number_format($setting->mahasiswa_laki_laki, 0, ',', '.') }}</span>
+                    <span class="block text-xs font-medium text-slate-300 mt-1">Mahasiswa Laki-Laki</span>
                 </div>
                 <div class="text-center py-3 reveal reveal-delay-3">
-                    <span class="block text-3xl sm:text-4xl font-bold text-amber-400 counter-num" data-target="{{ $setting->prestasi_mahasiswa }}">{{ number_format($setting->prestasi_mahasiswa, 0, ',', '.') }}</span>
-                    <span class="block text-xs font-medium text-slate-300 mt-1">Aktivitas Mahasiswa</span>
+                    <span class="block text-3xl sm:text-4xl font-bold text-amber-400 counter-num" data-target="{{ $setting->mahasiswa_perempuan }}">{{ number_format($setting->mahasiswa_perempuan, 0, ',', '.') }}</span>
+                    <span class="block text-xs font-medium text-slate-300 mt-1">Mahasiswa Perempuan</span>
                 </div>
                 <div class="text-center py-3 reveal reveal-delay-4">
-                    <span class="block text-3xl sm:text-4xl font-bold text-amber-400 counter-num" data-target="{{ $setting->aktivitas_dosen }}">{{ number_format($setting->aktivitas_dosen, 0, ',', '.') }}</span>
-                    <span class="block text-xs font-medium text-slate-300 mt-1">Aktivitas Dosen</span>
+                    <span class="block text-3xl sm:text-4xl font-bold text-amber-400 counter-num" data-target="{{ $setting->total_lulusan }}">{{ number_format($setting->total_lulusan, 0, ',', '.') }}</span>
+                    <span class="block text-xs font-medium text-slate-300 mt-1">Kelulusan</span>
                 </div>
             </div>
         </div>

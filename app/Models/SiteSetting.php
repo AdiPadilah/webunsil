@@ -16,6 +16,8 @@ class SiteSetting extends Model
     {
         return [
             'mahasiswa_aktif' => 'integer',
+            'mahasiswa_laki_laki' => 'integer',
+            'mahasiswa_perempuan' => 'integer',
             'total_lulusan' => 'integer',
             'prestasi_mahasiswa' => 'integer',
             'aktivitas_dosen' => 'integer',
@@ -46,7 +48,9 @@ class SiteSetting extends Model
     {
         return [
             'mahasiswa_aktif' => 567,
-            'total_lulusan' => 1186,
+            'mahasiswa_laki_laki' => 375,
+            'mahasiswa_perempuan' => 192,
+            'total_lulusan' => 1191,
             'prestasi_mahasiswa' => 80,
             'aktivitas_dosen' => 264,
             'kaprodi_nama' => 'Andhy Romdani, S.T., M.Eng., Ph.D.',

@@ -43,20 +43,20 @@ class SiteSettingTable
                     ->sortable()
                     ->alignCenter(),
 
+                TextColumn::make('mahasiswa_laki_laki')
+                    ->label('Mhs Laki-Laki')
+                    ->numeric()
+                    ->sortable()
+                    ->alignCenter(),
+
+                TextColumn::make('mahasiswa_perempuan')
+                    ->label('Mhs Perempuan')
+                    ->numeric()
+                    ->sortable()
+                    ->alignCenter(),
+
                 TextColumn::make('total_lulusan')
-                    ->label('Total Lulusan')
-                    ->numeric()
-                    ->sortable()
-                    ->alignCenter(),
-
-                TextColumn::make('prestasi_mahasiswa')
-                    ->label('Aktivitas Mhs')
-                    ->numeric()
-                    ->sortable()
-                    ->alignCenter(),
-
-                TextColumn::make('aktivitas_dosen')
-                    ->label('Aktivitas Dosen')
+                    ->label('Kelulusan')
                     ->numeric()
                     ->sortable()
                     ->alignCenter(),
