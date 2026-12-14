@@ -39,6 +39,12 @@ class DosenBiodataSeeder
                         'nilai' => 'Andhy Romdani',
                         'url' => 'https://www.researchgate.net/profile/Andhy-Romdani',
                     ],
+                    [
+                        'platform' => 'sinta',
+                        'label' => 'SINTA ID',
+                        'nilai' => '6021788',
+                        'url' => 'https://sinta.kemdiktisaintek.go.id/authors/profile/6021788',
+                    ],
                 ],
                 'ringkasan_statistik' => [
                     ['nilai' => '__BOOKS_COUNT__', 'label' => 'Karya Buku', 'warna' => 'navy'],
