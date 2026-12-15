@@ -2829,9 +2829,7 @@ class DynamicContentCmsTest extends TestCase
             '/kurikulum' => 'Kurikulum',
             '/kalender-akademik' => 'Pedoman dan Kalender Akademik',
             '/administrasi' => 'Administrasi',
-            '/administrasi/surat-masuk-keluar' => 'Surat Masuk & Keluar',
-            '/administrasi/surat-tugas' => 'Surat Tugas',
-            '/administrasi/surat-keputusan' => 'Surat Keputusan',
+            '/administrasi/surat' => 'Administrasi Surat',
             '/alur-pengurusan-kerja-praktik' => 'Alur Pengurusan Kerja Praktik',
             '/dokumentasi-kerja-praktik' => 'Dokumentasi Kerja Praktik',
             '/alur-pengurusan-skripsi' => 'Alur Pengurusan Skripsi',
@@ -3968,29 +3966,32 @@ class DynamicContentCmsTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee(route('administrasi.surat-masuk-keluar'), false)
-            ->assertSee(route('administrasi.surat-tugas'), false)
-            ->assertSee(route('administrasi.surat-keputusan'), false);
+            ->assertSee(route('administrasi.surat'), false)
+            ->assertDontSee(route('administrasi.surat-masuk-keluar'), false);
 
         $this->get(route('administrasi.surat-masuk-keluar'))
+            ->assertRedirect(route('administrasi.surat', ['tab' => 'masuk-keluar']));
+        $this->get(route('administrasi.surat-tugas'))
+            ->assertRedirect(route('administrasi.surat', ['tab' => 'tugas']));
+        $this->get(route('administrasi.surat-keputusan'))
+            ->assertRedirect(route('administrasi.surat', ['tab' => 'keputusan']));
+
+        $this->get(route('administrasi.surat'))
             ->assertOk()
+            ->assertSee('Administrasi Surat')
             ->assertSee('Daftar Surat Masuk Teknik Sipil 2026')
             ->assertSee('Daftar Surat Keluar Teknik Sipil 2026')
+            ->assertSee('Daftar Surat Tugas Teknik Sipil 2026')
+            ->assertSee('Daftar Surat Keputusan Teknik Sipil 2026')
             ->assertSee('019/UN.58.13/HMJ.33.13.2/2026')
             ->assertSee('019_Undangan Orasi Debat.pdf')
             ->assertSee('226/UN.58.13.02/UN/2026')
             ->assertSee('330/UN.58.13.02/PP.08.04/2026')
-            ->assertSee('Rizky Fauzan Kuswandin');
-
-        $this->get(route('administrasi.surat-tugas'))
-            ->assertOk()
+            ->assertSee('Rizky Fauzan Kuswandin')
             ->assertSee('2975/UN58.13/KR.01/2026')
             ->assertSee('3081/UN.58.13/pp.05.01/2026')
             ->assertSee('3368/UN58.13.KP.05.00/2026')
-            ->assertSee('No. 3081 Surat Tugas Akreditasi Program Studi Teknik Sipil 2027.pdf');
-
-        $this->get(route('administrasi.surat-keputusan'))
-            ->assertOk()
+            ->assertSee('No. 3081 Surat Tugas Akreditasi Program Studi Teknik Sipil 2027.pdf')
             ->assertSee('3176/UN58.13/p/2026')
             ->assertSee('3189/UN.58.13/P/2026')
             ->assertSee('No. 3189 SK Tentang Tim Penyusun Proposal Pendirian Program Studi S2 Teknik Sipil FT UNSIL.pdf');
@@ -4021,7 +4022,7 @@ class DynamicContentCmsTest extends TestCase
             ->call('create')
             ->assertHasNoFormErrors();
 
-        $this->get(route('administrasi.surat-tugas'))
+        $this->get(route('administrasi.surat', ['tab' => 'tugas']))
             ->assertOk()
             ->assertSee('9999/UN58.13/KR.01/2026')
             ->assertSee('Surat Tugas Uji Integrasi Admin');

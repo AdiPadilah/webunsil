@@ -18,9 +18,9 @@ class ListArsipSurats extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            Action::make('lihatMasukKeluar')
-                ->label('Surat Masuk & Keluar')
-                ->url(route('administrasi.surat-masuk-keluar'), shouldOpenInNewTab: true)
+            Action::make('lihatAdministrasiSurat')
+                ->label('Administrasi Surat')
+                ->url(route('administrasi.surat'), shouldOpenInNewTab: true)
                 ->icon(Heroicon::OutlinedArrowTopRightOnSquare)
                 ->color('gray'),
             CreateAction::make(),

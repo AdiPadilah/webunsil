@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', $pageTitle . ' | Administrasi | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
-@section('meta_description', $metaDescription)
+@section('title', 'Administrasi Surat | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
+@section('meta_description', 'Arsip Administrasi Surat Program Studi S-1 Teknik Sipil UNSIL: Surat Masuk, Surat Keluar, Surat Tugas, dan Surat Keputusan.')
 
 @section('content')
     <section class="bg-[#0B2A4A] text-white py-12 md:py-16 border-b border-blue-950">
@@ -15,38 +15,38 @@
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
                 <a href="{{ route('administrasi') }}" class="hover:underline text-slate-300 hover:text-amber-400 transition">Administrasi</a>
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
-                <span class="text-slate-200">{{ $pageTitle }}</span>
+                <span class="text-slate-200">Administrasi Surat</span>
             </nav>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white">
-                {{ $pageTitle }}
+                Administrasi Surat
             </h1>
             <p class="mt-3 max-w-3xl text-sm sm:text-base text-slate-300 leading-relaxed">
-                {{ $pageSubtitle }}
+                Rekapitulasi terpadu arsip Surat Masuk, Surat Keluar, Surat Tugas, dan Surat Keputusan Program Studi S-1 Teknik Sipil Universitas Siliwangi.
             </p>
         </div>
     </section>
 
     <section class="py-8 md:py-12 bg-slate-50 min-h-[65vh]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-            {{-- Navigasi Turunan Administrasi --}}
+            {{-- Tab Utama Administrasi Surat --}}
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <nav class="flex flex-wrap gap-2" aria-label="Turunan Administrasi">
-                    <a href="{{ route('administrasi.surat-masuk-keluar') }}"
-                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition {{ $section === 'masuk-keluar' ? 'bg-[#0B2A4A] text-white border-[#0B2A4A] shadow-xs' : 'bg-white text-[#0B2A4A] border-slate-200 hover:border-[#0070BA]' }}">
+                <div class="flex flex-wrap gap-2" role="tablist" aria-label="Kategori Administrasi Surat">
+                    <button type="button" data-main-tab="masuk-keluar"
+                            class="arsip-main-tab inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition {{ $activeTab === 'masuk-keluar' ? 'bg-[#0B2A4A] text-white border-[#0B2A4A] shadow-xs' : 'bg-white text-[#0B2A4A] border-slate-200 hover:border-[#0070BA]' }}">
                         <i class="fa-solid fa-inbox"></i>
                         <span>Surat Masuk &amp; Keluar</span>
-                    </a>
-                    <a href="{{ route('administrasi.surat-tugas') }}"
-                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition {{ $section === 'tugas' ? 'bg-[#0B2A4A] text-white border-[#0B2A4A] shadow-xs' : 'bg-white text-[#0B2A4A] border-slate-200 hover:border-[#0070BA]' }}">
+                    </button>
+                    <button type="button" data-main-tab="tugas"
+                            class="arsip-main-tab inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition {{ $activeTab === 'tugas' ? 'bg-[#0B2A4A] text-white border-[#0B2A4A] shadow-xs' : 'bg-white text-[#0B2A4A] border-slate-200 hover:border-[#0070BA]' }}">
                         <i class="fa-solid fa-file-signature"></i>
                         <span>Surat Tugas</span>
-                    </a>
-                    <a href="{{ route('administrasi.surat-keputusan') }}"
-                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition {{ $section === 'keputusan' ? 'bg-[#0B2A4A] text-white border-[#0B2A4A] shadow-xs' : 'bg-white text-[#0B2A4A] border-slate-200 hover:border-[#0070BA]' }}">
+                    </button>
+                    <button type="button" data-main-tab="keputusan"
+                            class="arsip-main-tab inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition {{ $activeTab === 'keputusan' ? 'bg-[#0B2A4A] text-white border-[#0B2A4A] shadow-xs' : 'bg-white text-[#0B2A4A] border-slate-200 hover:border-[#0070BA]' }}">
                         <i class="fa-solid fa-scale-balanced"></i>
                         <span>Surat Keputusan</span>
-                    </a>
-                </nav>
+                    </button>
+                </div>
                 <a href="{{ route('administrasi') }}"
                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 transition">
                     <i class="fa-solid fa-sliders text-[#0070BA]"></i>
@@ -54,61 +54,37 @@
                 </a>
             </div>
 
-            {{-- Kartu Ringkasan --}}
-            @if ($section === 'masuk-keluar')
-                @php
-                    $doneCount = $records->filter(fn ($r) => in_array($r->status, ['Selesai', 'Diterima'], true))->count();
-                    $processCount = $records->filter(fn ($r) => in_array($r->status, ['Diajukan', 'Ditunda', 'Dikembalikan'], true))->count();
-                @endphp
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
-                        <span class="block text-xs text-slate-500 font-medium mb-1">Surat Masuk (2026)</span>
-                        <strong class="text-2xl sm:text-3xl font-extrabold text-[#0070BA]">{{ $masukSurats->count() }}</strong>
-                    </div>
-                    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
-                        <span class="block text-xs text-slate-500 font-medium mb-1">Surat Keluar (2026)</span>
-                        <strong class="text-2xl sm:text-3xl font-extrabold text-[#0B2A4A]">{{ $keluarSurats->count() }}</strong>
-                    </div>
-                    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
-                        <span class="block text-xs text-slate-500 font-medium mb-1">Selesai / Diterima</span>
-                        <strong class="text-2xl sm:text-3xl font-extrabold text-emerald-700">{{ $doneCount }}</strong>
-                    </div>
-                    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
-                        <span class="block text-xs text-slate-500 font-medium mb-1">Diajukan / Ditunda / Kembali</span>
-                        <strong class="text-2xl sm:text-3xl font-extrabold text-amber-600">{{ $processCount }}</strong>
-                    </div>
+            {{-- Ringkasan 4 Kategori --}}
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+                    <span class="block text-xs text-slate-500 font-medium mb-1">Surat Masuk (2026)</span>
+                    <strong class="text-2xl sm:text-3xl font-extrabold text-[#0070BA]">{{ $masukSurats->count() }}</strong>
                 </div>
-            @else
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-                    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
-                        <span class="block text-xs text-slate-500 font-medium mb-1">Total {{ $pageTitle }}</span>
-                        <strong class="text-2xl sm:text-3xl font-extrabold text-[#0B2A4A]">{{ $dokumenSurats->count() }}</strong>
-                    </div>
-                    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
-                        <span class="block text-xs text-slate-500 font-medium mb-1">Status Selesai</span>
-                        <strong class="text-2xl sm:text-3xl font-extrabold text-emerald-700">{{ $dokumenSurats->where('status', 'Selesai')->count() }}</strong>
-                    </div>
-                    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
-                        <span class="block text-xs text-slate-500 font-medium mb-1">Tercatat Dokumen</span>
-                        <strong class="text-2xl sm:text-3xl font-extrabold text-[#0070BA]">{{ $dokumenSurats->filter(fn ($r) => filled($r->nama_dokumen) || filled($r->file_dokumen))->count() }}</strong>
-                    </div>
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+                    <span class="block text-xs text-slate-500 font-medium mb-1">Surat Keluar (2026)</span>
+                    <strong class="text-2xl sm:text-3xl font-extrabold text-[#0B2A4A]">{{ $keluarSurats->count() }}</strong>
                 </div>
-            @endif
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+                    <span class="block text-xs text-slate-500 font-medium mb-1">Surat Tugas (2026)</span>
+                    <strong class="text-2xl sm:text-3xl font-extrabold text-amber-600">{{ $tugasSurats->count() }}</strong>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
+                    <span class="block text-xs text-slate-500 font-medium mb-1">Surat Keputusan (2026)</span>
+                    <strong class="text-2xl sm:text-3xl font-extrabold text-emerald-700">{{ $keputusanSurats->count() }}</strong>
+                </div>
+            </div>
 
-            {{-- Filter Bar --}}
-            <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs space-y-3">
+            {{-- Filter & Search Bar --}}
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                    @if ($section === 'masuk-keluar')
-                        <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter Kategori Surat">
-                            <button type="button" data-arsip-view="all" class="arsip-view-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0B2A4A] text-white transition">Semua ({{ $records->count() }})</button>
-                            <button type="button" data-arsip-view="masuk" class="arsip-view-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Surat Masuk ({{ $masukSurats->count() }})</button>
-                            <button type="button" data-arsip-view="keluar" class="arsip-view-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Surat Keluar ({{ $keluarSurats->count() }})</button>
-                        </div>
-                    @else
-                        <div class="text-xs font-bold text-[#0B2A4A] uppercase tracking-wider">
-                            Daftar {{ $pageTitle }} Teknik Sipil 2026
-                        </div>
-                    @endif
+                    <div id="subViewControls" class="flex flex-wrap gap-1.5 {{ $activeTab === 'masuk-keluar' ? '' : 'hidden' }}" aria-label="Filter Surat Masuk dan Keluar">
+                        <button type="button" data-sub-view="all" class="arsip-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0B2A4A] text-white transition">Semua ({{ $masukSurats->count() + $keluarSurats->count() }})</button>
+                        <button type="button" data-sub-view="masuk" class="arsip-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Surat Masuk ({{ $masukSurats->count() }})</button>
+                        <button type="button" data-sub-view="keluar" class="arsip-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Surat Keluar ({{ $keluarSurats->count() }})</button>
+                    </div>
+                    <div id="subDocHeading" class="text-xs font-bold text-[#0B2A4A] uppercase tracking-wider {{ $activeTab === 'masuk-keluar' ? 'hidden' : '' }}">
+                        Arsip Resmi Teknik Sipil 2026
+                    </div>
 
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                         <div class="relative">
@@ -118,21 +94,20 @@
                                    class="w-full sm:w-72 pl-8 pr-3 py-2 text-xs rounded-xl border border-slate-300 bg-white outline-none focus:border-[#0070BA]">
                         </div>
                         @php($availableStatuses = $records->pluck('status')->filter()->unique()->values())
-                        @if ($availableStatuses->count() > 1)
-                            <select id="arsipStatusSelect" aria-label="Filter Status Surat"
-                                    class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-300 bg-white text-slate-700 outline-none focus:border-[#0070BA]">
-                                <option value="">Semua Status</option>
-                                @foreach ($availableStatuses as $statusLabel)
-                                    <option value="{{ mb_strtolower($statusLabel) }}">{{ $statusLabel }}</option>
-                                @endforeach
-                            </select>
-                        @endif
+                        <select id="arsipStatusSelect" aria-label="Filter Status Surat"
+                                class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-300 bg-white text-slate-700 outline-none focus:border-[#0070BA]">
+                            <option value="">Semua Status</option>
+                            @foreach ($availableStatuses as $statusLabel)
+                                <option value="{{ mb_strtolower($statusLabel) }}">{{ $statusLabel }}</option>
+                            @endforeach
+                        </select>
                     </div>
                 </div>
             </div>
 
-            @if ($section === 'masuk-keluar')
-                {{-- Tabel Daftar Surat Masuk --}}
+            {{-- TAB 1: Surat Masuk & Surat Keluar --}}
+            <div id="tabMasukKeluar" class="space-y-6 {{ $activeTab === 'masuk-keluar' ? '' : 'hidden' }}">
+                {{-- Daftar Surat Masuk --}}
                 <div id="panelMasuk" class="bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden">
                     <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
                         <div>
@@ -157,7 +132,6 @@
                             <tbody class="divide-y divide-slate-100 text-xs">
                                 @forelse ($masukSurats as $item)
                                     <tr class="arsip-row hover:bg-slate-50/80 transition"
-                                        data-kategori="masuk"
                                         data-status="{{ mb_strtolower((string) $item->status) }}"
                                         data-search="{{ mb_strtolower(implode(' ', array_filter([$item->nomor_surat, $item->perihal, $item->tujuan, $item->nama_dokumen, $item->status]))) }}">
                                         <td class="px-4 py-3 font-semibold text-slate-500">{{ $item->nomor_urut ?? $loop->iteration }}</td>
@@ -173,20 +147,7 @@
                                             @endif
                                         </td>
                                         <td class="px-4 py-3">
-                                            @if (filled($item->file_dokumen))
-                                                <a href="{{ $item->dokumen_url }}" target="_blank" rel="noopener noreferrer"
-                                                   class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-[11px] font-bold transition">
-                                                    <i class="fa-solid fa-file-pdf"></i>
-                                                    <span>Lihat PDF</span>
-                                                </a>
-                                            @elseif (filled($item->nama_dokumen))
-                                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-medium" title="Arsip file: {{ $item->nama_dokumen }}">
-                                                    <i class="fa-regular fa-file-pdf text-rose-500"></i>
-                                                    <span>{{ $item->nama_dokumen }}</span>
-                                                </span>
-                                            @else
-                                                <span class="text-slate-400">-</span>
-                                            @endif
+                                            @include('pages.partials.arsip-dokumen-cell', ['item' => $item])
                                         </td>
                                     </tr>
                                 @empty
@@ -199,7 +160,7 @@
                     </div>
                 </div>
 
-                {{-- Tabel Daftar Surat Keluar --}}
+                {{-- Daftar Surat Keluar --}}
                 <div id="panelKeluar" class="bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden">
                     <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
                         <div>
@@ -225,7 +186,6 @@
                             <tbody class="divide-y divide-slate-100 text-xs">
                                 @forelse ($keluarSurats as $item)
                                     <tr class="arsip-row hover:bg-slate-50/80 transition"
-                                        data-kategori="keluar"
                                         data-status="{{ mb_strtolower((string) $item->status) }}"
                                         data-search="{{ mb_strtolower(implode(' ', array_filter([$item->nomor_surat, $item->perihal, $item->atas_nama, $item->tujuan, $item->status, $item->keterangan]))) }}">
                                         <td class="px-4 py-3 font-semibold text-slate-500">{{ $item->nomor_urut ?? $loop->iteration }}</td>
@@ -252,72 +212,25 @@
                         </table>
                     </div>
                 </div>
-            @else
-                {{-- Tabel Surat Tugas / Surat Keputusan --}}
-                <div class="bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden">
-                    <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
-                        <div>
-                            <h2 class="text-base font-bold text-[#0B2A4A] font-heading">Daftar {{ $pageTitle }} Teknik Sipil 2026</h2>
-                            <p class="text-xs text-slate-500">{{ $pageSubtitle }}</p>
-                        </div>
-                        <span class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">{{ $dokumenSurats->count() }} Dokumen</span>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse min-w-[760px]">
-                            <thead>
-                                <tr class="bg-[#eaf1f8] text-[#0B2A4A] text-xs font-bold border-b border-slate-200">
-                                    <th class="px-4 py-3 w-12">No</th>
-                                    <th class="px-4 py-3 whitespace-nowrap">Tanggal Surat</th>
-                                    <th class="px-4 py-3">Nomor Surat</th>
-                                    <th class="px-4 py-3">Perihal</th>
-                                    <th class="px-4 py-3">Status</th>
-                                    <th class="px-4 py-3">Dokumen</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-100 text-xs">
-                                @forelse ($dokumenSurats as $item)
-                                    <tr class="arsip-row hover:bg-slate-50/80 transition"
-                                        data-kategori="{{ $item->kategori }}"
-                                        data-status="{{ mb_strtolower((string) $item->status) }}"
-                                        data-search="{{ mb_strtolower(implode(' ', array_filter([$item->nomor_surat, $item->perihal, $item->nama_dokumen, $item->status]))) }}">
-                                        <td class="px-4 py-3 font-semibold text-slate-500">{{ $item->nomor_urut ?? $loop->iteration }}</td>
-                                        <td class="px-4 py-3 whitespace-nowrap text-slate-600">{{ $item->tanggal_surat?->translatedFormat('d M Y') ?? '-' }}</td>
-                                        <td class="px-4 py-3 font-mono text-[11px] text-[#0B2A4A] font-semibold">{{ $item->nomor_surat ?: '-' }}</td>
-                                        <td class="px-4 py-3 font-semibold text-slate-800">{{ $item->perihal }}</td>
-                                        <td class="px-4 py-3 whitespace-nowrap">
-                                            @if (filled($item->status))
-                                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-bold {{ $item->statusBadgeClass() }}">{{ $item->status }}</span>
-                                            @else
-                                                <span class="text-slate-400">-</span>
-                                            @endif
-                                        </td>
-                                        <td class="px-4 py-3">
-                                            @if (filled($item->file_dokumen))
-                                                <a href="{{ $item->dokumen_url }}" target="_blank" rel="noopener noreferrer"
-                                                   class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-[11px] font-bold transition">
-                                                    <i class="fa-solid fa-file-pdf"></i>
-                                                    <span>Lihat PDF</span>
-                                                </a>
-                                            @elseif (filled($item->nama_dokumen))
-                                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-medium" title="Arsip file: {{ $item->nama_dokumen }}">
-                                                    <i class="fa-regular fa-file-pdf text-rose-500"></i>
-                                                    <span>{{ $item->nama_dokumen }}</span>
-                                                </span>
-                                            @else
-                                                <span class="text-slate-400">-</span>
-                                            @endif
-                                        </td>
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="6" class="px-4 py-8 text-center text-xs text-slate-500">Belum ada data {{ strtolower($pageTitle) }}.</td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            @endif
+            </div>
+
+            {{-- TAB 2: Surat Tugas --}}
+            <div id="tabTugas" class="{{ $activeTab === 'tugas' ? '' : 'hidden' }}">
+                @include('pages.partials.arsip-dokumen-table', [
+                    'heading' => 'Daftar Surat Tugas Teknik Sipil 2026',
+                    'subheading' => 'Arsip penerbitan Surat Tugas kegiatan akademik, akreditasi, dan penugasan tenaga administrasi.',
+                    'items' => $tugasSurats,
+                ])
+            </div>
+
+            {{-- TAB 3: Surat Keputusan --}}
+            <div id="tabKeputusan" class="{{ $activeTab === 'keputusan' ? '' : 'hidden' }}">
+                @include('pages.partials.arsip-dokumen-table', [
+                    'heading' => 'Daftar Surat Keputusan Teknik Sipil 2026',
+                    'subheading' => 'Arsip Surat Keputusan (SK) tim penyusun akreditasi dan pendirian program studi.',
+                    'items' => $keputusanSurats,
+                ])
+            </div>
         </div>
     </section>
 @endsection
@@ -327,10 +240,43 @@
     (function () {
         const searchInput = document.getElementById('arsipSearchInput');
         const statusSelect = document.getElementById('arsipStatusSelect');
-        const viewButtons = document.querySelectorAll('.arsip-view-btn');
+        const mainTabs = document.querySelectorAll('.arsip-main-tab');
+        const subButtons = document.querySelectorAll('.arsip-sub-btn');
+        const subViewControls = document.getElementById('subViewControls');
+        const subDocHeading = document.getElementById('subDocHeading');
+        const panels = {
+            'masuk-keluar': document.getElementById('tabMasukKeluar'),
+            tugas: document.getElementById('tabTugas'),
+            keputusan: document.getElementById('tabKeputusan'),
+        };
         const panelMasuk = document.getElementById('panelMasuk');
         const panelKeluar = document.getElementById('panelKeluar');
-        let currentView = 'all';
+
+        let activeTab = @json($activeTab);
+        let currentSubView = 'all';
+
+        function switchMainTab(tab) {
+            activeTab = panels[tab] ? tab : 'masuk-keluar';
+            Object.entries(panels).forEach(([key, el]) => {
+                if (el) el.classList.toggle('hidden', key !== activeTab);
+            });
+            mainTabs.forEach((btn) => {
+                const isActive = btn.getAttribute('data-main-tab') === activeTab;
+                btn.classList.toggle('bg-[#0B2A4A]', isActive);
+                btn.classList.toggle('text-white', isActive);
+                btn.classList.toggle('border-[#0B2A4A]', isActive);
+                btn.classList.toggle('shadow-xs', isActive);
+                btn.classList.toggle('bg-white', !isActive);
+                btn.classList.toggle('text-[#0B2A4A]', !isActive);
+                btn.classList.toggle('border-slate-200', !isActive);
+            });
+            if (subViewControls) subViewControls.classList.toggle('hidden', activeTab !== 'masuk-keluar');
+            if (subDocHeading) subDocHeading.classList.toggle('hidden', activeTab === 'masuk-keluar');
+
+            const url = new URL(window.location.href);
+            url.searchParams.set('tab', activeTab);
+            window.history.replaceState({}, '', url);
+        }
 
         function applyFilters() {
             const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
@@ -345,15 +291,22 @@
             });
 
             if (panelMasuk && panelKeluar) {
-                panelMasuk.classList.toggle('hidden', currentView === 'keluar');
-                panelKeluar.classList.toggle('hidden', currentView === 'masuk');
+                panelMasuk.classList.toggle('hidden', currentSubView === 'keluar');
+                panelKeluar.classList.toggle('hidden', currentSubView === 'masuk');
             }
         }
 
-        viewButtons.forEach((btn) => {
+        mainTabs.forEach((btn) => {
             btn.addEventListener('click', () => {
-                currentView = btn.getAttribute('data-arsip-view') || 'all';
-                viewButtons.forEach((b) => {
+                switchMainTab(btn.getAttribute('data-main-tab'));
+                applyFilters();
+            });
+        });
+
+        subButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                currentSubView = btn.getAttribute('data-sub-view') || 'all';
+                subButtons.forEach((b) => {
                     const active = b === btn;
                     b.classList.toggle('bg-[#0B2A4A]', active);
                     b.classList.toggle('text-white', active);
@@ -364,12 +317,8 @@
             });
         });
 
-        if (searchInput) {
-            searchInput.addEventListener('input', applyFilters);
-        }
-        if (statusSelect) {
-            statusSelect.addEventListener('change', applyFilters);
-        }
+        if (searchInput) searchInput.addEventListener('input', applyFilters);
+        if (statusSelect) statusSelect.addEventListener('change', applyFilters);
     })();
 </script>
 @endpush

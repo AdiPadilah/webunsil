@@ -457,35 +457,21 @@ class AdministrasiController extends Controller
             ->deleteFileAfterSend(true);
     }
 
-    public function showArsip(string $section): Response
+    public function showArsip(Request $request): Response
     {
-        $sections = [
-            'masuk-keluar' => [
-                'title' => 'Surat Masuk & Keluar',
-                'subtitle' => 'Rekapitulasi arsip Surat Masuk dan Surat Keluar Program Studi S-1 Teknik Sipil Universitas Siliwangi.',
-                'meta_description' => 'Daftar Surat Masuk dan Surat Keluar Program Studi S-1 Teknik Sipil Universitas Siliwangi.',
-                'categories' => [ArsipSurat::KATEGORI_MASUK, ArsipSurat::KATEGORI_KELUAR],
-            ],
-            'tugas' => [
-                'title' => 'Surat Tugas',
-                'subtitle' => 'Arsip penerbitan Surat Tugas kegiatan akademik, akreditasi, dan penugasan Program Studi S-1 Teknik Sipil UNSIL.',
-                'meta_description' => 'Daftar Surat Tugas Program Studi S-1 Teknik Sipil Universitas Siliwangi.',
-                'categories' => [ArsipSurat::KATEGORI_TUGAS],
-            ],
-            'keputusan' => [
-                'title' => 'Surat Keputusan',
-                'subtitle' => 'Arsip Surat Keputusan (SK) tim penyusun dan kegiatan strategis Program Studi S-1 Teknik Sipil UNSIL.',
-                'meta_description' => 'Daftar Surat Keputusan Program Studi S-1 Teknik Sipil Universitas Siliwangi.',
-                'categories' => [ArsipSurat::KATEGORI_KEPUTUSAN],
-            ],
-        ];
-
-        abort_unless(isset($sections[$section]), 404);
-
-        $config = $sections[$section];
+        $activeTab = match ($request->query('tab')) {
+            'tugas' => 'tugas',
+            'keputusan' => 'keputusan',
+            default => 'masuk-keluar',
+        };
 
         $records = ArsipSurat::published()
-            ->whereIn('kategori', $config['categories'])
+            ->whereIn('kategori', [
+                ArsipSurat::KATEGORI_MASUK,
+                ArsipSurat::KATEGORI_KELUAR,
+                ArsipSurat::KATEGORI_TUGAS,
+                ArsipSurat::KATEGORI_KEPUTUSAN,
+            ])
             ->orderByDesc('tahun')
             ->orderBy('nomor_urut')
             ->orderBy('id')
@@ -493,17 +479,16 @@ class AdministrasiController extends Controller
 
         $masukSurats = $records->where('kategori', ArsipSurat::KATEGORI_MASUK)->values();
         $keluarSurats = $records->where('kategori', ArsipSurat::KATEGORI_KELUAR)->values();
-        $dokumenSurats = $section === 'masuk-keluar' ? collect() : $records->values();
+        $tugasSurats = $records->where('kategori', ArsipSurat::KATEGORI_TUGAS)->values();
+        $keputusanSurats = $records->where('kategori', ArsipSurat::KATEGORI_KEPUTUSAN)->values();
 
         return response()->view('pages.administrasi-arsip', [
-            'section' => $section,
-            'pageTitle' => $config['title'],
-            'pageSubtitle' => $config['subtitle'],
-            'metaDescription' => $config['meta_description'],
+            'activeTab' => $activeTab,
             'records' => $records,
             'masukSurats' => $masukSurats,
             'keluarSurats' => $keluarSurats,
-            'dokumenSurats' => $dokumenSurats,
+            'tugasSurats' => $tugasSurats,
+            'keputusanSurats' => $keputusanSurats,
         ]);
     }
 
