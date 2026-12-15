@@ -25,9 +25,9 @@ class BukuResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Daftar Buku';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Riset & Karya Dosen';
+    protected static string | UnitEnum | null $navigationGroup = 'Karya Dosen';
 
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 1;
 
     protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedBookOpen;
 

@@ -25,9 +25,9 @@ class DosenResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Daftar Dosen';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Publikasi & Informasi';
+    protected static string | UnitEnum | null $navigationGroup = 'Tentang Kami';
 
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 2;
 
     protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedAcademicCap;
 

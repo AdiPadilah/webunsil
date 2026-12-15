@@ -25,9 +25,9 @@ class ProsesPublikasiResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Informasi Proses Publikasi';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Layanan Akademik';
+    protected static string | UnitEnum | null $navigationGroup = 'Akademik';
 
-    protected static ?int $navigationSort = 5;
+    protected static ?int $navigationSort = 7;
 
     protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedDocumentCheck;
 

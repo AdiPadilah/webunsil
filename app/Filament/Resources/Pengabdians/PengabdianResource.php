@@ -25,7 +25,7 @@ class PengabdianResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Daftar Pengabdian';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Riset & Karya Dosen';
+    protected static string | UnitEnum | null $navigationGroup = 'Riset dan Kolaborasi';
 
     protected static ?int $navigationSort = 2;
 

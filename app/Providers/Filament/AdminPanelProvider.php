@@ -9,17 +9,18 @@ use App\Filament\Widgets\ProdiStatsWidget;
 use App\Filament\Widgets\WelcomeHeroWidget;
 use App\Http\Middleware\EnsureAdminSessionOnly;
 use App\Http\Middleware\SetAdminLocale;
+use Filament\Actions\Action;
 use Filament\Enums\ThemeMode;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Navigation\NavigationGroup;
-use Filament\Navigation\NavigationItem;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -45,7 +46,8 @@ class AdminPanelProvider extends PanelProvider
             ->favicon(asset('images/logo-unsil.png'))
             ->defaultThemeMode(ThemeMode::Light)
             ->renderHook('panels::head.end', fn () => '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="' . asset('css/admin-premium.css') . '?v=' . filemtime(public_path('css/admin-premium.css')) . '">')
-            ->sidebarCollapsibleOnDesktop()
+            ->topNavigation()
+            ->maxContentWidth(Width::SevenExtraLarge)
             ->resourceCreatePageRedirect('index')
             ->resourceEditPageRedirect('index')
             ->colors([
@@ -56,16 +58,18 @@ class AdminPanelProvider extends PanelProvider
                 'danger' => Color::Rose,
             ])
             ->navigationGroups([
-                NavigationGroup::make('Publikasi & Informasi'),
-                NavigationGroup::make('Riset & Karya Dosen'),
-                NavigationGroup::make('Layanan Akademik'),
-                NavigationGroup::make('Akses & Pengaturan'),
+                NavigationGroup::make('Tentang Kami'),
+                NavigationGroup::make('Akademik'),
+                NavigationGroup::make('Fasilitas'),
+                NavigationGroup::make('Riset dan Kolaborasi'),
+                NavigationGroup::make('Karya Dosen'),
+                NavigationGroup::make('Mahasiswa dan Alumni'),
             ])
-            ->navigationItems([
-                NavigationItem::make('Buka Website Publik')
+            ->userMenuItems([
+                Action::make('website')
+                    ->label('Buka Website Publik')
                     ->url('/', shouldOpenInNewTab: true)
-                    ->icon(Heroicon::OutlinedGlobeAlt)
-                    ->sort(99),
+                    ->icon(Heroicon::OutlinedGlobeAlt),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')

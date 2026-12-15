@@ -25,9 +25,9 @@ class PesertaKerjaPraktikResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Peserta Kerja Praktik';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Layanan Akademik';
+    protected static string | UnitEnum | null $navigationGroup = 'Akademik';
 
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 4;
 
     protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedClipboardDocumentList;
 

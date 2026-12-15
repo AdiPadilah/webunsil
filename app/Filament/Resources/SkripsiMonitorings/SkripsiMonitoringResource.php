@@ -25,9 +25,9 @@ class SkripsiMonitoringResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Monitoring Skripsi';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Layanan Akademik';
+    protected static string | UnitEnum | null $navigationGroup = 'Akademik';
 
-    protected static ?int $navigationSort = 7;
+    protected static ?int $navigationSort = 8;
 
     protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedClipboardDocumentList;
 

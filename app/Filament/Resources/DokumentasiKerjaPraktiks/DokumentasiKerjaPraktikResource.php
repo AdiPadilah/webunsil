@@ -25,9 +25,9 @@ class DokumentasiKerjaPraktikResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Dokumentasi Kerja Praktik';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Layanan Akademik';
+    protected static string | UnitEnum | null $navigationGroup = 'Akademik';
 
-    protected static ?int $navigationSort = 4;
+    protected static ?int $navigationSort = 5;
 
     protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedPhoto;
 

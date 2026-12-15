@@ -25,9 +25,9 @@ class DefenseScheduleResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Jadwal Sidang Skripsi';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Layanan Akademik';
+    protected static string | UnitEnum | null $navigationGroup = 'Akademik';
 
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 6;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCalendarDays;
 

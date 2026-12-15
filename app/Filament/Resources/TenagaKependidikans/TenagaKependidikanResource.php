@@ -25,9 +25,9 @@ class TenagaKependidikanResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Tenaga Kependidikan';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Publikasi & Informasi';
+    protected static string | UnitEnum | null $navigationGroup = 'Tentang Kami';
 
-    protected static ?int $navigationSort = 5;
+    protected static ?int $navigationSort = 3;
 
     protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedUsers;
 

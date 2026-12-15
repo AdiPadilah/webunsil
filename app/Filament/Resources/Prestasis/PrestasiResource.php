@@ -25,9 +25,9 @@ class PrestasiResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Daftar Prestasi';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Publikasi & Informasi';
+    protected static string | UnitEnum | null $navigationGroup = 'Mahasiswa dan Alumni';
 
-    protected static ?int $navigationSort = 2;
+    protected static ?int $navigationSort = 1;
 
     protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedTrophy;
 

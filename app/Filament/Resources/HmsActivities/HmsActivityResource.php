@@ -25,9 +25,9 @@ class HmsActivityResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Himpunan Mahasiswa Sipil (HMS)';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Publikasi & Informasi';
+    protected static string | UnitEnum | null $navigationGroup = 'Mahasiswa dan Alumni';
 
-    protected static ?int $navigationSort = 10;
+    protected static ?int $navigationSort = 2;
 
     protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedMegaphone;
 

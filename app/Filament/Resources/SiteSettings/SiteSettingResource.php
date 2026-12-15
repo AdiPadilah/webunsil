@@ -27,11 +27,11 @@ class SiteSettingResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Statistik & Info Prodi';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Publikasi & Informasi';
+    protected static string | UnitEnum | null $navigationGroup = 'Tentang Kami';
 
     protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedAdjustmentsHorizontal;
 
-    protected static ?int $navigationSort = 4;
+    protected static ?int $navigationSort = 1;
 
     protected static ?string $recordTitleAttribute = 'kaprodi_nama';
 

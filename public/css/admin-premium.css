@@ -122,6 +122,78 @@ html:not(.dark) .fi-topbar .fi-global-search-field input::placeholder {
     color: #cbd5e1 !important;
 }
 
+/* ---------- Top Navigation Bar (Matches Public Website Header Dropdowns) ---------- */
+html:not(.dark) .fi-topbar {
+    min-height: 4.75rem !important;
+    padding-inline: 1.25rem !important;
+}
+
+html:not(.dark) .fi-topbar-nav-groups {
+    gap: 0.15rem !important;
+    align-items: center !important;
+}
+
+html:not(.dark) .fi-topbar-item-btn {
+    position: relative !important;
+    background: transparent !important;
+    color: #e2e8f0 !important;
+    font-size: 0.8125rem !important;
+    font-weight: 600 !important;
+    padding: 0.45rem 0.65rem !important;
+    border-radius: 0.5rem !important;
+    white-space: nowrap !important;
+    transition: color 0.15s ease, background-color 0.15s ease !important;
+}
+
+html:not(.dark) .fi-topbar-item-btn:hover {
+    background: var(--adm-navy-hover) !important;
+    color: var(--adm-gold-bright) !important;
+}
+
+html:not(.dark) .fi-topbar-item-btn .fi-topbar-item-label {
+    color: inherit !important;
+}
+
+html:not(.dark) .fi-topbar-item-btn .fi-topbar-item-icon {
+    width: 0.95rem !important;
+    height: 0.95rem !important;
+    color: #94a3b8 !important;
+}
+
+html:not(.dark) .fi-topbar-item-btn:hover .fi-topbar-item-icon,
+html:not(.dark) .fi-topbar-item.fi-active .fi-topbar-item-btn .fi-topbar-item-icon {
+    color: var(--adm-gold-bright) !important;
+}
+
+html:not(.dark) .fi-topbar-item-btn .fi-topbar-group-toggle-icon {
+    width: 0.8rem !important;
+    height: 0.8rem !important;
+    color: #94a3b8 !important;
+}
+
+html:not(.dark) .fi-topbar-item.fi-active .fi-topbar-item-btn {
+    background: transparent !important;
+    color: var(--adm-gold-bright) !important;
+    font-weight: 700 !important;
+}
+
+html:not(.dark) .fi-topbar-item.fi-active .fi-topbar-item-btn::after {
+    content: '';
+    position: absolute;
+    left: 0.55rem;
+    right: 0.55rem;
+    bottom: 0.12rem;
+    height: 2px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, var(--adm-gold) 0%, var(--adm-gold-bright) 100%);
+    pointer-events: none;
+}
+
+html:not(.dark) .fi-topbar-nav-groups + .fi-topbar-end,
+html:not(.dark) .fi-topbar-end {
+    gap: 0.5rem !important;
+}
+
 /* ---------- Sidebar (UNSIL Navy Anchor + Gold Active Accent) ---------- */
 html:not(.dark) .fi-sidebar {
     background: linear-gradient(180deg, var(--adm-navy) 0%, var(--adm-navy-deep) 100%) !important;

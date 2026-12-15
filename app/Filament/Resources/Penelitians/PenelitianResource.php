@@ -25,7 +25,7 @@ class PenelitianResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Daftar Penelitian';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Riset & Karya Dosen';
+    protected static string | UnitEnum | null $navigationGroup = 'Riset dan Kolaborasi';
 
     protected static ?int $navigationSort = 1;
 

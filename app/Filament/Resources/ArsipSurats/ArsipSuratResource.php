@@ -27,9 +27,9 @@ class ArsipSuratResource extends Resource
 
     protected static ?string $slug = 'administrasi-surat';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Layanan Akademik';
+    protected static string | UnitEnum | null $navigationGroup = 'Akademik';
 
-    protected static ?int $navigationSort = 9;
+    protected static ?int $navigationSort = 10;
 
     protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedArchiveBox;
 

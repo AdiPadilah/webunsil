@@ -25,9 +25,9 @@ class MitraResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Mitra & Kolaborasi';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Publikasi & Informasi';
+    protected static string | UnitEnum | null $navigationGroup = 'Riset dan Kolaborasi';
 
-    protected static ?int $navigationSort = 8;
+    protected static ?int $navigationSort = 3;
 
     protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedBuildingOffice2;
 

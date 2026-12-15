@@ -25,9 +25,9 @@ class AdministrasiSuratResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Surat Administrasi Prodi';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Layanan Akademik';
+    protected static string | UnitEnum | null $navigationGroup = 'Akademik';
 
-    protected static ?int $navigationSort = 8;
+    protected static ?int $navigationSort = 9;
 
     protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedDocumentCheck;
 

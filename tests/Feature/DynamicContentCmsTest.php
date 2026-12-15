@@ -1090,7 +1090,17 @@ class DynamicContentCmsTest extends TestCase
         $this->assertContains('Ruang Seminar FT', DefenseSchedule::roomSuggestions());
         $this->assertArrayNotHasKey('kerja-praktik', KerjaPraktik::halamanOptions());
         $this->assertArrayNotHasKey('alur-kp-skripsi', KerjaPraktik::halamanOptions());
-        $this->assertSame(1, ArticleResource::getNavigationSort());
+        $this->assertSame(4, ArticleResource::getNavigationSort());
+
+        $this->actingAs($user)->get('/admin')
+            ->assertOk()
+            ->assertSee('fi-topbar-nav-groups', false)
+            ->assertSee('Tentang Kami')
+            ->assertSee('Akademik')
+            ->assertSee('Fasilitas')
+            ->assertSee('Riset dan Kolaborasi')
+            ->assertSee('Karya Dosen')
+            ->assertSee('Mahasiswa dan Alumni');
 
         $baselinePending = User::query()
             ->where('role', User::ROLE_MAHASISWA)
@@ -1819,8 +1829,8 @@ class DynamicContentCmsTest extends TestCase
 
         $this->assertDatabaseMissing('peserta_kerja_praktiks', ['id' => $pesertaKp->getKey()]);
 
-        // 9c. Dokumentasi Kerja Praktik - Create (Foto & Video), Read, Edit, Delete under Layanan Akademik
-        $this->assertSame('Layanan Akademik', DokumentasiKerjaPraktikResource::getNavigationGroup());
+        // 9c. Dokumentasi Kerja Praktik - Create (Foto & Video), Read, Edit, Delete under Akademik
+        $this->assertSame('Akademik', DokumentasiKerjaPraktikResource::getNavigationGroup());
 
         Livewire::test(CreateDokumentasiKerjaPraktik::class)
             ->fillForm([

@@ -27,9 +27,9 @@ class FacilityPhotoResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Galeri Fasilitas';
 
-    protected static string | UnitEnum | null $navigationGroup = 'Publikasi & Informasi';
+    protected static string | UnitEnum | null $navigationGroup = 'Fasilitas';
 
-    protected static ?int $navigationSort = 6;
+    protected static ?int $navigationSort = 2;
 
     protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedPhoto;
 
