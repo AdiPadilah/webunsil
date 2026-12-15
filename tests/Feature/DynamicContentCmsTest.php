@@ -1095,6 +1095,7 @@ class DynamicContentCmsTest extends TestCase
         $this->actingAs($user)->get('/admin')
             ->assertOk()
             ->assertSee('fi-topbar-nav-groups', false)
+            ->assertDontSee('fi-global-search-field', false)
             ->assertSee('Tentang Kami')
             ->assertSee('Akademik')
             ->assertSee('Fasilitas')

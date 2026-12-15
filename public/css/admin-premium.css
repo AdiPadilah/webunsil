@@ -122,14 +122,17 @@ html:not(.dark) .fi-topbar .fi-global-search-field input::placeholder {
     color: #cbd5e1 !important;
 }
 
-/* ---------- Top Navigation Bar (Matches Public Website Header Dropdowns) ---------- */
+/* ---------- Top Navigation Bar (Matches Public Website Header Dropdowns, Single Row) ---------- */
 html:not(.dark) .fi-topbar {
-    min-height: 4.75rem !important;
-    padding-inline: 1.25rem !important;
+    min-height: 4.5rem !important;
+    padding-inline: 1rem !important;
+    gap: 0.75rem !important;
 }
 
 html:not(.dark) .fi-topbar-nav-groups {
-    gap: 0.15rem !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 0.1rem !important;
     align-items: center !important;
 }
 
@@ -137,9 +140,9 @@ html:not(.dark) .fi-topbar-item-btn {
     position: relative !important;
     background: transparent !important;
     color: #e2e8f0 !important;
-    font-size: 0.8125rem !important;
+    font-size: 0.78rem !important;
     font-weight: 600 !important;
-    padding: 0.45rem 0.65rem !important;
+    padding: 0.4rem 0.55rem !important;
     border-radius: 0.5rem !important;
     white-space: nowrap !important;
     transition: color 0.15s ease, background-color 0.15s ease !important;
