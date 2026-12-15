@@ -183,8 +183,14 @@
                                     $kegTanggal = trim((string) ($card['tanggal'] ?? ''));
                                 @endphp
                                 <div class="rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-slate-200 bg-white group reveal reveal-delay-{{ ($kegIndex % 3) + 1 }} hover-lift">
-                                    <div class="h-44 overflow-hidden bg-slate-100">
-                                        <img src="{{ $kegPhoto }}" alt="{{ $card['judul'] }}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ $kegFallbackSrc }}'">
+                                    @php
+                                        $isKegPoster = str_contains($kegPhoto, 'kkn-2026/poster');
+                                    @endphp
+                                    <div class="h-44 overflow-hidden bg-slate-100 {{ $isKegPoster ? 'relative' : '' }}">
+                                        @if ($isKegPoster)
+                                            <img src="{{ $kegPhoto }}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover" style="filter: blur(18px); transform: scale(1.15); opacity: 0.45;">
+                                        @endif
+                                        <img src="{{ $kegPhoto }}" alt="{{ $card['judul'] }}" loading="lazy" decoding="async" class="{{ $isKegPoster ? 'relative z-10 w-full h-full object-contain' : 'w-full h-full object-cover' }} group-hover:scale-105 transition-transform duration-500" onerror="this.src='{{ $kegFallbackSrc }}'">
                                     </div>
                                     <div class="p-4">
                                         @if ($kegTanggal !== '')

@@ -62,16 +62,18 @@
                                     data-title="{{ $featuredPhoto['alt'] }}"
                                     data-periode="{{ $kkn->periode }}"
                                     aria-label="Perbesar {{ $featuredPhoto['alt'] }}"
-                                    class="group relative block w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-md hover:shadow-xl hover:border-blue-300 transition-all duration-300 cursor-zoom-in focus:outline-none">
-                                <div class="w-full overflow-hidden" style="aspect-ratio: {{ $featuredIsPoster ? '3 / 2' : '4 / 3' }};">
+                                    class="group relative block w-full rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-md hover:shadow-xl hover:border-blue-300 transition-all duration-300 cursor-zoom-in focus:outline-none"
+                                    @if ($featuredIsPoster) style="max-width: 440px; margin-left: auto; margin-right: auto;" @endif>
+                                <div class="w-full overflow-hidden bg-slate-50" style="aspect-ratio: {{ $featuredIsPoster ? '1 / 1' : '4 / 3' }};">
                                     <img loading="eager"
                                          decoding="async"
                                          src="{{ $featuredPhoto['url'] }}"
                                          alt="{{ $featuredPhoto['alt'] }}"
-                                         class="w-full h-full {{ $featuredIsPoster ? 'object-cover' : 'object-' . $featuredPhoto['fit'] }} group-hover:scale-105 transition-transform duration-500"
+                                         class="w-full h-full {{ $featuredIsPoster ? 'object-contain' : 'object-' . $featuredPhoto['fit'] }} group-hover:scale-105 transition-transform duration-500"
                                          @if (!empty($featuredPhoto['position'])) style="object-position: {{ $featuredPhoto['position'] }};" @endif>
                                 </div>
-                                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-[#0B2A4A]/80 text-white text-[11px] font-semibold inline-flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition shadow-sm">
+                                <span class="absolute bg-[#0B2A4A]/80 text-white text-[11px] font-semibold inline-flex items-center gap-1.5 rounded-lg opacity-90 group-hover:opacity-100 transition shadow-sm"
+                                      style="bottom: 0.75rem; right: 0.75rem; padding: 0.25rem 0.625rem;">
                                     <i class="fa-solid fa-magnifying-glass-plus text-amber-400 text-[10px]"></i>
                                     Perbesar
                                 </span>
