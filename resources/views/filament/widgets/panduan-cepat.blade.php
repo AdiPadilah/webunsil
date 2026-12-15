@@ -9,6 +9,7 @@
     use App\Filament\Resources\Laboratoriums\LaboratoriumResource;
     use App\Filament\Resources\Mitras\MitraResource;
     use App\Filament\Resources\AdministrasiSurats\AdministrasiSuratResource;
+    use App\Filament\Resources\ArsipSurats\ArsipSuratResource;
     use App\Filament\Resources\PesertaKerjaPraktiks\PesertaKerjaPraktikResource;
     use App\Filament\Resources\ProsesPublikasis\ProsesPublikasiResource;
     use App\Filament\Resources\SiteSettings\SiteSettingResource;
@@ -177,6 +178,14 @@
             'icon' => Heroicon::OutlinedDocumentCheck,
             'bg' => 'linear-gradient(145deg, #fef3c7 0%, #fde68a 100%)',
             'color' => '#b45309',
+        ],
+        [
+            'label' => 'Administrasi Surat',
+            'sub' => 'Masuk, Keluar, Tugas & SK',
+            'href' => ArsipSuratResource::getUrl(),
+            'icon' => Heroicon::OutlinedArchiveBox,
+            'bg' => 'linear-gradient(145deg, #e0f2fe 0%, #bae6fd 100%)',
+            'color' => '#0284c7',
         ],
         [
             'label' => 'Laboratorium & Alat Lab',

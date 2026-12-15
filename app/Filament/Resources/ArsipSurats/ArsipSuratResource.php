@@ -19,11 +19,13 @@ class ArsipSuratResource extends Resource
 {
     protected static ?string $model = ArsipSurat::class;
 
-    protected static ?string $navigationLabel = 'Arsip Surat (Masuk/Keluar/ST/SK)';
+    protected static ?string $navigationLabel = 'Administrasi Surat';
 
-    protected static ?string $modelLabel = 'Arsip Surat';
+    protected static ?string $modelLabel = 'Administrasi Surat';
 
-    protected static ?string $pluralModelLabel = 'Arsip Surat Administrasi';
+    protected static ?string $pluralModelLabel = 'Administrasi Surat';
+
+    protected static ?string $slug = 'administrasi-surat';
 
     protected static string | UnitEnum | null $navigationGroup = 'Layanan Akademik';
 

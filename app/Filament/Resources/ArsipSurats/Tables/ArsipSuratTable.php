@@ -3,12 +3,14 @@
 namespace App\Filament\Resources\ArsipSurats\Tables;
 
 use App\Models\ArsipSurat;
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Tables\Columns\IconColumn;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
@@ -67,9 +69,8 @@ class ArsipSuratTable
                     ->label('Dokumen')
                     ->placeholder('-')
                     ->toggleable(),
-                IconColumn::make('is_published')
-                    ->label('Publik')
-                    ->boolean(),
+                ToggleColumn::make('is_published')
+                    ->label('Tampil'),
             ])
             ->filters([
                 SelectFilter::make('kategori')
@@ -79,8 +80,14 @@ class ArsipSuratTable
                     ->label('Status')
                     ->options(ArsipSurat::statusOptions()),
             ])
-            ->defaultSort('id', 'asc')
+            ->defaultSort('id', 'desc')
             ->recordActions([
+                Action::make('unduhPdf')
+                    ->label('PDF')
+                    ->icon(Heroicon::OutlinedDocumentArrowDown)
+                    ->color('info')
+                    ->visible(static fn (ArsipSurat $record): bool => filled($record->file_dokumen))
+                    ->url(static fn (ArsipSurat $record): string => (string) $record->dokumen_url, shouldOpenInNewTab: true),
                 EditAction::make(),
                 DeleteAction::make(),
             ])

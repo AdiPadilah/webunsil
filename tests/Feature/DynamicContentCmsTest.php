@@ -3954,7 +3954,8 @@ class DynamicContentCmsTest extends TestCase
         Livewire::test(PanduanCepatWidget::class)
             ->assertOk()
             ->assertSee('Monitoring Skripsi')
-            ->assertSee('Surat Administrasi Prodi');
+            ->assertSee('Surat Administrasi Prodi')
+            ->assertSee('Administrasi Surat');
     }
 
     public function test_administrasi_arsip_turunan_pages_render_excel_data_and_filament_sync(): void
@@ -4005,7 +4006,11 @@ class DynamicContentCmsTest extends TestCase
         $this->actingAs($admin);
 
         Livewire::test(\App\Filament\Resources\ArsipSurats\Pages\ListArsipSurats::class)
-            ->assertOk();
+            ->assertOk()
+            ->assertSee('Surat Masuk')
+            ->assertSee('Surat Keluar')
+            ->assertSee('Surat Tugas')
+            ->assertSee('Surat Keputusan');
 
         Livewire::test(\App\Filament\Resources\ArsipSurats\Pages\CreateArsipSurat::class)
             ->fillForm([
@@ -4022,9 +4027,28 @@ class DynamicContentCmsTest extends TestCase
             ->call('create')
             ->assertHasNoFormErrors();
 
+        $created = \App\Models\ArsipSurat::where('nomor_surat', '9999/UN58.13/KR.01/2026')->firstOrFail();
+
         $this->get(route('administrasi.surat', ['tab' => 'tugas']))
             ->assertOk()
             ->assertSee('9999/UN58.13/KR.01/2026')
             ->assertSee('Surat Tugas Uji Integrasi Admin');
+
+        Livewire::test(\App\Filament\Resources\ArsipSurats\Pages\EditArsipSurat::class, ['record' => $created->id])
+            ->fillForm([
+                'perihal' => 'Surat Tugas Uji Integrasi Admin (Revisi)',
+                'status' => 'Diajukan',
+            ])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->get(route('administrasi.surat', ['tab' => 'tugas']))
+            ->assertOk()
+            ->assertSee('Surat Tugas Uji Integrasi Admin (Revisi)');
+
+        Livewire::test(\App\Filament\Resources\ArsipSurats\Pages\EditArsipSurat::class, ['record' => $created->id])
+            ->callAction(\Filament\Actions\DeleteAction::class);
+
+        $this->assertDatabaseMissing('arsip_surats', ['id' => $created->id]);
     }
 }
