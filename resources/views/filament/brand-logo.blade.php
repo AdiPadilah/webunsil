@@ -1,15 +1,16 @@
-<div style="display: flex; align-items: center; gap: 0.7rem;">
-    <span style="display: inline-flex; align-items: center; justify-content: center; width: 2.35rem; height: 2.35rem; border-radius: 0.75rem; background: linear-gradient(155deg, #ffffff 0%, #eef5ff 100%); border: 1px solid rgba(203, 213, 225, 0.8); box-shadow: inset 0 1px 0 #ffffff, inset 0 -2px 0 rgba(203, 213, 225, 0.45), 0 6px 14px -4px rgba(0, 112, 186, 0.2); flex-shrink: 0;">
-        <img loading="lazy" src="{{ asset('images/logo-unsil.png') }}"
-             alt="Logo Universitas Siliwangi"
-             style="height: 1.65rem; width: 1.65rem; object-fit: contain;">
-    </span>
-    <div style="line-height: 1.18;">
-        <div style="font-size: 0.875rem; font-weight: 800; letter-spacing: -0.02em; color: #0b172a;">
-            Admin Teknik Sipil
-        </div>
-        <div style="font-size: 0.6875rem; font-weight: 600; color: #64748b;">
-            Universitas Siliwangi
-        </div>
+<div class="adm-brand-lockup" style="display: flex; align-items: center; gap: 0.7rem;">
+    <img src="{{ asset('images/logo-unsil.png') }}"
+         alt="Logo UNSIL"
+         style="height: 2.35rem; width: auto; object-fit: contain; flex-shrink: 0;">
+    <div class="adm-brand-divider" style="border-left: 2px solid rgba(148, 163, 184, 0.55); padding-left: 0.65rem; display: flex; flex-direction: column; justify-content: center; font-family: 'Montserrat', sans-serif; line-height: 1.08;">
+        <span class="adm-brand-title" style="display: block; font-size: 0.75rem; font-weight: 900; text-transform: uppercase; letter-spacing: -0.015em; color: #ffffff;">
+            PROGRAM STUDI
+        </span>
+        <span class="adm-brand-title" style="display: block; font-size: 0.75rem; font-weight: 900; text-transform: uppercase; letter-spacing: -0.015em; color: #ffffff; margin-top: 2px;">
+            TEKNIK SIPIL
+        </span>
+        <span class="adm-brand-sub" style="display: block; font-size: 0.5625rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #fbbf24; margin-top: 3px;">
+            PANEL ADMIN &bull; UNSIL
+        </span>
     </div>
 </div>
