@@ -41,6 +41,7 @@ class DatabaseSeeder extends Seeder
             KalenderAkademikSeeder::class,
             HmsActivitySeeder::class,
             KknActivitySeeder::class,
+            ArsipSuratSeeder::class,
         ]);
     }
 }

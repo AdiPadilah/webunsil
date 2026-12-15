@@ -164,6 +164,15 @@ Route::get('/kalender-akademik', function () {
     return view('pages.kalender-akademik');
 })->name('kalender-akademik');
 
+Route::get('/administrasi/surat-masuk-keluar', [\App\Http\Controllers\AdministrasiController::class, 'showArsip'])
+    ->defaults('section', 'masuk-keluar')
+    ->name('administrasi.surat-masuk-keluar');
+Route::get('/administrasi/surat-tugas', [\App\Http\Controllers\AdministrasiController::class, 'showArsip'])
+    ->defaults('section', 'tugas')
+    ->name('administrasi.surat-tugas');
+Route::get('/administrasi/surat-keputusan', [\App\Http\Controllers\AdministrasiController::class, 'showArsip'])
+    ->defaults('section', 'keputusan')
+    ->name('administrasi.surat-keputusan');
 Route::get('/administrasi/login', [\App\Http\Controllers\AdministrasiController::class, 'showLogin'])
     ->middleware(\App\Http\Middleware\EnsureAdminSessionOnly::class)
     ->name('administrasi.login');
