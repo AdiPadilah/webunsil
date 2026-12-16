@@ -382,7 +382,7 @@ class ArticleSeeder extends Seeder
         );
 
         return [
-            'title' => 'Audit Mutu Internal (AMI) Teknik Sipil oleh Lembaga Penjaminan Mutu dan Pengembangan Pelajaran (LPMPP) UNSIL (4 Desember 2026)',
+            'title' => 'Audit Mutu Internal (AMI) Teknik Sipil oleh Lembaga Penjaminan Mutu dan Pengembangan Pelajaran (LPMPP) UNSIL',
             'slug' => 'audit-mutu-internal-ami-teknik-sipil-lpmpp-unsil-2026',
             'category' => 'Berita',
             'thumbnail' => 'images/ami-lpmpp-2026/foto-1.jpg',
