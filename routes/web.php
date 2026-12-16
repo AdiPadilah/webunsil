@@ -591,7 +591,6 @@ $legacyBeritaRoutes = [
     'kompetisi-jembatan-nasional-science-2026' => ['berita.kompetisi-jembatan', 'berita.kompetisi-jembatan'],
     'seminar-nasional-science-2026-jalan-tol-berkelanjutan' => ['berita.seminar-jalan-tol', 'berita.seminar-jalan-tol'],
     'kunjungan-ilmiah-bendungan-leuwikeris' => ['berita.kunjungan-leuwikeris', 'berita.kunjungan-leuwikeris'],
-    'pelepasan-calon-wisudawan-teknik-sipil' => ['berita.wisuda-sarjana', 'berita.wisuda-sarjana'],
     'kuliah-tamu-bim-infrastruktur-modern' => ['berita.kuliah-tamu-bim', 'berita.kuliah-tamu-bim'],
     'workshop-penguatan-kurikulum-obe-2026' => ['berita.workshop-obe', 'berita.workshop-obe'],
     'fahmi-rahmat-el-ghifari-teknik-sipil-scopus' => ['berita.fahmi-rahmat', 'berita.fahmi-rahmat'],

@@ -123,7 +123,7 @@
             'judul' => 'Penguatan Tata Kelola dan Penjaminan Mutu',
             'ringkas' => 'Akreditasi Unggul 2028, siklus PPEPP, sistem informasi terintegrasi, laboratorium, dan budaya K3.',
             'poin' => [
-                'Tercapainya akreditasi Program Studi Teknik Sipil dengan predikat Unggul paling lambat tahun 2028.',
+                'Tercapainya akreditasi Program Studi Teknik Sipil dengan predikat Unggul paling lambat 2028.',
                 'Terlaksananya sistem penjaminan mutu internal secara konsisten melalui siklus PPEPP.',
                 'Terintegrasinya data akademik, kemahasiswaan, penelitian, pengabdian, SDM, dan kerja sama dalam sistem informasi program studi.',
                 'Meningkatnya kualitas pelayanan akademik dan administrasi yang efektif, transparan, dan responsif.',
@@ -149,13 +149,13 @@
         [
             'tingkat' => 'Universitas Siliwangi',
             'target' => '2030',
-            'arah' => 'Menjadi Perguruan Tinggi Unggul Berwawasan Kebangsaan dan Berkarakter Wirausaha Pada Tahun 2030.',
+            'arah' => 'Menjadi Perguruan Tinggi Unggul Berwawasan Kebangsaan dan Berkarakter Wirausaha pada 2030.',
             'highlight' => false,
         ],
         [
             'tingkat' => 'Fakultas Teknik',
             'target' => '2030',
-            'arah' => 'Menjadi Fakultas Teknik yang unggul, inklusif, adaptif, berwawasan kebangsaan, berkarakter technopreneur, dan berdampak dalam pengembangan rekayasa dan teknologi berkelanjutan pada Tahun 2030.',
+            'arah' => 'Menjadi Fakultas Teknik yang unggul, inklusif, adaptif, berwawasan kebangsaan, berkarakter technopreneur, dan berdampak dalam pengembangan rekayasa dan teknologi berkelanjutan pada 2030.',
             'highlight' => false,
         ],
         [
@@ -205,9 +205,9 @@
         ],
         [
             'unsur' => 'Target Waktu',
-            'unsil' => 'Unggul tahun 2030',
-            'ft' => 'Unggul tahun 2030',
-            'prodi' => 'Target akreditasi Unggul tahun 2028',
+            'unsil' => 'Unggul 2030',
+            'ft' => 'Unggul 2030',
+            'prodi' => 'Target akreditasi Unggul 2028',
         ],
     ];
 
@@ -664,7 +664,7 @@
                             Indikator Kinerja Strategis 2028
                         </h2>
                         <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-5">
-                            Sepuluh bidang tolok ukur keberhasilan pencapaian akreditasi Unggul tahun 2028.
+                            Sepuluh bidang tolok ukur keberhasilan pencapaian akreditasi Unggul 2028.
                         </p>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">

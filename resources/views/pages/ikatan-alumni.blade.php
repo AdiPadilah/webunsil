@@ -57,10 +57,16 @@
                         </p>
                     @endforeach
                     <div class="pt-2 flex flex-wrap items-center gap-3">
-                        <a href="{{ $setting->resolvedUrlPath($setting->resolvedText('alumni_berita_url'), '/berita/pelepasan-calon-wisudawan-teknik-sipil') }}"
+                        @php
+                            $alumniNewsPath = $setting->resolvedUrlPath($setting->resolvedText('alumni_berita_url'), '/berita');
+                            if ($alumniNewsPath === '/berita/pelepasan-calon-wisudawan-teknik-sipil') {
+                                $alumniNewsPath = '/berita';
+                            }
+                        @endphp
+                        <a href="{{ $alumniNewsPath }}"
                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0070BA] hover:bg-[#005a96] text-white text-xs font-semibold transition shadow-sm">
-                            <i class="fa-solid fa-graduation-cap text-[11px] text-amber-300"></i>
-                            <span>Berita Pelepasan Wisudawan</span>
+                            <i class="fa-solid fa-newspaper text-[11px] text-amber-300"></i>
+                            <span>Berita &amp; Informasi Prodi</span>
                         </a>
                         <a href="mailto:{{ $setting->kontak_email }}"
                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition border border-slate-200">

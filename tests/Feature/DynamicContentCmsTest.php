@@ -169,7 +169,7 @@ class DynamicContentCmsTest extends TestCase
             KemahasiswaanItemSeeder::class,
         ]);
 
-        $this->assertSame(18, Article::count());
+        $this->assertSame(17, Article::count());
         $this->assertSame(1, SiteSetting::count());
         $this->assertSame(37, Penelitian::count());
         $this->assertSame(12, Pengabdian::count());
@@ -239,11 +239,13 @@ class DynamicContentCmsTest extends TestCase
         $beritaPage2 = $this->get('/berita?page=2')->assertOk();
         $beritaPage2->assertSee('Workshop Penulisan Artikel Submit to Journal International Q1 (PASTI-Q1) Tahun 2026, Universitas Pakuan, Bogor, 29 September - 2 Oktober 2026');
         $beritaPage2->assertSee('Seminar Studi dan Bekerja di Jepang: Program Beasiswa Studi Jepang di Auditorium Fakultas Teknik UNSIL');
+        $beritaPage2->assertSee('kuliah-tamu-bim-2026.jpg', false);
+        $beritaPage2->assertDontSee('Pelepasan Calon Wisudawan Sarjana Teknik Sipil');
         $this->assertSame(8, substr_count($beritaPage2->getContent(), '<article class="bg-white rounded-xl'));
 
         $beritaPage3 = $this->get('/berita?page=3')->assertOk();
         $beritaPage3->assertSee('Tim Tirta Adhipermana Teknik Sipil UNSIL Menyabet Juara 1');
-        $this->assertSame(2, substr_count($beritaPage3->getContent(), '<article class="bg-white rounded-xl'));
+        $this->assertSame(1, substr_count($beritaPage3->getContent(), '<article class="bg-white rounded-xl'));
 
         $this->get('/berita/detail/civil-national-expo-2027-lomba-nasional-teknik-sipil')
             ->assertOk()
@@ -692,7 +694,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Seminar Nasional SCIENCE 2026 Himpunan Mahasiswa Sipil UNSIL Angkat Strategi Pembangunan Jalan Tol Berkelanjutan')
             ->assertSee('Babak Final National Bridge Design Competition dalam Ajang Bergengsi SCIENCE 2026');
 
-        $this->get('/berita?page=3')
+        $this->get('/berita?page=2')
             ->assertOk()
             ->assertSee('Kolaborasi Riset Teknik Sipil UNSIL dalam Penanganan Sedimentasi Segara Anakan');
 
@@ -3110,6 +3112,17 @@ class DynamicContentCmsTest extends TestCase
         // 3. Visi, Misi & Sejarah CRUD via SiteSetting singleton
         $setting = SiteSetting::firstOrCreate([], SiteSetting::defaults());
 
+        $this->get('/visi-misi')
+            ->assertOk()
+            ->assertSee('berkelanjutan pada 2028.')
+            ->assertSee('Unggul pada 2028 serta pemantapan mutu dan daya saing hingga 2030.')
+            ->assertDontSee('pada Tahun 2028')
+            ->assertDontSee('pada tahun 2028')
+            ->assertDontSee('hingga tahun 2030')
+            ->assertDontSee('Unggul tahun 2030')
+            ->assertDontSee('Unggul tahun 2028')
+            ->assertDontSee('lambat tahun 2028');
+
         Livewire::test(EditSiteSetting::class, ['record' => $setting->getKey()])
             ->assertOk()
             ->fillForm([
@@ -3436,6 +3449,12 @@ class DynamicContentCmsTest extends TestCase
 
         // 4. Legacy /berita/{slug} Route Synchronizes with DB Article Record
         $this->seed(\Database\Seeders\ArticleSeeder::class);
+        $this->get('/berita/pelepasan-calon-wisudawan-teknik-sipil')->assertNotFound();
+        $this->get('/berita/kuliah-tamu-bim-infrastruktur-modern')
+            ->assertOk()
+            ->assertSee('kuliah-tamu-bim-2026.jpg', false)
+            ->assertDontSee('lab-civil.jpg', false);
+
         $taiwanArticle = Article::where('slug', 'seminar-internasional-indonesia-taiwan-2026')->firstOrFail();
 
         $taiwanArticle->update([

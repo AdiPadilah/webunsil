@@ -67,8 +67,8 @@ class SiteSetting extends Model
             'layanan_portal_url' => 'https://s.id/Tugas-akhir-TSipil',
             'instagram_url' => 'https://instagram.com/sipilunsil',
             'alumni_tracer_url' => null,
-            'visi_teks' => '“Menjadi Program Studi Teknik Sipil yang unggul dalam menghasilkan lulusan profesional, inovatif, berkarakter technopreneur, dan berwawasan kebangsaan melalui pengembangan rekayasa infrastruktur berkelanjutan pada Tahun 2028.”',
-            'visi_deskripsi' => 'Rumusan Visi, Misi, Tujuan, dan Sasaran (VMTS) periode pengembangan 2026–2028 disusun selaras secara vertikal dengan VMTS Universitas Siliwangi 2026–2030 dan Fakultas Teknik 2026–2030, dengan target strategis pencapaian akreditasi Unggul pada tahun 2028 serta pemantapan mutu dan daya saing hingga tahun 2030.',
+            'visi_teks' => '“Menjadi Program Studi Teknik Sipil yang unggul dalam menghasilkan lulusan profesional, inovatif, berkarakter technopreneur, dan berwawasan kebangsaan melalui pengembangan rekayasa infrastruktur berkelanjutan pada 2028.”',
+            'visi_deskripsi' => 'Rumusan Visi, Misi, Tujuan, dan Sasaran (VMTS) periode pengembangan 2026–2028 disusun selaras secara vertikal dengan VMTS Universitas Siliwangi 2026–2030 dan Fakultas Teknik 2026–2030, dengan target strategis pencapaian akreditasi Unggul pada 2028 serta pemantapan mutu dan daya saing hingga 2030.',
             'misi_items' => [
                 [
                     'judul' => 'Pendidikan dan Pengembangan Kompetensi',
@@ -404,7 +404,7 @@ class SiteSetting extends Model
             'alumni_label' => 'IKATSI Universitas Siliwangi',
             'alumni_judul' => 'Menghubungkan Lulusan di Industri Konstruksi & Pemerintahan',
             'alumni_deskripsi' => "Ikatan Alumni Teknik Sipil (IKATSI) UNSIL mewadahi jejaring lulusan Sarjana Teknik (S.T.) yang berkarier di BUMN konstruksi nasional (Wika, PT PP, Adhi Karya, Waskita, Hutama Karya), instansi pemerintah dan Kementerian PUPR, konsultan perencana maupun pengawas, perbankan, serta kontraktor mandiri.\n\nSinergi antara alumni dan Program Studi berperan aktif dalam pembekalan karier lulusan baru serta penyelarasan kompetensi akademik dengan kebutuhan industri jasa konstruksi.",
-            'alumni_berita_url' => '/berita/pelepasan-calon-wisudawan-teknik-sipil',
+            'alumni_berita_url' => '/berita',
         ];
     }
 
