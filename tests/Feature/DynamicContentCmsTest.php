@@ -2833,7 +2833,7 @@ class DynamicContentCmsTest extends TestCase
 
         $expectedPageHeadings = [
             '/tentang-kami' => 'Tentang Kami',
-            '/visi-misi' => 'Visi & Misi',
+            '/visi-misi' => 'Visi Misi Prodi Sipil',
             '/sejarah' => 'Sejarah Program Studi',
             '/dosen' => 'Dosen',
             '/tenaga-kependidikan' => 'Tenaga Kependidikan',

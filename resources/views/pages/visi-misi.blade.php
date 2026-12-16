@@ -326,15 +326,9 @@
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
                 <span class="text-slate-200">Visi &amp; Misi</span>
             </nav>
-            <p class="text-amber-400 font-semibold text-xs">
-                Periode Pengembangan 2026–2028 &bull; Target Akreditasi Unggul 2028
-            </p>
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white mt-1.5">
-                Visi &amp; Misi
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white">
+                Visi Misi Prodi Sipil
             </h1>
-            <p class="text-slate-300 text-sm sm:text-base mt-3 max-w-3xl leading-relaxed">
-                Penurunan Visi, Misi, Tujuan, dan Sasaran (VMTS) Program Studi S-1 Teknik Sipil Universitas Siliwangi yang selaras dengan Universitas dan Fakultas Teknik menuju pemantapan daya saing hingga tahun 2030.
-            </p>
         </div>
     </section>
 
