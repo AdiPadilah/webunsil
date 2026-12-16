@@ -405,7 +405,7 @@
                                 {{ $misi['judul'] ?? '' }}
                             </h3>
                             <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed mt-2">
-                                {{ $misi['deskripsi'] ?? '' }}
+                                {!! str_replace('Outcome-Based Education', '<em>Outcome-Based Education</em>', e($misi['deskripsi'] ?? '')) !!}
                             </p>
                         </div>
                     </div>

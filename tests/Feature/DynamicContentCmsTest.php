@@ -3116,6 +3116,8 @@ class DynamicContentCmsTest extends TestCase
             ->assertOk()
             ->assertSee('berkelanjutan pada 2028.')
             ->assertSee('Unggul pada 2028 serta pemantapan mutu dan daya saing hingga 2030.')
+            ->assertSee('berbasis luaran <em>Outcome-Based Education</em> untuk', false)
+            ->assertDontSee('(Outcome-Based Education)')
             ->assertDontSee('pada Tahun 2028')
             ->assertDontSee('pada tahun 2028')
             ->assertDontSee('hingga tahun 2030')

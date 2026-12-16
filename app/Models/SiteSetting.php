@@ -72,7 +72,7 @@ class SiteSetting extends Model
             'misi_items' => [
                 [
                     'judul' => 'Pendidikan dan Pengembangan Kompetensi',
-                    'deskripsi' => 'Menyelenggarakan pendidikan teknik sipil yang berkualitas, inklusif, adaptif, dan berbasis luaran (Outcome-Based Education) untuk menghasilkan lulusan yang kompeten, profesional, berintegritas, serta mampu beradaptasi dengan perkembangan ilmu pengetahuan, teknologi, dan kebutuhan dunia kerja.',
+                    'deskripsi' => 'Menyelenggarakan pendidikan teknik sipil yang berkualitas, inklusif, adaptif, dan berbasis luaran Outcome-Based Education untuk menghasilkan lulusan yang kompeten, profesional, berintegritas, serta mampu beradaptasi dengan perkembangan ilmu pengetahuan, teknologi, dan kebutuhan dunia kerja.',
                 ],
                 [
                     'judul' => 'Penelitian dan Inovasi',
