@@ -12,6 +12,30 @@ class PrestasiSeeder extends Seeder
     {
         $items = [
             [
+                'judul' => 'Muhamad Nizar Fauzi Raih Juara 1 Desain Logo Dies Natalis UNSIL 2026 & Juara 2 Desain Plakat UNSIL',
+                'mahasiswa' => 'Muhamad Nizar Fauzi',
+                'kategori' => 'lomba',
+                'label_meta' => 'Instagram @sipilunsil • 14 Desember 2026',
+                'tingkat' => 'Juara 1 & Juara 2 Universitas',
+                'tahun' => 2026,
+                'penyelenggara' => 'Dies Natalis ke-48 Universitas Siliwangi • Sumber: Instagram @sipilunsil',
+                'deskripsi' => null,
+                'foto' => 'images/prestasi-kaleidoskop-muhamad-nizar-fauzi-2026.jpg',
+                'link_url' => 'https://www.instagram.com/p/Dg9L27Dz7b-/',
+            ],
+            [
+                'judul' => 'Rizal Fahmi Raih Juara 1 Lomba Nasional AutoCAD Competition 2026',
+                'mahasiswa' => 'Rizal Fahmi (Angkatan 2025)',
+                'kategori' => 'lomba',
+                'label_meta' => 'Lomba Nasional • 9 Juli 2026',
+                'tingkat' => 'Juara 1 Nasional',
+                'tahun' => 2026,
+                'penyelenggara' => 'Program Studi Teknik Sipil, Institut Teknologi dan Bisnis Riau Pesisir',
+                'deskripsi' => null,
+                'foto' => 'images/prestasi-kaleidoskop-rizal-fahmi-2026.jpg',
+                'link_url' => null,
+            ],
+            [
                 'judul' => 'Fahmi Rahmat Amanulloh, Mahasiswa Unsil Berhasil Terbitkan Tiga Jurnal Internasional',
                 'mahasiswa' => 'Fahmi Rahmat Amanulloh (Pembimbing: Andhy Romdani, S.T., M.Eng., Ph.D.)',
                 'kategori' => 'publikasi',
