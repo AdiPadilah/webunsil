@@ -4,12 +4,21 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class DefenseSchedule extends Model
 {
     use HasFactory;
 
     protected $guarded = [];
+
+    /**
+     * @return BelongsTo<AdministrasiSurat, $this>
+     */
+    public function administrasiSurat(): BelongsTo
+    {
+        return $this->belongsTo(AdministrasiSurat::class);
+    }
 
     /**
      * @return array<string, string>

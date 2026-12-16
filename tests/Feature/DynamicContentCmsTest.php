@@ -3810,6 +3810,7 @@ class DynamicContentCmsTest extends TestCase
                 'nomor_surat' => 'B/045/UN58.09/EP.00.01/2026',
                 'skripsi_monitoring_id' => $student->id,
                 'jenis_kegiatan' => 'Seminar Proposal',
+                'tanggal_kegiatan' => '2026-12-20',
                 'waktu_kegiatan' => '09.00 - 11.00 WIB',
                 'tempat_kegiatan' => 'Ruang Sidang FT UNSIL',
                 'penandatangan_nama' => 'Andhy Romdani, S.T., M.Eng., Ph.D.',
@@ -3824,16 +3825,87 @@ class DynamicContentCmsTest extends TestCase
         $this->assertSame('Budi Santoso', $surat->nama_mahasiswa);
         $this->assertNotEmpty($surat->penerima_dosen);
 
+        $syncedSchedule = DefenseSchedule::where('administrasi_surat_id', $surat->id)->firstOrFail();
+        $this->assertSame('Seminar Proposal', $syncedSchedule->type);
+        $this->assertSame('2026-12-20 09:00:00', $syncedSchedule->date_time->format('Y-m-d H:i:s'));
+        $this->assertSame('Ruang Sidang FT UNSIL', $syncedSchedule->room);
+
+        $layananSyncUser = User::factory()->create([
+            'npm' => '217002988',
+            'role' => User::ROLE_MAHASISWA,
+            'is_active' => true,
+            'is_verified' => true,
+        ]);
+        $this->actingAs($layananSyncUser, 'layanan');
+
+        $this->get('/jadwal-sidang-skripsi')
+            ->assertOk()
+            ->assertSee('Budi Santoso')
+            ->assertSee('Ruang Sidang FT UNSIL');
+        $this->get('/seminar-proposal')
+            ->assertOk()
+            ->assertSee('Budi Santoso');
+
         $this->get('/administrasi?tab=invite&surat_id=' . $surat->id)
             ->assertOk()
             ->assertSee('Budi Santoso')
             ->assertSee('Ruang Sidang FT UNSIL');
 
+        // Re-authenticate layanan guard because GET /administrasi triggers AutoLogoutLayanan
+        $this->actingAs($layananSyncUser, 'layanan');
+
         Livewire::test(EditAdministrasiSurat::class, ['record' => $surat->getKey()])
             ->assertOk()
-            ->fillForm(['tempat_kegiatan' => 'Ruang Rapat FT Lantai 2'])
+            ->fillForm([
+                'waktu_kegiatan' => '13:30 WIB',
+                'tempat_kegiatan' => 'Ruang Rapat FT Lantai 2',
+            ])
             ->call('save')
             ->assertHasNoFormErrors();
+
+        $syncedSchedule->refresh();
+        $this->assertSame('Ruang Rapat FT Lantai 2', $syncedSchedule->room);
+        $this->assertSame('2026-12-20 13:30:00', $syncedSchedule->date_time->format('Y-m-d H:i:s'));
+        $this->get('/jadwal-sidang-skripsi')
+            ->assertOk()
+            ->assertSee('Ruang Rapat FT Lantai 2');
+
+        $webInviteRes = $this->postJson('/administrasi/letters', [
+            'jenis' => AdministrasiSurat::JENIS_UNDANGAN,
+            'nomor_surat' => 'B/047/UN58.09/EP.00.01/2026',
+            'jenis_kegiatan' => 'Ujian Hasil Penelitian',
+            'nama_mahasiswa' => 'Rani Kartika',
+            'npm' => '227011099',
+            'angkatan' => '2022',
+            'judul_skripsi' => 'Optimasi Struktur Pelat Lantai Beton Pracetak',
+            'tanggal_kegiatan' => '2026-12-22',
+            'waktu_kegiatan' => '10:30 WIB',
+            'tempat_kegiatan' => 'Ruang Seminar FT3-1E',
+            'penerima_dosen' => [
+                ['name' => 'Dr. Ir. Iman Handiman, S.T., M.T.', 'roles' => ['Penguji Utama']],
+                ['name' => 'Zakwan Gusnadi, S.T., M.T.', 'roles' => ['Penguji']],
+                ['name' => 'Ir. Fitriana Sarifah, S.T., M.T.', 'roles' => ['Pembimbing 1']],
+                ['name' => 'Intan Nuriskha Rachma, S.T., M.T.', 'roles' => ['Pembimbing 2']],
+            ],
+            'penandatangan_nama' => 'Andhy Romdani, S.T., M.Eng., Ph.D.',
+            'penandatangan_jabatan' => 'Ketua Program Studi Teknik Sipil',
+            'kota_terbit' => 'Tasikmalaya',
+        ])->assertCreated();
+
+        $webInviteSuratId = (int) $webInviteRes->json('surat.id');
+        $webSchedule = DefenseSchedule::where('administrasi_surat_id', $webInviteSuratId)->firstOrFail();
+        $this->assertSame('Seminar Hasil', $webSchedule->type);
+        $this->assertSame('Dr. Ir. Iman Handiman, S.T., M.T.', $webSchedule->examiner_1);
+        $this->assertSame('Zakwan Gusnadi, S.T., M.T.', $webSchedule->examiner_2);
+        $this->assertSame('Ir. Fitriana Sarifah, S.T., M.T.', $webSchedule->supervisor_1);
+
+        $this->get('/seminar-hasil')
+            ->assertOk()
+            ->assertSee('Rani Kartika')
+            ->assertSee('Ruang Seminar FT3-1E');
+
+        AdministrasiSurat::findOrFail($webInviteSuratId)->delete();
+        $this->assertDatabaseMissing('defense_schedules', ['id' => $webSchedule->id]);
 
         $this->postJson('/administrasi/letters', [
             'jenis' => AdministrasiSurat::JENIS_UMUM,
@@ -3868,6 +3940,7 @@ class DynamicContentCmsTest extends TestCase
 
         $this->assertDatabaseMissing('administrasi_surats', ['id' => $umumSurat->id]);
         $this->assertDatabaseMissing('administrasi_surats', ['id' => $surat->id]);
+        $this->assertDatabaseMissing('defense_schedules', ['id' => $syncedSchedule->id]);
 
         Livewire::test(ListSkripsiMonitorings::class)
             ->assertOk()

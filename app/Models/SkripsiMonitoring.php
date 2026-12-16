@@ -33,6 +33,18 @@ class SkripsiMonitoring extends Model
 
     protected $guarded = [];
 
+    protected static function booted(): void
+    {
+        static::saved(static function (self $student): void {
+            $student->surats()
+                ->where('jenis', AdministrasiSurat::JENIS_UNDANGAN)
+                ->get()
+                ->each(static function (AdministrasiSurat $surat): void {
+                    $surat->syncDefenseSchedule();
+                });
+        });
+    }
+
     /**
      * @return array<string, string>
      */
