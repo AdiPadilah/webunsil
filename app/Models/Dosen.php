@@ -51,6 +51,7 @@ class Dosen extends Model
         'sinkron_pengabdian',
         'urutan',
         'is_published',
+        'is_biodata_sementara',
     ];
 
     /**

@@ -948,9 +948,17 @@ class DynamicContentCmsTest extends TestCase
         $this->get('/dosen/empung')
             ->assertOk()
             ->assertSee('Dr. Ir. Empung, S.T., M.T.')
+            ->assertSee('Lektor Kepala')
+            ->assertSee('04-2909-6701')
+            ->assertSee('Universitas Udayana')
+            ->assertSee('PPs-ITB Bandung')
+            ->assertSee('Universitas Muhammadiyah Yogyakarta')
+            ->assertSee('Wakil Dekan II Fakultas Teknik')
+            ->assertSee('Mekanika Fluida / Hidrolika I')
             ->assertSee('Ketua Senat Fakultas Teknik')
             ->assertSee('Rekayasa Sumber Daya Air')
-            ->assertSee('Analisis Dinamika Fluida')
+            ->assertSee('Hak Kekayaan Intelektual (HAKI)')
+            ->assertSee('Desain Trash-trap Untuk Penanganan Sampah Perkotaan')
             ->assertSee('Operasi Multifungsi Waduk dalam Skala Harian pada Sistem Multi Reservoir')
             ->assertSee('Analisis Parameter Tanah Lempung di Tasikmalaya terhadap Nilai CBR Subgrade dan Tebal Perkerasan di Atasnya')
             ->assertSee('Analisis Dinamika Fluida Turbin Jenis Savonius 3 Bilah pada Bangunan Oscillation Water Column (OWC)')
@@ -960,6 +968,17 @@ class DynamicContentCmsTest extends TestCase
         $dosenIndex = $this->get('/dosen')
             ->assertOk()
             ->assertSee('bg-rose-600/95 text-white', false)
+            ->assertSee('bg-[#0B2A4A]/80 text-amber-400', false);
+
+        $dosenGridHtml = strstr($dosenIndex->getContent(), 'id="dosen-grid"');
+        $this->assertNotFalse($dosenGridHtml);
+        $empungCardHtml = strstr($dosenGridHtml, url('/dosen/empung'));
+        $this->assertNotFalse($empungCardHtml);
+        $empungSingleCard = explode('</a>', $empungCardHtml)[0];
+        $this->assertStringContainsString('bg-[#0B2A4A]/80 text-amber-400', $empungSingleCard);
+        $this->assertStringNotContainsString('bg-rose-600/95', $empungSingleCard);
+
+        $dosenIndex
             ->assertSee('Ir. Pengki Irawan, S.TP., M.Si.')
             ->assertSee('Novia Komala Sari, S.Pd., M.T.')
             ->assertSee('Ir. Nina Herlina, Dra., M.T.')
