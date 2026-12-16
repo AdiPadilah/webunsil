@@ -171,7 +171,7 @@ class SiteSetting extends Model
                     'deskripsi' => '',
                     'foto' => 'images/unsil-raka-kabar-tasikmalaya.jpg',
                     'fallback' => 'images/unsil-muhammad-raka.jpeg',
-                    'tautan_url' => '/berita/muhammad-raka-el-ghifari-lulusan-scopus-teknik-sipil-unsil',
+                    'tautan_url' => '/prestasi-mahasiswa',
                 ],
             ],
             'home_kegiatan_cards' => [
