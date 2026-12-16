@@ -3926,6 +3926,35 @@ class DynamicContentCmsTest extends TestCase
         AdministrasiSurat::findOrFail($webInviteSuratId)->delete();
         $this->assertDatabaseMissing('defense_schedules', ['id' => $webSchedule->id]);
 
+        // Duplicate prevention: same student + stage + date updates existing row, while different purpose creates separate row
+        $baseInvitePayload = [
+            'jenis' => AdministrasiSurat::JENIS_UNDANGAN,
+            'nomor_surat' => '297/UN.58.13.02/UN/2026',
+            'jenis_kegiatan' => 'Ujian Proposal Penelitian',
+            'nama_mahasiswa' => 'Rijal Fa\'iq Hibatullah',
+            'npm' => '227011081',
+            'angkatan' => '2022',
+            'tanggal_kegiatan' => '2026-12-14',
+            'waktu_kegiatan' => '10:30 WIB',
+            'tempat_kegiatan' => 'Ruang Seminar FT3-1',
+            'penandatangan_nama' => 'Andhy Romdani, S.T., M.Eng., Ph.D.',
+            'penandatangan_jabatan' => 'Ketua Program Studi Teknik Sipil',
+            'kota_terbit' => 'Tasikmalaya',
+        ];
+        $firstDupId = (int) $this->postJson('/administrasi/letters', $baseInvitePayload)->assertCreated()->json('surat.id');
+        $secondDupId = (int) $this->postJson('/administrasi/letters', array_merge($baseInvitePayload, ['waktu_kegiatan' => '11:00 WIB']))
+            ->assertOk()
+            ->json('surat.id');
+        $this->assertSame($firstDupId, $secondDupId);
+
+        $diffPurposeId = (int) $this->postJson('/administrasi/letters', array_merge($baseInvitePayload, [
+            'jenis_kegiatan' => 'Sidang Akhir',
+            'tanggal_kegiatan' => '2026-12-28',
+        ]))->assertCreated()->json('surat.id');
+        $this->assertNotSame($firstDupId, $diffPurposeId);
+
+        AdministrasiSurat::whereIn('id', [$firstDupId, $diffPurposeId])->get()->each->delete();
+
         $this->postJson('/administrasi/letters', [
             'jenis' => AdministrasiSurat::JENIS_UMUM,
             'nomor_surat' => 'B/046/UN58.09/EP.00.01/2026',
@@ -3938,6 +3967,18 @@ class DynamicContentCmsTest extends TestCase
         ])->assertCreated();
 
         $umumSurat = AdministrasiSurat::where('nomor_surat', 'B/046/UN58.09/EP.00.01/2026')->firstOrFail();
+
+        $dupUmumId = (int) $this->postJson('/administrasi/letters', [
+            'jenis' => AdministrasiSurat::JENIS_UMUM,
+            'nomor_surat' => 'B/046-ALT/UN58.09/EP.00.01/2026',
+            'perihal' => 'Permohonan Izin Survei Lapangan',
+            'kepada' => 'Kepala Dinas PUPR Tasikmalaya',
+            'isi_surat' => 'Mohon izin pelaksanaan survei penelitian mahasiswa.',
+            'penandatangan_nama' => 'Andhy Romdani, S.T., M.Eng., Ph.D.',
+            'penandatangan_jabatan' => 'Ketua Program Studi Teknik Sipil',
+            'kota_terbit' => 'Tasikmalaya',
+        ])->assertOk()->json('surat.id');
+        $this->assertSame($umumSurat->id, $dupUmumId);
 
         $this->postJson('/administrasi/letters', [
             'id' => $umumSurat->id,

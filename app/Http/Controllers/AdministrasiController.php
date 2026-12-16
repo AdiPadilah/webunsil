@@ -416,8 +416,11 @@ class AdministrasiController extends Controller
             'catatan' => $data['catatan'] ?? null,
         ];
 
-        if (! empty($data['id'])) {
-            $surat = AdministrasiSurat::findOrFail($data['id']);
+        $surat = ! empty($data['id'])
+            ? AdministrasiSurat::findOrFail($data['id'])
+            : AdministrasiSurat::findExistingDuplicate($attributes);
+
+        if ($surat !== null) {
             $surat->update($attributes);
 
             return response()->json(['surat' => self::serializeSurat($surat->fresh())]);

@@ -257,6 +257,82 @@ class AdministrasiSurat extends Model
     }
 
     /**
+     * Find an existing letter serving the exact same purpose so repeated saves do not duplicate rows.
+     *
+     * @param  array<string, mixed>  $attributes
+     */
+    public static function findExistingDuplicate(array $attributes, ?int $ignoreId = null): ?self
+    {
+        $targetKey = self::deduplicationKey($attributes);
+        if ($targetKey === null) {
+            return null;
+        }
+
+        $jenis = (string) ($attributes['jenis'] ?? self::JENIS_UMUM);
+
+        return self::query()
+            ->where('jenis', $jenis)
+            ->when($ignoreId !== null, static fn ($q) => $q->where('id', '!=', $ignoreId))
+            ->orderByDesc('id')
+            ->get()
+            ->first(static fn (self $candidate): bool => $candidate->recordDeduplicationKey() === $targetKey);
+    }
+
+    public function recordDeduplicationKey(): ?string
+    {
+        return self::deduplicationKey([
+            'jenis' => $this->jenis,
+            'nama_mahasiswa' => $this->nama_mahasiswa,
+            'npm' => $this->npm,
+            'jenis_kegiatan' => $this->jenis_kegiatan,
+            'tanggal_kegiatan' => $this->tanggal_kegiatan?->format('Y-m-d'),
+            'perihal' => $this->perihal,
+            'kepada' => $this->kepada,
+            'isi_surat' => $this->isi_surat,
+        ]);
+    }
+
+    /**
+     * Build a semantic uniqueness key per purpose; different student/stage/date or general content keeps separate rows.
+     *
+     * @param  array<string, mixed>  $attributes
+     */
+    public static function deduplicationKey(array $attributes): ?string
+    {
+        $jenis = (string) ($attributes['jenis'] ?? self::JENIS_UMUM);
+        $collapse = static fn (mixed $v): string => mb_strtolower(trim((string) preg_replace('/\s+/u', ' ', (string) ($v ?? ''))));
+
+        if ($jenis === self::JENIS_UNDANGAN) {
+            $npm = $collapse($attributes['npm'] ?? null);
+            $nama = $collapse($attributes['nama_mahasiswa'] ?? null);
+            $studentKey = ($npm !== '' && $npm !== '-') ? 'npm:' . $npm : ($nama !== '' ? 'nama:' . $nama : '');
+            if ($studentKey === '') {
+                return null;
+            }
+
+            $rawStage = (string) ($attributes['jenis_kegiatan'] ?? 'Seminar Proposal');
+            $stageKey = mb_strtolower(self::resolveDefenseScheduleType($rawStage) ?? $collapse($rawStage));
+
+            $rawDate = $attributes['tanggal_kegiatan'] ?? null;
+            $dateKey = filled($rawDate)
+                ? Carbon::parse($rawDate)->format('Y-m-d')
+                : 'none';
+
+            return implode('|', ['undangan', $studentKey, $stageKey, $dateKey]);
+        }
+
+        $perihal = $collapse($attributes['perihal'] ?? null);
+        $kepada = $collapse($attributes['kepada'] ?? null);
+        $isi = $collapse($attributes['isi_surat'] ?? null);
+
+        if ($perihal === '' && $isi === '') {
+            return null;
+        }
+
+        return implode('|', ['umum', sha1($perihal), sha1($kepada), sha1($isi)]);
+    }
+
+    /**
      * Format stored recipients cleanly for frontend preview and table badges.
      *
      * @return list<array{name: string, roles: list<string>}>
