@@ -206,8 +206,8 @@ class SiteSetting extends Model
             'lokasi_maps_url' => 'https://maps.app.goo.gl/szSbqfg9FWsZnMc67',
             'lokasi_maps_embed' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3956.883726715206!2d108.24907807499997!3d-7.379663392629738!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6f5817bf80530b%3A0x170d075986c8ed42!2sUNIVERSITAS%20SILIWANGI%20-%20KAMPUS%202%20MUGARSARI!5e0!3m2!1sid!2sid!4v1731900000000!5m2!1sid!2sid',
             'lokasi_transportasi' => [
-                ['poin' => '±3 km dari Stasiun Tasikmalaya'],
-                ['poin' => '±1 km dari Terminal Indihiang'],
+                ['poin' => '±7 km dari Stasiun Tasikmalaya'],
+                ['poin' => '±12 km dari Terminal Indihiang'],
                 ['poin' => 'Area parkir kendaraan tersedia di dalam kampus'],
             ],
             'footer_deskripsi' => 'Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi menghasilkan lulusan insinyur sipil yang profesional, inovatif, berwawasan kebangsaan, dan berjiwa wirausaha.',

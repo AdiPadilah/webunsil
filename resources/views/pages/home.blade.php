@@ -404,7 +404,7 @@
                     </div>
 
                     <div class="border-t border-slate-200 pt-4">
-                        <p class="text-slate-500 text-[11px] font-semibold uppercase tracking-wider mb-2">Akses Transportasi</p>
+                        <p class="text-[#0B2A4A] text-xs font-bold uppercase tracking-wide mb-2">Akses Transportasi</p>
                         <ul class="text-xs text-slate-600 space-y-1">
                             @foreach ($transportList as $transportItem)
                                 <li>&bull; {{ $transportItem['poin'] }}</li>
