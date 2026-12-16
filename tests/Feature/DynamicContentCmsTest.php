@@ -987,6 +987,7 @@ class DynamicContentCmsTest extends TestCase
             foreach ($expectations as $text) {
                 $resp->assertSee($text);
             }
+            $resp->assertDontSee('Detail perguruan tinggi pendidikan formal masih menunggu konfirmasi CV resmi.');
         }
     }
 

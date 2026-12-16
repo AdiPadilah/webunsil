@@ -2708,7 +2708,7 @@ class DosenBiodataSeeder
                 ],
                 'biografi' => implode("\n\n", [
                     'Dr. Ir. Yusep Ramdani, S.T., M.T., IPM., ASEAN Eng. adalah dosen pada Kelompok Bidang Keahlian Rekayasa Struktur dan Bahan, Program Studi S-1 Teknik Sipil Universitas Siliwangi, yang saat ini menjabat sebagai Wakil Dekan I Bidang Akademik dan Kemahasiswaan Fakultas Teknik Universitas Siliwangi (sebelumnya pernah menjabat sebagai Sekretaris/Ketua Jurusan Teknik Sipil).',
-                    'Riset beliau berfokus pada rekayasa struktur, dinamika struktur, metode elemen hingga, sistem peredam getaran gempa pada gedung bertingkat (Tuned Liquid Damper / Box-Shaped Water Reservoir), serta material beton. (Detail perguruan tinggi pendidikan formal masih menunggu konfirmasi CV resmi.)',
+                    'Riset beliau berfokus pada rekayasa struktur, dinamika struktur, metode elemen hingga, sistem peredam getaran gempa pada gedung bertingkat (Tuned Liquid Damper / Box-Shaped Water Reservoir), serta material beton.',
                 ]),
                 'pendidikan' => [],
                 'pengalaman_kerja' => [
@@ -2795,7 +2795,7 @@ class DosenBiodataSeeder
                 ],
                 'biografi' => implode("\n\n", [
                     'Rosi Nursani, S.T., M.T. merupakan dosen tetap pada Program Studi S-1 Teknik Sipil, Fakultas Teknik, Universitas Siliwangi, dengan kepakaran di Kelompok Bidang Keahlian Rekayasa Struktur dan Bahan.',
-                    'Penelitian beliau mencakup evaluasi perilaku struktur gedung bertingkat dengan sistem dinding geser (shear wall), perbandingan kolom komposit vs non-komposit, serta kajian redesign struktur bangunan gedung terhadap beban gempa. (Detail perguruan tinggi pendidikan formal masih menunggu konfirmasi CV resmi.)',
+                    'Penelitian beliau mencakup evaluasi perilaku struktur gedung bertingkat dengan sistem dinding geser (shear wall), perbandingan kolom komposit vs non-komposit, serta kajian redesign struktur bangunan gedung terhadap beban gempa.',
                 ]),
                 'pendidikan' => [],
                 'pengalaman_kerja' => [
@@ -2896,7 +2896,7 @@ class DosenBiodataSeeder
                 ],
                 'biografi' => implode("\n\n", [
                     'Mohammad Syarif Al-Huseiny, S.T., M.T. merupakan dosen Program Studi S-1 Teknik Sipil, Fakultas Teknik, Universitas Siliwangi, pada Kelompok Bidang Keahlian Rekayasa Struktur dan Bahan.',
-                    'Penelitian beliau berfokus pada perencanaan ulang struktur bangunan bertingkat, inovasi material beton dengan bahan tambah serat fiber untuk peningkatan kuat tekan dan lentur, serta perilaku kolom komposit. (Detail perguruan tinggi pendidikan formal masih menunggu konfirmasi CV resmi.)',
+                    'Penelitian beliau berfokus pada perencanaan ulang struktur bangunan bertingkat, inovasi material beton dengan bahan tambah serat fiber untuk peningkatan kuat tekan dan lentur, serta perilaku kolom komposit.',
                 ]),
                 'pendidikan' => [],
                 'pengalaman_kerja' => [
@@ -2986,7 +2986,7 @@ class DosenBiodataSeeder
                 ],
                 'biografi' => implode("\n\n", [
                     'Dr. Ir. Iman Handiman, S.T., M.T. merupakan dosen pada Program Studi S-1 Teknik Sipil, Fakultas Teknik, Universitas Siliwangi, pada Kelompok Bidang Keahlian Rekayasa Geoteknik.',
-                    'Beliau aktif melakukan penelitian dan publikasi ilmiah mengenai analisis kapasitas aksial dan lateral fondasi tiang pancang, kapasitas dukung fondasi dangkal, perbaikan tanah lunak menggunakan Controlled Modulus Columns (CMC), serta pemanfaatan material lokal seperti abu batu pada mortar buis beton. (Detail perguruan tinggi pendidikan formal masih menunggu konfirmasi CV resmi.)',
+                    'Beliau aktif melakukan penelitian dan publikasi ilmiah mengenai analisis kapasitas aksial dan lateral fondasi tiang pancang, kapasitas dukung fondasi dangkal, perbaikan tanah lunak menggunakan Controlled Modulus Columns (CMC), serta pemanfaatan material lokal seperti abu batu pada mortar buis beton.',
                 ]),
                 'pendidikan' => [],
                 'pengalaman_kerja' => [
