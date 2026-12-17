@@ -1711,6 +1711,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Inovasi Infrastruktur Transportasi Menuju Mobilitas Ramah Lingkungan')
             ->assertSee('https://www.instagram.com/p/Dg9L27Dz7b-/', false)
             ->assertSee('https://www.instagram.com/p/DhAKgsyznx1/', false)
+            ->assertSee('https://www.instagram.com/p/DhA09QiTBQY/', false)
             ->assertSee('items-start', false)
             ->assertSee('sm:flex-nowrap', false)
             ->assertSee('Instagram @sipilunsil');
