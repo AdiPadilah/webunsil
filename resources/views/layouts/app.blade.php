@@ -510,7 +510,7 @@
                                     <i class="fa-solid fa-chevron-left text-[9px] text-slate-400 shrink-0"></i>
                                 </a>
                                 <div class="sub-dropdown-menu hidden absolute -top-2 w-44 bg-white border border-slate-200 shadow-2xl rounded-xl py-2 z-50 text-slate-800" style="right: 100%; left: auto; transform-origin: top right;">
-                                    <a href="{{ route('cantilever') }}" class="nav-link block px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('cantilever') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">CANTILEVER</a>
+                                    <a href="{{ route('cantilever') }}" class="nav-link block px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('cantilever') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">Cantilever</a>
                                 </div>
                             </div>
                             <a href="{{ route('kkn') }}" class="nav-link block px-4 py-2 text-xs font-medium hover:bg-slate-50 hover:text-blue-700 whitespace-nowrap {{ request()->routeIs('kkn') ? 'text-blue-700 font-bold bg-blue-50/60' : '' }}">Kuliah Kerja Nyata (KKN)</a>
@@ -589,7 +589,7 @@
             <span class="block py-2 border-b border-slate-800 cursor-default select-none {{ request()->routeIs('prestasi-mahasiswa', 'himpunan-mahasiswa', 'cantilever', 'kkn', 'ikatan-alumni') ? 'text-amber-400 font-bold' : '' }}">Mahasiswa dan Alumni</span>
             <a href="{{ route('prestasi-mahasiswa') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('prestasi-mahasiswa') ? 'text-amber-400 font-bold' : '' }}">&mdash; Prestasi Mahasiswa</a>
             <a href="{{ route('himpunan-mahasiswa') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('himpunan-mahasiswa') ? 'text-amber-400 font-bold' : '' }}">&mdash; Himpunan Mahasiswa Sipil (HMS)</a>
-            <a href="{{ route('cantilever') }}" class="nav-link block py-1.5 pl-8 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('cantilever') ? 'text-amber-400 font-bold' : '' }}">&mdash; CANTILEVER</a>
+            <a href="{{ route('cantilever') }}" class="nav-link block py-1.5 pl-8 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('cantilever') ? 'text-amber-400 font-bold' : '' }}">&mdash; Cantilever</a>
             <a href="{{ route('kkn') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('kkn') ? 'text-amber-400 font-bold' : '' }}">&mdash; Kuliah Kerja Nyata (KKN)</a>
             <a href="{{ route('ikatan-alumni') }}" class="nav-link block py-1.5 pl-4 text-slate-400 hover:text-amber-400 border-b border-slate-800 text-xs {{ request()->routeIs('ikatan-alumni') ? 'text-amber-400 font-bold' : '' }}">&mdash; Ikatan Alumni</a>
 
@@ -1011,7 +1011,7 @@
                             <i class="fa-solid fa-file-lines text-sm"></i>
                         </div>
                         <div>
-                            <p class="text-xs font-bold text-slate-900 group-hover:text-blue-700">CANTILEVER</p>
+                            <p class="text-xs font-bold text-slate-900 group-hover:text-blue-700">Cantilever</p>
                             <p class="text-[11px] text-slate-500">Sub-menu Himpunan Mahasiswa Sipil (HMS)</p>
                         </div>
                     </div>

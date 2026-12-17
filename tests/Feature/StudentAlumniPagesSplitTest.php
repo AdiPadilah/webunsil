@@ -15,7 +15,8 @@ class StudentAlumniPagesSplitTest extends TestCase
             ->assertOk()
             ->assertSee('Himpunan Mahasiswa Sipil (HMS)')
             ->assertSee(route('cantilever'), false)
-            ->assertSee('CANTILEVER')
+            ->assertSee('Cantilever')
+            ->assertDontSee('CANTILEVER')
             ->assertSee('Prakaderisasi Utama HMS: Pembelajaran Desain Jembatan Balsa')
             ->assertDontSee('Sipil Apresiasi Jembatan Balsa')
             ->assertSee('videos/hms/sipil-apresiasi-jembatan-balsa.mp4', false)
@@ -40,7 +41,8 @@ class StudentAlumniPagesSplitTest extends TestCase
         $this->get('/himpunan-mahasiswa/cantilever')
             ->assertOk()
             ->assertSee('<h1', false)
-            ->assertSee('CANTILEVER')
+            ->assertSee('Cantilever')
+            ->assertDontSee('CANTILEVER')
             ->assertSee(route('himpunan-mahasiswa'), false)
             ->assertSee('Himpunan Mahasiswa Sipil (HMS)');
 
