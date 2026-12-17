@@ -3677,6 +3677,8 @@ class DynamicContentCmsTest extends TestCase
             ->assertDontSee('data-general-preset="undangan_ujian"', false)
             ->assertSee('data-general-preset="undangan"', false)
             ->assertSee('data-general-preset="izin_survei"', false)
+            ->assertDontSee('scheduleInviteAutoSave', false)
+            ->assertDontSee('scheduleGeneralAutoSave', false)
             ->assertSee('Isi identitas', false)
             ->assertSee('Data mahasiswa', false)
             ->assertDontSee('Undangan ujian', false)

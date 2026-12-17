@@ -985,7 +985,7 @@
                         <button type="button" id="printLetters" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-[#0B2A4A] text-xs font-bold transition">Cetak / Simpan PDF</button>
                         <button type="button" id="downloadLettersDocx" class="px-4 py-2 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-[#0B2A4A] text-xs font-bold transition inline-flex items-center gap-1.5"><i class="fa-solid fa-file-word text-[#0070BA]"></i>Unduh Word (.docx)</button>
                     </div>
-                    <p class="text-xs text-slate-500">Setiap surat undangan yang dibuat atau diunduh otomatis masuk ke Panel Admin. Gunakan Cetak / Simpan PDF atau Unduh Word (.docx) format A4 resmi.</p>
+                    <p class="text-xs text-slate-500">Draft pratinjau tidak disimpan ke Arsip Surat. Data otomatis tercatat ke Panel Admin saat Anda klik Cetak / Simpan PDF atau Unduh Word (.docx).</p>
                 </div>
 
                 <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs print-panel">
@@ -1110,7 +1110,7 @@
                         <button type="button" id="generalDownloadDocx" class="px-4 py-2 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-[#0B2A4A] text-xs font-bold transition inline-flex items-center gap-1.5"><i class="fa-solid fa-file-word text-[#0070BA]"></i>Unduh Word (.docx)</button>
                         <button type="button" id="generalClear" class="px-4 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">Kosongkan Formulir</button>
                     </div>
-                    <p class="text-xs text-slate-500">Setiap surat yang dibuat otomatis masuk dan tercatat di Panel Admin.</p>
+                    <p class="text-xs text-slate-500">Draft pratinjau tidak disimpan ke Arsip Surat. Data otomatis tercatat ke Panel Admin saat Anda klik Cetak / Simpan sebagai PDF atau Unduh Word (.docx).</p>
                 </div>
 
                 <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs print-panel">
@@ -2771,10 +2771,8 @@
 
             let currentGeneralLetterId = null;
             let lastGeneralSavedSig = '';
-            let generalAutoSaveTimer = null;
             let currentInviteLetterId = null;
             let lastInviteSavedSig = '';
-            let inviteAutoSaveTimer = null;
 
             function syncSavedSuratList(surat) {
                 if (!surat?.id) return;
@@ -2806,7 +2804,7 @@
                     const res = await apiRequest(ENDPOINTS.letterStore, 'POST', currentGeneralLetterId ? { id: currentGeneralLetterId, ...payload } : payload);
                     currentGeneralLetterId = res.surat.id;
                     syncSavedSuratList(res.surat);
-                    if (notify) toast('Surat otomatis masuk ke Admin.');
+                    if (notify) toast('Surat tercatat ke Panel Admin.');
                 } catch (e) {
                     lastGeneralSavedSig = '';
                     if (notify) alert(e.message);
@@ -2844,21 +2842,11 @@
                     const res = await apiRequest(ENDPOINTS.letterStore, 'POST', currentInviteLetterId ? { id: currentInviteLetterId, ...payload } : payload);
                     currentInviteLetterId = res.surat.id;
                     syncSavedSuratList(res.surat);
-                    if (notify) toast('Surat undangan otomatis masuk ke Admin.');
+                    if (notify) toast('Surat undangan tercatat ke Panel Admin.');
                 } catch (e) {
                     lastInviteSavedSig = '';
                     if (notify) alert(e.message);
                 }
-            }
-
-            function scheduleInviteAutoSave(data) {
-                clearTimeout(inviteAutoSaveTimer);
-                if (data) inviteAutoSaveTimer = setTimeout(() => persistInviteLetter(data, false), 900);
-            }
-
-            function scheduleGeneralAutoSave(data) {
-                clearTimeout(generalAutoSaveTimer);
-                if (data) generalAutoSaveTimer = setTimeout(() => persistGeneralLetter(data, false), 900);
             }
 
             document.getElementById('letterStudent').addEventListener('change', () => {
@@ -2870,32 +2858,31 @@
                 if (u1El) u1El.value = [...u1El.options].some((o) => o.value === (s?.u1 || '')) ? (s?.u1 || '') : '';
                 if (u2El) u2El.value = [...u2El.options].some((o) => o.value === (s?.u2 || '')) ? (s?.u2 || '') : '';
                 renderLetterRecipients();
-                scheduleInviteAutoSave(generateLetters(null, null, true));
+                generateLetters(null, null, true);
             });
             document.querySelectorAll('#letterRoleFilter [data-role-filter]').forEach((btn) => {
                 btn.addEventListener('click', () => {
                     currentLetterRoleFilter = btn.dataset.roleFilter;
                     applyLetterRecipientFilters(true);
-                    scheduleInviteAutoSave(generateLetters(null, null, true));
+                    generateLetters(null, null, true);
                 });
             });
             document.getElementById('letterRecipientSearch')?.addEventListener('input', () => applyLetterRecipientFilters(false));
             ['extraPengujiUtama', 'extraPenguji'].forEach((id) => {
                 document.getElementById(id)?.addEventListener('change', () => {
                     renderLetterRecipients();
-                    scheduleInviteAutoSave(generateLetters(null, null, true));
+                    generateLetters(null, null, true);
                 });
             });
             ['letterType', 'letterNumber', 'letterAttachment', 'letterDate', 'letterTime', 'letterPlace', 'letterIssueDate', 'letterIssuePlace', 'letterHeaderAddress', 'letterSigner', 'letterNip', 'letterPosition', 'letterOutputMode', 'letterNotes', 'letterRecipients'].forEach((id) => {
                 const el = document.getElementById(id);
                 if (!el) return;
                 const eventName = (el.tagName === 'SELECT' || el.type === 'date' || id === 'letterRecipients') ? 'change' : 'input';
-                el.addEventListener(eventName, () => scheduleInviteAutoSave(generateLetters(null, null, true)));
+                el.addEventListener(eventName, () => generateLetters(null, null, true));
             });
             document.getElementById('loadRecipients').onclick = () => renderLetterRecipients();
-            document.getElementById('generateLetters').onclick = async () => {
-                const data = generateLetters();
-                if (data) await persistInviteLetter(data, true);
+            document.getElementById('generateLetters').onclick = () => {
+                generateLetters();
             };
             document.getElementById('printLetters').onclick = async () => {
                 const data = generateLetters(null, null, Boolean(document.querySelector('#letterPreview .letter-page')));
@@ -3086,11 +3073,11 @@
                 const data = generateLetters(null, null, Boolean(document.querySelector('#letterPreview .letter-page')));
                 if (!data && !document.querySelector('#letterPreview .letter-page')) return;
                 try {
-                    if (data) await persistInviteLetter(data, true);
                     const targetName = data?.student?.nama
                         ? `Undangan_${data.type || 'Skripsi'}_${data.student.nama}`
                         : 'Surat_Undangan_Prodi';
                     await downloadPreviewAsDocx('#letterPreview', targetName);
+                    if (data) await persistInviteLetter(data, true);
                 } catch (e) {
                     alert(e.message);
                 }
@@ -3126,7 +3113,7 @@
                 return "Yth. Bapak/Ibu:\n(daftar terlampir)\ndi tempat";
             }
 
-            function syncQuickFieldsToGeneralLetter(shouldSave = true) {
+            function syncQuickFieldsToGeneralLetter() {
                 const key = currentGeneralPreset || 'undangan';
                 const defs = GENERAL_PRESET_DEFAULTS[key] || GENERAL_PRESET_DEFAULTS.undangan;
                 const purpose = val('qPurpose') || defs.purpose;
@@ -3150,11 +3137,10 @@
                 document.getElementById('generalSubject').value = subject;
                 document.getElementById('generalTo').value = buildQuickGeneralTo(key);
                 document.getElementById('generalBody').value = body;
-                const data = generateGeneralLetterPreview(true);
-                if (shouldSave) scheduleGeneralAutoSave(data);
+                generateGeneralLetterPreview(true);
             }
 
-            function applyGeneralTemplate(key, shouldSave = true) {
+            function applyGeneralTemplate(key) {
                 const defs = GENERAL_PRESET_DEFAULTS[key];
                 if (!defs) return;
                 currentGeneralPreset = key;
@@ -3183,7 +3169,7 @@
                 document.getElementById('qDate').value = defs.date || '';
                 document.getElementById('qTime').value = defs.time || '';
                 document.getElementById('qPlace').value = defs.place || '';
-                syncQuickFieldsToGeneralLetter(shouldSave);
+                syncQuickFieldsToGeneralLetter();
             }
 
             document.getElementById('qStudent')?.addEventListener('change', () => {
@@ -3198,18 +3184,18 @@
                         document.getElementById('qPurpose').value = student.judul;
                     }
                 }
-                syncQuickFieldsToGeneralLetter(true);
+                syncQuickFieldsToGeneralLetter();
             });
             ['qPurpose', 'qIdentityName', 'qIdentityNim', 'qDate', 'qTime', 'qPlace'].forEach((id) => {
                 const el = document.getElementById(id);
                 if (!el) return;
                 const eventName = (el.tagName === 'SELECT' || el.type === 'date') ? 'change' : 'input';
-                el.addEventListener(eventName, () => syncQuickFieldsToGeneralLetter(true));
+                el.addEventListener(eventName, () => syncQuickFieldsToGeneralLetter());
             });
 
-            document.getElementById('generalTemplateSelect')?.addEventListener('change', (e) => applyGeneralTemplate(e.target.value, true));
+            document.getElementById('generalTemplateSelect')?.addEventListener('change', (e) => applyGeneralTemplate(e.target.value));
             document.querySelectorAll('[data-general-preset]').forEach((btn) => {
-                btn.addEventListener('click', () => applyGeneralTemplate(btn.dataset.generalPreset, true));
+                btn.addEventListener('click', () => applyGeneralTemplate(btn.dataset.generalPreset));
             });
 
             let __generalLiveTimer;
@@ -3219,15 +3205,11 @@
                 const eventName = el.type === 'date' ? 'change' : 'input';
                 el.addEventListener(eventName, () => {
                     clearTimeout(__generalLiveTimer);
-                    __generalLiveTimer = setTimeout(() => {
-                        const data = generateGeneralLetterPreview(true);
-                        scheduleGeneralAutoSave(data);
-                    }, 120);
+                    __generalLiveTimer = setTimeout(() => generateGeneralLetterPreview(true), 120);
                 });
             });
-            document.getElementById('generalPreview').onclick = async () => {
-                const data = generateGeneralLetterPreview(false);
-                if (data) await persistGeneralLetter(data, true);
+            document.getElementById('generalPreview').onclick = () => {
+                generateGeneralLetterPreview(false);
             };
             document.getElementById('generalPrint').onclick = async () => {
                 const data = generateGeneralLetterPreview();
@@ -3241,8 +3223,8 @@
                 const data = generateGeneralLetterPreview();
                 if (!data) return;
                 try {
-                    await persistGeneralLetter(data, true);
                     await downloadPreviewAsDocx('#generalLetterPreview', data.subject || 'Surat_Prodi_Teknik_Sipil');
+                    await persistGeneralLetter(data, true);
                 } catch (e) {
                     alert(e.message);
                 }
@@ -3250,7 +3232,6 @@
             document.getElementById('generalClear').onclick = () => {
                 currentGeneralLetterId = null;
                 lastGeneralSavedSig = '';
-                clearTimeout(generalAutoSaveTimer);
                 ['generalNumber', 'generalSubject', 'generalTo', 'generalBody', 'qStudent', 'qPurpose', 'qIdentityName', 'qIdentityNim', 'qDate', 'qTime', 'qPlace'].forEach((id) => {
                     const el = document.getElementById(id);
                     if (el) el.value = '';
@@ -3280,7 +3261,7 @@
             if (initialSurat) {
                 loadSuratIntoForm(initialSurat);
             } else if (!val('generalSubject') && !val('generalTo') && !val('generalBody')) {
-                applyGeneralTemplate('undangan', false);
+                applyGeneralTemplate('undangan');
             } else {
                 generateGeneralLetterPreview(true);
             }
