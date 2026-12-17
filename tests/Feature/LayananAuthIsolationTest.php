@@ -103,9 +103,10 @@ class LayananAuthIsolationTest extends TestCase
         $this->get('/admin/login')->assertOk();
     }
 
-    public function test_admin_cannot_log_in_through_student_layanan_portal(): void
+    public function test_admin_can_log_in_through_layanan_portal_and_access_protected_pages(): void
     {
-        User::factory()->create([
+        $admin = User::factory()->create([
+            'name' => 'Admin Layanan',
             'email' => 'admin@unsil.ac.id',
             'role' => User::ROLE_ADMIN,
             'password' => 'admin12345',
@@ -115,9 +116,16 @@ class LayananAuthIsolationTest extends TestCase
         $this->post(route('layanan.login'), [
             'login' => 'admin@unsil.ac.id',
             'password' => 'admin12345',
-        ])->assertRedirect();
+        ])->assertRedirect('https://s.id/Tugas-akhir-TSipil');
 
-        $this->assertGuest('layanan');
+        $this->assertAuthenticatedAs($admin, 'layanan');
+
+        $this->get('/jadwal-sidang-skripsi')
+            ->assertOk()
+            ->assertSee('Admin Layanan');
+        $this->get('/seminar-proposal')
+            ->assertOk()
+            ->assertSee('Admin Layanan');
     }
 
     public function test_kp_and_skripsi_submenus_require_layanan_login_and_redirect_back(): void
@@ -202,7 +210,7 @@ class LayananAuthIsolationTest extends TestCase
         $this->assertGuest('layanan');
     }
 
-    public function test_unverified_inactive_or_admin_accounts_cannot_bypass_kp_or_skripsi_guard(): void
+    public function test_unverified_or_inactive_accounts_cannot_bypass_guard_while_web_admin_can_access(): void
     {
         $unverified = User::factory()->create([
             'npm' => '217002112',
@@ -211,7 +219,15 @@ class LayananAuthIsolationTest extends TestCase
             'is_verified' => false,
         ]);
 
+        $inactive = User::factory()->create([
+            'npm' => '217002113',
+            'role' => User::ROLE_MAHASISWA,
+            'is_active' => false,
+            'is_verified' => true,
+        ]);
+
         $admin = User::factory()->create([
+            'name' => 'Kaprodi Web',
             'role' => User::ROLE_ADMIN,
             'is_active' => true,
         ]);
@@ -221,10 +237,16 @@ class LayananAuthIsolationTest extends TestCase
             ->assertRedirect(route('layanan'));
         $this->assertGuest('layanan');
 
-        $this->actingAs($admin, 'layanan')
-            ->get('/seminar-proposal')
+        $this->actingAs($inactive, 'layanan')
+            ->get('/jadwal-sidang-skripsi')
             ->assertRedirect(route('layanan'));
         $this->assertGuest('layanan');
+
+        $this->actingAs($admin, 'web')
+            ->get('/seminar-proposal')
+            ->assertOk()
+            ->assertSee('Kaprodi Web');
+        $this->assertAuthenticatedAs($admin, 'web');
     }
 
     public function test_administrasi_requires_admin_login_and_isolates_mahasiswa(): void

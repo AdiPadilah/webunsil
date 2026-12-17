@@ -13,13 +13,17 @@ class EnsureLayananAuthenticated
     {
         $guard = Auth::guard('layanan');
         $user = $guard->user();
+        $webUser = Auth::guard('web')->user();
+
+        if ($webUser && $webUser->is_active && $webUser->isAdmin()) {
+            return $next($request);
+        }
 
         if (
             ! $guard->check()
             || ! $user
             || ! $user->is_active
             || ($user->isMahasiswa() && ! $user->isVerified())
-            || $user->isAdmin()
         ) {
             if ($guard->check()) {
                 $guard->logout();

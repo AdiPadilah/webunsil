@@ -254,9 +254,12 @@ Route::post('/layanan/login', function (\Illuminate\Http\Request $request) {
     ]);
 
     $login = trim($credentials['login']);
-    $field = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'npm';
-
-    $user = \App\Models\User::where($field, $login)->first();
+    $user = filter_var($login, FILTER_VALIDATE_EMAIL)
+        ? \App\Models\User::where('email', $login)->first()
+        : (\App\Models\User::where('npm', $login)->first()
+            ?? \App\Models\User::whereIn('role', [\App\Models\User::ROLE_SUPER_ADMIN, \App\Models\User::ROLE_ADMIN])
+                ->where('name', $login)
+                ->first());
 
     if (! $user || ! \Illuminate\Support\Facades\Hash::check($credentials['password'], $user->password)) {
         return back()->withInput()->with('login_error', 'NPM/Email atau kata sandi tidak sesuai.');
@@ -269,11 +272,6 @@ Route::post('/layanan/login', function (\Illuminate\Http\Request $request) {
     // Cek verifikasi untuk mahasiswa
     if ($user->isMahasiswa() && ! $user->isVerified()) {
         return back()->withInput()->with('login_error', 'Akun Anda masih menunggu verifikasi admin. Harap bersabar atau hubungi admin prodi.');
-    }
-
-    // Block admin/super_admin dari layanan mahasiswa
-    if ($user->isAdmin()) {
-        return back()->withInput()->with('login_error', 'Akun admin tidak dapat mengakses portal layanan mahasiswa.');
     }
 
     \Illuminate\Support\Facades\Auth::guard('layanan')->login($user, (bool) $request->boolean('remember'));
