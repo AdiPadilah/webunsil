@@ -1414,6 +1414,56 @@
             });
         })();
 
+        // 10. Global Documentation Video Lifecycle (single active player, auto-pause out of view/tab/exit)
+        (function() {
+            const getVideos = () => Array.from(document.querySelectorAll('video'));
+            if (!getVideos().length) return;
+
+            const isExemptedVideo = (video) => {
+                const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+                if (fsEl && (fsEl === video || fsEl.contains(video))) return true;
+                if (document.pictureInPictureElement === video) return true;
+                return video.webkitPresentationMode === 'picture-in-picture' || video.webkitPresentationMode === 'fullscreen';
+            };
+
+            const pauseVideoSafely = (video) => {
+                if (video && !video.paused && !isExemptedVideo(video)) {
+                    video.pause();
+                }
+            };
+
+            const pauseAllVideos = (except = null) => {
+                getVideos().forEach((video) => {
+                    if (video !== except && !video.paused) {
+                        video.pause();
+                    }
+                });
+            };
+
+            document.addEventListener('play', (e) => {
+                if (e.target instanceof HTMLVideoElement) {
+                    pauseAllVideos(e.target);
+                }
+            }, true);
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) pauseAllVideos();
+            });
+
+            window.addEventListener('pagehide', () => pauseAllVideos());
+
+            if (window.IntersectionObserver) {
+                const videoObserver = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting || entry.intersectionRatio < 0.2) {
+                            pauseVideoSafely(entry.target);
+                        }
+                    });
+                }, { threshold: [0, 0.2] });
+
+                getVideos().forEach((video) => videoObserver.observe(video));
+            }
+        })();
 
     </script>
     @stack('scripts')

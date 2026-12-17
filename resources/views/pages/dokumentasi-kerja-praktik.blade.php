@@ -321,6 +321,24 @@
                 const visible = matchAngkatan && matchFormat && matchQuery;
 
                 card.style.display = visible ? '' : 'none';
+                if (!visible) {
+                    card.querySelectorAll('video').forEach((v) => {
+                        if (!v.paused) v.pause();
+                    });
+                    card.querySelectorAll('iframe').forEach((frame) => {
+                        const currentSrc = frame.getAttribute('src') || '';
+                        if (currentSrc && currentSrc !== 'about:blank') {
+                            frame.dataset.embedSrc = currentSrc;
+                            frame.setAttribute('src', 'about:blank');
+                        }
+                    });
+                } else {
+                    card.querySelectorAll('iframe[data-embed-src]').forEach((frame) => {
+                        if (frame.getAttribute('src') === 'about:blank' && frame.dataset.embedSrc) {
+                            frame.setAttribute('src', frame.dataset.embedSrc);
+                        }
+                    });
+                }
                 if (visible) {
                     visibleCount++;
                     if (isVideo) {

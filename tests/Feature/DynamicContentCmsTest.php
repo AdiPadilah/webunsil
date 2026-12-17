@@ -1941,7 +1941,10 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('max-w-5xl', false)
             ->assertSee('lg:col-span-7', false)
             ->assertDontSee('aspect-video', false)
-            ->assertSee('<video', false);
+            ->assertSee('<video', false)
+            ->assertSee('visibilitychange', false)
+            ->assertSee('pictureInPictureElement', false)
+            ->assertSee('embedSrc', false);
         $dokKpVideo->delete();
 
         $herminaKpVideo = DokumentasiKerjaPraktik::create([
