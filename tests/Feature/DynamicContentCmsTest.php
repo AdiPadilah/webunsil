@@ -1463,6 +1463,33 @@ class DynamicContentCmsTest extends TestCase
 
         $this->assertDatabaseMissing('defense_schedules', ['id' => $schedule->getKey()]);
 
+        $scheduleWithoutExaminers = DefenseSchedule::create([
+            'student_name' => 'Irma Uji Jadwal',
+            'student_id' => '217011098',
+            'type' => 'Sidang Akhir Skripsi',
+            'title' => 'Analisis Uji Tanpa Penguji',
+            'supervisor_1' => 'Dr. Ir. Yusep Ramdani, S.T., M.T.',
+            'supervisor_2' => 'Sri Wanto, S.T., M.T.',
+            'examiner_1' => null,
+            'examiner_2' => null,
+            'room' => 'Ruang Seminar FT3-R1',
+            'date_time' => '2026-12-09 09:00:00',
+            'status' => 'Terjadwal',
+        ]);
+
+        Livewire::test(EditDefenseSchedule::class, ['record' => $scheduleWithoutExaminers->getKey()])
+            ->fillForm(['status' => 'Ditunda'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->assertSame('Ditunda', $scheduleWithoutExaminers->fresh()->status);
+
+        Livewire::test(ListDefenseSchedules::class)
+            ->callTableAction('markCompleted', $scheduleWithoutExaminers);
+
+        $this->assertSame('Selesai', $scheduleWithoutExaminers->fresh()->status);
+        $scheduleWithoutExaminers->delete();
+
         // 4. Dosen & Pengajar - Create (termasuk biodata CV lengkap), Read, Update, Delete
         Storage::fake('public');
 

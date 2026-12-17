@@ -58,9 +58,9 @@ class DefenseScheduleForm
                         ->label('Dosen Pembimbing 2 (Opsional)')
                         ->datalist($lecturerSuggestions),
                     TextInput::make('examiner_1')
-                        ->label('Dosen Penguji 1')
-                        ->datalist($lecturerSuggestions)
-                        ->required(),
+                        ->label('Dosen Penguji 1 (Opsional)')
+                        ->placeholder('Kosongkan jika penguji belum ditentukan')
+                        ->datalist($lecturerSuggestions),
                     TextInput::make('examiner_2')
                         ->label('Dosen Penguji 2 (Opsional)')
                         ->datalist($lecturerSuggestions),

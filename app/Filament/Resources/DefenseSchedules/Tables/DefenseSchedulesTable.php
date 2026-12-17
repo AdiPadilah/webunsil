@@ -3,6 +3,8 @@
 namespace App\Filament\Resources\DefenseSchedules\Tables;
 
 use App\Models\DefenseSchedule;
+use Filament\Actions\Action;
+use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -10,6 +12,7 @@ use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Collection;
 
 class DefenseSchedulesTable
 {
@@ -47,7 +50,7 @@ class DefenseSchedulesTable
 
                 TextColumn::make('examiner_1')
                     ->label('Penguji')
-                    ->formatStateUsing(fn (?string $state): string => $state ? '1. ' . $state : '-')
+                    ->formatStateUsing(fn (?string $state): string => filled($state) ? '1. ' . $state : 'Belum diisi')
                     ->description(fn (DefenseSchedule $record): string => $record->examiner_2 ? '2. ' . $record->examiner_2 : '')
                     ->searchable(['examiner_1', 'examiner_2'])
                     ->toggleable(),
@@ -79,11 +82,26 @@ class DefenseSchedulesTable
             ])
             ->defaultSort('date_time', 'desc')
             ->recordActions([
+                Action::make('markCompleted')
+                    ->label('Tandai Selesai')
+                    ->icon('heroicon-o-check-circle')
+                    ->color('success')
+                    ->visible(fn (DefenseSchedule $record): bool => $record->status !== 'Selesai')
+                    ->action(fn (DefenseSchedule $record) => $record->update(['status' => 'Selesai']))
+                    ->successNotificationTitle('Status jadwal diubah menjadi Selesai.'),
                 EditAction::make(),
                 DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
+                    BulkAction::make('bulk_mark_completed')
+                        ->label('Tandai Selesai Terpilih')
+                        ->icon('heroicon-o-check-circle')
+                        ->color('success')
+                        ->action(fn (Collection $records) => $records
+                            ->each(fn (DefenseSchedule $record) => $record->update(['status' => 'Selesai'])))
+                        ->deselectRecordsAfterCompletion()
+                        ->successNotificationTitle('Jadwal terpilih diubah menjadi Selesai.'),
                     DeleteBulkAction::make(),
                 ]),
             ]);
