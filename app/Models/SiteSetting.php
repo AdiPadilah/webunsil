@@ -38,6 +38,7 @@ class SiteSetting extends Model
             'administrasi_years' => 'array',
             'vmts_detail' => 'array',
             'alur_pengurusan' => 'array',
+            'kurikulum_detail' => 'array',
         ];
     }
 
@@ -409,6 +410,7 @@ class SiteSetting extends Model
             'alumni_berita_url' => '/berita',
             'vmts_detail' => static::defaultVmtsDetail(),
             'alur_pengurusan' => config('alur_pengurusan', []),
+            'kurikulum_detail' => static::defaultKurikulumDetail(),
         ];
     }
 
@@ -650,6 +652,216 @@ class SiteSetting extends Model
         $merged['total_tahap'] = $sections->sum(static fn (mixed $sec): int => is_array($sec) ? count($sec['steps'] ?? []) : 0);
 
         return $merged;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function defaultKurikulumDetail(): array
+    {
+        return [
+            'profil_intro' => 'Pendidikan Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi dirancang mengacu pada KKNI Level 6 Sarjana untuk menghasilkan lulusan yang memiliki kemampuan manajerial, adaptif, inovatif, serta siap berkontribusi dalam pengembangan rekayasa infrastruktur berkelanjutan dan berwawasan lingkungan.',
+            'profil_kkni' => 'Berdasarkan Tingkat Kemampuan Kerja KKNI Level 6, lulusan mampu mengaplikasikan, mengkaji, membuat desain, serta memanfaatkan IPTEKS dalam menyelesaikan permasalahan rekayasa sipil, didukung penguasaan konsep teoritis pengetahuan keteknikan secara mendalam.',
+            'profil_lulusan' => [
+                ['peran' => 'Perancang', 'deskripsi' => 'Mampu merancang bangunan dan infrastruktur teknik sipil berbasis standar teknis, analisis data, dan rekayasa berkelanjutan.'],
+                ['peran' => 'Manajer', 'deskripsi' => 'Memiliki kemampuan manajerial proyek konstruksi, pengendalian mutu, biaya, waktu, dan keselamatan kerja.'],
+                ['peran' => 'Peneliti', 'deskripsi' => 'Mampu mengkaji, menganalisis, dan mengembangkan inovasi teknologi serta metode penyelesaian masalah ketekniksipilan.'],
+                ['peran' => 'Pelaksana / Pembangun', 'deskripsi' => 'Siap melaksanakan pembangunan konstruksi secara profesional, efisien, dan sesuai spesifikasi teknis.'],
+                ['peran' => 'Operator / Pengelola', 'deskripsi' => 'Mampu mengoperasikan, mengevaluasi, dan memelihara infrastruktur teknik sipil secara berkelanjutan.'],
+            ],
+            'peo' => [
+                'Memiliki kemampuan profesional dalam kegiatan perancangan, pelaksanaan/pembangunan, operasi dan pemeliharaan, serta evaluasi ilmiah di bidang teknik sipil yang berwawasan lingkungan.',
+                'Mampu berperan nyata dalam merumuskan dan menyelesaikan persoalan permasalahan infrastruktur publik berbasis pertimbangan dengan pendekatan multidisiplin.',
+                'Mampu menerapkan prinsip kepemimpinan yang didukung kemampuan bekerja sama dalam tim, berkomunikasi, dan penguasaan teknologi informasi untuk meningkatkan karier profesional.',
+            ],
+            'cpl' => [
+                'Memiliki kemampuan mengaplikasikan matematika, sains, dan teknologi dalam bidang teknik sipil.',
+                'Memiliki kemampuan perancangan, pengumpulan, interpretasi, analisis, dan evaluasi data.',
+                'Memiliki kemampuan perancangan, pelaksanaan/pembangunan, operasi dan pemeliharaan sistem serta infrastruktur bidang teknik sipil sesuai kebutuhan dengan mempertimbangkan kendala ekonomi, sosial, lingkungan, kesehatan, dan keselamatan.',
+                'Memiliki kemampuan bekerja sama dalam tim monodisiplin, multidisiplin, maupun lintas budaya.',
+                'Memiliki kemampuan mengidentifikasi, mengevaluasi, dan memformulasi penyelesaian permasalahan bidang teknik sipil dengan mempertimbangkan aspek multidisiplin dan potensi pemanfaatan sumber daya lokal.',
+                'Memiliki pemahaman kepemimpinan, tanggung jawab, dan etika profesi berasaskan Pancasila.',
+                'Memiliki pengetahuan komprehensif tentang dampak dilaksanakannya pembangunan infrastruktur terhadap aspek sosial, ekonomi, dan lingkungan.',
+                'Memiliki kemauan dan kemampuan untuk pengembangan diri, kewirausahaan, dan pembelajaran sepanjang hayat.',
+                'Memiliki pengetahuan tentang perkembangan isu-isu terkini dalam bidang teknik sipil.',
+                'Memiliki kemampuan dan keterampilan mengaplikasikan teknologi dan piranti lunak terkini dalam bidang teknik sipil.',
+            ],
+            'gelar' => 'Sarjana Teknik (S.T.)',
+            'syarat_catatan' => 'Pengecekan kelulusan dilakukan ketika mahasiswa telah menempuh minimal 144 SKS, termasuk KKN, Kerja Praktik, dan Tugas Akhir, serta diverifikasi oleh bagian akademik program studi dan fakultas.',
+            'syarat_kelulusan' => [
+                'Total SKS yang telah ditempuh >= 144 SKS.',
+                'Indeks Prestasi Kumulatif (IPK) >= 2,00.',
+                'Mata kuliah yang mendapatkan nilai "D" < 25%.',
+                'Tidak memiliki nilai "E".',
+                'Nilai mata kuliah Pancasila, Agama, Kewarganegaraan, dan Kuliah Kerja Nyata (KKN) >= "C".',
+            ],
+            'kurikulum_ringkas' => 'Program studi Teknik Sipil berlangsung selama 8 semester. Pada Semester I–VI mahasiswa mengambil mata kuliah wajib, sedangkan mata kuliah pilihan diambil pada Semester VI–VIII sesuai spesialisasi peminatan (Struktur, Sumber Daya Air, Transportasi, Geoteknik, dan Manajemen Rekayasa Konstruksi). Kurikulum ini mencakup 32 SKS matematika dan sains dasar serta 93 SKS mata kuliah keteknikan.',
+            'keterangan_kode' => 'Keterangan: (P) Praktikum • (PS) Proyek / Studio • (*) Mata kuliah pilihan & perancangan disesuaikan dengan peminatan hingga memenuhi minimal 144 SKS.',
+            'semester_list' => [
+                [
+                    'semester' => 'Semester I',
+                    'total_sks' => 22,
+                    'mata_kuliah' => [
+                        ['nama' => 'Pancasila', 'sks' => 2],
+                        ['nama' => 'Pendidikan Kewarganegaraan', 'sks' => 2],
+                        ['nama' => 'Fisika Dasar', 'sks' => 4],
+                        ['nama' => 'Kimia (P)', 'sks' => 4],
+                        ['nama' => 'Kalkulus Dasar (PS)', 'sks' => 4],
+                        ['nama' => 'Statistika dan Probabilitas', 'sks' => 2],
+                        ['nama' => 'Gambar Bangunan Teknik Sipil (PS)', 'sks' => 4],
+                    ],
+                ],
+                [
+                    'semester' => 'Semester II',
+                    'total_sks' => 22,
+                    'mata_kuliah' => [
+                        ['nama' => 'Agama', 'sks' => 2],
+                        ['nama' => 'Konsep Keteknikan untuk Peradaban', 'sks' => 2],
+                        ['nama' => 'Bahasa Indonesia', 'sks' => 2],
+                        ['nama' => 'Fisika Mekanika (P)', 'sks' => 3],
+                        ['nama' => 'Kalkulus dan Geometri Analitik (PS)', 'sks' => 4],
+                        ['nama' => 'Pengantar Teknik Transportasi', 'sks' => 2],
+                        ['nama' => 'Pengantar Geologi dan Geoteknik', 'sks' => 2],
+                        ['nama' => 'Mekanika Fluida (P)', 'sks' => 3],
+                        ['nama' => 'Pemrograman Komputer (PS)', 'sks' => 2],
+                    ],
+                ],
+                [
+                    'semester' => 'Semester III',
+                    'total_sks' => 21,
+                    'mata_kuliah' => [
+                        ['nama' => 'Persamaan Diferensial', 'sks' => 3],
+                        ['nama' => 'Pengantar Teknik Lingkungan (PS)', 'sks' => 2],
+                        ['nama' => 'Analisis Struktur Statis Tertentu (P)', 'sks' => 3],
+                        ['nama' => 'Perencanaan Transportasi', 'sks' => 2],
+                        ['nama' => 'Hidrologi', 'sks' => 2],
+                        ['nama' => 'Mekanika Tanah Dasar (P)', 'sks' => 2],
+                        ['nama' => 'Teknik Lalu Lintas', 'sks' => 2],
+                        ['nama' => 'Material Teknik Sipil (P)', 'sks' => 3],
+                        ['nama' => 'Mekanika Bahan', 'sks' => 2],
+                    ],
+                ],
+                [
+                    'semester' => 'Semester IV',
+                    'total_sks' => 20,
+                    'mata_kuliah' => [
+                        ['nama' => 'Metode Numerik', 'sks' => 3],
+                        ['nama' => 'Hidraulika Saluran Terbuka', 'sks' => 2],
+                        ['nama' => 'Perancangan Geometri Jalan (PS)', 'sks' => 3],
+                        ['nama' => 'Sistem Drainase dan Jaringan Air Limbah', 'sks' => 2],
+                        ['nama' => 'Teknik Fondasi Dangkal', 'sks' => 2],
+                        ['nama' => 'Manajemen Sumber Daya Air (SDA)', 'sks' => 2],
+                        ['nama' => 'Mekanika Tanah – Tegangan dan Deformasi (P)', 'sks' => 2],
+                        ['nama' => 'Geomatika dan Sistem Informasi Geografis', 'sks' => 2],
+                        ['nama' => 'Analisis Struktur Statis Tak Tentu', 'sks' => 2],
+                    ],
+                ],
+                [
+                    'semester' => 'Semester V',
+                    'total_sks' => 20,
+                    'mata_kuliah' => [
+                        ['nama' => 'Pengantar Perangkat Lunak Teknik Sipil', 'sks' => 2],
+                        ['nama' => 'Struktur Baja', 'sks' => 3],
+                        ['nama' => 'Perancangan Perkerasan (P)', 'sks' => 3],
+                        ['nama' => 'Solusi Numerik Persamaan Diferensial', 'sks' => 2],
+                        ['nama' => 'Teknik Irigasi (PS)', 'sks' => 3],
+                        ['nama' => 'Pengolahan Air – Air Limbah dan Pemanfaatan Ulang (P)', 'sks' => 2],
+                        ['nama' => 'Teknik Fondasi Dalam', 'sks' => 2],
+                        ['nama' => 'Struktur Beton Bertulang', 'sks' => 3],
+                    ],
+                ],
+                [
+                    'semester' => 'Semester VI',
+                    'total_sks' => 19,
+                    'mata_kuliah' => [
+                        ['nama' => 'Manajemen Konstruksi', 'sks' => 2],
+                        ['nama' => 'Perangkat Lunak Teknik Sipil (PS): A. Struktur / B. Hidro / C. Transportasi / D. Geoteknik / E. Lingkungan', 'sks' => 2],
+                        ['nama' => 'Dinamika Struktur dan Teknik Gempa', 'sks' => 3],
+                        ['nama' => 'Kewirausahaan dan Life Skill', 'sks' => 2],
+                        ['nama' => 'Analisis Struktur Metode Matriks (PS)', 'sks' => 2],
+                        ['nama' => 'Pelabuhan', 'sks' => 2],
+                        ['nama' => 'Pemindahan Tanah Mekanis', 'sks' => 2],
+                        ['nama' => 'Ekonomi Teknik', 'sks' => 2],
+                        ['nama' => 'Teknik Jalan Rel', 'sks' => 2],
+                    ],
+                ],
+                [
+                    'semester' => 'Semester VII & VIII',
+                    'total_sks' => 14,
+                    'mata_kuliah' => [
+                        ['nama' => 'Kuliah Kerja Nyata (KKN)', 'sks' => 3],
+                        ['nama' => 'Kerja Praktik', 'sks' => 2],
+                        ['nama' => 'Tugas Akhir', 'sks' => 5],
+                        ['nama' => 'Perancangan Bangunan Teknik Sipil*', 'sks' => 4],
+                    ],
+                ],
+            ],
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function resolvedKurikulumDetail(): array
+    {
+        $defaults = static::defaultKurikulumDetail();
+        $stored = is_array($this->getAttribute('kurikulum_detail')) ? $this->getAttribute('kurikulum_detail') : [];
+
+        $normalizeLines = static function (mixed $value, array $fallback): array {
+            if (is_string($value)) {
+                $value = preg_split('/\r?\n/', $value) ?: [];
+            }
+            if (! is_array($value) || $value === []) {
+                return $fallback;
+            }
+            $cleaned = array_values(array_filter(array_map(static fn (mixed $v): string => is_scalar($v) ? trim((string) $v) : '', $value)));
+
+            return $cleaned !== [] ? $cleaned : $fallback;
+        };
+
+        $semesters = is_array($stored['semester_list'] ?? null) && $stored['semester_list'] !== []
+            ? array_values($stored['semester_list'])
+            : $defaults['semester_list'];
+
+        $semesters = array_values(array_filter(array_map(static function (mixed $sem): array {
+            if (! is_array($sem)) {
+                return [];
+            }
+            $courses = array_values(array_filter(array_map(static function (mixed $mk): array {
+                if (! is_array($mk) || blank($mk['nama'] ?? null)) {
+                    return [];
+                }
+
+                return [
+                    'nama' => trim((string) $mk['nama']),
+                    'sks' => (int) ($mk['sks'] ?? 0),
+                ];
+            }, is_array($sem['mata_kuliah'] ?? null) ? $sem['mata_kuliah'] : [])));
+
+            $computedSks = array_sum(array_column($courses, 'sks'));
+
+            return [
+                'semester' => trim((string) ($sem['semester'] ?? 'Semester')),
+                'total_sks' => (int) ($sem['total_sks'] ?? 0) > 0 ? (int) $sem['total_sks'] : $computedSks,
+                'mata_kuliah' => $courses,
+            ];
+        }, $semesters), static fn (array $s): bool => $s !== [] && $s['mata_kuliah'] !== []));
+
+        return [
+            'profil_intro' => filled($stored['profil_intro'] ?? null) ? (string) $stored['profil_intro'] : $defaults['profil_intro'],
+            'profil_kkni' => filled($stored['profil_kkni'] ?? null) ? (string) $stored['profil_kkni'] : $defaults['profil_kkni'],
+            'profil_lulusan' => is_array($stored['profil_lulusan'] ?? null) && $stored['profil_lulusan'] !== []
+                ? array_values($stored['profil_lulusan'])
+                : $defaults['profil_lulusan'],
+            'peo' => $normalizeLines($stored['peo'] ?? null, $defaults['peo']),
+            'cpl' => $normalizeLines($stored['cpl'] ?? null, $defaults['cpl']),
+            'gelar' => filled($stored['gelar'] ?? null) ? (string) $stored['gelar'] : $defaults['gelar'],
+            'syarat_catatan' => filled($stored['syarat_catatan'] ?? null) ? (string) $stored['syarat_catatan'] : $defaults['syarat_catatan'],
+            'syarat_kelulusan' => $normalizeLines($stored['syarat_kelulusan'] ?? null, $defaults['syarat_kelulusan']),
+            'kurikulum_ringkas' => filled($stored['kurikulum_ringkas'] ?? null) ? (string) $stored['kurikulum_ringkas'] : $defaults['kurikulum_ringkas'],
+            'keterangan_kode' => filled($stored['keterangan_kode'] ?? null) ? (string) $stored['keterangan_kode'] : $defaults['keterangan_kode'],
+            'semester_list' => $semesters !== [] ? $semesters : $defaults['semester_list'],
+        ];
     }
 
     public function instagramUrl(): string

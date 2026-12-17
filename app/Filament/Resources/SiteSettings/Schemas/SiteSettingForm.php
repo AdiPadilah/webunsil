@@ -868,6 +868,94 @@ class SiteSettingForm
                     self::alurWorkflowSection('kerja_praktik', 'Alur Pengurusan Kerja Praktik (13 Tahap)', $defaults['alur_pengurusan']['kerja_praktik'] ?? []),
                     self::alurWorkflowSection('skripsi', 'Alur Pengurusan Skripsi (21 Tahap)', $defaults['alur_pengurusan']['skripsi'] ?? []),
                 ]),
+
+            Section::make('Halaman Kurikulum (/kurikulum)')
+                ->description('Edit Profil Lulusan, Tujuan Pendidikan (PEO), Capaian Lulusan (CPL), Syarat Kelulusan, dan Sebaran Mata Kuliah Semester I–VIII.')
+                ->collapsed()
+                ->schema([
+                    Textarea::make('kurikulum_detail.profil_intro')
+                        ->label('Pengantar Profil Lulusan')
+                        ->rows(3)
+                        ->default($defaults['kurikulum_detail']['profil_intro'])
+                        ->afterStateHydrated(static fn (Textarea $c, mixed $s) => filled($s) ?: $c->state($defaults['kurikulum_detail']['profil_intro']))
+                        ->columnSpanFull(),
+                    Textarea::make('kurikulum_detail.profil_kkni')
+                        ->label('Penjelasan Kompetensi KKNI Level 6')
+                        ->rows(3)
+                        ->default($defaults['kurikulum_detail']['profil_kkni'])
+                        ->afterStateHydrated(static fn (Textarea $c, mixed $s) => filled($s) ?: $c->state($defaults['kurikulum_detail']['profil_kkni']))
+                        ->columnSpanFull(),
+                    Repeater::make('kurikulum_detail.profil_lulusan')
+                        ->label('5 Profil Lulusan')
+                        ->default($defaults['kurikulum_detail']['profil_lulusan'])
+                        ->afterStateHydrated(static fn (Repeater $c, mixed $s) => (! is_array($s) || $s === []) ? $c->state($defaults['kurikulum_detail']['profil_lulusan']) : null)
+                        ->schema([
+                            TextInput::make('peran')->label('Peran Lulusan')->required(),
+                            Textarea::make('deskripsi')->label('Deskripsi Peran')->rows(2)->required(),
+                        ])
+                        ->columns(2)
+                        ->collapsible()
+                        ->collapsed()
+                        ->itemLabel(fn (array $state): string => (string) ($state['peran'] ?? 'Profil'))
+                        ->addActionLabel('Tambah Profil Lulusan')
+                        ->columnSpanFull(),
+                    self::bulletTextarea('kurikulum_detail.peo', 'Tujuan Pendidikan (PEO)', 4)
+                        ->default(implode("\n", $defaults['kurikulum_detail']['peo']))
+                        ->columnSpanFull(),
+                    self::bulletTextarea('kurikulum_detail.cpl', 'Capaian Pembelajaran Lulusan (CPL)', 7)
+                        ->default(implode("\n", $defaults['kurikulum_detail']['cpl']))
+                        ->columnSpanFull(),
+                    TextInput::make('kurikulum_detail.gelar')
+                        ->label('Gelar Lulusan')
+                        ->default($defaults['kurikulum_detail']['gelar'])
+                        ->afterStateHydrated(static fn (TextInput $c, mixed $s) => filled($s) ?: $c->state($defaults['kurikulum_detail']['gelar'])),
+                    Textarea::make('kurikulum_detail.syarat_catatan')
+                        ->label('Catatan Verifikasi Kelulusan')
+                        ->rows(2)
+                        ->default($defaults['kurikulum_detail']['syarat_catatan'])
+                        ->afterStateHydrated(static fn (Textarea $c, mixed $s) => filled($s) ?: $c->state($defaults['kurikulum_detail']['syarat_catatan'])),
+                    self::bulletTextarea('kurikulum_detail.syarat_kelulusan', 'Syarat Kelulusan', 5)
+                        ->default(implode("\n", $defaults['kurikulum_detail']['syarat_kelulusan']))
+                        ->columnSpanFull(),
+                    Textarea::make('kurikulum_detail.kurikulum_ringkas')
+                        ->label('Ringkasan Struktur Kurikulum 8 Semester')
+                        ->rows(3)
+                        ->default($defaults['kurikulum_detail']['kurikulum_ringkas'])
+                        ->afterStateHydrated(static fn (Textarea $c, mixed $s) => filled($s) ?: $c->state($defaults['kurikulum_detail']['kurikulum_ringkas']))
+                        ->columnSpanFull(),
+                    TextInput::make('kurikulum_detail.keterangan_kode')
+                        ->label('Keterangan Kode Mata Kuliah')
+                        ->default($defaults['kurikulum_detail']['keterangan_kode'])
+                        ->afterStateHydrated(static fn (TextInput $c, mixed $s) => filled($s) ?: $c->state($defaults['kurikulum_detail']['keterangan_kode']))
+                        ->columnSpanFull(),
+                    Repeater::make('kurikulum_detail.semester_list')
+                        ->label('Sebaran Mata Kuliah per Semester')
+                        ->default($defaults['kurikulum_detail']['semester_list'])
+                        ->afterStateHydrated(static fn (Repeater $c, mixed $s) => (! is_array($s) || $s === []) ? $c->state($defaults['kurikulum_detail']['semester_list']) : null)
+                        ->schema([
+                            TextInput::make('semester')->label('Semester')->required(),
+                            TextInput::make('total_sks')->label('Total SKS Semester')->numeric()->minValue(1)->required(),
+                            Repeater::make('mata_kuliah')
+                                ->label('Daftar Mata Kuliah')
+                                ->schema([
+                                    TextInput::make('nama')->label('Nama Mata Kuliah')->required(),
+                                    TextInput::make('sks')->label('SKS')->numeric()->minValue(1)->required(),
+                                ])
+                                ->columns(2)
+                                ->collapsible()
+                                ->collapsed()
+                                ->itemLabel(fn (array $state): string => trim(($state['nama'] ?? 'Mata Kuliah') . ' (' . ($state['sks'] ?? 0) . ' SKS)'))
+                                ->addActionLabel('Tambah Mata Kuliah')
+                                ->columnSpanFull(),
+                        ])
+                        ->columns(2)
+                        ->collapsible()
+                        ->collapsed()
+                        ->itemLabel(fn (array $state): string => trim(($state['semester'] ?? 'Semester') . ' • ' . ($state['total_sks'] ?? 0) . ' SKS'))
+                        ->addActionLabel('Tambah Semester')
+                        ->columnSpanFull(),
+                ])
+                ->columns(2),
         ]);
     }
 }

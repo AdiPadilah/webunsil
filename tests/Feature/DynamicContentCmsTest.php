@@ -3110,6 +3110,13 @@ class DynamicContentCmsTest extends TestCase
 
         $this->get('/kurikulum')
             ->assertOk()
+            ->assertSee('Profil Lulusan')
+            ->assertSee('Tujuan Pendidikan (Program Educational Outcomes)')
+            ->assertSee('Capaian Lulusan')
+            ->assertSee('Ijazah &amp; Syarat Kelulusan', false)
+            ->assertSee('Semester I')
+            ->assertSee('Gambar Bangunan Teknik Sipil (PS)')
+            ->assertSee('Dinamika Struktur dan Teknik Gempa')
             ->assertSee('Struktur')
             ->assertSee('Manajemen Rekayasa Konstruksi');
 
@@ -4419,9 +4426,13 @@ class DynamicContentCmsTest extends TestCase
         $alur['kerja_praktik']['ringkasan'] = 'Ringkasan SOP Kerja Praktik terbaru hasil pembaruan Admin Prodi.';
         $alur['skripsi']['ringkasan'] = 'Ringkasan SOP Skripsi terbaru hasil pembaruan Admin Prodi.';
 
+        $kurikulumDetail = SiteSetting::defaultKurikulumDetail();
+        $kurikulumDetail['semester_list'][0]['mata_kuliah'][0]['nama'] = 'Pancasila & Bela Negara';
+
         $setting->update([
             'vmts_detail' => $vmtsDetail,
             'alur_pengurusan' => $alur,
+            'kurikulum_detail' => $kurikulumDetail,
         ]);
 
         $this->get(route('visi-misi'))
@@ -4435,5 +4446,9 @@ class DynamicContentCmsTest extends TestCase
         $this->get(route('alur-pengurusan-skripsi'))
             ->assertOk()
             ->assertSee('Ringkasan SOP Skripsi terbaru hasil pembaruan Admin Prodi.');
+
+        $this->get(route('kurikulum'))
+            ->assertOk()
+            ->assertSee('Pancasila &amp; Bela Negara', false);
     }
 }
