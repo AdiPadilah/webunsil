@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Administrasi | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
+@section('title', 'Administrasi Prodi | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
 @section('meta_description', 'Aplikasi Terpadu Program Studi S-1 Teknik Sipil UNSIL: Monitoring Skripsi, Generator Surat Prodi Teknik Sipil, dan Generator Surat Undangan Seminar/Sidang.')
 
 @push('head')
@@ -344,10 +344,10 @@
                     <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
                     <a href="{{ route('akademik') }}" class="hover:underline text-slate-300 hover:text-amber-400 transition">Akademik</a>
                     <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
-                    <span class="text-slate-200">Administrasi</span>
+                    <span class="text-slate-200">Administrasi Prodi</span>
                 </nav>
                 <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white">
-                    Administrasi
+                    Administrasi Prodi
                 </h1>
             </div>
             @php($admUser = Auth::guard('web')->user())
