@@ -8,6 +8,7 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -46,6 +47,12 @@ class ProsesPublikasiTable
                     ->label('Penguji 2')
                     ->placeholder('-')
                     ->searchable()
+                    ->toggleable(),
+                ImageColumn::make('konten_berita')
+                    ->label('Konten Berita')
+                    ->disk('public')
+                    ->getStateUsing(fn (ProsesPublikasi $record): ?string => ProsesPublikasi::resolveFilamentColumnState($record->konten_berita))
+                    ->square()
                     ->toggleable(),
                 TextColumn::make('nama_jurnal')
                     ->label('Nama Jurnal')

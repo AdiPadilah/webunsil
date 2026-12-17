@@ -80,6 +80,7 @@
                                 <th scope="col" class="px-3 py-3.5">Dosen Pembimbing 2</th>
                                 <th scope="col" class="px-3 py-3.5">Dosen Penguji 1</th>
                                 <th scope="col" class="px-3 py-3.5">Dosen Penguji 2</th>
+                                <th scope="col" class="px-3 py-3.5 text-center whitespace-nowrap">Konten Berita</th>
                                 <th scope="col" class="px-3 py-3.5">Nama Jurnal</th>
                                 <th scope="col" class="px-3 py-3.5 whitespace-nowrap">SINTA</th>
                                 <th scope="col" class="px-3 py-3.5 whitespace-nowrap">Scopus</th>
@@ -119,6 +120,17 @@
                                     <td class="px-3 py-3 text-slate-700">{{ $item->dosen_pembimbing_2 ?: '-' }}</td>
                                     <td class="px-3 py-3 text-slate-700">{{ $item->dosen_penguji_1 ?: '-' }}</td>
                                     <td class="px-3 py-3 text-slate-700">{{ $item->dosen_penguji_2 ?: '-' }}</td>
+                                    <td class="px-3 py-3 text-center whitespace-nowrap">
+                                        @if ($item->konten_berita_url)
+                                            <a href="{{ $item->konten_berita_url }}" target="_blank" rel="noopener noreferrer" title="Lihat gambar konten berita"
+                                               class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#0070BA] font-semibold text-[11px] border border-blue-200/80 transition">
+                                                <span>Lihat</span>
+                                                <i class="fa-solid fa-arrow-up-right-from-square text-[9px]" aria-hidden="true"></i>
+                                            </a>
+                                        @else
+                                            <span class="text-slate-400">-</span>
+                                        @endif
+                                    </td>
                                     <td class="px-3 py-3 text-slate-700 min-w-[150px]">{{ $item->nama_jurnal ?: '-' }}</td>
                                     <td class="px-3 py-3 whitespace-nowrap text-slate-700">{{ $item->sinta ?: '-' }}</td>
                                     <td class="px-3 py-3 whitespace-nowrap text-slate-700">{{ $item->scopus ?: '-' }}</td>
@@ -147,7 +159,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="15" class="p-10 text-center text-slate-500">
+                                    <td colspan="16" class="p-10 text-center text-slate-500">
                                         <i class="fa-solid fa-clipboard-list text-2xl text-slate-300 mb-2 block" aria-hidden="true"></i>
                                         Belum ada data proses publikasi yang ditampilkan saat ini.
                                     </td>
@@ -155,7 +167,7 @@
                             @endforelse
                             @if ($totalPublikasi > 0)
                                 <tr id="publikasiNoMatchRow" class="hidden">
-                                    <td colspan="15" class="p-8 text-center text-slate-500">
+                                    <td colspan="16" class="p-8 text-center text-slate-500">
                                         <p class="text-sm font-medium text-slate-600">Tidak ada data proses publikasi yang cocok dengan kata kunci tersebut.</p>
                                         <button type="button"
                                                 onclick="document.getElementById('publikasiSearchInput').value=''; filterPublikasiRows();"

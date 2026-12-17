@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\ResolvesPublicImage;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class ProsesPublikasi extends Model
 {
+    use ResolvesPublicImage;
+
     protected $fillable = [
         'nama_mahasiswa',
         'npm',
@@ -15,6 +18,7 @@ class ProsesPublikasi extends Model
         'dosen_pembimbing_2',
         'dosen_penguji_1',
         'dosen_penguji_2',
+        'konten_berita',
         'nama_jurnal',
         'sinta',
         'scopus',
@@ -78,6 +82,11 @@ class ProsesPublikasi extends Model
             'urutan' => 'integer',
             'is_published' => 'boolean',
         ];
+    }
+
+    public function getKontenBeritaUrlAttribute(): ?string
+    {
+        return static::resolvePublicUrl($this->konten_berita);
     }
 
     public function scopePublished(Builder $query): Builder

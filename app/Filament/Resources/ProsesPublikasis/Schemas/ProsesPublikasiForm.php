@@ -5,6 +5,7 @@ namespace App\Filament\Resources\ProsesPublikasis\Schemas;
 use App\Models\Dosen;
 use App\Models\ProsesPublikasi;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -63,8 +64,17 @@ class ProsesPublikasiForm
                 ])
                 ->columns(2),
 
-            Section::make('Jurnal, Progres & Status')
+            Section::make('Konten Berita, Jurnal, Progres & Status')
                 ->schema([
+                    ProsesPublikasi::configureFileUpload(
+                        FileUpload::make('konten_berita')
+                            ->label('Konten Berita (Gambar)')
+                            ->image()
+                            ->imageEditor()
+                            ->helperText('Gambar berita/dokumentasi publikasi mahasiswa (tampil setelah kolom Dosen Penguji 2).')
+                            ->columnSpanFull(),
+                        'proses-publikasi'
+                    ),
                     TextInput::make('nama_jurnal')
                         ->label('Nama Jurnal')
                         ->placeholder('Contoh: Jurnal Konstruksia / Civil Engineering Forum')

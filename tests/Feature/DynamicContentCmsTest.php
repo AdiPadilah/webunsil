@@ -2140,6 +2140,7 @@ class DynamicContentCmsTest extends TestCase
                 'dosen_pembimbing_2' => 'Galih Rahmat Jatnika, S.T., M.T.',
                 'dosen_penguji_1' => 'Dr. Ir. Yusep Ramdani, S.T., M.T., IPM., ASEAN Eng.',
                 'dosen_penguji_2' => 'Intan Nuriska Rachma, M.T.',
+                'konten_berita' => UploadedFile::fake()->image('berita-publikasi.jpg', 800, 450),
                 'nama_jurnal' => 'Journal of Civil Engineering Forum',
                 'sinta' => 'Sinta 1',
                 'scopus' => 'Q2',
@@ -2176,6 +2177,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Rafi Pratama Putra')
             ->assertSee('217011045')
             ->assertSee('Analisis Stabilitas Lereng Ruas Jalan Tasikmalaya-Garut')
+            ->assertSee($prosesPublikasi->konten_berita_url, false)
             ->assertSee('Journal of Civil Engineering Forum')
             ->assertSee('Sinta 1')
             ->assertSee('Q2')
@@ -3072,6 +3074,7 @@ class DynamicContentCmsTest extends TestCase
                 'Dosen Pembimbing 2',
                 'Dosen Penguji 1',
                 'Dosen Penguji 2',
+                'Konten Berita',
                 'Nama Jurnal',
                 'SINTA',
                 'Scopus',
