@@ -55,7 +55,7 @@ class PrestasiSeeder extends Seeder
                 'tingkat' => 'Juara Harapan 2 Nasional',
                 'tahun' => 2025,
                 'penyelenggara' => 'Himpunan Mahasiswa Teknik Sipil Universitas Tidar, Magelang',
-                'deskripsi' => null,
+                'deskripsi' => 'Mahasiswa Program Studi Teknik Sipil Universitas Siliwangi yang tergabung dalam Tim YATRA LAH YA, yaitu Silva Darma Yunani, Nurul Fauziah, dan Razi Alfa Azkia, berhasil meraih Juara Harapan 2 pada ajang National Tidar Paper Competition dalam rangkaian Civil Engineering Education Festival 2025. Kompetisi tingkat nasional yang mengangkat tema "Inovasi Infrastruktur Transportasi Menuju Mobilitas Ramah Lingkungan" ini diselenggarakan oleh Himpunan Mahasiswa Teknik Sipil Universitas Tidar di Magelang pada 24 Agustus 2025. Program Studi Teknik Sipil UNSIL mengapresiasi pencapaian ini dan berharap keberhasilan Tim YATRA LAH YA terus menginspirasi mahasiswa lain untuk aktif berkarya serta berkompetisi di tingkat nasional.',
                 'foto' => 'images/prestasi-kaleidoskop-yatra-lah-ya-2025.jpg',
                 'link_url' => null,
             ],

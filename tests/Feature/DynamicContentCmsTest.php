@@ -1708,6 +1708,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Silva Darma Yunani, Nurul Fauziah, Razi Alfa Azkia (Tim YATRA LAH YA)')
             ->assertSee('ajang unjuk kemampuan dan kreativitas mahasiswa dalam bidang desain berbantuan komputer.')
             ->assertSee('bukti kreativitas dan kontribusi mahasiswa dalam bidang desain serta pengembangan identitas institusi.')
+            ->assertSee('Inovasi Infrastruktur Transportasi Menuju Mobilitas Ramah Lingkungan')
             ->assertSee('https://www.instagram.com/p/Dg9L27Dz7b-/', false)
             ->assertSee('https://www.instagram.com/p/DhAKgsyznx1/', false)
             ->assertSee('items-start', false)
