@@ -1677,6 +1677,8 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Muhamad Nizar Fauzi Raih Juara 1 Desain Logo Dies Natalis UNSIL 2026')
             ->assertSee('Rizal Fahmi Raih Juara 1 Lomba Nasional AutoCAD Competition 2026')
             ->assertSee('https://www.instagram.com/p/Dg9L27Dz7b-/', false)
+            ->assertSee('https://www.instagram.com/p/DhAKgsyznx1/', false)
+            ->assertSee('items-start', false)
             ->assertSee('Instagram @sipilunsil');
 
         Livewire::test(ListPrestasis::class)

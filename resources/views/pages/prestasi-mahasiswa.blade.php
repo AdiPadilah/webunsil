@@ -77,7 +77,7 @@
                             $isPosterFoto = str_contains((string) $item->foto, 'kaleidoskop');
                         @endphp
                         <article class="prestasi-card py-12 lg:py-16 first:pt-0 reveal group" data-category="{{ $item->kategori }}">
-                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
                                 <div class="lg:col-span-7 flex flex-col items-start">
                                     @if(!empty($metaText))
                                         <span class="text-xs font-semibold uppercase tracking-wider text-[#0070BA] mb-2">
@@ -88,7 +88,7 @@
                                         {{ $item->judul }}
                                     </h2>
                                     @if(!empty($item->mahasiswa) || !empty($item->penyelenggara))
-                                        <p class="text-xs sm:text-sm font-medium text-slate-500 mb-3">
+                                        <p class="text-xs sm:text-sm font-medium text-slate-500 {{ !empty($item->deskripsi) ? 'mb-3' : 'mb-6' }}">
                                             {{ collect([$item->mahasiswa, $item->penyelenggara])->filter()->implode(' • ') }}
                                         </p>
                                     @endif
