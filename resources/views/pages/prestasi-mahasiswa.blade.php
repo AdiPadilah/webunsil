@@ -98,10 +98,10 @@
                                         </p>
                                     @endif
                                     @if(!empty($item->link_url))
-                                        <div class="flex flex-wrap items-center gap-3">
+                                        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 w-full">
                                             <a href="{{ $item->link_url }}"
                                                @if($isExternalLink) target="_blank" rel="noopener noreferrer" @endif
-                                               class="inline-flex items-center justify-center gap-2 bg-[#0070BA] hover:bg-[#005a96] text-white font-semibold px-8 py-3 rounded-full text-sm shadow-sm hover:shadow transition">
+                                               class="inline-flex items-center justify-center gap-2 bg-[#0070BA] hover:bg-[#005a96] text-white font-semibold px-6 py-3 rounded-full text-sm shadow-sm hover:shadow transition shrink-0 whitespace-nowrap">
                                                 <span>{{ $isExternalLink && !empty($sourceName) ? 'Baca di ' . $sourceName : 'Selengkapnya' }}</span>
                                                 @if($isExternalLink)
                                                     <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
@@ -109,9 +109,9 @@
                                             </a>
                                             @if($isExternalLink && !empty($sourceName))
                                                 <a href="{{ $item->link_url }}" target="_blank" rel="noopener noreferrer"
-                                                   class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-[#0070BA] bg-slate-100 hover:bg-blue-50 px-3.5 py-2 rounded-full border border-slate-200 transition">
-                                                    <i class="fa-solid fa-newspaper text-[#0070BA]"></i>
-                                                    <span>Sumber: <strong class="text-slate-800">{{ $sourceName }}</strong> ({{ $sourceHost }})</span>
+                                                   class="inline-flex items-center gap-1.5 min-w-0 max-w-full text-xs font-medium text-slate-600 hover:text-[#0070BA] bg-slate-100 hover:bg-blue-50 px-3.5 py-2 rounded-full border border-slate-200 transition">
+                                                    <i class="fa-solid fa-newspaper text-[#0070BA] shrink-0"></i>
+                                                    <span class="truncate" title="Sumber: {{ $sourceName }} ({{ $sourceHost }})">Sumber: <strong class="text-slate-800">{{ $sourceName }}</strong> ({{ $sourceHost }})</span>
                                                 </a>
                                             @endif
                                         </div>

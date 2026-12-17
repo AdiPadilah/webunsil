@@ -1683,6 +1683,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('https://www.instagram.com/p/Dg9L27Dz7b-/', false)
             ->assertSee('https://www.instagram.com/p/DhAKgsyznx1/', false)
             ->assertSee('items-start', false)
+            ->assertSee('sm:flex-nowrap', false)
             ->assertSee('Instagram @sipilunsil');
 
         Livewire::test(ListPrestasis::class)
