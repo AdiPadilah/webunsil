@@ -939,12 +939,16 @@ class SiteSettingForm
                                 ->label('Daftar Mata Kuliah')
                                 ->schema([
                                     TextInput::make('nama')->label('Nama Mata Kuliah')->required(),
+                                    TextInput::make('kode')
+                                        ->label('Kode Mata Kuliah')
+                                        ->placeholder('Contoh: TSI101')
+                                        ->maxLength(50),
                                     TextInput::make('sks')->label('SKS')->numeric()->minValue(1)->required(),
                                 ])
-                                ->columns(2)
+                                ->columns(3)
                                 ->collapsible()
                                 ->collapsed()
-                                ->itemLabel(fn (array $state): string => trim(($state['nama'] ?? 'Mata Kuliah') . ' (' . ($state['sks'] ?? 0) . ' SKS)'))
+                                ->itemLabel(fn (array $state): string => trim(($state['nama'] ?? 'Mata Kuliah') . (filled($state['kode'] ?? null) ? ' [' . $state['kode'] . ']' : '') . ' (' . ($state['sks'] ?? 0) . ' SKS)'))
                                 ->addActionLabel('Tambah Mata Kuliah')
                                 ->columnSpanFull(),
                         ])

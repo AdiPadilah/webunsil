@@ -141,13 +141,14 @@
                                 <tr style="background-color: #0B2A4A; color: #ffffff;">
                                     <th scope="col" class="px-4 py-3 w-14 text-center font-bold uppercase tracking-wider text-[11px]" style="border-right: 1px solid rgba(255,255,255,0.12);">No</th>
                                     <th scope="col" class="px-4 py-3 font-bold uppercase tracking-wider text-[11px]" style="border-right: 1px solid rgba(255,255,255,0.12);">Mata Kuliah</th>
+                                    <th scope="col" class="px-4 py-3 w-36 text-center font-bold uppercase tracking-wider text-[11px] whitespace-nowrap" style="border-right: 1px solid rgba(255,255,255,0.12);">Kode Mata Kuliah</th>
                                     <th scope="col" class="px-4 py-3 w-32 text-center font-bold uppercase tracking-wider text-[11px] whitespace-nowrap">Jumlah SKS</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($semesters as $sem)
                                     <tr>
-                                        <th colspan="3" scope="colgroup"
+                                        <th colspan="4" scope="colgroup"
                                             class="px-4 py-2.5 text-left text-xs font-extrabold uppercase tracking-wider"
                                             style="background: linear-gradient(90deg, #0070BA 0%, #0e355c 100%); color: #ffffff; border-top: 2px solid #0B2A4A;">
                                             <span class="inline-flex items-center gap-2">
@@ -160,11 +161,12 @@
                                         <tr style="background-color: {{ $mkIdx % 2 === 1 ? '#f8fafc' : '#ffffff' }}; border-bottom: 1px solid #e2e8f0;">
                                             <td class="px-4 py-2.5 text-center font-semibold text-slate-600 tabular-nums" style="border-right: 1px solid #e2e8f0;">{{ $mkIdx + 1 }}</td>
                                             <td class="px-4 py-2.5 font-medium text-slate-800" style="border-right: 1px solid #e2e8f0;">{{ $mk['nama'] }}</td>
+                                            <td class="px-4 py-2.5 text-center font-mono text-xs text-slate-600 whitespace-nowrap" style="border-right: 1px solid #e2e8f0;">{{ filled($mk['kode'] ?? null) ? $mk['kode'] : '-' }}</td>
                                             <td class="px-4 py-2.5 text-center font-bold text-[#0B2A4A] tabular-nums">{{ $mk['sks'] }}</td>
                                         </tr>
                                     @endforeach
                                     <tr style="background-color: #eff6ff; border-top: 1px solid #bfdbfe; border-bottom: 1px solid #cbd5e1;">
-                                        <td colspan="2" class="px-4 py-2.5 text-right font-extrabold text-[#0B2A4A]" style="border-right: 1px solid #bfdbfe;">
+                                        <td colspan="3" class="px-4 py-2.5 text-right font-extrabold text-[#0B2A4A]" style="border-right: 1px solid #bfdbfe;">
                                             Jumlah SKS {{ $sem['semester'] }}
                                         </td>
                                         <td class="px-4 py-2.5 text-center font-extrabold text-[#0070BA] tabular-nums">{{ $sem['total_sks'] }}</td>

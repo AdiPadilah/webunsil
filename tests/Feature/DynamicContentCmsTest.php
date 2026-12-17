@@ -4427,6 +4427,7 @@ class DynamicContentCmsTest extends TestCase
 
         $kurikulumDetail = SiteSetting::defaultKurikulumDetail();
         $kurikulumDetail['semester_list'][0]['mata_kuliah'][0]['nama'] = 'Pancasila & Bela Negara';
+        $kurikulumDetail['semester_list'][0]['mata_kuliah'][0]['kode'] = 'MKU101';
 
         $setting->update([
             'vmts_detail' => $vmtsDetail,
@@ -4448,6 +4449,8 @@ class DynamicContentCmsTest extends TestCase
 
         $this->get(route('kurikulum'))
             ->assertOk()
-            ->assertSee('Pancasila &amp; Bela Negara', false);
+            ->assertSeeInOrder(['No', 'Mata Kuliah', 'Kode Mata Kuliah', 'Jumlah SKS'])
+            ->assertSee('Pancasila &amp; Bela Negara', false)
+            ->assertSee('MKU101');
     }
 }

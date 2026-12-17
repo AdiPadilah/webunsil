@@ -834,6 +834,7 @@ class SiteSetting extends Model
 
                 return [
                     'nama' => trim((string) $mk['nama']),
+                    'kode' => trim((string) ($mk['kode'] ?? '')),
                     'sks' => (int) ($mk['sks'] ?? 0),
                 ];
             }, is_array($sem['mata_kuliah'] ?? null) ? $sem['mata_kuliah'] : [])));
