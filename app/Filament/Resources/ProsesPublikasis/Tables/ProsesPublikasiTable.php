@@ -47,10 +47,33 @@ class ProsesPublikasiTable
                     ->placeholder('-')
                     ->searchable()
                     ->toggleable(),
-                TextColumn::make('nomor_surat')
-                    ->label('Nomor Surat')
+                TextColumn::make('nama_jurnal')
+                    ->label('Nama Jurnal')
                     ->placeholder('-')
-                    ->searchable(),
+                    ->searchable()
+                    ->wrap(),
+                TextColumn::make('sinta')
+                    ->label('SINTA')
+                    ->placeholder('-')
+                    ->searchable()
+                    ->toggleable(),
+                TextColumn::make('scopus')
+                    ->label('Scopus')
+                    ->placeholder('-')
+                    ->searchable()
+                    ->toggleable(),
+                TextColumn::make('tanggal_terbit')
+                    ->label('Tanggal Terbit')
+                    ->date('d M Y')
+                    ->placeholder('-')
+                    ->sortable()
+                    ->toggleable(),
+                TextColumn::make('link')
+                    ->label('Link')
+                    ->placeholder('-')
+                    ->url(fn (ProsesPublikasi $record): ?string => $record->link ?: null, shouldOpenInNewTab: true)
+                    ->limit(30)
+                    ->toggleable(),
                 TextColumn::make('progres')
                     ->label('Progres')
                     ->searchable(),

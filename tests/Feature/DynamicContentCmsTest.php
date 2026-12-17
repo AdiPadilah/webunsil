@@ -2140,7 +2140,11 @@ class DynamicContentCmsTest extends TestCase
                 'dosen_pembimbing_2' => 'Galih Rahmat Jatnika, S.T., M.T.',
                 'dosen_penguji_1' => 'Dr. Ir. Yusep Ramdani, S.T., M.T., IPM., ASEAN Eng.',
                 'dosen_penguji_2' => 'Intan Nuriska Rachma, M.T.',
-                'nomor_surat' => '088/UN58.05/PP/2026',
+                'nama_jurnal' => 'Journal of Civil Engineering Forum',
+                'sinta' => 'Sinta 1',
+                'scopus' => 'Q2',
+                'tanggal_terbit' => '2026-12-17',
+                'link' => 'https://jurnal.ugm.ac.id/jcef/article/view/12345',
                 'progres' => 'Under Review',
                 'status' => 'Diproses',
                 'is_published' => false,
@@ -2153,7 +2157,8 @@ class DynamicContentCmsTest extends TestCase
 
         $this->get('/informasi-proses-publikasi')
             ->assertOk()
-            ->assertDontSee('Rafi Pratama Putra');
+            ->assertDontSee('Rafi Pratama Putra')
+            ->assertDontSee('Nomor Surat');
 
         Livewire::test(EditProsesPublikasi::class, ['record' => $prosesPublikasi->getKey()])
             ->fillForm([
@@ -2171,9 +2176,13 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Rafi Pratama Putra')
             ->assertSee('217011045')
             ->assertSee('Analisis Stabilitas Lereng Ruas Jalan Tasikmalaya-Garut')
-            ->assertSee('088/UN58.05/PP/2026')
+            ->assertSee('Journal of Civil Engineering Forum')
+            ->assertSee('Sinta 1')
+            ->assertSee('Q2')
+            ->assertSee('https://jurnal.ugm.ac.id/jcef/article/view/12345')
             ->assertSee('Accepted / LoA')
-            ->assertSee('Selesai');
+            ->assertSee('Selesai')
+            ->assertDontSee('Nomor Surat');
 
         Livewire::test(ListProsesPublikasis::class)
             ->assertCanSeeTableRecords([$prosesPublikasi])
@@ -3063,10 +3072,15 @@ class DynamicContentCmsTest extends TestCase
                 'Dosen Pembimbing 2',
                 'Dosen Penguji 1',
                 'Dosen Penguji 2',
-                'Nomor Surat',
+                'Nama Jurnal',
+                'SINTA',
+                'Scopus',
+                'Tanggal Terbit',
+                'Link',
                 'Progres',
                 'Status',
             ])
+            ->assertDontSee('Nomor Surat')
             ->assertSee('Belum ada data proses publikasi yang ditampilkan saat ini.');
     }
 
@@ -4300,8 +4314,8 @@ class DynamicContentCmsTest extends TestCase
     {
         $this->get(route('cantilever'))
             ->assertOk()
-            ->assertSee('CANTILEVER')
-            ->assertSee('Belum ada publikasi atau edisi CANTILEVER yang ditambahkan.');
+            ->assertSee('Cantilever')
+            ->assertSee('Belum ada publikasi atau edisi Cantilever yang ditambahkan.');
 
         $admin = User::factory()->create([
             'role' => User::ROLE_ADMIN,

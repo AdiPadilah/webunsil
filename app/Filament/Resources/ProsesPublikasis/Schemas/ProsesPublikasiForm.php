@@ -4,6 +4,7 @@ namespace App\Filament\Resources\ProsesPublikasis\Schemas;
 
 use App\Models\Dosen;
 use App\Models\ProsesPublikasi;
+use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -62,18 +63,38 @@ class ProsesPublikasiForm
                 ])
                 ->columns(2),
 
-            Section::make('Surat, Progres & Status')
+            Section::make('Jurnal, Progres & Status')
                 ->schema([
-                    TextInput::make('nomor_surat')
-                        ->label('Nomor Surat')
-                        ->placeholder('Contoh: 124/UN58.05/PP/2026')
-                        ->maxLength(255),
+                    TextInput::make('nama_jurnal')
+                        ->label('Nama Jurnal')
+                        ->placeholder('Contoh: Jurnal Konstruksia / Civil Engineering Forum')
+                        ->maxLength(255)
+                        ->columnSpanFull(),
+                    TextInput::make('sinta')
+                        ->label('SINTA')
+                        ->placeholder('Contoh: Sinta 2')
+                        ->datalist(['Sinta 1', 'Sinta 2', 'Sinta 3', 'Sinta 4', 'Sinta 5', 'Sinta 6'])
+                        ->maxLength(100),
+                    TextInput::make('scopus')
+                        ->label('Scopus')
+                        ->placeholder('Contoh: Q1 / Q2 / Terindeks Scopus')
+                        ->datalist(['Q1', 'Q2', 'Q3', 'Q4', 'Terindeks Scopus'])
+                        ->maxLength(100),
+                    DatePicker::make('tanggal_terbit')
+                        ->label('Tanggal Terbit')
+                        ->displayFormat('d M Y'),
                     TextInput::make('progres')
                         ->label('Progres')
                         ->datalist(ProsesPublikasi::progresSuggestions())
                         ->default('Pengajuan Judul')
                         ->required()
                         ->maxLength(255),
+                    TextInput::make('link')
+                        ->label('Link Artikel / Jurnal')
+                        ->url()
+                        ->placeholder('https://...')
+                        ->maxLength(500)
+                        ->columnSpanFull(),
                     Select::make('status')
                         ->label('Status')
                         ->options(ProsesPublikasi::statusOptions())

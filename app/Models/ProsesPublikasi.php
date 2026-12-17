@@ -15,7 +15,11 @@ class ProsesPublikasi extends Model
         'dosen_pembimbing_2',
         'dosen_penguji_1',
         'dosen_penguji_2',
-        'nomor_surat',
+        'nama_jurnal',
+        'sinta',
+        'scopus',
+        'tanggal_terbit',
+        'link',
         'progres',
         'status',
         'urutan',
@@ -70,6 +74,7 @@ class ProsesPublikasi extends Model
     protected function casts(): array
     {
         return [
+            'tanggal_terbit' => 'date',
             'urutan' => 'integer',
             'is_published' => 'boolean',
         ];

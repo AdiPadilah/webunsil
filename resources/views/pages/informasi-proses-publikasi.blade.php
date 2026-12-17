@@ -59,7 +59,7 @@
                                    id="publikasiSearchInput"
                                    oninput="filterPublikasiRows()"
                                    aria-label="Cari proses publikasi mahasiswa"
-                                   placeholder="Cari nama, NPM, judul artikel, dosen, nomor surat, progres, atau status..."
+                                   placeholder="Cari nama, NPM, judul artikel, dosen, jurnal, SINTA, Scopus, progres, atau status..."
                                    class="w-full pl-9 pr-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-white focus:border-[#0070BA] focus:ring-2 focus:ring-blue-100 outline-none transition">
                         </div>
                         <p class="text-xs text-slate-500">
@@ -80,13 +80,20 @@
                                 <th scope="col" class="px-3 py-3.5">Dosen Pembimbing 2</th>
                                 <th scope="col" class="px-3 py-3.5">Dosen Penguji 1</th>
                                 <th scope="col" class="px-3 py-3.5">Dosen Penguji 2</th>
-                                <th scope="col" class="px-3 py-3.5 whitespace-nowrap">Nomor Surat</th>
+                                <th scope="col" class="px-3 py-3.5">Nama Jurnal</th>
+                                <th scope="col" class="px-3 py-3.5 whitespace-nowrap">SINTA</th>
+                                <th scope="col" class="px-3 py-3.5 whitespace-nowrap">Scopus</th>
+                                <th scope="col" class="px-3 py-3.5 whitespace-nowrap">Tanggal Terbit</th>
+                                <th scope="col" class="px-3 py-3.5 text-center whitespace-nowrap">Link</th>
                                 <th scope="col" class="px-3 py-3.5 whitespace-nowrap">Progres</th>
                                 <th scope="col" class="px-3 py-3.5 text-center whitespace-nowrap">Status</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100">
                             @forelse ($publikasiList as $item)
+                                @php
+                                    $tanggalLabel = $item->tanggal_terbit?->translatedFormat('d M Y');
+                                @endphp
                                 <tr class="publikasi-row hover:bg-blue-50/40 transition"
                                     data-search="{{ mb_strtolower(implode(' ', [
                                         $item->nama_mahasiswa,
@@ -96,7 +103,11 @@
                                         $item->dosen_pembimbing_2,
                                         $item->dosen_penguji_1,
                                         $item->dosen_penguji_2,
-                                        $item->nomor_surat,
+                                        $item->nama_jurnal,
+                                        $item->sinta,
+                                        $item->scopus,
+                                        $tanggalLabel,
+                                        $item->link,
                                         $item->progres,
                                         $item->status,
                                     ])) }}">
@@ -108,7 +119,21 @@
                                     <td class="px-3 py-3 text-slate-700">{{ $item->dosen_pembimbing_2 ?: '-' }}</td>
                                     <td class="px-3 py-3 text-slate-700">{{ $item->dosen_penguji_1 ?: '-' }}</td>
                                     <td class="px-3 py-3 text-slate-700">{{ $item->dosen_penguji_2 ?: '-' }}</td>
-                                    <td class="px-3 py-3 font-mono text-[11px] text-slate-700 whitespace-nowrap">{{ $item->nomor_surat ?: '-' }}</td>
+                                    <td class="px-3 py-3 text-slate-700 min-w-[150px]">{{ $item->nama_jurnal ?: '-' }}</td>
+                                    <td class="px-3 py-3 whitespace-nowrap text-slate-700">{{ $item->sinta ?: '-' }}</td>
+                                    <td class="px-3 py-3 whitespace-nowrap text-slate-700">{{ $item->scopus ?: '-' }}</td>
+                                    <td class="px-3 py-3 whitespace-nowrap text-slate-700">{{ $tanggalLabel ?: '-' }}</td>
+                                    <td class="px-3 py-3 text-center whitespace-nowrap">
+                                        @if (filled($item->link))
+                                            <a href="{{ $item->link }}" target="_blank" rel="noopener noreferrer"
+                                               class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#0070BA] font-semibold text-[11px] border border-blue-200/80 transition">
+                                                <span>Lihat</span>
+                                                <i class="fa-solid fa-arrow-up-right-from-square text-[9px]" aria-hidden="true"></i>
+                                            </a>
+                                        @else
+                                            <span class="text-slate-400">-</span>
+                                        @endif
+                                    </td>
                                     <td class="px-3 py-3 whitespace-nowrap">
                                         <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-medium bg-blue-50 text-[#0B2A4A] border border-blue-200/70">
                                             {{ $item->progres }}
@@ -122,7 +147,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="11" class="p-10 text-center text-slate-500">
+                                    <td colspan="15" class="p-10 text-center text-slate-500">
                                         <i class="fa-solid fa-clipboard-list text-2xl text-slate-300 mb-2 block" aria-hidden="true"></i>
                                         Belum ada data proses publikasi yang ditampilkan saat ini.
                                     </td>
@@ -130,7 +155,7 @@
                             @endforelse
                             @if ($totalPublikasi > 0)
                                 <tr id="publikasiNoMatchRow" class="hidden">
-                                    <td colspan="11" class="p-8 text-center text-slate-500">
+                                    <td colspan="15" class="p-8 text-center text-slate-500">
                                         <p class="text-sm font-medium text-slate-600">Tidak ada data proses publikasi yang cocok dengan kata kunci tersebut.</p>
                                         <button type="button"
                                                 onclick="document.getElementById('publikasiSearchInput').value=''; filterPublikasiRows();"

@@ -106,9 +106,9 @@
                     <div class="w-12 h-12 rounded-2xl bg-blue-50 text-[#0070BA] flex items-center justify-center mx-auto mb-3 text-xl">
                         <i class="fa-solid fa-book-open"></i>
                     </div>
-                    <h2 class="text-lg font-bold text-[#0B2A4A] font-heading">CANTILEVER — Himpunan Mahasiswa Sipil</h2>
+                    <h2 class="text-lg font-bold text-[#0B2A4A] font-heading">Cantilever — Himpunan Mahasiswa Sipil</h2>
                     <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-                        Belum ada publikasi atau edisi CANTILEVER yang ditambahkan. Pengurus atau admin dapat menambahkan konten melalui Panel Admin &rarr; Mahasiswa dan Alumni &rarr; CANTILEVER (HMS).
+                        Belum ada publikasi atau edisi Cantilever yang ditambahkan. Pengurus atau admin dapat menambahkan konten melalui Panel Admin &rarr; Mahasiswa dan Alumni &rarr; Cantilever (HMS).
                     </p>
                 </div>
             @endif
