@@ -4150,8 +4150,19 @@ class DynamicContentCmsTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee(route('administrasi.surat'), false)
+            ->assertDontSee(route('administrasi.surat'), false)
             ->assertDontSee(route('administrasi.surat-masuk-keluar'), false);
+
+        $navAdmin = User::factory()->create([
+            'role' => User::ROLE_ADMIN,
+            'is_active' => true,
+            'is_verified' => true,
+        ]);
+
+        $this->actingAs($navAdmin, 'web')
+            ->get(route('administrasi'))
+            ->assertOk()
+            ->assertSee(route('administrasi.surat'), false);
 
         $this->get(route('administrasi.surat-masuk-keluar'))
             ->assertRedirect(route('administrasi.surat', ['tab' => 'masuk-keluar']));
