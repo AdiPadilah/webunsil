@@ -1000,12 +1000,11 @@
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                         <div>
                             <h2 class="text-base font-bold text-[#0B2A4A] font-heading">Generator Surat Umum</h2>
-                            <p class="text-xs text-slate-500 mt-0.5">Untuk surat undangan ujian, undangan rapat, survei penelitian, pemberitahuan, dan administrasi Program Studi Teknik Sipil.</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Untuk undangan rapat/kegiatan, izin survei penelitian, pemberitahuan, dan surat administrasi Program Studi Teknik Sipil.</p>
                         </div>
                         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
                             <select id="generalTemplateSelect" class="w-full sm:w-64 px-3 py-2 text-xs rounded-xl border border-blue-200 bg-blue-50/50 text-[#0B2A4A] font-medium outline-none">
                                 <option value="">Gunakan Contoh Format Resmi...</option>
-                                <option value="undangan_ujian">Contoh: Undangan ujian</option>
                                 <option value="undangan">Contoh: Undangan Kegiatan / Lokakarya</option>
                                 <option value="izin_survei">Contoh: Permohonan Izin Survei / Penelitian</option>
                             </select>
@@ -1014,8 +1013,7 @@
 
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="text-[11px] font-semibold text-slate-500">Template Cepat:</span>
-                        <button type="button" data-general-preset="undangan_ujian" class="px-2.5 py-1 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-[11px] font-semibold text-[#0B2A4A] transition">Undangan ujian</button>
-                        <button type="button" data-general-preset="undangan" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 transition">Undangan Rapat / Lokakarya</button>
+                        <button type="button" data-general-preset="undangan" class="px-2.5 py-1 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-[11px] font-semibold text-[#0B2A4A] transition">Undangan Rapat / Lokakarya</button>
                         <button type="button" data-general-preset="izin_survei" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 transition">Izin Survei Penelitian</button>
                     </div>
 
@@ -1029,18 +1027,9 @@
                                 <label for="qStudent" class="block text-[11px] font-semibold text-slate-600 mb-1">Data mahasiswa</label>
                                 <select id="qStudent" class="w-full px-2.5 py-1.5 text-xs sm:text-sm rounded-lg border border-slate-300 bg-white outline-none"></select>
                             </div>
-                            <div>
-                                <label for="qYthFilter" class="block text-[11px] font-semibold text-slate-600 mb-1">Filter Yth. Undangan Ujian</label>
-                                <select id="qYthFilter" class="w-full px-2.5 py-1.5 text-xs sm:text-sm rounded-lg border border-slate-300 bg-white outline-none">
-                                    <option value="all">Semua Majelis (Penguji &amp; Pembimbing)</option>
-                                    <option value="penguji">Bagian Penguji Saja</option>
-                                    <option value="penguji_utama">Hanya Penguji Utama</option>
-                                    <option value="pembimbing">Bagian Pembimbing Saja</option>
-                                </select>
-                            </div>
-                            <div>
+                            <div class="sm:col-span-2">
                                 <label for="qPurpose" class="block text-[11px] font-semibold text-slate-600 mb-1">Kepentingan / Acara</label>
-                                <input id="qPurpose" autocomplete="off" placeholder="Ujian Hasil Penelitian" class="w-full px-2.5 py-1.5 text-xs sm:text-sm rounded-lg border border-slate-300 bg-white outline-none">
+                                <input id="qPurpose" autocomplete="off" placeholder="Lokakarya / Survei Penelitian" class="w-full px-2.5 py-1.5 text-xs sm:text-sm rounded-lg border border-slate-300 bg-white outline-none">
                             </div>
                             <div>
                                 <label for="qIdentityName" class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Mahasiswa / Pemohon</label>
@@ -1052,7 +1041,7 @@
                             </div>
                             <div>
                                 <label for="qDate" class="block text-[11px] font-semibold text-slate-600 mb-1">Hari / Tanggal Kegiatan</label>
-                                <input id="qDate" autocomplete="off" type="date" value="2026-12-10" class="w-full px-2.5 py-1.5 text-xs sm:text-sm rounded-lg border border-slate-300 bg-white outline-none">
+                                <input id="qDate" autocomplete="off" type="date" value="2026-12-08" class="w-full px-2.5 py-1.5 text-xs sm:text-sm rounded-lg border border-slate-300 bg-white outline-none">
                             </div>
                             <div class="grid grid-cols-2 gap-2">
                                 <div>
@@ -1061,7 +1050,7 @@
                                 </div>
                                 <div>
                                     <label for="qPlace" class="block text-[11px] font-semibold text-slate-600 mb-1">Tempat / Tujuan</label>
-                                    <input id="qPlace" autocomplete="off" placeholder="Ruang Seminar FT3-1E" class="w-full px-2.5 py-1.5 text-xs sm:text-sm rounded-lg border border-slate-300 bg-white outline-none">
+                                    <input id="qPlace" autocomplete="off" placeholder="Ruang Rapat / Lokasi" class="w-full px-2.5 py-1.5 text-xs sm:text-sm rounded-lg border border-slate-300 bg-white outline-none">
                                 </div>
                             </div>
                         </div>
@@ -1070,7 +1059,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                         <div>
                             <label for="generalNumber" class="block text-xs font-semibold text-slate-600 mb-1">Nomor Surat</label>
-                            <input id="generalNumber" autocomplete="off" placeholder="Contoh: 289/UN.58.13.02/UN/2026" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                            <input id="generalNumber" autocomplete="off" placeholder="Contoh: 3569/UN.58.13/OK.01.00/2026" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
                         </div>
                         <div>
                             <label for="generalAttachment" class="block text-xs font-semibold text-slate-600 mb-1">Lampiran</label>
@@ -1830,7 +1819,7 @@
             }
 
             let currentLetterRoleFilter = 'all';
-            let currentGeneralPreset = 'undangan_ujian';
+            let currentGeneralPreset = 'undangan';
 
             function loadLetterStudentOptions() {
                 const sortedOptions = '<option value="">— Pilih mahasiswa —</option>' + db.students.slice()
@@ -2443,7 +2432,7 @@
                     showAppSection('suratumum');
                     if (!document.querySelector('#generalLetterPreview .letter-page')) {
                         if (!val('generalSubject') && !val('generalTo') && !val('generalBody')) {
-                            applyGeneralTemplate('undangan_ujian');
+                            applyGeneralTemplate('undangan');
                         } else {
                             generateGeneralLetterPreview(true);
                         }
@@ -3108,16 +3097,6 @@
             };
 
             const GENERAL_PRESET_DEFAULTS = {
-                undangan_ujian: {
-                    number: '289/UN.58.13.02/UN/2026',
-                    attachment: '-',
-                    purpose: 'Ujian Hasil Penelitian',
-                    name: 'Didan Ramdani',
-                    nim: '227011077',
-                    date: '2026-12-10',
-                    time: '09:00 WIB',
-                    place: 'Ruang Seminar FT3-1E',
-                },
                 undangan: {
                     number: '3569/UN.58.13/OK.01.00/2026',
                     attachment: '-',
@@ -3140,23 +3119,7 @@
                 },
             };
 
-            function buildQuickGeneralTo(key, ythFilter) {
-                if (key === 'undangan_ujian') {
-                    const sid = val('qStudent');
-                    const student = db.students.find((x) => String(x.id) === sid);
-                    const basePool = student
-                        ? getStudentMajelis(student, ythFilter)
-                        : filterMajelisByRole([
-                            { name: 'Herianto', roles: ['Penguji Utama'] },
-                            { name: 'Mohammad Syarif Al-huseiny', roles: ['Penguji'] },
-                            { name: 'Hendra', roles: ['Pembimbing 1'] },
-                            { name: 'Andhy Romdani', roles: ['Pembimbing 2'] },
-                        ], ythFilter);
-                    const lines = basePool.length
-                        ? basePool.map((r, idx) => `${idx + 1}. ${r.name} (${r.roles.join(' / ')})`)
-                        : ['1. (Pilih atau isi dosen penguji)'];
-                    return `Yth. Bapak/Ibu:\n${lines.join('\n')}\ndi tempat`;
-                }
+            function buildQuickGeneralTo(key) {
                 if (key === 'izin_survei') {
                     return "Yth. Kepala Dinas / Pimpinan Instansi\ndi tempat";
                 }
@@ -3164,23 +3127,19 @@
             }
 
             function syncQuickFieldsToGeneralLetter(shouldSave = true) {
-                const key = currentGeneralPreset || 'undangan_ujian';
-                const defs = GENERAL_PRESET_DEFAULTS[key] || GENERAL_PRESET_DEFAULTS.undangan_ujian;
+                const key = currentGeneralPreset || 'undangan';
+                const defs = GENERAL_PRESET_DEFAULTS[key] || GENERAL_PRESET_DEFAULTS.undangan;
                 const purpose = val('qPurpose') || defs.purpose;
                 const name = val('qIdentityName') || defs.name;
                 const nim = val('qIdentityNim') || defs.nim;
                 const dateVal = val('qDate') || defs.date;
                 const dateText = dateVal ? formatDayDateID(dateVal) : '........................................................';
                 const time = val('qTime') || defs.time || '09:00 WIB';
-                const place = val('qPlace') || defs.place || 'Ruang Seminar FT3-1E';
-                const ythFilter = val('qYthFilter') || 'all';
+                const place = val('qPlace') || defs.place || 'Ruang Rapat / Lokasi';
 
                 let subject = purpose;
                 let body = '';
-                if (key === 'undangan_ujian') {
-                    subject = /^undangan/i.test(purpose) ? purpose : `Undangan ${purpose}`;
-                    body = `Dengan hormat,\n\nSehubungan dengan pelaksanaan ${purpose} mahasiswa Program Studi Teknik Sipil Fakultas Teknik Universitas Siliwangi tersebut di bawah ini:\n\nNama : ${name}\nNPM : ${nim}\n\nmengharap kesediaan Bapak/Ibu untuk hadir dan melaksanakan tugas sesuai kedudukan dalam Majelis Penguji/Pembimbing pada kegiatan yang akan dilaksanakan pada:\n\nHari/Tanggal : ${dateText}\nWaktu : ${time}\nTempat : ${place}\nAcara : ${purpose}\n\nDemikian undangan ini kami sampaikan. Atas perhatian, kesediaan, dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.\n\nCATATAN:\n- Mhs. : Pria : Jas berdasi\nWanita : Blazer\n- Tim Penguji : Pria : Jas berdasi\nWanita : Blazer`;
-                } else if (key === 'undangan') {
+                if (key === 'undangan') {
                     subject = 'Undangan';
                     body = `Dengan hormat,\n\nMengundang dengan hormat kepada Bapak/Ibu untuk menghadiri kegiatan ${purpose}, mengharap kesediaan Bapak/Ibu untuk hadir pada kegiatan yang akan dilaksanakan pada:\n\nHari/Tanggal : ${dateText}\nWaktu : ${time}\nTempat : ${place}\nAcara : ${purpose}\n\nDemikian surat undangan ini kami sampaikan. Atas perhatian, kesediaan, dan kerja sama Bapak/Ibu, kami ucapkan terima kasih.`;
                 } else {
@@ -3189,7 +3148,7 @@
                 }
 
                 document.getElementById('generalSubject').value = subject;
-                document.getElementById('generalTo').value = buildQuickGeneralTo(key, ythFilter);
+                document.getElementById('generalTo').value = buildQuickGeneralTo(key);
                 document.getElementById('generalBody').value = body;
                 const data = generateGeneralLetterPreview(true);
                 if (shouldSave) scheduleGeneralAutoSave(data);
@@ -3203,6 +3162,17 @@
                 lastGeneralSavedSig = '';
                 const tplEl = document.getElementById('generalTemplateSelect');
                 if (tplEl) tplEl.value = key;
+                document.querySelectorAll('[data-general-preset]').forEach((btn) => {
+                    const isActive = btn.dataset.generalPreset === key;
+                    btn.classList.toggle('border-blue-200', isActive);
+                    btn.classList.toggle('bg-blue-50', isActive);
+                    btn.classList.toggle('hover:bg-blue-100', isActive);
+                    btn.classList.toggle('text-[#0B2A4A]', isActive);
+                    btn.classList.toggle('border-slate-200', !isActive);
+                    btn.classList.toggle('bg-slate-50', !isActive);
+                    btn.classList.toggle('hover:bg-slate-100', !isActive);
+                    btn.classList.toggle('text-slate-700', !isActive);
+                });
                 document.getElementById('generalNumber').value = defs.number || '';
                 document.getElementById('generalAttachment').value = defs.attachment || '-';
                 if (!val('qStudent')) {
@@ -3230,7 +3200,7 @@
                 }
                 syncQuickFieldsToGeneralLetter(true);
             });
-            ['qYthFilter', 'qPurpose', 'qIdentityName', 'qIdentityNim', 'qDate', 'qTime', 'qPlace'].forEach((id) => {
+            ['qPurpose', 'qIdentityName', 'qIdentityNim', 'qDate', 'qTime', 'qPlace'].forEach((id) => {
                 const el = document.getElementById(id);
                 if (!el) return;
                 const eventName = (el.tagName === 'SELECT' || el.type === 'date') ? 'change' : 'input';
@@ -3287,7 +3257,6 @@
                 });
                 const tplEl = document.getElementById('generalTemplateSelect');
                 if (tplEl) tplEl.value = '';
-                document.getElementById('qYthFilter').value = 'all';
                 document.getElementById('generalAttachment').value = '-';
                 document.getElementById('generalDate').value = @json(now()->format('Y-m-d'));
                 document.getElementById('generalSigner').value = DEFAULT_SIGNER;
@@ -3311,7 +3280,7 @@
             if (initialSurat) {
                 loadSuratIntoForm(initialSurat);
             } else if (!val('generalSubject') && !val('generalTo') && !val('generalBody')) {
-                applyGeneralTemplate('undangan_ujian', false);
+                applyGeneralTemplate('undangan', false);
             } else {
                 generateGeneralLetterPreview(true);
             }
