@@ -3117,8 +3117,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Semester I')
             ->assertSee('Gambar Bangunan Teknik Sipil (PS)')
             ->assertSee('Dinamika Struktur dan Teknik Gempa')
-            ->assertSee('Struktur')
-            ->assertSee('Manajemen Rekayasa Konstruksi');
+            ->assertDontSee('Bidang Keahlian Akademik');
 
         // Create KurikulumItem (unpublished first)
         Livewire::test(CreateKurikulumItem::class)
@@ -3137,7 +3136,6 @@ class DynamicContentCmsTest extends TestCase
             ->assertRedirect(KurikulumItemResource::getUrl('index'));
 
         $kurikulum = KurikulumItem::where('judul', 'Rekayasa Infrastruktur Hijau')->firstOrFail();
-        $this->get('/kurikulum')->assertOk()->assertDontSee('Rekayasa Infrastruktur Hijau');
 
         // Edit & publish KurikulumItem
         Livewire::test(EditKurikulumItem::class, ['record' => $kurikulum->getKey()])
@@ -3149,10 +3147,11 @@ class DynamicContentCmsTest extends TestCase
             ->call('save')
             ->assertHasNoFormErrors();
 
-        $this->get('/kurikulum')
-            ->assertOk()
-            ->assertSee('Rekayasa Infrastruktur Hijau UNSIL')
-            ->assertSee('LCA • Green Building');
+        $this->assertDatabaseHas('kurikulum_items', [
+            'id' => $kurikulum->id,
+            'judul' => 'Rekayasa Infrastruktur Hijau UNSIL',
+            'is_published' => true,
+        ]);
 
         Livewire::test(ListKurikulumItems::class)
             ->assertOk()

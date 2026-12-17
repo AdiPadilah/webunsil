@@ -33,187 +33,155 @@
         </div>
     </section>
 
-    {{-- Konten Dokumen Kurikulum (Layout Berurutan A–F seperti Referensi) --}}
-    <section class="py-12 md:py-16 bg-white border-b border-slate-200">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-slate-800 text-sm leading-relaxed">
+    {{-- Konten Dokumen Kurikulum (Layout Berurutan A–F seperti Referensi, Tema UNSIL) --}}
+    <section class="py-12 md:py-16 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 md:p-10 space-y-8 text-slate-800 text-sm leading-relaxed">
 
-            {{-- A. PROFIL LULUSAN --}}
-            <div class="space-y-3">
-                <h2 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-wide uppercase">
-                    A. Profil Lulusan
-                </h2>
-                <p class="text-justify text-slate-700">
-                    {{ $kurikulum['profil_intro'] }}
-                    @if (! empty($kurikulum['profil_lulusan']))
-                        Terdapat {{ count($kurikulum['profil_lulusan']) }} profil lulusan yang ditetapkan yaitu perannya sebagai
-                        {{ collect($kurikulum['profil_lulusan'])->pluck('peran')->implode(', ') }} bangunan dan infrastruktur teknik sipil.
-                    @endif
-                </p>
-                <p class="text-justify text-slate-700">
-                    {{ $kurikulum['profil_kkni'] }}
-                </p>
-            </div>
-
-            {{-- B. TUJUAN PENDIDIKAN (PEO) --}}
-            <div class="space-y-3">
-                <h2 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-wide uppercase">
-                    B. <span class="sr-only">Tujuan Pendidikan (Program Educational Outcomes)</span>TUJUAN PENDIDIKAN (Program Educational Outcomes, PEO)
-                </h2>
-                <p class="text-slate-700">
-                    Tujuan Pendidikan Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi adalah agar lulusan:
-                </p>
-                <ol class="space-y-1.5 pl-6 text-slate-700 text-justify">
-                    @foreach (($kurikulum['peo'] ?? []) as $idx => $poin)
-                        <li class="flex items-start gap-2.5">
-                            <span class="font-semibold text-slate-800 min-w-[22px]">{{ $romanNumerals[$idx] ?? ($idx + 1) }}.</span>
-                            <span>{{ $poin }}</span>
-                        </li>
-                    @endforeach
-                </ol>
-            </div>
-
-            {{-- C. CAPAIAN LULUSAN --}}
-            <div class="space-y-3">
-                <h2 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-wide uppercase">
-                    C. Capaian Lulusan
-                </h2>
-                <p class="text-slate-700">
-                    Capaian lulusan Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi sebagai berikut:
-                </p>
-                <ol class="list-decimal pl-6 space-y-1 text-slate-700 text-justify">
-                    @foreach (($kurikulum['cpl'] ?? []) as $cpl)
-                        <li>{{ $cpl }}</li>
-                    @endforeach
-                </ol>
-            </div>
-
-            {{-- D. IJAZAH DAN SYARAT KELULUSAN --}}
-            <div class="space-y-3">
-                <h2 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-wide uppercase">
-                    D. Ijazah &amp; Syarat Kelulusan
-                </h2>
-                <p class="text-justify text-slate-700">
-                    Mahasiswa yang telah menyelesaikan periode studinya akan menerima gelar <strong>{{ $kurikulum['gelar'] }}</strong> atau yang setara dengan gelar <em>Bachelor of Engineering (B.Eng.)</em>. Untuk dapat meraih gelar tersebut, mahasiswa diwajibkan memenuhi syarat kelulusan di bawah ini:
-                </p>
-                <ul class="list-disc pl-6 space-y-1 text-slate-700">
-                    @foreach (($kurikulum['syarat_kelulusan'] ?? []) as $syarat)
-                        <li>{{ $syarat }}</li>
-                    @endforeach
-                </ul>
-                @if (filled($kurikulum['syarat_catatan'] ?? null))
+                {{-- A. PROFIL LULUSAN --}}
+                <div class="space-y-3">
+                    <h2 class="text-sm sm:text-base font-extrabold text-[#0B2A4A] tracking-wide uppercase flex items-center gap-2">
+                        <span class="w-1.5 h-5 rounded-full bg-amber-500 inline-block" aria-hidden="true"></span>
+                        A. Profil Lulusan
+                    </h2>
                     <p class="text-justify text-slate-700">
-                        {{ $kurikulum['syarat_catatan'] }}
+                        {{ $kurikulum['profil_intro'] }}
+                        @if (! empty($kurikulum['profil_lulusan']))
+                            Terdapat {{ count($kurikulum['profil_lulusan']) }} profil lulusan yang ditetapkan yaitu perannya sebagai
+                            {{ collect($kurikulum['profil_lulusan'])->pluck('peran')->implode(', ') }} bangunan dan infrastruktur teknik sipil.
+                        @endif
                     </p>
-                @endif
-            </div>
+                    <p class="text-justify text-slate-700">
+                        {{ $kurikulum['profil_kkni'] }}
+                    </p>
+                </div>
 
-            {{-- E. KURIKULUM --}}
-            <div class="space-y-3">
-                <h2 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-wide uppercase">
-                    E. Kurikulum
-                </h2>
-                <p class="text-justify text-slate-700">
-                    {{ $kurikulum['kurikulum_ringkas'] }}
-                </p>
-            </div>
+                {{-- B. TUJUAN PENDIDIKAN (PEO) --}}
+                <div class="space-y-3 pt-2 border-t border-slate-100">
+                    <h2 class="text-sm sm:text-base font-extrabold text-[#0B2A4A] tracking-wide uppercase flex items-center gap-2">
+                        <span class="w-1.5 h-5 rounded-full bg-amber-500 inline-block" aria-hidden="true"></span>
+                        <span>B. <span class="sr-only">Tujuan Pendidikan (Program Educational Outcomes)</span>TUJUAN PENDIDIKAN (Program Educational Outcomes, PEO)</span>
+                    </h2>
+                    <p class="text-slate-700">
+                        Tujuan Pendidikan Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi adalah agar lulusan:
+                    </p>
+                    <ol class="space-y-1.5 pl-4 text-slate-700 text-justify">
+                        @foreach (($kurikulum['peo'] ?? []) as $idx => $poin)
+                            <li class="flex items-start gap-2.5">
+                                <span class="font-bold text-[#0B2A4A] min-w-[22px]">{{ $romanNumerals[$idx] ?? ($idx + 1) }}.</span>
+                                <span>{{ $poin }}</span>
+                            </li>
+                        @endforeach
+                    </ol>
+                </div>
 
-            {{-- F. MATA KULIAH --}}
-            <div class="space-y-4">
-                <h2 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-wide uppercase">
-                    F. Mata Kuliah
-                </h2>
+                {{-- C. CAPAIAN LULUSAN --}}
+                <div class="space-y-3 pt-2 border-t border-slate-100">
+                    <h2 class="text-sm sm:text-base font-extrabold text-[#0B2A4A] tracking-wide uppercase flex items-center gap-2">
+                        <span class="w-1.5 h-5 rounded-full bg-amber-500 inline-block" aria-hidden="true"></span>
+                        C. Capaian Lulusan
+                    </h2>
+                    <p class="text-slate-700">
+                        Capaian lulusan Program Studi S-1 Teknik Sipil Fakultas Teknik Universitas Siliwangi sebagai berikut:
+                    </p>
+                    <ol class="list-decimal pl-6 space-y-1.5 text-slate-700 text-justify">
+                        @foreach (($kurikulum['cpl'] ?? []) as $cpl)
+                            <li>{{ $cpl }}</li>
+                        @endforeach
+                    </ol>
+                </div>
 
-                <div class="overflow-x-auto border border-slate-200 rounded-lg">
-                    <table class="w-full max-w-2xl text-left text-xs border-collapse">
-                        <thead>
-                            <tr class="bg-slate-50 text-slate-900 font-bold border-b border-slate-200">
-                                <th scope="col" class="px-3 py-2 w-12 text-center border-r border-slate-200">No</th>
-                                <th scope="col" class="px-3 py-2 border-r border-slate-200 uppercase">Mata Kuliah</th>
-                                <th scope="col" class="px-3 py-2 w-28 text-center uppercase whitespace-nowrap">Jumlah SKS</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-200">
-                            @foreach ($semesters as $sem)
-                                <tr>
-                                    <th colspan="3" scope="colgroup" class="px-3 py-2 bg-[#00C4CC] text-slate-900 font-extrabold text-xs uppercase tracking-wide">
-                                        {{ $sem['semester'] }}
-                                    </th>
+                {{-- D. IJAZAH DAN SYARAT KELULUSAN --}}
+                <div class="space-y-3 pt-2 border-t border-slate-100">
+                    <h2 class="text-sm sm:text-base font-extrabold text-[#0B2A4A] tracking-wide uppercase flex items-center gap-2">
+                        <span class="w-1.5 h-5 rounded-full bg-amber-500 inline-block" aria-hidden="true"></span>
+                        D. Ijazah &amp; Syarat Kelulusan
+                    </h2>
+                    <p class="text-justify text-slate-700">
+                        Mahasiswa yang telah menyelesaikan periode studinya akan menerima gelar <strong>{{ $kurikulum['gelar'] }}</strong> atau yang setara dengan gelar <em>Bachelor of Engineering (B.Eng.)</em>. Untuk dapat meraih gelar tersebut, mahasiswa diwajibkan memenuhi syarat kelulusan di bawah ini:
+                    </p>
+                    <ul class="list-disc pl-6 space-y-1 text-slate-700">
+                        @foreach (($kurikulum['syarat_kelulusan'] ?? []) as $syarat)
+                            <li>{{ $syarat }}</li>
+                        @endforeach
+                    </ul>
+                    @if (filled($kurikulum['syarat_catatan'] ?? null))
+                        <p class="text-justify text-slate-700">
+                            {{ $kurikulum['syarat_catatan'] }}
+                        </p>
+                    @endif
+                </div>
+
+                {{-- E. KURIKULUM --}}
+                <div class="space-y-3 pt-2 border-t border-slate-100">
+                    <h2 class="text-sm sm:text-base font-extrabold text-[#0B2A4A] tracking-wide uppercase flex items-center gap-2">
+                        <span class="w-1.5 h-5 rounded-full bg-amber-500 inline-block" aria-hidden="true"></span>
+                        E. Kurikulum
+                    </h2>
+                    <p class="text-justify text-slate-700">
+                        {{ $kurikulum['kurikulum_ringkas'] }}
+                    </p>
+                </div>
+
+                {{-- F. MATA KULIAH --}}
+                <div class="space-y-4 pt-2 border-t border-slate-100">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <h2 class="text-sm sm:text-base font-extrabold text-[#0B2A4A] tracking-wide uppercase flex items-center gap-2">
+                            <span class="w-1.5 h-5 rounded-full bg-amber-500 inline-block" aria-hidden="true"></span>
+                            F. Mata Kuliah
+                        </h2>
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-[#0B2A4A] border border-blue-200 self-start sm:self-auto">
+                            Total Wajib {{ collect($semesters)->sum('total_sks') }} SKS &bull; Lulus &ge; 144 SKS
+                        </span>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-xs">
+                        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                            <thead>
+                                <tr style="background-color: #0B2A4A; color: #ffffff;">
+                                    <th scope="col" class="px-4 py-3 w-14 text-center font-bold uppercase tracking-wider text-[11px]" style="border-right: 1px solid rgba(255,255,255,0.12);">No</th>
+                                    <th scope="col" class="px-4 py-3 font-bold uppercase tracking-wider text-[11px]" style="border-right: 1px solid rgba(255,255,255,0.12);">Mata Kuliah</th>
+                                    <th scope="col" class="px-4 py-3 w-32 text-center font-bold uppercase tracking-wider text-[11px] whitespace-nowrap">Jumlah SKS</th>
                                 </tr>
-                                @foreach (($sem['mata_kuliah'] ?? []) as $mkIdx => $mk)
-                                    <tr class="hover:bg-slate-50/80 transition">
-                                        <td class="px-3 py-1.5 text-center text-slate-700 tabular-nums border-r border-slate-200">{{ $mkIdx + 1 }}</td>
-                                        <td class="px-3 py-1.5 text-slate-800 border-r border-slate-200">{{ $mk['nama'] }}</td>
-                                        <td class="px-3 py-1.5 text-center text-slate-800 tabular-nums">{{ $mk['sks'] }}</td>
+                            </thead>
+                            <tbody>
+                                @foreach ($semesters as $sem)
+                                    <tr>
+                                        <th colspan="3" scope="colgroup"
+                                            class="px-4 py-2.5 text-left text-xs font-extrabold uppercase tracking-wider"
+                                            style="background: linear-gradient(90deg, #0070BA 0%, #0e355c 100%); color: #ffffff; border-top: 2px solid #0B2A4A;">
+                                            <span class="inline-flex items-center gap-2">
+                                                <span class="w-2 h-2 rounded-full bg-amber-400 inline-block" aria-hidden="true"></span>
+                                                {{ $sem['semester'] }}
+                                            </span>
+                                        </th>
+                                    </tr>
+                                    @foreach (($sem['mata_kuliah'] ?? []) as $mkIdx => $mk)
+                                        <tr style="background-color: {{ $mkIdx % 2 === 1 ? '#f8fafc' : '#ffffff' }}; border-bottom: 1px solid #e2e8f0;">
+                                            <td class="px-4 py-2.5 text-center font-semibold text-slate-600 tabular-nums" style="border-right: 1px solid #e2e8f0;">{{ $mkIdx + 1 }}</td>
+                                            <td class="px-4 py-2.5 font-medium text-slate-800" style="border-right: 1px solid #e2e8f0;">{{ $mk['nama'] }}</td>
+                                            <td class="px-4 py-2.5 text-center font-bold text-[#0B2A4A] tabular-nums">{{ $mk['sks'] }}</td>
+                                        </tr>
+                                    @endforeach
+                                    <tr style="background-color: #eff6ff; border-top: 1px solid #bfdbfe; border-bottom: 1px solid #cbd5e1;">
+                                        <td colspan="2" class="px-4 py-2.5 text-right font-extrabold text-[#0B2A4A]" style="border-right: 1px solid #bfdbfe;">
+                                            Jumlah SKS {{ $sem['semester'] }}
+                                        </td>
+                                        <td class="px-4 py-2.5 text-center font-extrabold text-[#0070BA] tabular-nums">{{ $sem['total_sks'] }}</td>
                                     </tr>
                                 @endforeach
-                                <tr class="bg-slate-50/80 font-bold text-slate-900">
-                                    <td colspan="2" class="px-3 py-2 text-center border-r border-slate-200">
-                                        Jumlah SKS {{ $sem['semester'] }}
-                                    </td>
-                                    <td class="px-3 py-2 text-center tabular-nums">{{ $sem['total_sks'] }}</td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    @if (filled($kurikulum['keterangan_kode'] ?? null))
+                        <p class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3">
+                            {{ $kurikulum['keterangan_kode'] }}
+                        </p>
+                    @endif
                 </div>
 
-                @if (filled($kurikulum['keterangan_kode'] ?? null))
-                    <p class="text-xs text-slate-600">
-                        {{ $kurikulum['keterangan_kode'] }}
-                    </p>
-                @endif
             </div>
-
-        </div>
-    </section>
-
-    {{-- Bidang Keahlian Akademik (KurikulumItem CRUD) --}}
-    <section class="py-14 bg-slate-100 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-blue-700 font-bold uppercase text-xs tracking-wider">Bidang Peminatan &amp; Riset</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 font-heading">Bidang Keahlian Akademik</h2>
-                <div class="w-16 h-1 bg-amber-500 mx-auto mt-4 rounded-full"></div>
-                <p class="text-slate-600 mt-4 leading-relaxed text-sm">
-                    Kurikulum didistribusikan ke dalam bidang keahlian utama rekayasa sipil yang memadukan teori fundamental, praktikum laboratorium, dan studi perancangan nyata.
-                </p>
-            </div>
-
-            @if(($kurikulumItems ?? collect())->isNotEmpty())
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
-                    @foreach($kurikulumItems as $item)
-                        @php $theme = $item->themeClasses(); @endphp
-                        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition flex flex-col justify-between">
-                            <div>
-                                <div class="w-12 h-12 rounded-xl {{ $theme['badge'] }} flex items-center justify-center text-xl mb-4">
-                                    <i class="{{ $item->ikon ?: 'fa-solid fa-building' }}"></i>
-                                </div>
-                                <h3 class="text-base font-bold text-slate-900 mb-2">{{ $item->judul }}</h3>
-                                <p class="text-xs text-slate-600 leading-relaxed">
-                                    {{ $item->deskripsi }}
-                                </p>
-                            </div>
-                            <div class="mt-4 pt-3 border-t border-slate-100 space-y-2">
-                                @if(filled($item->keahlian_ringkas))
-                                    <div class="text-[11px] {{ $theme['accent'] }} font-semibold flex items-center gap-1">
-                                        <i class="fa-solid fa-check text-[10px]"></i> {{ $item->keahlian_ringkas }}
-                                    </div>
-                                @endif
-                                @if($item->lampiran_url)
-                                    <a href="{{ $item->lampiran_url }}" target="_blank" rel="noopener noreferrer"
-                                       class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 hover:text-blue-700 transition">
-                                        <i class="fa-solid fa-file-pdf text-rose-600"></i> Unduh Silabus / RPS
-                                    </a>
-                                @endif
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            @else
-                <div class="bg-white rounded-2xl p-8 text-center text-sm text-slate-500 border border-slate-200">
-                    Belum ada bidang keahlian kurikulum yang ditampilkan saat ini.
-                </div>
-            @endif
         </div>
     </section>
 @endsection
