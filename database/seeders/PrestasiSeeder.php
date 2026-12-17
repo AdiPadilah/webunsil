@@ -48,6 +48,18 @@ class PrestasiSeeder extends Seeder
                 'link_url' => 'https://radartasik.id/2025/10/26/fahmi-rahmat-amanulloh-mahasiswa-unsil-berhasil-terbitkan-tiga-jurnal-internasional/',
             ],
             [
+                'judul' => 'Tim “YATRA LAH YA” Raih Juara Harapan 2 National Tidar Paper Competition 2025',
+                'mahasiswa' => 'Silva Darma Yunani, Nurul Fauziah, Razi Alfa Azkia (Tim YATRA LAH YA)',
+                'kategori' => 'lomba',
+                'label_meta' => 'Civil Engineering Education Festival 2025 • 24 Agustus 2025',
+                'tingkat' => 'Juara Harapan 2 Nasional',
+                'tahun' => 2025,
+                'penyelenggara' => 'Himpunan Mahasiswa Teknik Sipil Universitas Tidar, Magelang',
+                'deskripsi' => null,
+                'foto' => 'images/prestasi-kaleidoskop-yatra-lah-ya-2025.jpg',
+                'link_url' => null,
+            ],
+            [
                 'judul' => 'Muhammad Raka El Ghifari: Lulusan Teknik Sipil Unsil Taklukkan Dua Jurnal Internasional Bereputasi Scopus',
                 'mahasiswa' => 'Muhammad Raka El Ghifari (Pembimbing: Andhy Romdani, S.T., M.Eng., Ph.D.)',
                 'kategori' => 'publikasi',

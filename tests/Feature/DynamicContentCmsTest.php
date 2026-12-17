@@ -174,7 +174,7 @@ class DynamicContentCmsTest extends TestCase
         $this->assertSame(37, Penelitian::count());
         $this->assertSame(12, Pengabdian::count());
         $this->assertSame(28, Buku::count());
-        $this->assertSame(7, Prestasi::count());
+        $this->assertSame(8, Prestasi::count());
         $this->assertSame(24, Dosen::count());
         $this->assertSame(43, FacilityPhoto::count());
         $this->assertSame(5, Agenda::count());
@@ -1676,6 +1676,8 @@ class DynamicContentCmsTest extends TestCase
             ->assertOk()
             ->assertSee('Muhamad Nizar Fauzi Raih Juara 1 Desain Logo Dies Natalis UNSIL 2026')
             ->assertSee('Rizal Fahmi Raih Juara 1 Lomba Nasional AutoCAD Competition 2026')
+            ->assertSee('Tim “YATRA LAH YA” Raih Juara Harapan 2 National Tidar Paper Competition 2025')
+            ->assertSee('Silva Darma Yunani, Nurul Fauziah, Razi Alfa Azkia (Tim YATRA LAH YA)')
             ->assertSee('ajang unjuk kemampuan dan kreativitas mahasiswa dalam bidang desain berbantuan komputer.')
             ->assertSee('bukti kreativitas dan kontribusi mahasiswa dalam bidang desain serta pengembangan identitas institusi.')
             ->assertSee('https://www.instagram.com/p/Dg9L27Dz7b-/', false)

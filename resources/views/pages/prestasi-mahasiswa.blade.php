@@ -118,9 +118,9 @@
                                     @endif
                                 </div>
                                 <div class="lg:col-span-5 order-first lg:order-last">
-                                    <div class="w-full {{ $isPosterFoto ? 'aspect-square' : 'aspect-[4/3]' }} rounded-[28px] overflow-hidden bg-slate-100 shadow-sm">
+                                    <div class="w-full {{ $isPosterFoto ? '' : 'aspect-[4/3] bg-slate-100' }} rounded-[28px] overflow-hidden shadow-sm">
                                         @if(!empty($fotoUrl))
-                                            <img loading="lazy" src="{{ $fotoUrl }}" alt="{{ $item->judul }}" class="w-full h-full {{ $isPosterFoto ? 'object-contain group-hover:scale-[1.02]' : 'object-cover object-[center_65%] group-hover:scale-105' }} transition-transform duration-500">
+                                            <img loading="lazy" src="{{ $fotoUrl }}" alt="{{ $item->judul }}" class="{{ $isPosterFoto ? 'w-full h-auto block group-hover:scale-[1.02]' : 'w-full h-full object-cover object-[center_65%] group-hover:scale-105' }} transition-transform duration-500">
                                         @else
                                             <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#0B2A4A] to-[#133E6C]">
                                                 <i class="fa-solid fa-trophy text-5xl text-amber-400/50" aria-hidden="true"></i>
