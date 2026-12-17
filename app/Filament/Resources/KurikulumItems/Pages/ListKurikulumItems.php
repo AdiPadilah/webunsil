@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\KurikulumItems\Pages;
 
+use App\Filament\Pages\KelolaKurikulum;
 use App\Filament\Resources\KurikulumItems\KurikulumItemResource;
 use Filament\Actions\Action;
 use Filament\Actions\CreateAction;
@@ -15,6 +16,11 @@ class ListKurikulumItems extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
+            Action::make('kelolaKurikulum')
+                ->label('Edit Mata Kuliah & CPL')
+                ->url(KelolaKurikulum::getUrl())
+                ->icon(Heroicon::OutlinedBookOpen)
+                ->color('info'),
             Action::make('lihatWeb')
                 ->label('Lihat di Web')
                 ->url(route('kurikulum'), shouldOpenInNewTab: true)

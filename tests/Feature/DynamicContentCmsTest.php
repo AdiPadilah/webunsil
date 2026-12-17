@@ -4452,5 +4452,20 @@ class DynamicContentCmsTest extends TestCase
             ->assertSeeInOrder(['No', 'Mata Kuliah', 'Kode Mata Kuliah', 'Jumlah SKS'])
             ->assertSee('Pancasila &amp; Bela Negara', false)
             ->assertSee('MKU101');
+
+        Livewire::test(\App\Filament\Pages\KelolaKurikulum::class)
+            ->assertOk()
+            ->set('data.kurikulum_detail.semester_list.0.mata_kuliah.0.kode', 'TSI101')
+            ->call('save')
+            ->assertHasNoErrors();
+
+        $this->get(route('kurikulum'))
+            ->assertOk()
+            ->assertSee('TSI101');
+
+        Livewire::test(PanduanCepatWidget::class)
+            ->assertOk()
+            ->assertSee('Kurikulum &amp; Mata Kuliah', false)
+            ->assertSee(\App\Filament\Pages\KelolaKurikulum::getUrl(), false);
     }
 }

@@ -1,4 +1,5 @@
 @php
+    use App\Filament\Pages\KelolaKurikulum;
     use App\Filament\Resources\Agendas\AgendaResource;
     use App\Filament\Resources\DokumentasiKerjaPraktiks\DokumentasiKerjaPraktikResource;
     use App\Filament\Resources\FacilityPhotos\FacilityPhotoResource;
@@ -163,6 +164,14 @@
             'icon' => Heroicon::OutlinedBookOpen,
             'bg' => 'linear-gradient(145deg, #fef3c7 0%, #fde68a 100%)',
             'color' => '#b45309',
+        ],
+        [
+            'label' => 'Kurikulum & Mata Kuliah',
+            'sub' => 'Profil, PEO, CPL, Kode MK & SKS',
+            'href' => KelolaKurikulum::getUrl(),
+            'icon' => Heroicon::OutlinedBookOpen,
+            'bg' => 'linear-gradient(145deg, #dbeafe 0%, #bfdbfe 100%)',
+            'color' => '#0B2A4A',
         ],
         [
             'label' => 'Kurikulum & KBK',
