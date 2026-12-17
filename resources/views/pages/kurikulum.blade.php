@@ -144,10 +144,6 @@
                                         <span class="w-2 h-2 rounded-full bg-amber-400 inline-block" aria-hidden="true"></span>
                                         <span>{{ $sem['semester'] }}</span>
                                     </h3>
-                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold"
-                                          style="background-color: rgba(251, 191, 36, 0.18); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.4);">
-                                        {{ $sem['total_sks'] }} SKS
-                                    </span>
                                 </div>
                                 <div class="overflow-x-auto">
                                     <table class="w-full text-left text-xs sm:text-sm border-collapse">
