@@ -180,7 +180,7 @@
             'color' => '#b45309',
         ],
         [
-            'label' => 'Administrasi Surat',
+            'label' => 'Arsip Surat',
             'sub' => 'Masuk, Keluar, Tugas & SK',
             'href' => ArsipSuratResource::getUrl(),
             'icon' => Heroicon::OutlinedArchiveBox,

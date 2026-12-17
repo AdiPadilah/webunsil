@@ -2879,7 +2879,7 @@ class DynamicContentCmsTest extends TestCase
             '/kurikulum' => 'Kurikulum',
             '/kalender-akademik' => 'Pedoman dan Kalender Akademik',
             '/administrasi' => 'Administrasi Prodi',
-            '/administrasi/surat' => 'Administrasi Surat',
+            '/administrasi/surat' => 'Arsip Surat',
             '/alur-pengurusan-kerja-praktik' => 'Alur Pengurusan Kerja Praktik',
             '/dokumentasi-kerja-praktik' => 'Dokumentasi Kerja Praktik',
             '/alur-pengurusan-skripsi' => 'Alur Pengurusan Skripsi',
@@ -4142,7 +4142,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertOk()
             ->assertSee('Monitoring Skripsi')
             ->assertSee('Surat Administrasi Prodi')
-            ->assertSee('Administrasi Surat');
+            ->assertSee('Arsip Surat');
     }
 
     public function test_administrasi_arsip_turunan_pages_render_excel_data_and_filament_sync(): void
@@ -4177,7 +4177,7 @@ class DynamicContentCmsTest extends TestCase
 
         $this->get(route('administrasi.surat'))
             ->assertOk()
-            ->assertSee('Administrasi Surat')
+            ->assertSee('Arsip Surat')
             ->assertSee('Daftar Surat Masuk Teknik Sipil 2026')
             ->assertSee('Daftar Surat Keluar Teknik Sipil 2026')
             ->assertSee('Daftar Surat Tugas Teknik Sipil 2026')

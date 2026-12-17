@@ -389,7 +389,7 @@
                     <i class="fa-solid fa-envelope-open-text mr-1.5"></i> Surat Undangan
                 </button>
                 <a href="{{ route('administrasi.surat') }}" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-[#0B2A4A] text-xs sm:text-sm font-bold shadow-xs hover:border-[#0070BA] transition inline-flex items-center">
-                    <i class="fa-solid fa-folder-open mr-1.5 text-[#0070BA]"></i> Administrasi Surat
+                    <i class="fa-solid fa-folder-open mr-1.5 text-[#0070BA]"></i> Arsip Surat
                 </a>
             </nav>
 

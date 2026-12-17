@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Administrasi Surat | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
-@section('meta_description', 'Arsip Administrasi Surat Program Studi S-1 Teknik Sipil UNSIL: Surat Masuk, Surat Keluar, Surat Tugas, dan Surat Keputusan.')
+@section('title', 'Arsip Surat | Program Studi S-1 Teknik Sipil Universitas Siliwangi')
+@section('meta_description', 'Arsip Surat Program Studi S-1 Teknik Sipil UNSIL: Surat Masuk, Surat Keluar, Surat Tugas, dan Surat Keputusan.')
 
 @section('content')
     <section class="bg-[#0B2A4A] text-white py-12 md:py-16 border-b border-blue-950">
@@ -15,10 +15,10 @@
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
                 <a href="{{ route('administrasi') }}" class="hover:underline text-slate-300 hover:text-amber-400 transition">Administrasi Prodi</a>
                 <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
-                <span class="text-slate-200">Administrasi Surat</span>
+                <span class="text-slate-200">Arsip Surat</span>
             </nav>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading tracking-tight text-white">
-                Administrasi Surat
+                Arsip Surat
             </h1>
             <p class="mt-3 max-w-3xl text-sm sm:text-base text-slate-300 leading-relaxed">
                 Rekapitulasi terpadu arsip Surat Masuk, Surat Keluar, Surat Tugas, dan Surat Keputusan Program Studi S-1 Teknik Sipil Universitas Siliwangi.
@@ -28,9 +28,9 @@
 
     <section class="py-8 md:py-12 bg-slate-50 min-h-[65vh]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-            {{-- Tab Utama Administrasi Surat --}}
+            {{-- Tab Utama Arsip Surat --}}
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex flex-wrap gap-2" role="tablist" aria-label="Kategori Administrasi Surat">
+                <div class="flex flex-wrap gap-2" role="tablist" aria-label="Kategori Arsip Surat">
                     <button type="button" data-main-tab="masuk-keluar"
                             class="arsip-main-tab inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition {{ $activeTab === 'masuk-keluar' ? 'bg-[#0B2A4A] text-white border-[#0B2A4A] shadow-xs' : 'bg-white text-[#0B2A4A] border-slate-200 hover:border-[#0070BA]' }}">
                         <i class="fa-solid fa-inbox"></i>
