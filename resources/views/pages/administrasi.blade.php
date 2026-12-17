@@ -799,7 +799,7 @@
                         </div>
                         <div class="sm:col-span-2">
                             <label for="kpDosenPembimbingLapangan" class="block text-xs font-semibold text-slate-600 mb-1">Dosen Pembimbing Lapangan</label>
-                            <input id="kpDosenPembimbingLapangan" placeholder="Ketik manual nama pembimbing lapangan" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-[#0070BA] outline-none">
+                            <input id="kpDosenPembimbingLapangan" placeholder="Nama pembimbing lapangan" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-[#0070BA] outline-none">
                         </div>
                         <div class="sm:col-span-2">
                             <label for="kpWaktu" class="block text-xs font-semibold text-slate-600 mb-1">Waktu Pelaksanaan *</label>

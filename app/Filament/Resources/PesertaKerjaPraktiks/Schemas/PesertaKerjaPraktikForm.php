@@ -58,7 +58,7 @@ class PesertaKerjaPraktikForm
                         ->maxLength(255),
                     TextInput::make('dosen_pembimbing_lapangan')
                         ->label('Dosen Pembimbing Lapangan')
-                        ->placeholder('Ketik manual nama pembimbing lapangan')
+                        ->placeholder('Nama pembimbing lapangan')
                         ->maxLength(255),
                     TextInput::make('waktu_pelaksanaan')
                         ->label('Waktu Pelaksanaan')
