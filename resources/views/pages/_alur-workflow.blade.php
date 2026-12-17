@@ -1,6 +1,6 @@
 @php
     $workflowKey = $workflow ?? 'kerja_praktik';
-    $data = config("alur_pengurusan.{$workflowKey}");
+    $data = \App\Models\SiteSetting::current()->resolvedAlurPengurusan($workflowKey);
     $sections = collect($data['sections'] ?? []);
     $totalTahap = (int) ($data['total_tahap'] ?? $sections->sum(fn ($s) => count($s['steps'] ?? [])));
     $rootId = 'alur-' . str_replace('_', '-', $workflowKey) . '-' . uniqid();

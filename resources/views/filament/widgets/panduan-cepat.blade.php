@@ -10,6 +10,7 @@
     use App\Filament\Resources\Mitras\MitraResource;
     use App\Filament\Resources\AdministrasiSurats\AdministrasiSuratResource;
     use App\Filament\Resources\ArsipSurats\ArsipSuratResource;
+    use App\Filament\Resources\CantileverItems\CantileverItemResource;
     use App\Filament\Resources\PesertaKerjaPraktiks\PesertaKerjaPraktikResource;
     use App\Filament\Resources\ProsesPublikasis\ProsesPublikasiResource;
     use App\Filament\Resources\SiteSettings\SiteSettingResource;
@@ -154,6 +155,14 @@
             'icon' => Heroicon::OutlinedMegaphone,
             'bg' => 'linear-gradient(145deg, #dbeafe 0%, #bfdbfe 100%)',
             'color' => '#1d4ed8',
+        ],
+        [
+            'label' => 'CANTILEVER (HMS)',
+            'sub' => 'Buletin & Publikasi HMS',
+            'href' => CantileverItemResource::getUrl(),
+            'icon' => Heroicon::OutlinedBookOpen,
+            'bg' => 'linear-gradient(145deg, #fef3c7 0%, #fde68a 100%)',
+            'color' => '#b45309',
         ],
         [
             'label' => 'Kurikulum & KBK',

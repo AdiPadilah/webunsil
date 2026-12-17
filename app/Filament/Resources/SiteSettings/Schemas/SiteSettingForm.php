@@ -9,11 +9,98 @@ use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
 class SiteSettingForm
 {
+    /**
+     * Reusable lines-array field so admins can edit bullet lists without nested repeaters.
+     */
+    private static function bulletTextarea(string $name, string $label, int $rows = 4): Textarea
+    {
+        $toText = static function (mixed $state): string {
+            if (is_array($state)) {
+                return implode("\n", array_values(array_filter(array_map(
+                    static fn (mixed $v): string => is_scalar($v) ? trim((string) $v) : '',
+                    $state
+                ))));
+            }
+
+            return is_scalar($state) ? (string) $state : '';
+        };
+
+        return Textarea::make($name)
+            ->label($label)
+            ->rows($rows)
+            ->helperText('Tulis satu poin per baris.')
+            ->afterStateHydrated(static function (Textarea $component, mixed $state) use ($toText): void {
+                if (is_array($state)) {
+                    $component->state($toText($state));
+                }
+            })
+            ->formatStateUsing($toText)
+            ->dehydrateStateUsing(static function (mixed $state): array {
+                $lines = is_array($state)
+                    ? $state
+                    : (preg_split('/\r?\n/', is_scalar($state) ? (string) $state : '') ?: []);
+
+                return array_values(array_filter(array_map(
+                    static fn (mixed $v): string => is_scalar($v) ? trim((string) $v) : '',
+                    $lines
+                )));
+            });
+    }
+
+    /**
+     * Shared section builder for Kerja Praktik & Skripsi SOP workflow steps.
+     *
+     * @param  array<string, mixed>  $default
+     */
+    private static function alurWorkflowSection(string $key, string $label, array $default): Section
+    {
+        return Section::make($label)
+            ->collapsed()
+            ->schema([
+                Textarea::make("alur_pengurusan.{$key}.ringkasan")
+                    ->label('Ringkasan Panduan')
+                    ->rows(2)
+                    ->default((string) ($default['ringkasan'] ?? ''))
+                    ->afterStateHydrated(static fn (Textarea $component, mixed $state) => filled($state) ?: $component->state((string) ($default['ringkasan'] ?? '')))
+                    ->columnSpanFull(),
+                Repeater::make("alur_pengurusan.{$key}.sections")
+                    ->label('Kelompok Tahapan')
+                    ->default($default['sections'] ?? [])
+                    ->afterStateHydrated(static fn (Repeater $component, mixed $state) => (! is_array($state) || $state === []) ? $component->state($default['sections'] ?? []) : null)
+                    ->schema([
+                        TextInput::make('kode')->label('Kode Bagian (A/B/C)')->required(),
+                        TextInput::make('judul')->label('Judul Bagian')->required(),
+                        TextInput::make('rentang')->label('Rentang Tahap (mis. Tahap 1–5)')->required(),
+                        Repeater::make('steps')
+                            ->label('Daftar Langkah SOP')
+                            ->schema([
+                                TextInput::make('no')->label('No')->numeric()->required(),
+                                TextInput::make('tahapan')->label('Nama Tahapan')->required(),
+                                Textarea::make('aktivitas')->label('Aktivitas')->rows(2)->required()->columnSpanFull(),
+                                TextInput::make('dokumen')->label('Dokumen Terkait')->required(),
+                                TextInput::make('verifikasi')->label('Pihak Verifikasi')->required(),
+                            ])
+                            ->columns(2)
+                            ->collapsible()
+                            ->collapsed()
+                            ->itemLabel(fn (array $state): string => trim(($state['no'] ?? '?') . '. ' . ($state['tahapan'] ?? 'Tahapan')))
+                            ->addActionLabel('Tambah Tahapan')
+                            ->columnSpanFull(),
+                    ])
+                    ->columns(3)
+                    ->collapsible()
+                    ->collapsed()
+                    ->itemLabel(fn (array $state): string => trim(($state['kode'] ?? '') . '. ' . ($state['judul'] ?? 'Bagian')))
+                    ->addActionLabel('Tambah Kelompok Tahapan')
+                    ->columnSpanFull(),
+            ]);
+    }
     public static function configure(Schema $schema): Schema
     {
         $defaults = SiteSetting::defaults();
@@ -157,6 +244,126 @@ class SiteSettingForm
                         ->collapsible()
                         ->itemLabel(fn (array $state): string => (string) ($state['judul'] ?? 'Butir Misi'))
                         ->addActionLabel('Tambah Butir Misi')
+                        ->columnSpanFull(),
+                    Repeater::make('vmts_detail.makna_visi')
+                        ->label('6 Unsur Makna Visi (/visi-misi)')
+                        ->default($defaults['vmts_detail']['makna_visi'])
+                        ->afterStateHydrated(static fn (Repeater $c, mixed $s) => (! is_array($s) || $s === []) ? $c->state($defaults['vmts_detail']['makna_visi']) : null)
+                        ->schema([
+                            TextInput::make('judul')->label('Unsur Visi')->required(),
+                            Textarea::make('deskripsi')->label('Makna / Penjelasan')->rows(2)->required(),
+                        ])
+                        ->columns(2)
+                        ->collapsible()
+                        ->collapsed()
+                        ->itemLabel(fn (array $state): string => (string) ($state['judul'] ?? 'Makna Visi'))
+                        ->addActionLabel('Tambah Unsur Makna')
+                        ->columnSpanFull(),
+                    Repeater::make('vmts_detail.tujuan')
+                        ->label('Tujuan Program Studi (/visi-misi)')
+                        ->default($defaults['vmts_detail']['tujuan'])
+                        ->afterStateHydrated(static fn (Repeater $c, mixed $s) => (! is_array($s) || $s === []) ? $c->state($defaults['vmts_detail']['tujuan']) : null)
+                        ->schema([
+                            TextInput::make('label')->label('Label Tujuan')->required(),
+                            Textarea::make('teks')->label('Uraian Tujuan')->rows(2)->required(),
+                        ])
+                        ->columns(2)
+                        ->collapsible()
+                        ->collapsed()
+                        ->itemLabel(fn (array $state): string => (string) ($state['label'] ?? 'Tujuan'))
+                        ->addActionLabel('Tambah Tujuan')
+                        ->columnSpanFull(),
+                    Repeater::make('vmts_detail.sasaran')
+                        ->label('Sasaran Strategis (/visi-misi)')
+                        ->default($defaults['vmts_detail']['sasaran'])
+                        ->afterStateHydrated(static fn (Repeater $c, mixed $s) => (! is_array($s) || $s === []) ? $c->state($defaults['vmts_detail']['sasaran']) : null)
+                        ->schema([
+                            TextInput::make('kode')->label('Kode')->required(),
+                            TextInput::make('judul')->label('Judul Sasaran')->required(),
+                            TextInput::make('ringkas')->label('Ringkasan Singkat')->required()->columnSpanFull(),
+                            self::bulletTextarea('poin', 'Poin Target Operasional', 5)->columnSpanFull(),
+                        ])
+                        ->columns(2)
+                        ->collapsible()
+                        ->collapsed()
+                        ->itemLabel(fn (array $state): string => trim(($state['kode'] ?? '') . ' — ' . ($state['judul'] ?? 'Sasaran')))
+                        ->addActionLabel('Tambah Sasaran')
+                        ->columnSpanFull(),
+                    Repeater::make('vmts_detail.peta_jalan')
+                        ->label('Peta Jalan Pencapaian Unggul 2026–2030')
+                        ->default($defaults['vmts_detail']['peta_jalan'])
+                        ->afterStateHydrated(static fn (Repeater $c, mixed $s) => (! is_array($s) || $s === []) ? $c->state($defaults['vmts_detail']['peta_jalan']) : null)
+                        ->schema([
+                            TextInput::make('tahun')->label('Tahun / Periode')->required(),
+                            TextInput::make('fase')->label('Nama Fase')->required(),
+                            Toggle::make('featured')->label('Sorot Utama (Emas)'),
+                            self::bulletTextarea('poin', 'Daftar Langkah / Capaian', 4)->columnSpanFull(),
+                        ])
+                        ->columns(3)
+                        ->collapsible()
+                        ->collapsed()
+                        ->itemLabel(fn (array $state): string => trim(($state['tahun'] ?? '') . ' — ' . ($state['fase'] ?? 'Tahap')))
+                        ->addActionLabel('Tambah Tahap Peta Jalan')
+                        ->columnSpanFull(),
+                    Repeater::make('vmts_detail.penurunan')
+                        ->label('Arah Penurunan Visi (UNSIL → FT → Prodi)')
+                        ->default($defaults['vmts_detail']['penurunan'])
+                        ->afterStateHydrated(static fn (Repeater $c, mixed $s) => (! is_array($s) || $s === []) ? $c->state($defaults['vmts_detail']['penurunan']) : null)
+                        ->schema([
+                            TextInput::make('tingkat')->label('Tingkat / Unit')->required(),
+                            TextInput::make('target')->label('Target Tahun')->required(),
+                            Toggle::make('highlight')->label('Sorot Utama'),
+                            Textarea::make('arah')->label('Rumusan Visi')->rows(2)->required()->columnSpanFull(),
+                        ])
+                        ->columns(3)
+                        ->collapsible()
+                        ->collapsed()
+                        ->itemLabel(fn (array $state): string => (string) ($state['tingkat'] ?? 'Penurunan Visi'))
+                        ->columnSpanFull(),
+                    Repeater::make('vmts_detail.matriks')
+                        ->label('Matriks Keterkaitan VMTS')
+                        ->default($defaults['vmts_detail']['matriks'])
+                        ->afterStateHydrated(static fn (Repeater $c, mixed $s) => (! is_array($s) || $s === []) ? $c->state($defaults['vmts_detail']['matriks']) : null)
+                        ->schema([
+                            TextInput::make('unsur')->label('Unsur')->required(),
+                            TextInput::make('unsil')->label('Universitas Siliwangi')->required(),
+                            TextInput::make('ft')->label('Fakultas Teknik')->required(),
+                            TextInput::make('prodi')->label('Prodi Teknik Sipil')->required(),
+                        ])
+                        ->columns(2)
+                        ->collapsible()
+                        ->collapsed()
+                        ->itemLabel(fn (array $state): string => (string) ($state['unsur'] ?? 'Unsur Matriks'))
+                        ->columnSpanFull(),
+                    Repeater::make('vmts_detail.indikator')
+                        ->label('Indikator Kinerja Strategis 2028')
+                        ->default($defaults['vmts_detail']['indikator'])
+                        ->afterStateHydrated(static fn (Repeater $c, mixed $s) => (! is_array($s) || $s === []) ? $c->state($defaults['vmts_detail']['indikator']) : null)
+                        ->schema([
+                            TextInput::make('bidang')->label('Bidang')->required(),
+                            TextInput::make('indikator')->label('Indikator Kinerja')->required(),
+                        ])
+                        ->columns(2)
+                        ->collapsible()
+                        ->collapsed()
+                        ->itemLabel(fn (array $state): string => (string) ($state['bidang'] ?? 'Indikator'))
+                        ->addActionLabel('Tambah Indikator')
+                        ->columnSpanFull(),
+                    Repeater::make('vmts_detail.kekhasan')
+                        ->label('Kekhasan Keilmuan Program Studi')
+                        ->default($defaults['vmts_detail']['kekhasan'])
+                        ->afterStateHydrated(static fn (Repeater $c, mixed $s) => (! is_array($s) || $s === []) ? $c->state($defaults['vmts_detail']['kekhasan']) : null)
+                        ->schema([
+                            TextInput::make('judul')->label('Nama Pilar')->required(),
+                            TextInput::make('peran')->label('Peran / Label')->required(),
+                            TextInput::make('ikon')->label('Kelas Ikon FontAwesome')->default('fa-solid fa-leaf')->required(),
+                            Textarea::make('deskripsi')->label('Uraian Pilar')->rows(2)->required()->columnSpanFull(),
+                        ])
+                        ->columns(3)
+                        ->collapsible()
+                        ->collapsed()
+                        ->itemLabel(fn (array $state): string => (string) ($state['judul'] ?? 'Pilar Keilmuan'))
+                        ->addActionLabel('Tambah Pilar')
                         ->columnSpanFull(),
                 ]),
 
@@ -653,6 +860,14 @@ class SiteSettingForm
                         ->columnSpanFull(),
                 ])
                 ->columns(2),
+
+            Section::make('Alur Pengurusan Kerja Praktik & Skripsi')
+                ->description('Edit seluruh tahapan SOP, dokumen syarat, dan pihak verifikasi pada /alur-pengurusan-kerja-praktik dan /alur-pengurusan-skripsi.')
+                ->collapsed()
+                ->schema([
+                    self::alurWorkflowSection('kerja_praktik', 'Alur Pengurusan Kerja Praktik (13 Tahap)', $defaults['alur_pengurusan']['kerja_praktik'] ?? []),
+                    self::alurWorkflowSection('skripsi', 'Alur Pengurusan Skripsi (21 Tahap)', $defaults['alur_pengurusan']['skripsi'] ?? []),
+                ]),
         ]);
     }
 }

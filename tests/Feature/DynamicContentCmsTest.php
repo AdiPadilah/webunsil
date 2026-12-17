@@ -4295,4 +4295,128 @@ class DynamicContentCmsTest extends TestCase
 
         $this->assertDatabaseMissing('arsip_surats', ['id' => $created->id]);
     }
+
+    public function test_cantilever_crud_in_filament_syncs_to_public_cantilever_page(): void
+    {
+        $this->get(route('cantilever'))
+            ->assertOk()
+            ->assertSee('CANTILEVER')
+            ->assertSee('Belum ada publikasi atau edisi CANTILEVER yang ditambahkan.');
+
+        $admin = User::factory()->create([
+            'role' => User::ROLE_ADMIN,
+            'is_active' => true,
+            'is_verified' => true,
+        ]);
+
+        $this->actingAs($admin);
+
+        Livewire::test(PanduanCepatWidget::class)
+            ->assertOk()
+            ->assertSee('CANTILEVER (HMS)')
+            ->assertSee(\App\Filament\Resources\CantileverItems\CantileverItemResource::getUrl(), false);
+
+        Livewire::test(\App\Filament\Resources\CantileverItems\Pages\ListCantileverItems::class)
+            ->assertOk();
+
+        Livewire::test(\App\Filament\Resources\CantileverItems\Pages\CreateCantileverItem::class)
+            ->fillForm([
+                'kategori' => 'edisi',
+                'tag' => 'Edisi I • 2026',
+                'judul' => 'Buletin Cantilever Edisi Perdana 2026',
+                'tanggal_label' => 'Desember 2026',
+                'urutan' => 1,
+                'ringkasan' => 'Rangkuman inovasi infrastruktur dan aktivitas HMS.',
+                'konten' => 'Uraian lengkap buletin ilmiah mahasiswa Teknik Sipil UNSIL.',
+                'tautan_label' => 'Baca Selengkapnya',
+                'tautan_url' => 'https://sipil.unsil.ac.id/cantilever',
+                'is_published' => true,
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors();
+
+        $created = \App\Models\CantileverItem::where('judul', 'Buletin Cantilever Edisi Perdana 2026')->firstOrFail();
+
+        $this->get(route('cantilever'))
+            ->assertOk()
+            ->assertSee('Buletin Cantilever Edisi Perdana 2026')
+            ->assertSee('Edisi I • 2026')
+            ->assertSee('Baca Selengkapnya');
+
+        Livewire::test(\App\Filament\Resources\CantileverItems\Pages\EditCantileverItem::class, ['record' => $created->id])
+            ->fillForm([
+                'judul' => 'Buletin Cantilever Edisi Perdana (Revisi)',
+            ])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->get(route('cantilever'))
+            ->assertOk()
+            ->assertSee('Buletin Cantilever Edisi Perdana (Revisi)');
+
+        Livewire::test(\App\Filament\Resources\CantileverItems\Pages\EditCantileverItem::class, ['record' => $created->id])
+            ->callAction(\Filament\Actions\DeleteAction::class);
+
+        $this->assertDatabaseMissing('cantilever_items', ['id' => $created->id]);
+    }
+
+    public function test_vmts_detail_and_alur_pengurusan_are_editable_via_site_setting_filament_and_sync_to_public_pages(): void
+    {
+        $this->seed([SiteSettingSeeder::class]);
+
+        $setting = SiteSetting::current();
+        $admin = User::factory()->create([
+            'role' => User::ROLE_ADMIN,
+            'is_active' => true,
+            'is_verified' => true,
+        ]);
+
+        $this->actingAs($admin);
+
+        Livewire::test(EditSiteSetting::class, ['record' => $setting->id])
+            ->assertOk()
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->get(route('visi-misi'))
+            ->assertOk()
+            ->assertSee('Visi Misi Prodi Sipil')
+            ->assertSee('Sustainable Infrastructure Engineering')
+            ->assertSee('Target akreditasi Unggul 2028');
+
+        $this->get(route('alur-pengurusan-kerja-praktik'))
+            ->assertOk()
+            ->assertSee('Alur Pengurusan Kerja Praktik');
+
+        $this->get(route('alur-pengurusan-skripsi'))
+            ->assertOk()
+            ->assertSee('Alur Pengurusan Skripsi');
+
+        $vmtsDetail = SiteSetting::defaultVmtsDetail();
+        $vmtsDetail['indikator'][0]['indikator'] = 'Akreditasi Unggul LAM Teknik (Target Terverifikasi).';
+
+        $alur = [
+            'kerja_praktik' => config('alur_pengurusan.kerja_praktik'),
+            'skripsi' => config('alur_pengurusan.skripsi'),
+        ];
+        $alur['kerja_praktik']['ringkasan'] = 'Ringkasan SOP Kerja Praktik terbaru hasil pembaruan Admin Prodi.';
+        $alur['skripsi']['ringkasan'] = 'Ringkasan SOP Skripsi terbaru hasil pembaruan Admin Prodi.';
+
+        $setting->update([
+            'vmts_detail' => $vmtsDetail,
+            'alur_pengurusan' => $alur,
+        ]);
+
+        $this->get(route('visi-misi'))
+            ->assertOk()
+            ->assertSee('Akreditasi Unggul LAM Teknik (Target Terverifikasi).');
+
+        $this->get(route('alur-pengurusan-kerja-praktik'))
+            ->assertOk()
+            ->assertSee('Ringkasan SOP Kerja Praktik terbaru hasil pembaruan Admin Prodi.');
+
+        $this->get(route('alur-pengurusan-skripsi'))
+            ->assertOk()
+            ->assertSee('Ringkasan SOP Skripsi terbaru hasil pembaruan Admin Prodi.');
+    }
 }

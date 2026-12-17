@@ -36,6 +36,8 @@ class SiteSetting extends Model
             'administrasi_lecturers' => 'array',
             'administrasi_concentrations' => 'array',
             'administrasi_years' => 'array',
+            'vmts_detail' => 'array',
+            'alur_pengurusan' => 'array',
         ];
     }
 
@@ -405,7 +407,249 @@ class SiteSetting extends Model
             'alumni_judul' => 'Menghubungkan Lulusan di Industri Konstruksi & Pemerintahan',
             'alumni_deskripsi' => "Ikatan Alumni Teknik Sipil (IKATSI) UNSIL mewadahi jejaring lulusan Sarjana Teknik (S.T.) yang berkarier di BUMN konstruksi nasional (Wika, PT PP, Adhi Karya, Waskita, Hutama Karya), instansi pemerintah dan Kementerian PUPR, konsultan perencana maupun pengawas, perbankan, serta kontraktor mandiri.\n\nSinergi antara alumni dan Program Studi berperan aktif dalam pembekalan karier lulusan baru serta penyelarasan kompetensi akademik dengan kebutuhan industri jasa konstruksi.",
             'alumni_berita_url' => '/berita',
+            'vmts_detail' => static::defaultVmtsDetail(),
+            'alur_pengurusan' => config('alur_pengurusan', []),
         ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function defaultVmtsDetail(): array
+    {
+        return [
+            'makna_visi' => [
+                ['judul' => 'Unggul', 'deskripsi' => 'Mengarahkan program studi pada pencapaian dan pemeliharaan mutu pendidikan, penelitian, pengabdian, tata kelola, serta sumber daya manusia.'],
+                ['judul' => 'Profesional', 'deskripsi' => 'Menekankan kompetensi lulusan sesuai standar keilmuan, etika keinsinyuran, dan kebutuhan dunia kerja.'],
+                ['judul' => 'Inovatif', 'deskripsi' => 'Mendorong penelitian dan pengembangan teknologi serta solusi rekayasa sipil.'],
+                ['judul' => 'Berkarakter Technopreneur', 'deskripsi' => 'Menumbuhkan inisiatif, kepemimpinan, dan kemampuan mengembangkan inovasi menjadi produk atau jasa bernilai.'],
+                ['judul' => 'Berwawasan Kebangsaan', 'deskripsi' => 'Menjaga nilai Pancasila, UUD 1945, Bhinneka Tunggal Ika, dan NKRI dalam kehidupan akademik serta praktik profesi.'],
+                ['judul' => 'Rekayasa Infrastruktur Berkelanjutan', 'deskripsi' => 'Menegaskan kekhasan keilmuan melalui efisiensi sumber daya, kepedulian lingkungan, dan kontribusi terhadap pembangunan berkelanjutan.'],
+            ],
+            'tujuan' => [
+                ['label' => 'Lulusan Berdaya Saing', 'teks' => 'Menghasilkan lulusan Teknik Sipil yang kompeten, profesional, berintegritas, berdaya saing, dan memiliki kemampuan technopreneurship sesuai kebutuhan dunia kerja dan perkembangan teknologi.'],
+                ['label' => 'Riset & Inovasi', 'teks' => 'Mengembangkan kualitas penelitian dan inovasi rekayasa sipil yang berorientasi pada penyelesaian permasalahan infrastruktur, konstruksi, lingkungan, sumber daya air, transportasi, dan mitigasi bencana.'],
+                ['label' => 'Pengabdian Berdampak', 'teks' => 'Menghasilkan kegiatan pengabdian kepada masyarakat berbasis penerapan ilmu pengetahuan dan teknologi tepat guna untuk mendukung pembangunan infrastruktur dan pemberdayaan masyarakat.'],
+                ['label' => 'Tata Kelola Bermutu', 'teks' => 'Mewujudkan tata kelola program studi yang efektif, transparan, akuntabel, berbasis data, dan berorientasi pada peningkatan mutu berkelanjutan.'],
+                ['label' => 'Jejaring Kerja Sama', 'teks' => 'Mengembangkan jejaring kerja sama yang produktif dan berkelanjutan dengan pemerintah, industri konstruksi, asosiasi profesi, lembaga penelitian, perguruan tinggi, dan masyarakat pada tingkat lokal, nasional, maupun internasional.'],
+            ],
+            'sasaran' => [
+                [
+                    'kode' => 'Sasaran 1',
+                    'judul' => 'Peningkatan Mutu Pendidikan dan Lulusan',
+                    'ringkas' => 'Kurikulum OBE, relevansi industri, kelulusan tepat waktu, sertifikasi, dan prestasi mahasiswa.',
+                    'poin' => [
+                        'Terwujudnya kurikulum Teknik Sipil berbasis OBE yang dievaluasi secara berkala dan melibatkan pemangku kepentingan.',
+                        'Meningkatnya relevansi pembelajaran dengan kebutuhan industri konstruksi dan perkembangan teknologi rekayasa sipil.',
+                        'Meningkatnya persentase mahasiswa yang lulus tepat waktu.',
+                        'Meningkatnya persentase lulusan yang memperoleh pekerjaan, melanjutkan studi, atau berwirausaha sesuai bidang keilmuan.',
+                        'Meningkatnya kompetensi mahasiswa melalui sertifikasi keahlian, pelatihan, magang industri, dan pengalaman proyek.',
+                        'Meningkatnya prestasi akademik dan nonakademik mahasiswa pada tingkat regional, nasional, dan internasional.',
+                        'Terlaksananya pembelajaran berbasis proyek, studi kasus, laboratorium, dan praktik lapangan.',
+                    ],
+                ],
+                [
+                    'kode' => 'Sasaran 2',
+                    'judul' => 'Peningkatan Kualitas Sumber Daya Manusia',
+                    'ringkas' => 'Kualifikasi dosen, sertifikasi insinyur, publikasi bereputasi, dan kompetensi laboran/tendik.',
+                    'poin' => [
+                        'Meningkatnya kualifikasi akademik dan jabatan fungsional dosen.',
+                        'Meningkatnya jumlah dosen yang memiliki sertifikasi profesi insinyur dan sertifikasi kompetensi sesuai bidang keahlian.',
+                        'Meningkatnya produktivitas publikasi ilmiah dosen pada jurnal nasional terakreditasi dan jurnal internasional bereputasi.',
+                        'Meningkatnya keterlibatan dosen sebagai narasumber, tenaga ahli, reviewer, dan anggota asosiasi profesi.',
+                        'Meningkatnya kompetensi tenaga kependidikan dan laboran untuk mendukung layanan akademik dan praktikum.',
+                    ],
+                ],
+                [
+                    'kode' => 'Sasaran 3',
+                    'judul' => 'Peningkatan Penelitian dan Inovasi Rekayasa Sipil',
+                    'ringkas' => 'Peta jalan riset, keterlibatan mahasiswa, sitasi, prototipe, HKI, dan ketahanan wilayah Priangan Timur.',
+                    'poin' => [
+                        'Terwujudnya peta jalan penelitian Teknik Sipil yang selaras dengan arah penelitian Fakultas Teknik dan Universitas Siliwangi.',
+                        'Meningkatnya jumlah penelitian dosen yang melibatkan mahasiswa.',
+                        'Meningkatnya publikasi ilmiah dan sitasi hasil penelitian dosen serta mahasiswa.',
+                        'Meningkatnya jumlah penelitian kolaboratif dengan pemerintah, industri konstruksi, dan perguruan tinggi lain.',
+                        'Meningkatnya hasil penelitian yang menghasilkan prototipe, teknologi tepat guna, paten, hak cipta, dan produk inovasi.',
+                        'Meningkatnya penelitian yang berkontribusi terhadap pengembangan infrastruktur berkelanjutan dan ketahanan wilayah Priangan Timur.',
+                    ],
+                ],
+                [
+                    'kode' => 'Sasaran 4',
+                    'judul' => 'Peningkatan Kualitas Pengabdian kepada Masyarakat',
+                    'ringkas' => 'Penerapan teknologi tepat guna, desa binaan, kolaborasi daerah, dan luaran tereplikasi.',
+                    'poin' => [
+                        'Meningkatnya kegiatan pengabdian berbasis hasil penelitian dan kompetensi keilmuan Teknik Sipil.',
+                        'Meningkatnya penerapan teknologi tepat guna untuk mendukung pembangunan infrastruktur desa dan masyarakat.',
+                        'Meningkatnya keterlibatan mahasiswa dalam kegiatan pengabdian kepada masyarakat.',
+                        'Terbangunnya desa atau wilayah binaan melalui pendampingan teknis bidang infrastruktur.',
+                        'Meningkatnya kolaborasi pengabdian dengan pemerintah daerah, industri, dan lembaga masyarakat.',
+                        'Meningkatnya luaran pengabdian yang dapat dimanfaatkan dan direplikasi oleh masyarakat.',
+                    ],
+                ],
+                [
+                    'kode' => 'Sasaran 5',
+                    'judul' => 'Penguatan Tata Kelola dan Penjaminan Mutu',
+                    'ringkas' => 'Akreditasi Unggul 2028, siklus PPEPP, sistem informasi terintegrasi, laboratorium, dan budaya K3.',
+                    'poin' => [
+                        'Tercapainya akreditasi Program Studi Teknik Sipil dengan predikat Unggul paling lambat 2028.',
+                        'Terlaksananya sistem penjaminan mutu internal secara konsisten melalui siklus PPEPP.',
+                        'Terintegrasinya data akademik, kemahasiswaan, penelitian, pengabdian, SDM, dan kerja sama dalam sistem informasi program studi.',
+                        'Meningkatnya kualitas pelayanan akademik dan administrasi yang efektif, transparan, dan responsif.',
+                        'Meningkatnya kualitas dan pemanfaatan laboratorium, peralatan praktikum, ruang pembelajaran, dan fasilitas pendukung.',
+                        'Terwujudnya budaya akademik, integritas, keselamatan dan kesehatan kerja (K3), serta lingkungan pembelajaran yang inklusif.',
+                    ],
+                ],
+                [
+                    'kode' => 'Sasaran 6',
+                    'judul' => 'Penguatan Kerja Sama dan Daya Saing',
+                    'ringkas' => 'Kemitraan industri konstruksi, magang & kuliah praktisi, forum internasional, dan jejaring alumni.',
+                    'poin' => [
+                        'Meningkatnya kerja sama aktif dengan perusahaan konstruksi, konsultan perencana, kontraktor, pemerintah, dan asosiasi profesi.',
+                        'Meningkatnya program magang, praktik kerja lapangan, kuliah praktisi, dan pembelajaran kolaboratif dengan industri.',
+                        'Meningkatnya kerja sama penelitian dan pengabdian dengan mitra eksternal.',
+                        'Meningkatnya partisipasi dosen dan mahasiswa dalam kegiatan akademik tingkat nasional dan internasional.',
+                        'Terwujudnya jejaring alumni yang aktif dalam mendukung pengembangan kompetensi mahasiswa dan peningkatan mutu program studi.',
+                    ],
+                ],
+            ],
+            'penurunan' => [
+                ['tingkat' => 'Universitas Siliwangi', 'target' => '2030', 'arah' => 'Menjadi Perguruan Tinggi Unggul Berwawasan Kebangsaan dan Berkarakter Wirausaha pada 2030.', 'highlight' => false],
+                ['tingkat' => 'Fakultas Teknik', 'target' => '2030', 'arah' => 'Menjadi Fakultas Teknik yang unggul, inklusif, adaptif, berwawasan kebangsaan, berkarakter technopreneur, dan berdampak dalam pengembangan rekayasa dan teknologi berkelanjutan pada 2030.', 'highlight' => false],
+                ['tingkat' => 'Program Studi Teknik Sipil', 'target' => 'Target 2028', 'arah' => 'Menjadi program studi yang unggul dalam menghasilkan lulusan profesional, inovatif, berkarakter technopreneur, dan berwawasan kebangsaan melalui pengembangan rekayasa infrastruktur berkelanjutan.', 'highlight' => true],
+            ],
+            'matriks' => [
+                ['unsur' => 'Visi', 'unsil' => 'Unggul, berwawasan kebangsaan, berkarakter wirausaha', 'ft' => 'Unggul, inklusif, adaptif, technopreneur, berdampak', 'prodi' => 'Unggul, profesional, inovatif, technopreneur, infrastruktur berkelanjutan'],
+                ['unsur' => 'Misi 1', 'unsil' => 'Pendidikan berkualitas', 'ft' => 'Pendidikan teknik berbasis OBE', 'prodi' => 'Pendidikan teknik sipil berbasis OBE dan kebutuhan industri'],
+                ['unsur' => 'Misi 2', 'unsil' => 'Penelitian kolaboratif inovatif', 'ft' => 'Riset terapan dan inovasi rekayasa', 'prodi' => 'Riset dan inovasi teknologi konstruksi serta infrastruktur'],
+                ['unsur' => 'Misi 3', 'unsil' => 'Pengabdian kepada masyarakat', 'ft' => 'Pengabdian berbasis teknologi tepat guna', 'prodi' => 'Penerapan teknologi sipil untuk pembangunan infrastruktur masyarakat'],
+                ['unsur' => 'Misi 4', 'unsil' => 'Tata kelola berintegritas', 'ft' => 'Tata kelola, K3, dan Green Campus', 'prodi' => 'Tata kelola mutu, laboratorium, K3, dan keberlanjutan'],
+                ['unsur' => 'Tujuan', 'unsil' => 'Lulusan kompeten dan profesional serta tujuan tridarma dan tata kelola', 'ft' => 'Pendidikan kolaboratif, ekosistem riset, pengabdian technopreneurship, tata kelola dan lingkungan', 'prodi' => 'Lulusan kompeten, riset berdampak, pengabdian, tata kelola, dan jejaring kerja sama'],
+                ['unsur' => 'Target Waktu', 'unsil' => 'Unggul 2030', 'ft' => 'Unggul 2030', 'prodi' => 'Target akreditasi Unggul 2028'],
+            ],
+            'peta_jalan' => [
+                [
+                    'tahun' => '2026',
+                    'fase' => 'Konsolidasi dan Pemenuhan Standar',
+                    'featured' => false,
+                    'poin' => [
+                        'Evaluasi menyeluruh terhadap kondisi eksisting program studi.',
+                        'Analisis kesenjangan terhadap instrumen akreditasi LAM Teknik yang berlaku.',
+                        'Penyelarasan dan penguatan kurikulum berbasis OBE.',
+                        'Penguatan dokumen SPMI dan pelaksanaan PPEPP.',
+                        'Penyusunan peta jalan penelitian dan pengabdian.',
+                        'Pemetaan kompetensi dosen, laboratorium, mahasiswa, dan alumni.',
+                    ],
+                ],
+                [
+                    'tahun' => '2027',
+                    'fase' => 'Akselerasi dan Peningkatan Kinerja',
+                    'featured' => false,
+                    'poin' => [
+                        'Peningkatan publikasi dan penelitian kolaboratif.',
+                        'Penguatan kerja sama aktif dengan industri konstruksi.',
+                        'Peningkatan sertifikasi kompetensi mahasiswa.',
+                        'Peningkatan prestasi mahasiswa dan rekognisi dosen.',
+                        'Optimalisasi laboratorium dan fasilitas pembelajaran.',
+                        'Peningkatan luaran penelitian dan pengabdian.',
+                        'Penyusunan serta validasi bukti kinerja akreditasi.',
+                    ],
+                ],
+                [
+                    'tahun' => '2028',
+                    'fase' => 'Pencapaian Akreditasi Unggul',
+                    'featured' => true,
+                    'poin' => [
+                        'Pemenuhan seluruh persyaratan akreditasi.',
+                        'Penguatan bukti implementasi dan dampak tridarma.',
+                        'Evaluasi ketercapaian indikator kinerja program studi.',
+                        'Pengajuan dan pencapaian akreditasi Unggul.',
+                        'Penguatan sistem keberlanjutan mutu program studi.',
+                    ],
+                ],
+                [
+                    'tahun' => '2029–2030',
+                    'fase' => 'Pemantapan Keunggulan',
+                    'featured' => false,
+                    'poin' => [
+                        'Mempertahankan predikat Unggul.',
+                        'Meningkatkan rekognisi nasional dan internasional.',
+                        'Memperluas kolaborasi penelitian dan pendidikan.',
+                        'Meningkatkan hilirisasi inovasi rekayasa sipil.',
+                        'Memperkuat reputasi program studi dalam pengembangan infrastruktur berkelanjutan.',
+                    ],
+                ],
+            ],
+            'indikator' => [
+                ['bidang' => 'Akreditasi', 'indikator' => 'Akreditasi Unggul LAM Teknik.'],
+                ['bidang' => 'Kurikulum', 'indikator' => 'Implementasi OBE dan evaluasi CPL secara berkala.'],
+                ['bidang' => 'Lulusan', 'indikator' => 'Peningkatan kelulusan tepat waktu dan relevansi pekerjaan lulusan.'],
+                ['bidang' => 'SDM', 'indikator' => 'Peningkatan kualifikasi, jabatan fungsional, dan sertifikasi dosen.'],
+                ['bidang' => 'Penelitian', 'indikator' => 'Peningkatan publikasi bereputasi dan penelitian kolaboratif.'],
+                ['bidang' => 'Pengabdian', 'indikator' => 'Peningkatan penerapan hasil penelitian bagi masyarakat.'],
+                ['bidang' => 'Mahasiswa', 'indikator' => 'Peningkatan prestasi, sertifikasi, dan keterlibatan dalam riset.'],
+                ['bidang' => 'Kerja Sama', 'indikator' => 'Peningkatan kerja sama aktif dan berdampak dengan industri.'],
+                ['bidang' => 'Laboratorium', 'indikator' => 'Peningkatan standar, kelayakan, dan utilisasi laboratorium.'],
+                ['bidang' => 'Tata Kelola', 'indikator' => 'Implementasi PPEPP dan pengelolaan data berbasis sistem informasi.'],
+            ],
+            'kekhasan' => [
+                ['judul' => 'Sustainable Infrastructure Engineering', 'peran' => 'Payung Keunggulan', 'deskripsi' => 'Infrastruktur berkelanjutan, material ramah lingkungan, konstruksi hijau, dan efisiensi sumber daya.', 'ikon' => 'fa-solid fa-leaf'],
+                ['judul' => 'Resilient Infrastructure Engineering', 'peran' => 'Fokus Riset & Pembelajaran', 'deskripsi' => 'Ketahanan infrastruktur terhadap bencana, banjir, perubahan iklim, dan risiko kegagalan struktur.', 'ikon' => 'fa-solid fa-shield-halved'],
+                ['judul' => 'Digital Construction and Engineering', 'peran' => 'Fokus Riset & Pembelajaran', 'deskripsi' => 'BIM, digitalisasi konstruksi, manajemen proyek, kecerdasan artifisial, dan teknologi rekayasa.', 'ikon' => 'fa-solid fa-cubes'],
+            ],
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function resolvedVmtsDetail(): array
+    {
+        $defaults = static::defaultVmtsDetail();
+        $stored = is_array($this->getAttribute('vmts_detail')) ? $this->getAttribute('vmts_detail') : [];
+        $result = [];
+
+        foreach ($defaults as $key => $defaultItems) {
+            $items = is_array($stored[$key] ?? null) && $stored[$key] !== [] ? array_values($stored[$key]) : $defaultItems;
+            if (in_array($key, ['sasaran', 'peta_jalan'], true)) {
+                $items = array_map(static function (mixed $entry): array {
+                    if (! is_array($entry)) {
+                        return [];
+                    }
+                    $poin = $entry['poin'] ?? [];
+                    if (is_string($poin)) {
+                        $poin = preg_split('/\r?\n/', $poin) ?: [];
+                    }
+                    $entry['poin'] = is_array($poin)
+                        ? array_values(array_filter(array_map(static fn (mixed $v): string => trim((string) $v), $poin)))
+                        : [];
+
+                    return $entry;
+                }, $items);
+            }
+            $result[$key] = $items;
+        }
+
+        return $result;
+    }
+
+    /**
+     * @return array<string, mixed>|null
+     */
+    public function resolvedAlurPengurusan(string $workflowKey): ?array
+    {
+        $default = config("alur_pengurusan.{$workflowKey}");
+        $storedAll = is_array($this->getAttribute('alur_pengurusan')) ? $this->getAttribute('alur_pengurusan') : [];
+        $stored = $storedAll[$workflowKey] ?? null;
+
+        if (! is_array($stored) || empty($stored['sections'])) {
+            return is_array($default) ? $default : null;
+        }
+
+        $merged = array_merge(is_array($default) ? $default : [], $stored);
+        $sections = collect($stored['sections'] ?? [])->values();
+        $merged['total_tahap'] = $sections->sum(static fn (mixed $sec): int => is_array($sec) ? count($sec['steps'] ?? []) : 0);
+
+        return $merged;
     }
 
     public function instagramUrl(): string

@@ -27,7 +27,7 @@ class KknActivityResource extends Resource
 
     protected static string | UnitEnum | null $navigationGroup = 'Mahasiswa dan Alumni';
 
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 4;
 
     protected static string | BackedEnum | null $navigationIcon = Heroicon::OutlinedGlobeAlt;
 
