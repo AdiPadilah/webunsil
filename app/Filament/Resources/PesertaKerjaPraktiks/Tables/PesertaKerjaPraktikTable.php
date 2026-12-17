@@ -38,9 +38,14 @@ class PesertaKerjaPraktikTable
                     ->label('Dosen Wali')
                     ->searchable()
                     ->toggleable(),
-                TextColumn::make('dosen_pembimbing')
-                    ->label('Dosen Pembimbing Lapangan')
+                TextColumn::make('dosen_penguji')
+                    ->label('Dosen Penguji')
                     ->searchable(),
+                TextColumn::make('dosen_pembimbing_lapangan')
+                    ->label('Dosen Pembimbing Lapangan')
+                    ->placeholder('—')
+                    ->searchable()
+                    ->toggleable(),
                 TextColumn::make('waktu_pelaksanaan')
                     ->label('Waktu Pelaksanaan')
                     ->searchable(),

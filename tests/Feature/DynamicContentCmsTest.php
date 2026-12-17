@@ -349,6 +349,7 @@ class DynamicContentCmsTest extends TestCase
                 'Angkatan',
                 'Nama Perusahaan',
                 'Dosen Wali',
+                'Dosen Penguji',
                 'Dosen Pembimbing Lapangan',
                 'Waktu Pelaksanaan',
                 'Status',
@@ -1797,7 +1798,8 @@ class DynamicContentCmsTest extends TestCase
             'angkatan' => '2022',
             'nama_perusahaan' => 'PT Draft Konstruksi',
             'dosen_wali' => 'Sri Wanto, S.T., M.T.',
-            'dosen_pembimbing' => 'Ir. M. Ridha Al Mustafa, S.T., M.T.',
+            'dosen_penguji' => 'Ir. M. Ridha Al Mustafa, S.T., M.T.',
+            'dosen_pembimbing_lapangan' => 'Budi Santoso, S.T.',
             'waktu_pelaksanaan' => 'Juli – Agustus 2026',
             'status' => 'Terjadwal',
             'is_published' => false,
@@ -1810,7 +1812,8 @@ class DynamicContentCmsTest extends TestCase
                 'angkatan' => '2022',
                 'nama_perusahaan' => 'PT Wijaya Karya (Persero) Tbk',
                 'dosen_wali' => 'Sri Wanto, S.T., M.T.',
-                'dosen_pembimbing' => 'Shanti Astri Noviani, S.Pd., M.T.',
+                'dosen_penguji' => 'Shanti Astri Noviani, S.Pd., M.T.',
+                'dosen_pembimbing_lapangan' => 'Ir. Hendra Wijaya',
                 'waktu_pelaksanaan' => '1 Juli – 31 Agustus 2026',
                 'status' => 'Berlangsung',
                 'is_published' => true,
@@ -1829,6 +1832,7 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('PT Wijaya Karya (Persero) Tbk')
             ->assertSee('Sri Wanto, S.T., M.T.')
             ->assertSee('Shanti Astri Noviani, S.Pd., M.T.')
+            ->assertSee('Ir. Hendra Wijaya')
             ->assertSee('1 Juli – 31 Agustus 2026')
             ->assertSee('Berlangsung')
             ->assertDontSee('Mahasiswa Draft KP');
@@ -1840,8 +1844,11 @@ class DynamicContentCmsTest extends TestCase
             ->get('/administrasi?tab=kp')
             ->assertOk()
             ->assertSee('Daftar Kerja Praktik')
+            ->assertSee('kpDosenPenguji', false)
+            ->assertSee('kpDosenPembimbingLapangan', false)
             ->assertSee('Rizky Pratama Putra')
             ->assertSee('2022')
+            ->assertSee('Ir. Hendra Wijaya')
             ->assertSee('Berlangsung')
             ->assertDontSee('Mahasiswa Draft KP');
 
@@ -3586,7 +3593,7 @@ class DynamicContentCmsTest extends TestCase
             'angkatan' => '2022',
             'perusahaan' => 'PT Uji Konstruksi',
             'dosen_wali' => 'Dosen A',
-            'dosen_pembimbing' => 'Dosen B',
+            'dosen_penguji' => 'Dosen B',
             'waktu' => 'Juli - Agustus 2026',
         ])->assertForbidden();
 
@@ -3611,7 +3618,7 @@ class DynamicContentCmsTest extends TestCase
                 'angkatan' => '2022',
                 'perusahaan' => 'PT Uji Konstruksi',
                 'dosen_wali' => 'Dosen A',
-                'dosen_pembimbing' => 'Dosen B',
+                'dosen_penguji' => 'Dosen B',
                 'waktu' => 'Juli - Agustus 2026',
             ])
             ->assertForbidden();
@@ -4032,10 +4039,14 @@ class DynamicContentCmsTest extends TestCase
             'angkatan' => '2022',
             'perusahaan' => 'PT Hutama Karya Infrastruktur',
             'dosen_wali' => 'Sri Wanto, S.T., M.T.',
-            'dosen_pembimbing' => 'Ir. M. Ridha Al Mustafa, S.T., M.T.',
+            'dosen_penguji' => 'Ir. M. Ridha Al Mustafa, S.T., M.T.',
+            'dosen_pembimbing_lapangan' => 'Agus Setiawan, S.T.',
             'waktu' => 'Agustus - Oktober 2026',
             'status' => 'Berlangsung',
-        ])->assertOk()->assertJsonPath('participant.npm', '227011077');
+        ])->assertOk()
+            ->assertJsonPath('participant.npm', '227011077')
+            ->assertJsonPath('participant.dosen_penguji', 'Ir. M. Ridha Al Mustafa, S.T., M.T.')
+            ->assertJsonPath('participant.dosen_pembimbing_lapangan', 'Agus Setiawan, S.T.');
 
         $kpId = (int) $kpResponse->json('participant.id');
         $kpRecord = PesertaKerjaPraktik::findOrFail($kpId);
@@ -4047,16 +4058,20 @@ class DynamicContentCmsTest extends TestCase
             'angkatan' => '2022',
             'perusahaan' => 'PT PP (Persero) Tbk',
             'dosen_wali' => 'Sri Wanto, S.T., M.T.',
-            'dosen_pembimbing' => 'Ir. M. Ridha Al Mustafa, S.T., M.T.',
+            'dosen_penguji' => 'Ir. M. Ridha Al Mustafa, S.T., M.T.',
+            'dosen_pembimbing_lapangan' => 'Ir. Ahmad Fauzi',
             'waktu' => 'Agustus - Oktober 2026',
             'status' => 'Selesai',
-        ])->assertOk()->assertJsonPath('participant.status', 'Selesai');
+        ])->assertOk()
+            ->assertJsonPath('participant.status', 'Selesai')
+            ->assertJsonPath('participant.dosen_pembimbing_lapangan', 'Ir. Ahmad Fauzi');
 
         $this->get('/administrasi?tab=kp')
             ->assertOk()
             ->assertSee('Daftar Kerja Praktik')
             ->assertSee('Nadia Putri Pratama')
-            ->assertSee('PT PP (Persero) Tbk');
+            ->assertSee('PT PP (Persero) Tbk')
+            ->assertSee('Ir. Ahmad Fauzi');
 
         Livewire::test(ListPesertaKerjaPraktiks::class)
             ->assertOk()

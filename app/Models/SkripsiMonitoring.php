@@ -250,7 +250,7 @@ class SkripsiMonitoring extends Model
                     ->where('penandatangan_nama', $oldName)
                     ->update(['penandatangan_nama' => $newName]);
 
-                foreach (['dosen_wali', 'dosen_pembimbing'] as $kpColumn) {
+                foreach (['dosen_wali', 'dosen_penguji'] as $kpColumn) {
                     PesertaKerjaPraktik::query()->where($kpColumn, $oldName)->update([$kpColumn => $newName]);
                 }
             }

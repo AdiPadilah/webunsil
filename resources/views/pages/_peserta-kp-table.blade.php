@@ -53,6 +53,7 @@
                             <th scope="col" class="p-4 text-center whitespace-nowrap">Angkatan</th>
                             <th scope="col" class="p-4">Nama Perusahaan</th>
                             <th scope="col" class="p-4">Dosen Wali</th>
+                            <th scope="col" class="p-4">Dosen Penguji</th>
                             <th scope="col" class="p-4">Dosen Pembimbing Lapangan</th>
                             <th scope="col" class="p-4 whitespace-nowrap">Waktu Pelaksanaan</th>
                             <th scope="col" class="p-4 text-center whitespace-nowrap">Status</th>
@@ -67,7 +68,8 @@
                                     $peserta->angkatan,
                                     $peserta->nama_perusahaan,
                                     $peserta->dosen_wali,
-                                    $peserta->dosen_pembimbing,
+                                    $peserta->dosen_penguji,
+                                    $peserta->dosen_pembimbing_lapangan,
                                     $peserta->waktu_pelaksanaan,
                                     $peserta->status,
                                 ])) }}">
@@ -77,7 +79,8 @@
                                 <td class="p-4 text-center font-medium text-slate-700 whitespace-nowrap tabular-nums">{{ $peserta->angkatan }}</td>
                                 <td class="p-4 font-medium text-slate-800">{{ $peserta->nama_perusahaan }}</td>
                                 <td class="p-4 text-slate-700">{{ $peserta->dosen_wali }}</td>
-                                <td class="p-4 text-slate-700">{{ $peserta->dosen_pembimbing }}</td>
+                                <td class="p-4 text-slate-700">{{ $peserta->dosen_penguji }}</td>
+                                <td class="p-4 text-slate-700">{{ $peserta->dosen_pembimbing_lapangan ?: '—' }}</td>
                                 <td class="p-4 whitespace-nowrap">
                                     <span class="inline-block px-2.5 py-1 rounded-md text-xs font-medium bg-blue-50 text-[#0B2A4A] border border-blue-200/70">
                                         {{ $peserta->waktu_pelaksanaan }}
@@ -91,7 +94,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="9" class="p-10 text-center text-slate-500">
+                                <td colspan="10" class="p-10 text-center text-slate-500">
                                     <i class="fa-solid fa-clipboard-list text-2xl text-slate-300 mb-2 block" aria-hidden="true"></i>
                                     Belum ada data peserta Kerja Praktik yang ditampilkan saat ini.
                                 </td>
@@ -99,7 +102,7 @@
                         @endforelse
                         @if ($totalPeserta > 0)
                             <tr id="kpNoMatchRow" class="hidden">
-                                <td colspan="9" class="p-8 text-center text-slate-500">
+                                <td colspan="10" class="p-8 text-center text-slate-500">
                                     <p class="text-sm font-medium text-slate-600">Tidak ada data peserta yang cocok dengan kata kunci tersebut.</p>
                                     <button type="button"
                                             onclick="document.getElementById('kpSearchInput').value=''; filterKpRows();"

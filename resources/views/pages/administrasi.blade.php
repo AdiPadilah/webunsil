@@ -794,10 +794,14 @@
                             <select id="kpDosenWali" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white focus:border-[#0070BA] outline-none"></select>
                         </div>
                         <div>
-                            <label for="kpDosenPembimbing" class="block text-xs font-semibold text-slate-600 mb-1">Dosen Pembimbing Lapangan *</label>
-                            <select id="kpDosenPembimbing" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white focus:border-[#0070BA] outline-none"></select>
+                            <label for="kpDosenPenguji" class="block text-xs font-semibold text-slate-600 mb-1">Dosen Penguji *</label>
+                            <select id="kpDosenPenguji" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white focus:border-[#0070BA] outline-none"></select>
                         </div>
-                        <div class="sm:col-span-2 lg:col-span-4">
+                        <div class="sm:col-span-2">
+                            <label for="kpDosenPembimbingLapangan" class="block text-xs font-semibold text-slate-600 mb-1">Dosen Pembimbing Lapangan</label>
+                            <input id="kpDosenPembimbingLapangan" placeholder="Ketik manual nama pembimbing lapangan" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-[#0070BA] outline-none">
+                        </div>
+                        <div class="sm:col-span-2">
                             <label for="kpWaktu" class="block text-xs font-semibold text-slate-600 mb-1">Waktu Pelaksanaan *</label>
                             <input id="kpWaktu" placeholder="Contoh: 1 Juli – 31 Agustus 2026" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-[#0070BA] outline-none">
                         </div>
@@ -839,6 +843,7 @@
                                     <th>Angkatan</th>
                                     <th>Nama Perusahaan</th>
                                     <th>Dosen Wali</th>
+                                    <th>Dosen Penguji</th>
                                     <th>Dosen Pembimbing Lapangan</th>
                                     <th>Waktu Pelaksanaan</th>
                                     <th>Status</th>
@@ -1355,7 +1360,7 @@
                     el.value = cur;
                 }
                 const kpAngkatanOptions = [...new Set(db.kpParticipants.map((x) => String(x.angkatan || '').trim()).filter(Boolean))].sort((a, b) => b.localeCompare(a, 'id', { numeric: true }));
-                ['kpDosenWali', 'kpDosenPembimbing'].forEach((id) => {
+                ['kpDosenWali', 'kpDosenPenguji'].forEach((id) => {
                     const el = document.getElementById(id);
                     if (!el) return;
                     const cur = el.value;
@@ -2449,7 +2454,7 @@
             }
 
             function clearKpForm() {
-                ['kpEditId', 'kpNama', 'kpNpm', 'kpAngkatan', 'kpPerusahaan', 'kpDosenWali', 'kpDosenPembimbing', 'kpWaktu'].forEach((id) => {
+                ['kpEditId', 'kpNama', 'kpNpm', 'kpAngkatan', 'kpPerusahaan', 'kpDosenWali', 'kpDosenPenguji', 'kpDosenPembimbingLapangan', 'kpWaktu'].forEach((id) => {
                     const el = document.getElementById(id);
                     if (el) el.value = '';
                 });
@@ -2466,9 +2471,10 @@
                 const angkatan = val('kpAngkatan');
                 const perusahaan = val('kpPerusahaan');
                 const dosenWali = val('kpDosenWali');
-                const dosenPembimbing = val('kpDosenPembimbing');
+                const dosenPenguji = val('kpDosenPenguji');
+                const dosenPembimbingLapangan = val('kpDosenPembimbingLapangan');
                 const waktu = val('kpWaktu');
-                if (!nama || !npm || !angkatan || !perusahaan || !dosenWali || !dosenPembimbing || !waktu) {
+                if (!nama || !npm || !angkatan || !perusahaan || !dosenWali || !dosenPenguji || !waktu) {
                     alert('Lengkapi seluruh kolom bertanda * pada data Kerja Praktik.');
                     return;
                 }
@@ -2479,7 +2485,8 @@
                     angkatan,
                     perusahaan,
                     dosen_wali: dosenWali,
-                    dosen_pembimbing: dosenPembimbing,
+                    dosen_penguji: dosenPenguji,
+                    dosen_pembimbing_lapangan: dosenPembimbingLapangan,
                     waktu,
                     status: val('kpStatus') || 'Terjadwal',
                 };
@@ -2505,7 +2512,8 @@
                 document.getElementById('kpAngkatan').value = x.angkatan || '';
                 document.getElementById('kpPerusahaan').value = x.perusahaan || '';
                 document.getElementById('kpDosenWali').value = x.dosen_wali || '';
-                document.getElementById('kpDosenPembimbing').value = x.dosen_pembimbing || '';
+                document.getElementById('kpDosenPenguji').value = x.dosen_penguji || '';
+                document.getElementById('kpDosenPembimbingLapangan').value = x.dosen_pembimbing_lapangan || '';
                 document.getElementById('kpWaktu').value = x.waktu || '';
                 document.getElementById('kpStatus').value = x.status || 'Terjadwal';
                 document.getElementById('kpFormTitle').textContent = 'Edit Peserta Kerja Praktik';
@@ -2531,7 +2539,7 @@
                 const fs = val('kpFilterStatus');
                 const fa = val('kpFilterAngkatan');
                 return db.kpParticipants.filter((x) =>
-                    (!q || [x.nama, x.npm, x.perusahaan, x.dosen_wali, x.dosen_pembimbing, x.waktu].join(' ').toLowerCase().includes(q))
+                    (!q || [x.nama, x.npm, x.perusahaan, x.dosen_wali, x.dosen_penguji, x.dosen_pembimbing_lapangan, x.waktu].join(' ').toLowerCase().includes(q))
                     && (!fs || x.status === fs)
                     && (!fa || String(x.angkatan || '') === fa)
                 );
@@ -2557,7 +2565,8 @@
                         <td>${esc(x.angkatan || '—')}</td>
                         <td>${esc(x.perusahaan || '—')}</td>
                         <td>${esc(x.dosen_wali || '—')}</td>
-                        <td>${esc(x.dosen_pembimbing || '—')}</td>
+                        <td>${esc(x.dosen_penguji || '—')}</td>
+                        <td>${esc(x.dosen_pembimbing_lapangan || '—')}</td>
                         <td>${esc(x.waktu || '—')}</td>
                         <td><span class="adm-status ${statusBadge(x.status)}">${esc(x.status)}</span></td>
                         <td class="whitespace-nowrap">
@@ -2566,7 +2575,7 @@
                                 : `<span class="text-[11px] text-slate-400">Admin only</span>`}
                         </td>
                     </tr>
-                `).join('') || '<tr><td colspan="10" class="text-center py-6 text-slate-500">Belum ada data peserta Kerja Praktik.</td></tr>';
+                `).join('') || '<tr><td colspan="11" class="text-center py-6 text-slate-500">Belum ada data peserta Kerja Praktik.</td></tr>';
             }
 
             function renderAll() {
@@ -2605,8 +2614,8 @@
                 if (el) el.addEventListener(id === 'kpSearch' ? 'input' : 'change', renderKpParticipants);
             });
             document.getElementById('kpExportCsv')?.addEventListener('click', () => {
-                const labels = ['No.', 'Nama Mahasiswa', 'NPM', 'Angkatan', 'Nama Perusahaan', 'Dosen Wali', 'Dosen Pembimbing Lapangan', 'Waktu Pelaksanaan', 'Status'];
-                const rows = filteredKpParticipants().map((x, i) => [i + 1, x.nama, x.npm, x.angkatan, x.perusahaan, x.dosen_wali, x.dosen_pembimbing, x.waktu, x.status]);
+                const labels = ['No.', 'Nama Mahasiswa', 'NPM', 'Angkatan', 'Nama Perusahaan', 'Dosen Wali', 'Dosen Penguji', 'Dosen Pembimbing Lapangan', 'Waktu Pelaksanaan', 'Status'];
+                const rows = filteredKpParticipants().map((x, i) => [i + 1, x.nama, x.npm, x.angkatan, x.perusahaan, x.dosen_wali, x.dosen_penguji, x.dosen_pembimbing_lapangan, x.waktu, x.status]);
                 const csv = [labels, ...rows].map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\r\n');
                 download('Daftar_Kerja_Praktik_UNSIL.csv', `\ufeff${csv}`, 'text/csv;charset=utf-8');
             });
@@ -2711,7 +2720,7 @@
                                 : s.penerima_dosen,
                         }));
                     }
-                    syncActiveSelectionsAfterReferensi(renames, ['p1', 'p2', 'u1', 'u2', 'extraPengujiUtama', 'extraPenguji', 'kpDosenWali', 'kpDosenPembimbing']);
+                    syncActiveSelectionsAfterReferensi(renames, ['p1', 'p2', 'u1', 'u2', 'extraPengujiUtama', 'extraPenguji', 'kpDosenWali', 'kpDosenPenguji']);
                     renderAll();
                     if (document.querySelector('#letterPreview .letter-page')) generateLetters(null, null, true);
                     if (document.querySelector('#generalLetterPreview .letter-page')) generateGeneralLetterPreview(true);

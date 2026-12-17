@@ -221,7 +221,8 @@ class AdministrasiController extends Controller
             'angkatan' => ['required', 'string', 'max:20'],
             'perusahaan' => ['required', 'string', 'max:255'],
             'dosen_wali' => ['required', 'string', 'max:255'],
-            'dosen_pembimbing' => ['required', 'string', 'max:255'],
+            'dosen_penguji' => ['required', 'string', 'max:255'],
+            'dosen_pembimbing_lapangan' => ['nullable', 'string', 'max:255'],
             'waktu' => ['required', 'string', 'max:255'],
             'status' => ['nullable', 'string', 'max:50'],
         ]);
@@ -232,7 +233,10 @@ class AdministrasiController extends Controller
             'angkatan' => trim($data['angkatan']),
             'nama_perusahaan' => trim($data['perusahaan']),
             'dosen_wali' => trim($data['dosen_wali']),
-            'dosen_pembimbing' => trim($data['dosen_pembimbing']),
+            'dosen_penguji' => trim($data['dosen_penguji']),
+            'dosen_pembimbing_lapangan' => filled($data['dosen_pembimbing_lapangan'] ?? null)
+                ? trim((string) $data['dosen_pembimbing_lapangan'])
+                : null,
             'waktu_pelaksanaan' => trim($data['waktu']),
             'status' => filled($data['status'] ?? null) ? trim((string) $data['status']) : 'Terjadwal',
             'is_published' => true,

@@ -51,10 +51,14 @@ class PesertaKerjaPraktikForm
                         ->datalist($lecturerSuggestions)
                         ->required()
                         ->maxLength(255),
-                    TextInput::make('dosen_pembimbing')
-                        ->label('Dosen Pembimbing Lapangan')
+                    TextInput::make('dosen_penguji')
+                        ->label('Dosen Penguji')
                         ->datalist($lecturerSuggestions)
                         ->required()
+                        ->maxLength(255),
+                    TextInput::make('dosen_pembimbing_lapangan')
+                        ->label('Dosen Pembimbing Lapangan')
+                        ->placeholder('Ketik manual nama pembimbing lapangan')
                         ->maxLength(255),
                     TextInput::make('waktu_pelaksanaan')
                         ->label('Waktu Pelaksanaan')
