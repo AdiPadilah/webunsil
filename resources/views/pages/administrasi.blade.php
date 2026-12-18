@@ -276,7 +276,7 @@
         .no-print {
             display: none !important;
         }
-        body[data-print-target="academic"] #suratumum {
+        body[data-print-target="academic"] #generalPreviewCard {
             display: none !important;
         }
         body[data-print-target="general"] #surat {
@@ -384,9 +384,6 @@
                 </button>
                 <button type="button" class="adm-nav-btn px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-[#0B2A4A] text-xs sm:text-sm font-bold shadow-xs hover:border-[#0070BA] transition" data-module="prodi">
                     <i class="fa-solid fa-file-lines mr-1.5"></i> Surat Prodi Teknik Sipil
-                </button>
-                <button type="button" class="adm-nav-btn px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-[#0B2A4A] text-xs sm:text-sm font-bold shadow-xs hover:border-[#0070BA] transition" data-module="invite">
-                    <i class="fa-solid fa-envelope-open-text mr-1.5"></i> Surat Undangan
                 </button>
                 <a href="{{ route('administrasi.surat') }}" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-[#0B2A4A] text-xs sm:text-sm font-bold shadow-xs hover:border-[#0070BA] transition inline-flex items-center">
                     <i class="fa-solid fa-folder-open mr-1.5 text-[#0070BA]"></i> Arsip Surat
@@ -856,157 +853,20 @@
                 </div>
             </section>
 
-            {{-- 5. Surat Undangan Seminar & Sidang --}}
-            <section id="surat" class="hidden space-y-4">
-                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4 no-print">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div>
-                            <h2 class="text-base font-bold text-[#0B2A4A] font-heading">Generator Surat Undangan Seminar dan Sidang</h2>
-                            <p class="text-xs text-slate-500 mt-0.5">Pilih mahasiswa untuk mengambil majelis pembimbing dan penguji dari data monitoring. Format bawaan menghasilkan 1 surat kolektif resmi UNSIL.</p>
-                        </div>
-                        @if ($canManageDb)
-                            <div class="w-full sm:w-72">
-                                <select id="inviteArchiveSelect" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-slate-50 outline-none">
-                                    <option value="">Muat dari Arsip Surat Undangan...</option>
-                                </select>
-                            </div>
-                        @endif
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                        <div class="sm:col-span-2">
-                            <label for="letterStudent" class="block text-xs font-semibold text-slate-600 mb-1">Mahasiswa *</label>
-                            <select id="letterStudent" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white outline-none"></select>
-                        </div>
-                        <div>
-                            <label for="letterType" class="block text-xs font-semibold text-slate-600 mb-1">Jenis kegiatan *</label>
-                            <select id="letterType" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white outline-none">
-                                <option value="Ujian Proposal Penelitian">Ujian Proposal Penelitian</option>
-                                <option value="Ujian Hasil Penelitian">Ujian Hasil Penelitian</option>
-                                <option value="Ujian Sidang Skripsi">Ujian Sidang Skripsi</option>
-                                <option value="Seminar Proposal">Seminar Proposal</option>
-                                <option value="Seminar Hasil">Seminar Hasil</option>
-                                <option value="Sidang Akhir">Sidang Akhir</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label for="letterNumber" class="block text-xs font-semibold text-slate-600 mb-1">Nomor surat</label>
-                            <input id="letterNumber" placeholder="289/UN.58.13.02/UN/2026" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
-                        </div>
-                        <div>
-                            <label for="letterAttachment" class="block text-xs font-semibold text-slate-600 mb-1">Lampiran</label>
-                            <input id="letterAttachment" value="-" placeholder="-" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
-                        </div>
-                        <div>
-                            <label for="letterDate" class="block text-xs font-semibold text-slate-600 mb-1">Hari/Tanggal kegiatan *</label>
-                            <input id="letterDate" type="date" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
-                        </div>
-                        <div>
-                            <label for="letterTime" class="block text-xs font-semibold text-slate-600 mb-1">Waktu *</label>
-                            <input id="letterTime" placeholder="09:00 WIB" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
-                        </div>
-                        <div>
-                            <label for="letterPlace" class="block text-xs font-semibold text-slate-600 mb-1">Tempat *</label>
-                            <input id="letterPlace" placeholder="Ruang Seminar FT3-1E" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
-                        </div>
-                        <div>
-                            <label for="letterIssueDate" class="block text-xs font-semibold text-slate-600 mb-1">Tanggal surat</label>
-                            <input id="letterIssueDate" type="date" value="{{ now()->format('Y-m-d') }}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
-                        </div>
-                        <div>
-                            <label for="letterIssuePlace" class="block text-xs font-semibold text-slate-600 mb-1">Lokasi penerbitan surat</label>
-                            <input id="letterIssuePlace" value="Tasikmalaya" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
-                        </div>
-                        <div class="sm:col-span-2">
-                            <label for="letterHeaderAddress" class="block text-xs font-semibold text-slate-600 mb-1">Alamat/kontak resmi pada kop surat (opsional)</label>
-                            <input id="letterHeaderAddress" placeholder="Isi alamat, telepon, email, atau website resmi fakultas" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
-                        </div>
-                        <div>
-                            <label for="letterSigner" class="block text-xs font-semibold text-slate-600 mb-1">Nama penandatangan</label>
-                            <input id="letterSigner" value="{{ $defaultSigner }}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
-                        </div>
-                        <div>
-                            <label for="letterNip" class="block text-xs font-semibold text-slate-600 mb-1">NIP penandatangan</label>
-                            <input id="letterNip" value="198008032015041003" placeholder="NIP Ketua Program Studi" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
-                        </div>
-                        <div>
-                            <label for="letterPosition" class="block text-xs font-semibold text-slate-600 mb-1">Jabatan penandatangan</label>
-                            <input id="letterPosition" value="Ketua Program Studi Teknik Sipil" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
-                        </div>
-                        <div>
-                            <label for="letterOutputMode" class="block text-xs font-semibold text-slate-600 mb-1">Format undangan</label>
-                            <select id="letterOutputMode" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white outline-none">
-                                <option value="collective">Kolektif Majelis (Format Resmi UNSIL)</option>
-                                <option value="individual">Terpisah per Dosen</option>
-                            </select>
-                        </div>
-                        <div class="sm:col-span-2 lg:col-span-4">
-                            <label for="letterNotes" class="block text-xs font-semibold text-slate-600 mb-1">Catatan tambahan (opsional)</label>
-                            <textarea id="letterNotes" rows="2" placeholder="Contoh: Dimohon hadir 15 menit sebelum kegiatan dimulai." class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none"></textarea>
-                        </div>
-                    </div>
-
-                    <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <div class="flex flex-wrap items-center gap-1.5" id="letterRoleFilter">
-                                <span class="text-[11px] font-bold text-[#0B2A4A] uppercase tracking-wider mr-1">Filter Yth.:</span>
-                                <button type="button" data-role-filter="all" class="px-2.5 py-1 rounded-lg bg-[#0B2A4A] text-white text-[11px] font-bold transition">Semua Majelis</button>
-                                <button type="button" data-role-filter="penguji" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-[#0B2A4A] text-[11px] font-bold transition">Penguji Saja</button>
-                                <button type="button" data-role-filter="penguji_utama" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-[#0B2A4A] text-[11px] font-bold transition">Penguji Utama</button>
-                                <button type="button" data-role-filter="pembimbing" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-[#0B2A4A] text-[11px] font-bold transition">Pembimbing Saja</button>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <input id="letterRecipientSearch" autocomplete="off" placeholder="Filter nama dosen..." class="w-full sm:w-48 px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white outline-none">
-                                <button type="button" id="loadRecipients" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-[11px] font-bold text-[#0B2A4A] whitespace-nowrap transition">Muat Ulang</button>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <div>
-                                <label for="extraPengujiUtama" class="block text-[11px] font-semibold text-slate-600 mb-1">Filter / Pilih Penguji Utama (Yth.)</label>
-                                <select id="extraPengujiUtama" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white outline-none"></select>
-                            </div>
-                            <div>
-                                <label for="extraPenguji" class="block text-[11px] font-semibold text-slate-600 mb-1">Filter / Pilih Penguji Pendamping (Yth.)</label>
-                                <select id="extraPenguji" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white outline-none"></select>
-                            </div>
-                        </div>
-
-                        <div>
-                            <h3 class="text-xs font-bold text-[#0B2A4A] uppercase tracking-wider mb-2">Pilih dosen penerima undangan (Yth.)</h3>
-                            <div id="letterRecipients" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
-                                <p class="text-slate-500">Pilih mahasiswa terlebih dahulu.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-wrap gap-2">
-                        <button type="button" id="generateLetters" class="px-4 py-2 rounded-xl bg-[#0B2A4A] hover:bg-[#0070BA] text-white text-xs font-bold transition">Buat Surat Undangan</button>
-                        <button type="button" id="printLetters" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-[#0B2A4A] text-xs font-bold transition">Cetak / Simpan PDF</button>
-                        <button type="button" id="downloadLettersDocx" class="px-4 py-2 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-[#0B2A4A] text-xs font-bold transition inline-flex items-center gap-1.5"><i class="fa-solid fa-file-word text-[#0070BA]"></i>Unduh Word (.docx)</button>
-                    </div>
-                    <p class="text-xs text-slate-500">Draft pratinjau tidak disimpan ke Arsip Surat. Data otomatis tercatat ke Panel Admin saat Anda klik Cetak / Simpan PDF atau Unduh Word (.docx).</p>
-                </div>
-
-                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs print-panel">
-                    <h2 class="text-base font-bold text-[#0B2A4A] font-heading mb-4 no-print">Pratinjau Surat</h2>
-                    <div id="letterPreview" class="letter-preview-desk"><p class="text-xs text-slate-500 text-center py-6">Surat yang dibuat akan tampil di sini dalam format A4 resmi UNSIL.</p></div>
-                </div>
-            </section>
-
-            {{-- 6. Generator Surat Prodi Teknik Sipil (Surat Umum) --}}
+            {{-- 5. Surat Prodi Teknik Sipil (Terintegrasi Template Cepat) --}}
             <section id="suratumum" class="hidden space-y-4">
                 <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4 no-print">
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                         <div>
-                            <h2 class="text-base font-bold text-[#0B2A4A] font-heading">Generator Surat Umum</h2>
-                            <p class="text-xs text-slate-500 mt-0.5">Untuk undangan rapat/kegiatan, izin survei penelitian, pemberitahuan, dan surat administrasi Program Studi Teknik Sipil.</p>
+                            <h2 class="text-base font-bold text-[#0B2A4A] font-heading">Generator Surat Prodi Teknik Sipil</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">Untuk undangan rapat/kegiatan, izin survei penelitian, surat undangan seminar/sidang, dan administrasi Program Studi Teknik Sipil.</p>
                         </div>
                         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
-                            <select id="generalTemplateSelect" class="w-full sm:w-64 px-3 py-2 text-xs rounded-xl border border-blue-200 bg-blue-50/50 text-[#0B2A4A] font-medium outline-none">
+                            <select id="generalTemplateSelect" class="w-full sm:w-72 px-3 py-2 text-xs rounded-xl border border-blue-200 bg-blue-50/50 text-[#0B2A4A] font-medium outline-none">
                                 <option value="">Gunakan Contoh Format Resmi...</option>
                                 <option value="undangan">Contoh: Undangan Kegiatan / Lokakarya</option>
                                 <option value="izin_survei">Contoh: Permohonan Izin Survei / Penelitian</option>
+                                <option value="seminar_sidang">Contoh: Surat Undangan Seminar dan Sidang</option>
                             </select>
                         </div>
                     </div>
@@ -1015,7 +875,10 @@
                         <span class="text-[11px] font-semibold text-slate-500">Template Cepat:</span>
                         <button type="button" data-general-preset="undangan" class="px-2.5 py-1 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-[11px] font-semibold text-[#0B2A4A] transition">Undangan Rapat / Lokakarya</button>
                         <button type="button" data-general-preset="izin_survei" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 transition">Izin Survei Penelitian</button>
+                        <button type="button" data-general-preset="seminar_sidang" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 transition">Surat Undangan Seminar dan Sidang</button>
                     </div>
+
+                    <div id="generalFormFields" class="space-y-4">
 
                     <div class="p-3.5 rounded-xl border border-blue-200 bg-blue-50/40 space-y-3">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
@@ -1111,11 +974,150 @@
                         <button type="button" id="generalClear" class="px-4 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">Kosongkan Formulir</button>
                     </div>
                     <p class="text-xs text-slate-500">Draft pratinjau tidak disimpan ke Arsip Surat. Data otomatis tercatat ke Panel Admin saat Anda klik Cetak / Simpan sebagai PDF atau Unduh Word (.docx).</p>
+                    </div>
                 </div>
 
-                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs print-panel">
+                <div id="generalPreviewCard" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs print-panel">
                     <h2 class="text-base font-bold text-[#0B2A4A] font-heading mb-4 no-print">Pratinjau Surat Umum — Kertas A4</h2>
                     <div id="generalLetterPreview" class="letter-preview-desk"><p class="text-xs text-slate-500 text-center py-6">Isi formulir dan tekan Tampilkan / Perbarui Pratinjau.</p></div>
+                </div>
+
+                {{-- Template Cepat: Surat Undangan Seminar dan Sidang --}}
+                <div id="surat" class="hidden space-y-4">
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4 no-print">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h2 class="text-base font-bold text-[#0B2A4A] font-heading">Surat Undangan Seminar dan Sidang</h2>
+                                <p class="text-xs text-slate-500 mt-0.5">Pilih mahasiswa untuk mengambil majelis pembimbing dan penguji dari data monitoring. Format bawaan menghasilkan 1 surat kolektif resmi UNSIL.</p>
+                            </div>
+                            @if ($canManageDb)
+                                <div class="w-full sm:w-72">
+                                    <select id="inviteArchiveSelect" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-slate-50 outline-none">
+                                        <option value="">Muat dari Arsip Surat Undangan...</option>
+                                    </select>
+                                </div>
+                            @endif
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <div class="sm:col-span-2">
+                                <label for="letterStudent" class="block text-xs font-semibold text-slate-600 mb-1">Mahasiswa *</label>
+                                <select id="letterStudent" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white outline-none"></select>
+                            </div>
+                            <div>
+                                <label for="letterType" class="block text-xs font-semibold text-slate-600 mb-1">Jenis kegiatan *</label>
+                                <select id="letterType" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white outline-none">
+                                    <option value="Ujian Proposal Penelitian">Ujian Proposal Penelitian</option>
+                                    <option value="Ujian Hasil Penelitian">Ujian Hasil Penelitian</option>
+                                    <option value="Ujian Sidang Skripsi">Ujian Sidang Skripsi</option>
+                                    <option value="Seminar Proposal">Seminar Proposal</option>
+                                    <option value="Seminar Hasil">Seminar Hasil</option>
+                                    <option value="Sidang Akhir">Sidang Akhir</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="letterNumber" class="block text-xs font-semibold text-slate-600 mb-1">Nomor surat</label>
+                                <input id="letterNumber" placeholder="289/UN.58.13.02/UN/2026" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                            </div>
+                            <div>
+                                <label for="letterAttachment" class="block text-xs font-semibold text-slate-600 mb-1">Lampiran</label>
+                                <input id="letterAttachment" value="-" placeholder="-" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                            </div>
+                            <div>
+                                <label for="letterDate" class="block text-xs font-semibold text-slate-600 mb-1">Hari/Tanggal kegiatan *</label>
+                                <input id="letterDate" type="date" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                            </div>
+                            <div>
+                                <label for="letterTime" class="block text-xs font-semibold text-slate-600 mb-1">Waktu *</label>
+                                <input id="letterTime" placeholder="09:00 WIB" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                            </div>
+                            <div>
+                                <label for="letterPlace" class="block text-xs font-semibold text-slate-600 mb-1">Tempat *</label>
+                                <input id="letterPlace" placeholder="Ruang Seminar FT3-1E" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                            </div>
+                            <div>
+                                <label for="letterIssueDate" class="block text-xs font-semibold text-slate-600 mb-1">Tanggal surat</label>
+                                <input id="letterIssueDate" type="date" value="{{ now()->format('Y-m-d') }}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                            </div>
+                            <div>
+                                <label for="letterIssuePlace" class="block text-xs font-semibold text-slate-600 mb-1">Lokasi penerbitan surat</label>
+                                <input id="letterIssuePlace" value="Tasikmalaya" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label for="letterHeaderAddress" class="block text-xs font-semibold text-slate-600 mb-1">Alamat/kontak resmi pada kop surat (opsional)</label>
+                                <input id="letterHeaderAddress" placeholder="Isi alamat, telepon, email, atau website resmi fakultas" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                            </div>
+                            <div>
+                                <label for="letterSigner" class="block text-xs font-semibold text-slate-600 mb-1">Nama penandatangan</label>
+                                <input id="letterSigner" value="{{ $defaultSigner }}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                            </div>
+                            <div>
+                                <label for="letterNip" class="block text-xs font-semibold text-slate-600 mb-1">NIP penandatangan</label>
+                                <input id="letterNip" value="198008032015041003" placeholder="NIP Ketua Program Studi" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                            </div>
+                            <div>
+                                <label for="letterPosition" class="block text-xs font-semibold text-slate-600 mb-1">Jabatan penandatangan</label>
+                                <input id="letterPosition" value="Ketua Program Studi Teknik Sipil" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none">
+                            </div>
+                            <div>
+                                <label for="letterOutputMode" class="block text-xs font-semibold text-slate-600 mb-1">Format undangan</label>
+                                <select id="letterOutputMode" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white outline-none">
+                                    <option value="collective">Kolektif Majelis (Format Resmi UNSIL)</option>
+                                    <option value="individual">Terpisah per Dosen</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2 lg:col-span-4">
+                                <label for="letterNotes" class="block text-xs font-semibold text-slate-600 mb-1">Catatan tambahan (opsional)</label>
+                                <textarea id="letterNotes" rows="2" placeholder="Contoh: Dimohon hadir 15 menit sebelum kegiatan dimulai." class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 outline-none"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div class="flex flex-wrap items-center gap-1.5" id="letterRoleFilter">
+                                    <span class="text-[11px] font-bold text-[#0B2A4A] uppercase tracking-wider mr-1">Filter Yth.:</span>
+                                    <button type="button" data-role-filter="all" class="px-2.5 py-1 rounded-lg bg-[#0B2A4A] text-white text-[11px] font-bold transition">Semua Majelis</button>
+                                    <button type="button" data-role-filter="penguji" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-[#0B2A4A] text-[11px] font-bold transition">Penguji Saja</button>
+                                    <button type="button" data-role-filter="penguji_utama" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-[#0B2A4A] text-[11px] font-bold transition">Penguji Utama</button>
+                                    <button type="button" data-role-filter="pembimbing" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-[#0B2A4A] text-[11px] font-bold transition">Pembimbing Saja</button>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <input id="letterRecipientSearch" autocomplete="off" placeholder="Filter nama dosen..." class="w-full sm:w-48 px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white outline-none">
+                                    <button type="button" id="loadRecipients" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-[11px] font-bold text-[#0B2A4A] whitespace-nowrap transition">Muat Ulang</button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div>
+                                    <label for="extraPengujiUtama" class="block text-[11px] font-semibold text-slate-600 mb-1">Filter / Pilih Penguji Utama (Yth.)</label>
+                                    <select id="extraPengujiUtama" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white outline-none"></select>
+                                </div>
+                                <div>
+                                    <label for="extraPenguji" class="block text-[11px] font-semibold text-slate-600 mb-1">Filter / Pilih Penguji Pendamping (Yth.)</label>
+                                    <select id="extraPenguji" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white outline-none"></select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 class="text-xs font-bold text-[#0B2A4A] uppercase tracking-wider mb-2">Pilih dosen penerima undangan (Yth.)</h3>
+                                <div id="letterRecipients" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                                    <p class="text-slate-500">Pilih mahasiswa terlebih dahulu.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" id="generateLetters" class="px-4 py-2 rounded-xl bg-[#0B2A4A] hover:bg-[#0070BA] text-white text-xs font-bold transition">Buat Surat Undangan</button>
+                            <button type="button" id="printLetters" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-[#0B2A4A] text-xs font-bold transition">Cetak / Simpan PDF</button>
+                            <button type="button" id="downloadLettersDocx" class="px-4 py-2 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-[#0B2A4A] text-xs font-bold transition inline-flex items-center gap-1.5"><i class="fa-solid fa-file-word text-[#0070BA]"></i>Unduh Word (.docx)</button>
+                        </div>
+                        <p class="text-xs text-slate-500">Draft pratinjau tidak disimpan ke Arsip Surat. Data otomatis tercatat ke Panel Admin saat Anda klik Cetak / Simpan PDF atau Unduh Word (.docx).</p>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs print-panel">
+                        <h2 class="text-base font-bold text-[#0B2A4A] font-heading mb-4 no-print">Pratinjau Surat</h2>
+                        <div id="letterPreview" class="letter-preview-desk"><p class="text-xs text-slate-500 text-center py-6">Surat yang dibuat akan tampil di sini dalam format A4 resmi UNSIL.</p></div>
+                    </div>
                 </div>
             </section>
         </div>
@@ -1159,6 +1161,7 @@
             let savedSurats = @json($savedSurats);
             const initialSurat = @json($initialSurat);
             const initialModule = @json($initialModule);
+            const initialProdiTemplate = @json($initialProdiTemplate ?? 'undangan');
 
             function toast(msg) {
                 const el = document.getElementById('admToast');
@@ -2398,6 +2401,7 @@
             function loadSuratIntoForm(s) {
                 if (!s) return;
                 if (s.jenis === 'umum') {
+                    applyGeneralTemplate('undangan');
                     currentGeneralLetterId = s.id || null;
                     lastGeneralSavedSig = '';
                     document.getElementById('generalNumber').value = s.nomor_surat || '';
@@ -2412,6 +2416,7 @@
                     document.getElementById('generalPosition').value = s.penandatangan_jabatan || '';
                     if (s.perihal && s.kepada && s.isi_surat) generateGeneralLetterPreview();
                 } else {
+                    applyGeneralTemplate('seminar_sidang');
                     currentInviteLetterId = s.id || null;
                     lastInviteSavedSig = '';
                     if (s.skripsi_monitoring_id) document.getElementById('letterStudent').value = String(s.skripsi_monitoring_id);
@@ -2444,7 +2449,7 @@
                 if (['dashboard', 'data', 'rekap', 'referensi'].includes(section)) {
                     activeSubTab = section;
                 }
-                ['dashboard', 'data', 'rekap', 'referensi', 'kp', 'surat', 'suratumum'].forEach((id) => {
+                ['dashboard', 'data', 'rekap', 'referensi', 'kp', 'suratumum'].forEach((id) => {
                     document.getElementById(id).classList.toggle('hidden', id !== section);
                 });
                 const yearBar = document.getElementById('monitoringYearBar');
@@ -2454,24 +2459,25 @@
             }
 
             function switchModule(moduleName) {
-                document.querySelectorAll('#mainNav button').forEach((x) => x.classList.toggle('active', x.dataset.module === moduleName));
-                document.getElementById('subNav').classList.toggle('hidden', moduleName !== 'monitor');
-                if (moduleName === 'monitor') {
+                const resolvedModule = moduleName === 'invite' ? 'prodi' : moduleName;
+                document.querySelectorAll('#mainNav button').forEach((x) => x.classList.toggle('active', x.dataset.module === resolvedModule));
+                document.getElementById('subNav').classList.toggle('hidden', resolvedModule !== 'monitor');
+                if (resolvedModule === 'monitor') {
                     document.querySelectorAll('#subNav button').forEach((x) => x.classList.toggle('active', x.dataset.tab === activeSubTab));
                     showAppSection(activeSubTab);
-                } else if (moduleName === 'kp') {
+                } else if (resolvedModule === 'kp') {
                     showAppSection('kp');
-                } else if (moduleName === 'prodi') {
+                } else if (resolvedModule === 'prodi') {
                     showAppSection('suratumum');
-                    if (!document.querySelector('#generalLetterPreview .letter-page')) {
+                    if (currentGeneralPreset === 'seminar_sidang') {
+                        toggleProdiTemplateWorkspace('seminar_sidang');
+                    } else if (!document.querySelector('#generalLetterPreview .letter-page')) {
                         if (!val('generalSubject') && !val('generalTo') && !val('generalBody')) {
                             applyGeneralTemplate('undangan');
                         } else {
                             generateGeneralLetterPreview(true);
                         }
                     }
-                } else if (moduleName === 'invite') {
-                    showAppSection('surat');
                 }
             }
 
@@ -3183,14 +3189,11 @@
                 generateGeneralLetterPreview(true);
             }
 
-            function applyGeneralTemplate(key) {
-                const defs = GENERAL_PRESET_DEFAULTS[key];
-                if (!defs) return;
-                currentGeneralPreset = key;
-                currentGeneralLetterId = null;
-                lastGeneralSavedSig = '';
-                const tplEl = document.getElementById('generalTemplateSelect');
-                if (tplEl) tplEl.value = key;
+            function toggleProdiTemplateWorkspace(key) {
+                const isSeminarSidang = key === 'seminar_sidang';
+                document.getElementById('generalFormFields')?.classList.toggle('hidden', isSeminarSidang);
+                document.getElementById('generalPreviewCard')?.classList.toggle('hidden', isSeminarSidang);
+                document.getElementById('surat')?.classList.toggle('hidden', !isSeminarSidang);
                 document.querySelectorAll('[data-general-preset]').forEach((btn) => {
                     const isActive = btn.dataset.generalPreset === key;
                     btn.classList.toggle('border-blue-200', isActive);
@@ -3202,6 +3205,23 @@
                     btn.classList.toggle('hover:bg-slate-100', !isActive);
                     btn.classList.toggle('text-slate-700', !isActive);
                 });
+            }
+
+            function applyGeneralTemplate(key) {
+                const resolvedKey = key || 'undangan';
+                currentGeneralPreset = resolvedKey;
+                const tplEl = document.getElementById('generalTemplateSelect');
+                if (tplEl && [...tplEl.options].some((o) => o.value === resolvedKey)) {
+                    tplEl.value = resolvedKey;
+                }
+                toggleProdiTemplateWorkspace(resolvedKey);
+                if (resolvedKey === 'seminar_sidang') {
+                    return;
+                }
+                const defs = GENERAL_PRESET_DEFAULTS[resolvedKey];
+                if (!defs) return;
+                currentGeneralLetterId = null;
+                lastGeneralSavedSig = '';
                 document.getElementById('generalNumber').value = defs.number || '';
                 document.getElementById('generalAttachment').value = defs.attachment || '-';
                 if (!val('qStudent')) {
@@ -3300,12 +3320,13 @@
             window.addEventListener('afterprint', () => { delete document.body.dataset.printTarget; });
 
             renderAll();
+            applyGeneralTemplate(initialProdiTemplate || 'undangan');
             switchModule(initialModule || 'monitor');
             if (initialSurat) {
                 loadSuratIntoForm(initialSurat);
             } else if (!val('generalSubject') && !val('generalTo') && !val('generalBody')) {
-                applyGeneralTemplate('undangan');
-            } else {
+                applyGeneralTemplate(initialProdiTemplate || 'undangan');
+            } else if (currentGeneralPreset !== 'seminar_sidang') {
                 generateGeneralLetterPreview(true);
             }
         })();

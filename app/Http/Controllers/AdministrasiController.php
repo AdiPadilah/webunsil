@@ -124,9 +124,15 @@ class AdministrasiController extends Controller
 
         $requestedTab = match ($request->query('tab')) {
             'kp', 'kerja-praktik', 'daftar-kerja-praktik' => 'kp',
-            'prodi', 'suratumum' => 'prodi',
-            'invite', 'surat' => 'invite',
+            'prodi', 'suratumum', 'invite', 'surat' => 'prodi',
             default => 'monitor',
+        };
+
+        $initialProdiTemplate = match (true) {
+            $initialSurat !== null => ($initialSurat['jenis'] === AdministrasiSurat::JENIS_UNDANGAN ? 'seminar_sidang' : 'undangan'),
+            in_array($request->query('tab'), ['invite', 'surat'], true) || $request->query('template') === 'seminar_sidang' => 'seminar_sidang',
+            $request->query('template') === 'izin_survei' => 'izin_survei',
+            default => 'undangan',
         };
 
         return response()
@@ -143,9 +149,8 @@ class AdministrasiController extends Controller
                 'statuses' => $statuses,
                 'savedSurats' => $savedSurats,
                 'initialSurat' => $initialSurat,
-                'initialModule' => $initialSurat
-                    ? ($initialSurat['jenis'] === AdministrasiSurat::JENIS_UNDANGAN ? 'invite' : 'prodi')
-                    : $requestedTab,
+                'initialModule' => $initialSurat ? 'prodi' : $requestedTab,
+                'initialProdiTemplate' => $initialProdiTemplate,
             ])
             ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
             ->header('Pragma', 'no-cache');

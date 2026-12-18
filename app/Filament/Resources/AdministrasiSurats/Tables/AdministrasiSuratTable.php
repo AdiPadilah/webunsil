@@ -73,7 +73,8 @@ class AdministrasiSuratTable
                     ->icon(Heroicon::OutlinedArrowTopRightOnSquare)
                     ->color('info')
                     ->url(static fn (AdministrasiSurat $record): string => route('administrasi', [
-                        'tab' => $record->jenis === AdministrasiSurat::JENIS_UNDANGAN ? 'invite' : 'prodi',
+                        'tab' => 'prodi',
+                        'template' => $record->jenis === AdministrasiSurat::JENIS_UNDANGAN ? 'seminar_sidang' : 'undangan',
                         'surat_id' => $record->id,
                     ]), shouldOpenInNewTab: true),
                 EditAction::make(),

@@ -21,7 +21,8 @@ class EditAdministrasiSurat extends EditRecord
                 ->icon(Heroicon::OutlinedArrowTopRightOnSquare)
                 ->color('info')
                 ->url(fn (): string => route('administrasi', [
-                    'tab' => $this->record->jenis === AdministrasiSurat::JENIS_UNDANGAN ? 'invite' : 'prodi',
+                    'tab' => 'prodi',
+                    'template' => $this->record->jenis === AdministrasiSurat::JENIS_UNDANGAN ? 'seminar_sidang' : 'undangan',
                     'surat_id' => $this->record->id,
                 ]), shouldOpenInNewTab: true),
             DeleteAction::make(),
