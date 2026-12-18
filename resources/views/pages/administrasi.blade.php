@@ -520,7 +520,7 @@
                         </div>
                         <div>
                             <label for="angkatan" class="block text-xs font-semibold text-slate-600 mb-1">Angkatan *</label>
-                            <input id="angkatan" type="number" min="2000" max="2100" placeholder="Contoh: 2022" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-[#0070BA] focus:ring-2 focus:ring-blue-100 outline-none">
+                            <select id="angkatan" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white focus:border-[#0070BA] outline-none"></select>
                         </div>
                         <div>
                             <label for="tahun" class="block text-xs font-semibold text-slate-600 mb-1">Tahun Monitoring *</label>
@@ -779,7 +779,7 @@
                         </div>
                         <div>
                             <label for="kpAngkatan" class="block text-xs font-semibold text-slate-600 mb-1">Angkatan *</label>
-                            <input id="kpAngkatan" type="number" min="2000" max="2100" placeholder="Contoh: 2022" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-[#0070BA] focus:ring-2 focus:ring-blue-100 outline-none">
+                            <select id="kpAngkatan" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white focus:border-[#0070BA] outline-none"></select>
                         </div>
                         <div>
                             <label for="kpStatus" class="block text-xs font-semibold text-slate-600 mb-1">Status *</label>
@@ -1293,11 +1293,31 @@
                 renderDashboard();
             };
 
+            function availableAngkatanYears(rows = []) {
+                const maxYear = Math.max(Number(CURRENT_YEAR) || 2026, 2026);
+                const defaults = Array.from({ length: maxYear - 2015 }, (_, idx) => String(maxYear - idx));
+                return [...new Set([
+                    ...defaults,
+                    ...rows.map((x) => String(x?.angkatan || '').trim()).filter(Boolean),
+                ])].sort((a, b) => b.localeCompare(a, 'id', { numeric: true }));
+            }
+
+            function angkatanFromNpm(npm) {
+                const match = String(npm || '').trim().match(/^(\d{2})/);
+                if (!match) return '';
+                const year = `20${match[1]}`;
+                const num = Number(year);
+                const maxYear = Math.max(Number(CURRENT_YEAR) || 2026, 2026);
+                return (num >= 2010 && num <= maxYear) ? year : '';
+            }
+
             function setupRefs() {
                 const lecturerOptions = [...db.lecturers];
                 const concOptions = [...db.concentrations];
                 const yearOptions = availableYears();
                 const angkatanOptions = [...new Set(db.students.map((x) => String(x.angkatan || '').trim()).filter(Boolean))].sort((a, b) => b.localeCompare(a, 'id', { numeric: true }));
+                const studentAngkatanFormOptions = availableAngkatanYears(db.students);
+                const kpAngkatanFormOptions = availableAngkatanYears(db.kpParticipants);
 
                 ['p1', 'p2', 'u1', 'u2'].forEach((id) => {
                     const el = document.getElementById(id);
@@ -1347,6 +1367,18 @@
                     const cur = el.value;
                     options(el, angkatanOptions, 'Semua');
                     el.value = cur;
+                }
+                {
+                    const el = document.getElementById('angkatan');
+                    const cur = el?.value || '';
+                    options(el, studentAngkatanFormOptions, '— Pilih Tahun —', cur);
+                    if (el) el.value = cur;
+                }
+                {
+                    const el = document.getElementById('kpAngkatan');
+                    const cur = el?.value || '';
+                    options(el, kpAngkatanFormOptions, '— Pilih Tahun —', cur);
+                    if (el) el.value = cur;
                 }
                 const kpAngkatanOptions = [...new Set(db.kpParticipants.map((x) => String(x.angkatan || '').trim()).filter(Boolean))].sort((a, b) => b.localeCompare(a, 'id', { numeric: true }));
                 ['kpDosenWali', 'kpDosenPenguji'].forEach((id) => {
@@ -1451,6 +1483,7 @@
                 const x = db.students.find((s) => Number(s.id) === Number(id));
                 if (!x) return;
                 document.getElementById('editId').value = x.id;
+                setupRefs();
                 ['nama', 'npm', 'angkatan', 'tahun', 'judul', 'konsentrasi', 'p1', 'p2', 'u1', 'u2', 'status', 'catatan'].forEach((k) => {
                     const el = document.getElementById(k);
                     if (el) el.value = x[k] || '';
@@ -2496,6 +2529,7 @@
                 const x = db.kpParticipants.find((s) => Number(s.id) === Number(id));
                 if (!x) return;
                 document.getElementById('kpEditId').value = x.id;
+                setupRefs();
                 document.getElementById('kpNama').value = x.nama || '';
                 document.getElementById('kpNpm').value = x.npm || '';
                 document.getElementById('kpAngkatan').value = x.angkatan || '';
@@ -2506,7 +2540,6 @@
                 document.getElementById('kpWaktu').value = x.waktu || '';
                 document.getElementById('kpStatus').value = x.status || 'Terjadwal';
                 document.getElementById('kpFormTitle').textContent = 'Edit Peserta Kerja Praktik';
-                setupRefs();
                 window.scrollTo({ top: document.getElementById('kp').offsetTop - 90, behavior: 'smooth' });
             };
 
@@ -2596,6 +2629,16 @@
 
             document.getElementById('save').onclick = saveStudent;
             document.getElementById('clear').onclick = clearForm;
+            [['npm', 'angkatan', 'editId'], ['kpNpm', 'kpAngkatan', 'kpEditId']].forEach(([npmId, angkatanId, editId]) => {
+                document.getElementById(npmId)?.addEventListener('input', () => {
+                    const angkatanEl = document.getElementById(angkatanId);
+                    if (!angkatanEl || val(editId)) return;
+                    const derived = angkatanFromNpm(val(npmId));
+                    if (derived && [...angkatanEl.options].some((o) => o.value === derived)) {
+                        angkatanEl.value = derived;
+                    }
+                });
+            });
             document.getElementById('kpSave')?.addEventListener('click', saveKpParticipant);
             document.getElementById('kpClear')?.addEventListener('click', clearKpForm);
             ['kpSearch', 'kpFilterStatus', 'kpFilterAngkatan'].forEach((id) => {
