@@ -65,6 +65,12 @@ class ArsipSuratTable
                         'warning' => 'Ditunda',
                         'danger' => 'Dikembalikan',
                     ]),
+                TextColumn::make('keterangan')
+                    ->label('Keterangan')
+                    ->placeholder('-')
+                    ->searchable()
+                    ->wrap()
+                    ->toggleable(),
                 TextColumn::make('nama_dokumen')
                     ->label('Dokumen')
                     ->placeholder('-')

@@ -4287,6 +4287,9 @@ class DynamicContentCmsTest extends TestCase
             ->assertSee('Surat Keputusan');
 
         Livewire::test(\App\Filament\Resources\ArsipSurats\Pages\CreateArsipSurat::class)
+            ->assertOk()
+            ->assertSeeInOrder(['No', 'Tanggal', 'Nomor Surat', 'Perihal', 'Atas Nama', 'Tujuan', 'Status', 'Keterangan'])
+            ->assertDontSee('Pihak Terkait &amp; Keterangan', false)
             ->fillForm([
                 'kategori' => \App\Models\ArsipSurat::KATEGORI_TUGAS,
                 'tahun' => 2026,

@@ -17,7 +17,8 @@ class ArsipSuratForm
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Identitas Surat')
+            Section::make('Data Arsip Surat')
+                ->description('Isi seluruh data arsip surat secara berurutan (No, Tanggal, Nomor Surat, Perihal, Atas Nama, Tujuan, Status, Keterangan).')
                 ->schema([
                     Select::make('kategori')
                         ->label('Kategori Surat')
@@ -31,44 +32,36 @@ class ArsipSuratForm
                         ->default((int) now()->format('Y'))
                         ->required(),
                     TextInput::make('nomor_urut')
-                        ->label('No. Urut')
+                        ->label('No')
                         ->numeric(),
                     DatePicker::make('tanggal_surat')
-                        ->label('Tanggal Surat')
+                        ->label('Tanggal')
                         ->default(now()->toDateString()),
                     TextInput::make('nomor_surat')
                         ->label('Nomor Surat')
-                        ->maxLength(255),
-                    Select::make('status')
-                        ->label('Status')
-                        ->options(ArsipSurat::statusOptions())
-                        ->searchable()
-                        ->nullable(),
+                        ->maxLength(255)
+                        ->columnSpanFull(),
                     TextInput::make('perihal')
                         ->label('Perihal')
                         ->required()
                         ->maxLength(500)
                         ->columnSpanFull(),
-                ])
-                ->columns(2),
-
-            Section::make('Pihak Terkait & Keterangan')
-                ->schema([
                     TextInput::make('atas_nama')
                         ->label('Atas Nama')
                         ->maxLength(255),
                     TextInput::make('tujuan')
                         ->label('Tujuan')
                         ->maxLength(255),
+                    Select::make('status')
+                        ->label('Status')
+                        ->options(ArsipSurat::statusOptions())
+                        ->searchable()
+                        ->nullable()
+                        ->columnSpanFull(),
                     Textarea::make('keterangan')
                         ->label('Keterangan')
                         ->rows(2)
                         ->columnSpanFull(),
-                ])
-                ->columns(2),
-
-            Section::make('Lampiran Dokumen & Publikasi')
-                ->schema([
                     TextInput::make('nama_dokumen')
                         ->label('Nama File / Dokumen (Referensi)')
                         ->placeholder('Contoh: 2975_SURAT TUGAS.pdf')
@@ -83,9 +76,11 @@ class ArsipSuratForm
                         ->downloadable(),
                     Toggle::make('is_published')
                         ->label('Tampilkan di Halaman Administrasi Publik')
-                        ->default(true),
+                        ->default(true)
+                        ->columnSpanFull(),
                 ])
-                ->columns(2),
+                ->columns(2)
+                ->columnSpanFull(),
         ]);
     }
 }
